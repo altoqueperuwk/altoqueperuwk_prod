@@ -1,0 +1,469 @@
+{
+  "block": "B04",
+  "environment": "development",
+  "applied": true,
+  "checks": [
+    {
+      "name": "febrero_completo",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "medio_mes",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "name": "solo_domingo",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_dias",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "rango_inverso",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "inicio_null",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_calendario",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "independiente_timezone",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "sin_huellero_bloquea_presencial",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "mes_completo_importe",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "mes_completo_sin_bloqueos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ausencia_descuenta_dia",
+      "actual": 1150,
+      "expected": 1150
+    },
+    {
+      "name": "justificado_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_infla_sueldo",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_oculta_dia_faltante",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "alta_medio_mes",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "cese_tramo",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "name": "part_am_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "part_pm_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "virtual_sin_huellero_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "virtual_sin_bloqueo_asistencia",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "virtual_no_recibe_penalidad_minutos",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_genera_ausencias_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_actualiza_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "compatibilidad_calendario_virtual",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "extra_puntual",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "entrada_anticipada_no_extra",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "extra_una_hora",
+      "actual": 60,
+      "expected": 60
+    },
+    {
+      "name": "extra_sin_entrada",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "extra_incompleta",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "entrada_posterior_al_horario",
+      "actual": 60,
+      "expected": 60
+    },
+    {
+      "name": "extra_salida_invertida",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "extra_nocturna",
+      "actual": 90,
+      "expected": 90
+    },
+    {
+      "name": "valor_extra_0",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "valor_extra_60",
+      "actual": 7.5,
+      "expected": 7.5
+    },
+    {
+      "name": "valor_extra_120",
+      "actual": 15,
+      "expected": 15
+    },
+    {
+      "name": "valor_extra_180",
+      "actual": 23.1,
+      "expected": 23.1
+    },
+    {
+      "name": "recargos_configurables",
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "name": "feriado_inexistente_rechazado",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "feriados_objeto_rechazado",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "recargo_texto_rechazado",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "feriado_desduplicado",
+      "actual": "{2027-02-01}",
+      "expected": "{2027-02-01}"
+    },
+    {
+      "name": "calendario_excluye_feriado",
+      "actual": 23,
+      "expected": 23
+    },
+    {
+      "name": "motor_extra_180",
+      "actual": 24.06,
+      "expected": 24.06
+    },
+    {
+      "name": "huellero_calcula_extra_180",
+      "actual": 180,
+      "expected": 180
+    },
+    {
+      "name": "feriado_sin_marcacion_no_bloquea",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "feriado_preserva_sueldo_mes",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "huellero_feriado_descanso",
+      "actual": "DESCANSO",
+      "expected": "DESCANSO"
+    },
+    {
+      "name": "trabajo_feriado_requiere_revision",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "calendario_otro_anio_bloquea",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "cambio_cargo_tramos",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "cambio_cargo_dos_tramos",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "extra_part_time_respeta_refrigerio",
+      "actual": 31.25,
+      "expected": 31.25
+    },
+    {
+      "name": "cambio_version_medio_mes",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "cambio_version_dos_tramos",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "rpc_config_rechaza_feriado_invalido",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "rpc_patch_rechaza_calendario_invalido",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "rpc_correccion_recalcula_extra",
+      "actual": 180,
+      "expected": 180
+    },
+    {
+      "name": "rpc_correccion_protege_periodo_cerrado",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "b04_baseline_sin_bloqueos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "FALTA_ENTRADA_bloquea",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "FALTA_ENTRADA_identifica_jornada",
+      "actual": "-92202",
+      "expected": "-92202"
+    },
+    {
+      "name": "FALTA_ENTRADA_impide_persistir",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "FALTA_ENTRADA_sin_liquidacion",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "FALTA_ENTRADA_resolucion_desbloquea",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "FALTA_ENTRADA_resolucion_sueldo",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "FALTA_SALIDA_bloquea",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "FALTA_SALIDA_identifica_jornada",
+      "actual": "-92202",
+      "expected": "-92202"
+    },
+    {
+      "name": "FALTA_SALIDA_impide_persistir",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "FALTA_SALIDA_sin_liquidacion",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "FALTA_SALIDA_resolucion_desbloquea",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "FALTA_SALIDA_resolucion_sueldo",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "PENDIENTE_bloquea",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "PENDIENTE_identifica_jornada",
+      "actual": "-92202",
+      "expected": "-92202"
+    },
+    {
+      "name": "PENDIENTE_impide_persistir",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "PENDIENTE_sin_liquidacion",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "PENDIENTE_resolucion_desbloquea",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "PENDIENTE_resolucion_sueldo",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "JUSTIFICADO_no_requiere_marcacion",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "JUSTIFICADO_preserva_sueldo",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "VACACIONES_no_requiere_marcacion",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "VACACIONES_preserva_sueldo",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "LICENCIA_no_requiere_marcacion",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "LICENCIA_preserva_sueldo",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "sueldo_por_dia_bloquea_marcacion",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "virtual_sin_bloqueo_marcacion",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "feriado_sin_bloqueo_marcacion",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "contrato_signature",
+      "actual": "conservado"
+    },
+    {
+      "name": "contrato_prosecdef",
+      "actual": "conservado"
+    },
+    {
+      "name": "contrato_proconfig",
+      "actual": "conservado"
+    },
+    {
+      "name": "contrato_acl",
+      "actual": "conservado"
+    },
+    {
+      "name": "integridad",
+      "actual": 0
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\B04-2026-10-03T14-28-26-291Z",
+  "change": {
+    "file": "30.compensaciones_preliquidacion_funciones.sql",
+    "name": "f_private_compensacion_liquidacion_simular",
+    "sha256": "ffdc4d9eaf666d3e396723f104340ff4b92cc63e2854c829a36db210165961b0"
+  },
+  "status": "committed"
+}

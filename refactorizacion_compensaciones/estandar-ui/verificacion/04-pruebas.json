@@ -1,0 +1,33 @@
+{
+    "date": "2026-11-17",
+    "wideAttempt": {
+        "passed": 1752,
+        "failed": 7,
+        "skipped": 14
+    },
+    "updatedExpectations": {
+        "passed": 647,
+        "failed": 0,
+        "skipped": 1
+    },
+    "flows": {
+        "passed": 78,
+        "failed": 0,
+        "skipped": 0
+    },
+    "automaticFiltersFirst": {
+        "passed": 272,
+        "failed": 2,
+        "skipped": 4
+    },
+    "automaticFiltersCorrected": {
+        "passed": 283,
+        "failed": 0,
+        "skipped": 4
+    },
+    "typescriptRoot": true,
+    "typescriptApplication": true,
+    "databaseWrites": false,
+    "operationsProtectedFiles": 225,
+    "operationsProtectedDifferences": 0
+}

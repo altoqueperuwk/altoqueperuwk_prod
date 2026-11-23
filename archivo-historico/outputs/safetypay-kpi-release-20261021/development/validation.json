@@ -1,0 +1,159 @@
+{
+  "environment": "development",
+  "at": "2026-10-21T10:49:40.422Z",
+  "candidateHash": "449fd31dfadc322e59c9032d2f339c838d543fc2614321f91a3996427bbbc2a8",
+  "historicalComparisons": 0,
+  "current": [
+    {
+      "args": [
+        "23",
+        null,
+        "14",
+        "24"
+      ],
+      "before": {
+        "salidas": 470,
+        "ganancias": 6.4,
+        "caja_recaudacion": 500,
+        "empresas_derivadas": [],
+        "total_transferencia": 1,
+        "gastos_operacionales": 23.6,
+        "pendiente_transferencia": 0
+      },
+      "after": {
+        "salidas": 470,
+        "ganancias": 6.4,
+        "caja_recaudacion": 500,
+        "empresas_derivadas": [],
+        "total_transferencia": 1,
+        "gastos_operacionales": 23.6,
+        "pendiente_transferencia": 0
+      }
+    }
+  ],
+  "tests": [
+    {
+      "label": "new pending",
+      "passed": true,
+      "value": {
+        "salidas": 0,
+        "ganancias": 7,
+        "caja_recaudacion": 100,
+        "empresas_derivadas": [],
+        "total_transferencia": 0,
+        "gastos_operacionales": 1,
+        "pendiente_transferencia": 90
+      }
+    },
+    {
+      "label": "carried pending with closed income",
+      "passed": true,
+      "value": {
+        "salidas": 0,
+        "ganancias": 0,
+        "caja_recaudacion": 0,
+        "empresas_derivadas": [],
+        "total_transferencia": 0,
+        "gastos_operacionales": 0,
+        "pendiente_transferencia": 90
+      }
+    },
+    {
+      "label": "carried paid today",
+      "passed": true,
+      "value": {
+        "salidas": 90,
+        "ganancias": 0,
+        "caja_recaudacion": 0,
+        "empresas_derivadas": [],
+        "total_transferencia": 1,
+        "gastos_operacionales": 2,
+        "pendiente_transferencia": 0
+      }
+    },
+    {
+      "label": "legacy derived closed long ago",
+      "passed": true,
+      "value": {
+        "salidas": 0,
+        "ganancias": 0,
+        "caja_recaudacion": 0,
+        "empresas_derivadas": [],
+        "total_transferencia": 0,
+        "gastos_operacionales": 0,
+        "pendiente_transferencia": 0
+      }
+    },
+    {
+      "label": "new derived paid destination already closed",
+      "passed": true,
+      "value": {
+        "salidas": 90,
+        "ganancias": 7,
+        "caja_recaudacion": 100,
+        "empresas_derivadas": [
+          {
+            "monto": 90,
+            "cuenta": "-",
+            "empresa": "-"
+          }
+        ],
+        "total_transferencia": 1,
+        "gastos_operacionales": 3,
+        "pendiente_transferencia": 0
+      }
+    },
+    {
+      "label": "new paid",
+      "passed": true,
+      "value": {
+        "salidas": 90,
+        "ganancias": 7,
+        "caja_recaudacion": 100,
+        "empresas_derivadas": [],
+        "total_transferencia": 1,
+        "gastos_operacionales": 3,
+        "pendiente_transferencia": 0
+      }
+    },
+    {
+      "label": "deleted",
+      "passed": true,
+      "value": {
+        "salidas": 0,
+        "ganancias": 0,
+        "caja_recaudacion": 0,
+        "empresas_derivadas": [],
+        "total_transferencia": 0,
+        "gastos_operacionales": 0,
+        "pendiente_transferencia": 0
+      }
+    },
+    {
+      "label": "retained",
+      "passed": true,
+      "value": {
+        "salidas": 0,
+        "ganancias": 0,
+        "caja_recaudacion": 0,
+        "empresas_derivadas": [],
+        "total_transferencia": 0,
+        "gastos_operacionales": 0,
+        "pendiente_transferencia": 0
+      }
+    },
+    {
+      "label": "income at opening boundary",
+      "passed": true,
+      "value": {
+        "salidas": 0,
+        "ganancias": 7,
+        "caja_recaudacion": 100,
+        "empresas_derivadas": [],
+        "total_transferencia": 0,
+        "gastos_operacionales": 1,
+        "pendiente_transferencia": 90
+      }
+    }
+  ]
+}

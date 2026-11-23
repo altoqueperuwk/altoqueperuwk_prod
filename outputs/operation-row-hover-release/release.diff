@@ -1,0 +1,132 @@
+diff --git a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+index c360bf0..7cba8aa 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
++++ b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+@@ -32,6 +32,7 @@ import { cx } from "@/utils/cx";
+ import { getUnifiedFlowLabel } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja";
+ import { VirtualTableBody } from "@/features/operaciones/efectivizacion/shared/components/virtual-table-body";
+ import { getBancariaEstadoLabel } from "@/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label";
++import "@/features/operaciones/efectivizacion/shared/components/operation-row-styles.css";
+ 
+ interface EstadoRef {
+     id: number;
+@@ -1314,7 +1315,7 @@ export const BancariaEfectivizacionTable = ({
+         <div className="overflow-hidden border-t border-secondary" data-copy-table="cierre-caja" aria-busy={isLoading || isRefreshing}>
+             <div className="overflow-x-auto">
+                 <table
+-                    className={cx("w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
++                    className={cx("operation-data-table w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
+                     style={isVirtualized ? { minWidth: virtualTableWidth } : undefined}
+                 >
+                     {isVirtualized && <colgroup>
+@@ -1393,10 +1394,11 @@ export const BancariaEfectivizacionTable = ({
+                                         key={row.id}
+                                         data-index={isVirtualized ? index : undefined}
+                                         ref={measureRow}
++                                        data-operation-selected={(selectedIdSet.has(row.id) && !frozenRow) || undefined}
+                                         className={cx(
++                                            "operation-data-row",
+                                             frozenPaid && "bg-secondary grayscale opacity-75",
+-                                            hasSelection && !rowSaving && !frozenRow && "cursor-pointer transition-colors hover:bg-primary_hover",
+-                                            selectedIdSet.has(row.id) && !frozenRow && "bg-warning-primary/20 hover:bg-warning-primary/30",
++                                            hasSelection && !rowSaving && !frozenRow && "cursor-pointer",
+                                         )}
+                                         {...(!virtualizeRows ? {
+                                             initial: { opacity: 0, y: 4 },
+diff --git a/src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css b/src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css
+new file mode 100644
+index 0000000..07186d7
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css
+@@ -0,0 +1,57 @@
++/* Scoped to operation data rows; headers, spacers and loading rows are excluded. */
++.operation-data-row {
++    --operation-row-hover: #e7efad;
++    --operation-row-edge: #88963b;
++    --operation-row-accent: #65751c;
++    --operation-row-selected: #d0e36c;
++    --operation-row-selected-hover: #bfd64e;
++}
++
++/* Checkbox tokens are scoped to these tables and only to the light theme. */
++html:not(.dark-mode) .operation-data-table {
++    --operation-checkbox-fill: #c3d849;
++    --operation-checkbox-edge: #65751c;
++    --operation-checkbox-mark: #26300b;
++}
++
++html:not(.dark-mode) .operation-data-table [data-selected] > div,
++html:not(.dark-mode) .operation-data-table [data-indeterminate] > div {
++    background-color: var(--operation-checkbox-fill);
++    --tw-ring-color: var(--operation-checkbox-edge);
++}
++
++html:not(.dark-mode) .operation-data-table :is([data-selected], [data-indeterminate]) > div > svg {
++    color: var(--operation-checkbox-mark);
++}
++
++.dark-mode .operation-data-row {
++    --operation-row-hover: #454b59;
++    --operation-row-edge: #929bad;
++    --operation-row-accent: #c5acff;
++    --operation-row-selected: #41256a;
++    --operation-row-selected-hover: #523180;
++}
++
++.operation-data-row[data-operation-selected="true"] > td {
++    background-color: var(--operation-row-selected);
++}
++
++.operation-data-row:is(:hover, :focus-within) {
++    /* Paid/frozen rows remain disabled, but their highlight must stay visible. */
++    opacity: 1;
++    filter: none;
++}
++
++.operation-data-row:is(:hover, :focus-within) > td {
++    background-color: var(--operation-row-hover);
++    box-shadow: inset 0 1px var(--operation-row-edge), inset 0 -1px var(--operation-row-edge);
++}
++
++.operation-data-row[data-operation-selected="true"]:is(:hover, :focus-within) > td {
++    background-color: var(--operation-row-selected-hover);
++}
++
++.operation-data-row:is(:hover, :focus-within) > td:first-child {
++    /* Inset mark never shifts the columns or changes virtual row measurements. */
++    box-shadow: inset 4px 0 var(--operation-row-accent), inset 0 1px var(--operation-row-edge), inset 0 -1px var(--operation-row-edge);
++}
+diff --git a/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx b/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx
+index bd27f58..bcdd55c 100644
+--- a/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx
++++ b/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx
+@@ -7,6 +7,7 @@ import { NativeSelect } from "@/components/base/select/select-native";
+ import { isInteractiveElement } from "@/features/operaciones/efectivizacion/shared/utils/row-selection";
+ import { VirtualTableBody } from "./virtual-table-body";
+ import { cx } from "@/utils/cx";
++import "./operation-row-styles.css";
+ 
+ interface Column<T> {
+     key: keyof T | string;
+@@ -148,7 +149,7 @@ export const OperationTable = <T extends { id: number }>({
+         <div className="overflow-hidden border-t border-secondary" data-copy-table="cierre-caja" aria-busy={isLoading || isRefreshing}>
+             <div className="overflow-x-auto">
+                 <table
+-                    className={cx("w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
++                    className={cx("operation-data-table w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
+                     style={isVirtualized ? { minWidth: virtualTableWidth } : undefined}
+                 >
+                     {isVirtualized && <colgroup>
+@@ -210,9 +211,10 @@ export const OperationTable = <T extends { id: number }>({
+                                         key={row.id}
+                                         data-index={isVirtualized ? index : undefined}
+                                         ref={measureRow}
++                                        data-operation-selected={selectedIdSet.has(row.id) || undefined}
+                                         className={cx(
+-                                            hasSelection && "cursor-pointer transition-colors hover:bg-primary_hover",
+-                                            selectedIdSet.has(row.id) && "bg-warning-primary/20 hover:bg-warning-primary/30",
++                                            "operation-data-row",
++                                            hasSelection && "cursor-pointer",
+                                         )}
+                                         {...(!virtualizeRows ? {
+                                             layout: true,

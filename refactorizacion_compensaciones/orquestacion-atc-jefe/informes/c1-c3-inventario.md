@@ -1,0 +1,12 @@
+# Inventario Ola 0 · C1–C3
+
+Lectura estática de Captación, Registros, Atención Calificada y Chats por DNI. No se cambió código ni SQL.
+
+- **Avisos:** Referidos, Llamadas, Tarjetas, Calificaciones y Chats usan capas nuevas en distintos archivos; revisar casos `useToast`/alerta local durante carril. No encontré un bloqueo común de UI.
+- **Estados:** Registro Nuevo ya traduce seguimiento en `clientes-nuevos-page.tsx`, pero las tarjetas visibles conservan `En Seguimiento`, `Elegibles`, `No Cumple`; la prueba `clientes-nuevos-page.test.tsx` comprueba títulos y deberá seguir claves backend mientras cambia etiquetas. Calificación y Referidos ya consultan diccionario; Chats requiere inventario detallado en su carril.
+- **Tablas:** `clientes-nuevos-page.tsx`, `referidos-page.tsx`, `llamada-actions` y `calificaciones-page.tsx` usan DataTable/patrones compartidos; sin `<table>` propia detectada en estos listados. Confirmar la tabla de Chats dentro de `chats-dni-page.tsx`.
+- **Filtros:** Registro Nuevo y Referidos ya tienen búsqueda por nombre/DNI colaborador y estado. Llamadas usa `llamadas-filtros.tsx`; Tarjetas y Calificaciones tienen capturas/filtros propios. No existe un componente único `CompensacionFiltros` detectable por nombre.
+- **Modales e información:** Registro Nuevo y TikTok ya usan `CompensacionInfoDialog` mediante `captacion-info-dialog.tsx`; Referidos, Llamadas, Tarjetas, Calificaciones y Chats no muestran integración de ese modal desde sus componentes principales. La mayoría de diálogos de captura ya usa `CompensacionDialogHeader`.
+- **Duplicados/código muerto:** `LegacyAtencionesPage` permanece en `atenciones/atenciones-page.tsx`; verificar consumidores/rutas antes de borrarla. `calificaciones-page.tsx` se mantiene grande según matriz; separar solo si el carril reduce riesgo. `referido-*` y `llamada-*` descomponen flujos en piezas.
+- **Pruebas afectadas:** C1: `clientes-nuevos-page.test.tsx`, `todos-los-registros.test.tsx`, `atenciones-page.test.tsx`; C2: `referidos-page.test.tsx`, `llamadas-page-ui.test.tsx`, `llamada-simple.test.tsx`, `tarjeta-tercero-simple.test.tsx`; C3: `calificaciones-page.test.tsx`, `calificacion-atc-flujo.test.tsx`, `chats-dni-page.test.tsx`. Buscar expectativas de etiquetas antiguas antes del cambio.
+- **Backend:** no se confirma ticket nuevo. B2 solo si las consultas de Calificaciones, Chats, SafetyPay, Colaboradores o Asistencia carecen de nombre/DNI según inspección específica del carril; respetar SQL ya desplegados 127–130 y alcance actual.

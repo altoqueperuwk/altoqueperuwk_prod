@@ -1,0 +1,15 @@
+{
+  "base": "459321f678d599ea5915f045befb7289c1568d2d",
+  "commit": "5169f31ca7fc03db1de5e681b077f6254883f93e",
+  "files": [
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts",
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts",
+    "backend/documentacion_funcional/bcp_excel_historico_serviprest_desarrollo_20261106.md"
+  ],
+  "verified": true,
+  "branches": [
+    "develop",
+    "main"
+  ],
+  "at": "2026-11-06T16:00:19.356Z"
+}

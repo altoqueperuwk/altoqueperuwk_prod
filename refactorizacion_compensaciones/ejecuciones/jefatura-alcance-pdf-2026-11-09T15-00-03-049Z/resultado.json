@@ -1,0 +1,23 @@
+{
+  "checks": 9,
+  "results": [
+    "Jefatura consulta/captura Auditoría Activa sin aprobar incidencias",
+    "RPC bloquea Tarjetas, Evidencias genéricas y Alerta Temprana aun con permisos antiguos",
+    "resultados y bonos automáticos conservan lectura desde Resumen, sin captura",
+    "catálogo público solo ofrece Auditoría Activa y responsables ajenos al reportante",
+    "catálogo excluye penalidades de jefatura, uniforme e indisciplina",
+    "registro directo de penalidad se rechaza aunque el cliente omita la UI",
+    "Jefatura sigue creando y consultando su hallazgo de auditoría",
+    "el jefe no aprueba su reporte",
+    "Administración conserva registro de penalidades"
+  ],
+  "appliedDevelopment": true,
+  "functions": [
+    "f_private_compensacion_jefatura_ruta_permitida",
+    "f_private_compensacion_contexto",
+    "f_get_tb_compensacion_incidencia_catalogo",
+    "f_post_tb_compensacion_incidencia",
+    "f_private_compensacion_incidencia_validar_alcance",
+    "f_get_tb_compensacion_incidencia"
+  ]
+}

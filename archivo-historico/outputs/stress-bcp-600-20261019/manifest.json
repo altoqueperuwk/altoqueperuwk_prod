@@ -1,0 +1,4239 @@
+{
+  "project": "ouehhtlrcvcixurgonrb",
+  "route": "bcp",
+  "createdAt": "2026-10-20T02:41:54.289Z",
+  "status": "complete",
+  "operations": [
+    {
+      "company": 2,
+      "code": "7000",
+      "id": "22090",
+      "amount": 125,
+      "method": "DOM"
+    },
+    {
+      "company": 2,
+      "code": "7001",
+      "id": "22091",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7002",
+      "id": "22092",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7003",
+      "id": "22093",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7004",
+      "id": "22094",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7005",
+      "id": "22095",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7006",
+      "id": "22096",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7007",
+      "id": "22097",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7008",
+      "id": "22098",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7009",
+      "id": "22099",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7010",
+      "id": "22100",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7011",
+      "id": "22101",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7012",
+      "id": "22102",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7013",
+      "id": "22103",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7014",
+      "id": "22104",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7015",
+      "id": "22105",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7016",
+      "id": "22106",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7017",
+      "id": "22107",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7018",
+      "id": "22108",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7019",
+      "id": "22109",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7020",
+      "id": "22110",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7021",
+      "id": "22111",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7022",
+      "id": "22112",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7023",
+      "id": "22113",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7024",
+      "id": "22114",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7025",
+      "id": "22115",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7026",
+      "id": "22116",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7027",
+      "id": "22117",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7028",
+      "id": "22118",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7029",
+      "id": "22119",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7030",
+      "id": "22120",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7031",
+      "id": "22121",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7032",
+      "id": "22122",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7033",
+      "id": "22123",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7034",
+      "id": "22124",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7035",
+      "id": "22125",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7036",
+      "id": "22126",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7037",
+      "id": "22127",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7038",
+      "id": "22128",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7039",
+      "id": "22129",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7040",
+      "id": "22130",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7041",
+      "id": "22131",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7042",
+      "id": "22132",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7043",
+      "id": "22133",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7044",
+      "id": "22134",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7045",
+      "id": "22135",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7046",
+      "id": "22136",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7047",
+      "id": "22137",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7048",
+      "id": "22138",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7049",
+      "id": "22139",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7050",
+      "id": "22140",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7051",
+      "id": "22141",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7052",
+      "id": "22142",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7053",
+      "id": "22143",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7054",
+      "id": "22144",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7055",
+      "id": "22145",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7056",
+      "id": "22146",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7057",
+      "id": "22147",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7058",
+      "id": "22148",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7059",
+      "id": "22149",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7060",
+      "id": "22150",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7061",
+      "id": "22151",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7062",
+      "id": "22152",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7063",
+      "id": "22153",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7064",
+      "id": "22154",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7065",
+      "id": "22155",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7066",
+      "id": "22156",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7067",
+      "id": "22157",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7068",
+      "id": "22158",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7069",
+      "id": "22159",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7070",
+      "id": "22160",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7071",
+      "id": "22161",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7072",
+      "id": "22162",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7073",
+      "id": "22163",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7074",
+      "id": "22164",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7075",
+      "id": "22165",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7076",
+      "id": "22166",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7077",
+      "id": "22167",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7078",
+      "id": "22168",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7079",
+      "id": "22169",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7080",
+      "id": "22170",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7081",
+      "id": "22171",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7082",
+      "id": "22172",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7083",
+      "id": "22173",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7084",
+      "id": "22174",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7085",
+      "id": "22175",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7086",
+      "id": "22176",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7087",
+      "id": "22177",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7088",
+      "id": "22178",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7089",
+      "id": "22179",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7090",
+      "id": "22180",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7091",
+      "id": "22181",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7092",
+      "id": "22182",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7093",
+      "id": "22183",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7094",
+      "id": "22184",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7095",
+      "id": "22185",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7096",
+      "id": "22186",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7097",
+      "id": "22187",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7098",
+      "id": "22188",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7099",
+      "id": "22189",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7100",
+      "id": "22190",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7101",
+      "id": "22191",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7102",
+      "id": "22192",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7103",
+      "id": "22193",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7104",
+      "id": "22194",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7105",
+      "id": "22195",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7106",
+      "id": "22196",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7107",
+      "id": "22197",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7108",
+      "id": "22198",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7109",
+      "id": "22199",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7110",
+      "id": "22200",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7111",
+      "id": "22201",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7112",
+      "id": "22202",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7113",
+      "id": "22203",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7114",
+      "id": "22204",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7115",
+      "id": "22205",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7116",
+      "id": "22206",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7117",
+      "id": "22207",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7118",
+      "id": "22208",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7119",
+      "id": "22209",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7120",
+      "id": "22210",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7121",
+      "id": "22211",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7122",
+      "id": "22212",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7123",
+      "id": "22213",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7124",
+      "id": "22214",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7125",
+      "id": "22215",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7126",
+      "id": "22216",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7127",
+      "id": "22217",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7128",
+      "id": "22218",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7129",
+      "id": "22219",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7130",
+      "id": "22220",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7131",
+      "id": "22221",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7132",
+      "id": "22222",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7133",
+      "id": "22223",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7134",
+      "id": "22224",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7135",
+      "id": "22225",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7136",
+      "id": "22226",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7137",
+      "id": "22227",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7138",
+      "id": "22228",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7139",
+      "id": "22229",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7140",
+      "id": "22230",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7141",
+      "id": "22231",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7142",
+      "id": "22232",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7143",
+      "id": "22233",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7144",
+      "id": "22234",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7145",
+      "id": "22235",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7146",
+      "id": "22236",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7147",
+      "id": "22237",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7148",
+      "id": "22238",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7149",
+      "id": "22239",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7150",
+      "id": "22240",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7151",
+      "id": "22241",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7152",
+      "id": "22242",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7153",
+      "id": "22243",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7154",
+      "id": "22244",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7155",
+      "id": "22245",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7156",
+      "id": "22246",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7157",
+      "id": "22247",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7158",
+      "id": "22248",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7159",
+      "id": "22249",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7160",
+      "id": "22250",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7161",
+      "id": "22251",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7162",
+      "id": "22252",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7163",
+      "id": "22253",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7164",
+      "id": "22254",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7165",
+      "id": "22255",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7166",
+      "id": "22256",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7167",
+      "id": "22257",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7168",
+      "id": "22258",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7169",
+      "id": "22259",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7170",
+      "id": "22260",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7171",
+      "id": "22261",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7172",
+      "id": "22262",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7173",
+      "id": "22263",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7174",
+      "id": "22264",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7175",
+      "id": "22265",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7176",
+      "id": "22266",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7177",
+      "id": "22267",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7178",
+      "id": "22268",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7179",
+      "id": "22269",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7180",
+      "id": "22270",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7181",
+      "id": "22271",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7182",
+      "id": "22272",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7183",
+      "id": "22273",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7184",
+      "id": "22274",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7185",
+      "id": "22275",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7186",
+      "id": "22276",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7187",
+      "id": "22277",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7188",
+      "id": "22278",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7189",
+      "id": "22279",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7190",
+      "id": "22280",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7191",
+      "id": "22281",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7192",
+      "id": "22282",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7193",
+      "id": "22283",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7194",
+      "id": "22284",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7195",
+      "id": "22285",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7196",
+      "id": "22286",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7197",
+      "id": "22287",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7198",
+      "id": "22288",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7199",
+      "id": "22289",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7200",
+      "id": "22290",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7201",
+      "id": "22291",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7202",
+      "id": "22292",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7203",
+      "id": "22293",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7204",
+      "id": "22294",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7205",
+      "id": "22295",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7206",
+      "id": "22296",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7207",
+      "id": "22297",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7208",
+      "id": "22298",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7209",
+      "id": "22299",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7210",
+      "id": "22300",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7211",
+      "id": "22301",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7212",
+      "id": "22302",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7213",
+      "id": "22303",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7214",
+      "id": "22304",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7215",
+      "id": "22305",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7216",
+      "id": "22306",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7217",
+      "id": "22307",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7218",
+      "id": "22308",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7219",
+      "id": "22309",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7220",
+      "id": "22310",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7221",
+      "id": "22311",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7222",
+      "id": "22312",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7223",
+      "id": "22313",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7224",
+      "id": "22314",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7225",
+      "id": "22315",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7226",
+      "id": "22316",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7227",
+      "id": "22317",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7228",
+      "id": "22318",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7229",
+      "id": "22319",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7230",
+      "id": "22320",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7231",
+      "id": "22321",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7232",
+      "id": "22322",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7233",
+      "id": "22323",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7234",
+      "id": "22324",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7235",
+      "id": "22325",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7236",
+      "id": "22326",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7237",
+      "id": "22327",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7238",
+      "id": "22328",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7239",
+      "id": "22329",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7240",
+      "id": "22330",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7241",
+      "id": "22331",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7242",
+      "id": "22332",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7243",
+      "id": "22333",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7244",
+      "id": "22334",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7245",
+      "id": "22335",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7246",
+      "id": "22336",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7247",
+      "id": "22337",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7248",
+      "id": "22338",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7249",
+      "id": "22339",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7250",
+      "id": "22340",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7251",
+      "id": "22341",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7252",
+      "id": "22342",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7253",
+      "id": "22343",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7254",
+      "id": "22344",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7255",
+      "id": "22345",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7256",
+      "id": "22346",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7257",
+      "id": "22347",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7258",
+      "id": "22348",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7259",
+      "id": "22349",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7260",
+      "id": "22350",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7261",
+      "id": "22351",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7262",
+      "id": "22352",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7263",
+      "id": "22353",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7264",
+      "id": "22354",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7265",
+      "id": "22355",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7266",
+      "id": "22356",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7267",
+      "id": "22357",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7268",
+      "id": "22358",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7269",
+      "id": "22359",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7270",
+      "id": "22360",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7271",
+      "id": "22361",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7272",
+      "id": "22362",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7273",
+      "id": "22363",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7274",
+      "id": "22364",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7275",
+      "id": "22365",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7276",
+      "id": "22366",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7277",
+      "id": "22367",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7278",
+      "id": "22368",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7279",
+      "id": "22369",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7280",
+      "id": "22370",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7281",
+      "id": "22371",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7282",
+      "id": "22372",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7283",
+      "id": "22373",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7284",
+      "id": "22374",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7285",
+      "id": "22375",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7286",
+      "id": "22376",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7287",
+      "id": "22377",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7288",
+      "id": "22378",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7289",
+      "id": "22379",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7290",
+      "id": "22380",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7291",
+      "id": "22381",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7292",
+      "id": "22382",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7293",
+      "id": "22383",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7294",
+      "id": "22384",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7295",
+      "id": "22385",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7296",
+      "id": "22386",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7297",
+      "id": "22387",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7298",
+      "id": "22388",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 2,
+      "code": "7299",
+      "id": "22389",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7300",
+      "id": "22089",
+      "amount": 100,
+      "method": "DOM"
+    },
+    {
+      "company": 5,
+      "code": "7301",
+      "id": "22390",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7302",
+      "id": "22391",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7303",
+      "id": "22392",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7304",
+      "id": "22393",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7305",
+      "id": "22394",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7306",
+      "id": "22395",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7307",
+      "id": "22396",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7308",
+      "id": "22397",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7309",
+      "id": "22398",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7310",
+      "id": "22399",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7311",
+      "id": "22400",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7312",
+      "id": "22401",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7313",
+      "id": "22402",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7314",
+      "id": "22403",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7315",
+      "id": "22404",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7316",
+      "id": "22405",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7317",
+      "id": "22406",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7318",
+      "id": "22407",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7319",
+      "id": "22408",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7320",
+      "id": "22409",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7321",
+      "id": "22410",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7322",
+      "id": "22411",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7323",
+      "id": "22412",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7324",
+      "id": "22413",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7325",
+      "id": "22414",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7326",
+      "id": "22415",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7327",
+      "id": "22416",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7328",
+      "id": "22417",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7329",
+      "id": "22418",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7330",
+      "id": "22419",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7331",
+      "id": "22420",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7332",
+      "id": "22421",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7333",
+      "id": "22422",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7334",
+      "id": "22423",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7335",
+      "id": "22424",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7336",
+      "id": "22425",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7337",
+      "id": "22426",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7338",
+      "id": "22427",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7339",
+      "id": "22428",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7340",
+      "id": "22429",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7341",
+      "id": "22430",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7342",
+      "id": "22431",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7343",
+      "id": "22432",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7344",
+      "id": "22433",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7345",
+      "id": "22434",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7346",
+      "id": "22435",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7347",
+      "id": "22436",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7348",
+      "id": "22437",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7349",
+      "id": "22438",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7350",
+      "id": "22439",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7351",
+      "id": "22440",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7352",
+      "id": "22441",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7353",
+      "id": "22442",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7354",
+      "id": "22443",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7355",
+      "id": "22444",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7356",
+      "id": "22445",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7357",
+      "id": "22446",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7358",
+      "id": "22447",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7359",
+      "id": "22448",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7360",
+      "id": "22449",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7361",
+      "id": "22450",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7362",
+      "id": "22451",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7363",
+      "id": "22452",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7364",
+      "id": "22453",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7365",
+      "id": "22454",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7366",
+      "id": "22455",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7367",
+      "id": "22456",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7368",
+      "id": "22457",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7369",
+      "id": "22458",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7370",
+      "id": "22459",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7371",
+      "id": "22460",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7372",
+      "id": "22461",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7373",
+      "id": "22462",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7374",
+      "id": "22463",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7375",
+      "id": "22464",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7376",
+      "id": "22465",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7377",
+      "id": "22466",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7378",
+      "id": "22467",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7379",
+      "id": "22468",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7380",
+      "id": "22469",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7381",
+      "id": "22470",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7382",
+      "id": "22471",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7383",
+      "id": "22472",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7384",
+      "id": "22473",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7385",
+      "id": "22474",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7386",
+      "id": "22475",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7387",
+      "id": "22476",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7388",
+      "id": "22477",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7389",
+      "id": "22478",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7390",
+      "id": "22479",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7391",
+      "id": "22480",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7392",
+      "id": "22481",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7393",
+      "id": "22482",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7394",
+      "id": "22483",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7395",
+      "id": "22484",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7396",
+      "id": "22485",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7397",
+      "id": "22486",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7398",
+      "id": "22487",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7399",
+      "id": "22488",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7400",
+      "id": "22489",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7401",
+      "id": "22490",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7402",
+      "id": "22491",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7403",
+      "id": "22492",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7404",
+      "id": "22493",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7405",
+      "id": "22494",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7406",
+      "id": "22495",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7407",
+      "id": "22496",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7408",
+      "id": "22497",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7409",
+      "id": "22498",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7410",
+      "id": "22499",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7411",
+      "id": "22500",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7412",
+      "id": "22501",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7413",
+      "id": "22502",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7414",
+      "id": "22503",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7415",
+      "id": "22504",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7416",
+      "id": "22505",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7417",
+      "id": "22506",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7418",
+      "id": "22507",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7419",
+      "id": "22508",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7420",
+      "id": "22509",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7421",
+      "id": "22510",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7422",
+      "id": "22511",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7423",
+      "id": "22512",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7424",
+      "id": "22513",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7425",
+      "id": "22514",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7426",
+      "id": "22515",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7427",
+      "id": "22516",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7428",
+      "id": "22517",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7429",
+      "id": "22518",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7430",
+      "id": "22519",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7431",
+      "id": "22520",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7432",
+      "id": "22521",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7433",
+      "id": "22522",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7434",
+      "id": "22523",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7435",
+      "id": "22524",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7436",
+      "id": "22525",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7437",
+      "id": "22526",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7438",
+      "id": "22527",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7439",
+      "id": "22528",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7440",
+      "id": "22529",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7441",
+      "id": "22530",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7442",
+      "id": "22531",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7443",
+      "id": "22532",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7444",
+      "id": "22533",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7445",
+      "id": "22534",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7446",
+      "id": "22535",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7447",
+      "id": "22536",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7448",
+      "id": "22537",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7449",
+      "id": "22538",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7450",
+      "id": "22539",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7451",
+      "id": "22540",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7452",
+      "id": "22541",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7453",
+      "id": "22542",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7454",
+      "id": "22543",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7455",
+      "id": "22544",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7456",
+      "id": "22545",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7457",
+      "id": "22546",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7458",
+      "id": "22547",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7459",
+      "id": "22548",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7460",
+      "id": "22549",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7461",
+      "id": "22550",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7462",
+      "id": "22551",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7463",
+      "id": "22552",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7464",
+      "id": "22553",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7465",
+      "id": "22554",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7466",
+      "id": "22555",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7467",
+      "id": "22556",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7468",
+      "id": "22557",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7469",
+      "id": "22558",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7470",
+      "id": "22559",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7471",
+      "id": "22560",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7472",
+      "id": "22561",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7473",
+      "id": "22562",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7474",
+      "id": "22563",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7475",
+      "id": "22564",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7476",
+      "id": "22565",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7477",
+      "id": "22566",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7478",
+      "id": "22567",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7479",
+      "id": "22568",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7480",
+      "id": "22569",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7481",
+      "id": "22570",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7482",
+      "id": "22571",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7483",
+      "id": "22572",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7484",
+      "id": "22573",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7485",
+      "id": "22574",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7486",
+      "id": "22575",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7487",
+      "id": "22576",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7488",
+      "id": "22577",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7489",
+      "id": "22578",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7490",
+      "id": "22579",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7491",
+      "id": "22580",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7492",
+      "id": "22581",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7493",
+      "id": "22582",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7494",
+      "id": "22583",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7495",
+      "id": "22584",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7496",
+      "id": "22585",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7497",
+      "id": "22586",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7498",
+      "id": "22587",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7499",
+      "id": "22588",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7500",
+      "id": "22589",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7501",
+      "id": "22590",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7502",
+      "id": "22591",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7503",
+      "id": "22592",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7504",
+      "id": "22593",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7505",
+      "id": "22594",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7506",
+      "id": "22595",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7507",
+      "id": "22596",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7508",
+      "id": "22597",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7509",
+      "id": "22598",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7510",
+      "id": "22599",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7511",
+      "id": "22600",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7512",
+      "id": "22601",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7513",
+      "id": "22602",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7514",
+      "id": "22603",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7515",
+      "id": "22604",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7516",
+      "id": "22605",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7517",
+      "id": "22606",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7518",
+      "id": "22607",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7519",
+      "id": "22608",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7520",
+      "id": "22609",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7521",
+      "id": "22610",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7522",
+      "id": "22611",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7523",
+      "id": "22612",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7524",
+      "id": "22613",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7525",
+      "id": "22614",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7526",
+      "id": "22615",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7527",
+      "id": "22616",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7528",
+      "id": "22617",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7529",
+      "id": "22618",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7530",
+      "id": "22619",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7531",
+      "id": "22620",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7532",
+      "id": "22621",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7533",
+      "id": "22622",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7534",
+      "id": "22623",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7535",
+      "id": "22624",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7536",
+      "id": "22625",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7537",
+      "id": "22626",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7538",
+      "id": "22627",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7539",
+      "id": "22628",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7540",
+      "id": "22629",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7541",
+      "id": "22630",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7542",
+      "id": "22631",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7543",
+      "id": "22632",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7544",
+      "id": "22633",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7545",
+      "id": "22634",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7546",
+      "id": "22635",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7547",
+      "id": "22636",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7548",
+      "id": "22637",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7549",
+      "id": "22638",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7550",
+      "id": "22639",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7551",
+      "id": "22640",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7552",
+      "id": "22641",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7553",
+      "id": "22642",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7554",
+      "id": "22643",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7555",
+      "id": "22644",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7556",
+      "id": "22645",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7557",
+      "id": "22646",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7558",
+      "id": "22647",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7559",
+      "id": "22648",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7560",
+      "id": "22649",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7561",
+      "id": "22650",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7562",
+      "id": "22651",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7563",
+      "id": "22652",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7564",
+      "id": "22653",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7565",
+      "id": "22654",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7566",
+      "id": "22655",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7567",
+      "id": "22656",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7568",
+      "id": "22657",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7569",
+      "id": "22658",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7570",
+      "id": "22659",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7571",
+      "id": "22660",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7572",
+      "id": "22661",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7573",
+      "id": "22662",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7574",
+      "id": "22663",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7575",
+      "id": "22664",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7576",
+      "id": "22665",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7577",
+      "id": "22666",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7578",
+      "id": "22667",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7579",
+      "id": "22668",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7580",
+      "id": "22669",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7581",
+      "id": "22670",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7582",
+      "id": "22671",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7583",
+      "id": "22672",
+      "amount": 375,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7584",
+      "id": "22673",
+      "amount": 400,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7585",
+      "id": "22674",
+      "amount": 425,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7586",
+      "id": "22675",
+      "amount": 450,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7587",
+      "id": "22676",
+      "amount": 475,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7588",
+      "id": "22677",
+      "amount": 500,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7589",
+      "id": "22678",
+      "amount": 100,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7590",
+      "id": "22679",
+      "amount": 125,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7591",
+      "id": "22680",
+      "amount": 150,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7592",
+      "id": "22681",
+      "amount": 175,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7593",
+      "id": "22682",
+      "amount": 200,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7594",
+      "id": "22683",
+      "amount": 225,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7595",
+      "id": "22684",
+      "amount": 250,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7596",
+      "id": "22685",
+      "amount": 275,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7597",
+      "id": "22686",
+      "amount": 300,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7598",
+      "id": "22687",
+      "amount": 325,
+      "method": "same-registration-RPC"
+    },
+    {
+      "company": 5,
+      "code": "7599",
+      "id": "22688",
+      "amount": 350,
+      "method": "same-registration-RPC"
+    }
+  ],
+  "completedAt": "2026-10-20T02:50:07.559Z",
+  "summary": [
+    {
+      "id_empresa_ingreso": "2",
+      "nombre_empresa_ingreso": "Hueso Cash S.A.",
+      "id_empresa_cuenta_ingreso": "1",
+      "id_estado": "3",
+      "nombre_estado": "Pendiente",
+      "operations": 300,
+      "distinct_codes": 300,
+      "four_digits": true,
+      "existing_clients": true,
+      "first_code": "7000",
+      "last_code": "7299",
+      "total_amount": "89200.00"
+    },
+    {
+      "id_empresa_ingreso": "5",
+      "nombre_empresa_ingreso": "Capital Nova S.A.",
+      "id_empresa_cuenta_ingreso": "4",
+      "id_estado": "3",
+      "nombre_estado": "Pendiente",
+      "operations": 300,
+      "distinct_codes": 300,
+      "four_digits": true,
+      "existing_clients": true,
+      "first_code": "7300",
+      "last_code": "7599",
+      "total_amount": "89175.00"
+    }
+  ]
+}

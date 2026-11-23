@@ -1,0 +1,75 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Control de Pagos"
+- main:
+  - heading "Control de Pagos" [level=1]
+  - paragraph: Cierres vinculados, entrega de vouchers y revisión de tus resultados.
+  - heading "Operaciones Pagadas" [level=2]
+  - paragraph: "0"
+  - heading "Cierres Vinculados" [level=2]
+  - paragraph: "0"
+  - heading "Vouchers Validados" [level=2]
+  - paragraph: "0"
+  - heading "Cuadre Perfecto" [level=2]
+  - button "Solicitar Revisión":
+    - generic: Solicitar Revisión
+  - generic: SIN SOLICITUD
+  - generic: Importe pendiente de conciliación
+  - paragraph: "Cierre y voucher: 48 horas desde el pago. El estado por revisar no aplica un descuento. Cuadre Perfecto requiere mes completo y conciliación bancaria independiente."
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Periodo
+  - 'button "Periodo: noviembre de 2026"':
+    - generic: noviembre de 2026
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar":
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "DNI Cliente Operación Monto Fecha Límite Cierre Voucher Acciones":
+          - columnheader "DNI"
+          - columnheader "Cliente"
+          - columnheader "Operación"
+          - columnheader "Monto"
+          - columnheader "Fecha"
+          - columnheader "Límite"
+          - columnheader "Cierre"
+          - columnheader "Voucher"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No se encontraron registros No hay datos disponibles en este momento.":
+          - cell "No se encontraron registros No hay datos disponibles en este momento.":
+            - paragraph: No se encontraron registros
+            - paragraph: No hay datos disponibles en este momento.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:
+  - heading "Incidencias y Descargos" [level=2]
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Concepto Fecha Detalle Estado Descuento Acciones":
+          - columnheader "Concepto"
+          - columnheader "Fecha"
+          - columnheader "Detalle"
+          - columnheader "Estado"
+          - columnheader "Descuento"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No se encontraron registros No hay datos disponibles en este momento.":
+          - cell "No se encontraron registros No hay datos disponibles en este momento.":
+            - paragraph: No se encontraron registros
+            - paragraph: No hay datos disponibles en este momento.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

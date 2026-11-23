@@ -1,0 +1,42 @@
+{
+    "date": "2026-11-17",
+    "route": "/compensaciones/otros-bonos/colaborador_mes_atenciones",
+    "profile": "Administrador",
+    "userApprovedScopeAndStates": true,
+    "brand": "unchanged",
+    "folderAndComponentsRun": {
+        "passed": 608,
+        "failed": 0,
+        "skipped": 1
+    },
+    "newUiTests": 6,
+    "typescript": {
+        "root": true,
+        "app": true
+    },
+    "browser": {
+        "darkWidth": 1280,
+        "lightWidth": 1024,
+        "noPageOverflow": true,
+        "columns": 6,
+        "mainButtonHeight": 36,
+        "configurationExpandedAndFieldsFit": true,
+        "invalidJsonValidationVerified": true,
+        "attachmentEscapeCloses": true,
+        "periodAndBothModalitiesVerified": true,
+        "oldTabHmrCreateRootWarning": true,
+        "freshPageConsoleErrors": 0,
+        "freshPageConsoleWarnings": 0
+    },
+    "protectedBaseline": {
+        "files": 225,
+        "changed": 0
+    },
+    "sqlExecuted": false,
+    "businessRowsWritten": false,
+    "remaining": [
+        "Actual import, certification and award tested with mocks only",
+        "Separate ratings URL and personal profiles not visually reviewed",
+        "Other routes remain pending"
+    ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "test": "paid-financial-baseline",
+    "passed": true
+  },
+  {
+    "test": "paid-vs-transfer-same-box",
+    "ms": 530,
+    "passed": true
+  },
+  {
+    "test": "legacy-income-reused-financial-baseline",
+    "passed": true
+  },
+  {
+    "test": "internal-business-error-full-statement-rollback",
+    "code": "P0001",
+    "passed": true
+  },
+  {
+    "test": "all-extra-tests-rolled-back",
+    "passed": true
+  }
+]

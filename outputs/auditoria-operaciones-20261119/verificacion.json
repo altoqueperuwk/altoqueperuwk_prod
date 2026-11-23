@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-11-19",
+  "tipo": "Verificación estática de documentación; sin ejecutar funciones o pruebas de aplicación",
+  "documentos": 8,
+  "contratos": 152,
+  "estructuras": 28,
+  "enlaces": 621,
+  "anclas": 152,
+  "fuentesSinCambios": 111,
+  "errores": []
+}

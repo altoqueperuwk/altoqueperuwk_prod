@@ -221,12 +221,30 @@ CREATE TABLE IF NOT EXISTS public.tb_asistencia_jornada (
     )
 );
 
+ALTER TABLE public.tb_asistencia_jornada
+  ADD COLUMN IF NOT EXISTS horario_snapshot jsonb
+    CHECK (horario_snapshot IS NULL OR jsonb_typeof(horario_snapshot) = 'object');
+
+-- Justificaciones independientes: no sustituyen horas ni reglas de liquidacion.
+ALTER TABLE public.tb_asistencia_jornada
+  ADD COLUMN IF NOT EXISTS ingreso_justificado boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS salida_justificada boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS dia_justificado boolean NOT NULL DEFAULT false;
+
 CREATE INDEX IF NOT EXISTS idx_asistencia_jornada_fecha_estado
   ON public.tb_asistencia_jornada (fecha, estado_dia);
 
 CREATE TABLE IF NOT EXISTS public.tb_asistencia_jornada_his AS
 TABLE public.tb_asistencia_jornada
 WITH NO DATA;
+
+ALTER TABLE public.tb_asistencia_jornada_his
+  ADD COLUMN IF NOT EXISTS horario_snapshot jsonb;
+
+ALTER TABLE public.tb_asistencia_jornada_his
+  ADD COLUMN IF NOT EXISTS ingreso_justificado boolean,
+  ADD COLUMN IF NOT EXISTS salida_justificada boolean,
+  ADD COLUMN IF NOT EXISTS dia_justificado boolean;
 
 DROP TRIGGER IF EXISTS trg_tb_asistencia_jornada_his
   ON public.tb_asistencia_jornada;
@@ -501,6 +519,18 @@ CREATE TABLE IF NOT EXISTS public.tb_compensacion_evento_revision (
       OR btrim(COALESCE(comentario, '')) <> ''
     )
 );
+-- REVISION_DIRECTA_103_BEGIN: nota humana opcional solo en rechazos auditados del plan 74.
+ALTER TABLE public.tb_compensacion_evento_revision
+ DROP CONSTRAINT IF EXISTS tb_compensacion_evento_revision_comentario_ck;
+ALTER TABLE public.tb_compensacion_evento_revision
+ ADD CONSTRAINT tb_compensacion_evento_revision_comentario_ck CHECK (
+  decision NOT IN ('RECHAZADO','OBSERVADO','ANULADO')
+  OR btrim(COALESCE(comentario,''))<>''
+  OR (decision='RECHAZADO' AND etapa IN('REVISION','ADMIN_CALIFICACION')
+   AND datos_decision->>'origen_decision'='REVISION_DIRECTA_PLAN_74'
+   AND datos_decision->>'nota_humana_opcional'='true') IS TRUE
+ );
+-- REVISION_DIRECTA_103_END
 
 CREATE INDEX IF NOT EXISTS idx_compensacion_evento_revision_evento
   ON public.tb_compensacion_evento_revision (id_evento, fecha_revision);
@@ -598,6 +628,10 @@ CREATE TABLE IF NOT EXISTS public.tb_compensacion_referido (
     CHECK (btrim(nombre_referido_snapshot) <> '')
 );
 
+-- REFERIDO_RECURRENTES_100_BEGIN: una declaracion por visita/operacion, no un referido vitalicio por cliente.
+ALTER TABLE public.tb_compensacion_referido DROP CONSTRAINT IF EXISTS tb_compensacion_referido_cliente_uk;
+-- Se conserva UNIQUE(id_operacion) en tb_compensacion_referido_operacion.
+-- REFERIDO_RECURRENTES_100_END
 CREATE TABLE IF NOT EXISTS public.tb_compensacion_referido_his AS
 TABLE public.tb_compensacion_referido
 WITH NO DATA;
@@ -654,6 +688,20 @@ CREATE TABLE IF NOT EXISTS public.tb_compensacion_referido_operacion (
       OR btrim(COALESCE(motivo_no_elegible, '')) <> ''
     )
 );
+
+-- Cada efectivizacion tiene su propio evento remunerativo y periodo.
+ALTER TABLE public.tb_compensacion_referido_operacion
+  ADD COLUMN IF NOT EXISTS id_evento bigint REFERENCES public.tb_compensacion_evento(id);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_compensacion_referido_operacion_evento
+  ON public.tb_compensacion_referido_operacion(id_evento) WHERE id_evento IS NOT NULL;
+-- Compatibilidad: antes de este cambio solo existia una operacion por referido.
+-- No adivinar asociaciones si una base ajena ya contiene multiples operaciones.
+UPDATE public.tb_compensacion_referido_operacion ro
+SET id_evento=r.id_evento
+FROM public.tb_compensacion_referido r
+WHERE r.id=ro.id_referido AND ro.id_evento IS NULL
+  AND (SELECT count(*) FROM public.tb_compensacion_referido_operacion x WHERE x.id_referido=r.id)=1
+  AND NOT EXISTS(SELECT 1 FROM public.tb_compensacion_referido_operacion x WHERE x.id_evento=r.id_evento);
 
 CREATE INDEX IF NOT EXISTS idx_compensacion_referido_operacion_referido
   ON public.tb_compensacion_referido_operacion (id_referido, es_elegible);
@@ -722,7 +770,7 @@ BEGIN
     ('CALIFICACION_PRESENCIAL', 'Atencion presencial calificada', 'CALIFICACION', 'COMISION_CALIFICACION_PRESENCIAL', true, false, true, true, '{"estrellas_minimas":4}'),
     ('REFERIDO', 'Referido efectivizado', 'REFERIDO', 'COMISION_REFERIDO', true, false, true, true, '{"tasa_operacion_requerida":1}'),
     ('LLAMADA_CONTACTO', 'Llamada entrante contestada', 'LLAMADA', 'COMISION_LLAMADA', true, false, true, false, '{}'),
-    ('TIKTOK_LIVE', 'Registro y operacion desde TikTok Live', 'OTRO', 'COMISION_TIKTOK_LIVE', true, false, true, true, '{"dias_maximos_operacion":7}'),
+    ('TIKTOK_LIVE', 'Registro y operacion desde TikTok Live', 'OTRO', 'COMISION_TIKTOK_LIVE', true, false, true, true, '{}'),
     ('AUDITORIA_ACTIVA', 'Auditoria activa o caza-error', 'AUDITORIA_PAGO', 'COMISION_AUDITORIA_ACTIVA', true, true, true, false, '{}'),
     ('AUDITAR_NUEVOS', 'Auditoria de nuevo registro y efectivizacion', 'AUDITORIA_PAGO', 'COMISION_AUDITAR_NUEVOS', true, false, true, true, '{"dias_maximos_operacion":7}'),
     ('REGISTRO_NUEVO_EFECTIVIZADO', 'Registro nuevo efectivizado en siete dias', 'AUDITORIA_PAGO', 'COMISION_REGISTRO_EFECTIVIZACION', true, false, true, true, '{"dias_maximos_operacion":7,"aplica_cargos":["JEFE_SUPERIOR_PAGOS","OPERADOR_ALTA_DEMANDA","ENCARGADO_CARTERA_MEDIA","ASISTENTE_VIRTUAL_PAGOS"]}'),

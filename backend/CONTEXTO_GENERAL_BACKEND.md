@@ -90,6 +90,9 @@ es `f_get_tb_operacion_retencion_hardcodeada`.
 | Academia WK S.A. | 7 | Scotiabank (3) | 21:00 Lima |
 | Capital Nova S.A. | 4 | BCP (2) | 00:00 Lima |
 | Fluxopay S.A. | 5 | BCP (2) | 00:00 Lima |
+| Impulsa Capital Corp S.A. (empresa 4) | 3 | BCP (2) | 00:00 Lima |
+| Habita Express S.A. (empresa 11) | 12 | BCP (2) | 00:00 Lima |
+| Abitex S.A. (empresa 12) | 14 | BCP (2) | 00:00 Lima |
 
 Para Scotiabank y BanBif, desde las 21:00 hasta antes de las 21:00 del siguiente
 ciclo queda retenido; antes de las 21:00 impacta normalmente. Para las cuentas

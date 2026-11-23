@@ -189,6 +189,7 @@ export const AtencionClientePage = () => {
         setIsSaving(true);
         try {
             const params: Record<string, unknown> = {
+                p_id_usuario: businessUser.id,
                 p_tipo_documento: tipoDocumento,
                 p_numero_documento: doc,
                 p_nombre: nombre.trim(),

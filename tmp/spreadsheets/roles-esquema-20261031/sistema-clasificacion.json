@@ -1,0 +1,190 @@
+[
+  {
+    "opcion": "SafetyPay",
+    "filas": 2,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda"
+    ],
+    "conceptos": [
+      "Meta de Área",
+      "Bono por Meta de Sede (SafetyPay)"
+    ]
+  },
+  {
+    "opcion": "Mi Dashboard",
+    "filas": 18,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda",
+      "Facturación",
+      "Jefe Superior de Pagos",
+      "Operador de Alta Demanda",
+      "Encargada de Cartera Media",
+      "Asistente Virtual de Pagos",
+      "Diseño y Marketing"
+    ],
+    "conceptos": [
+      "Bono Puntualidad y disciplina",
+      "Bono por Cumplimiento General y Disciplina",
+      "Tardanza",
+      "Bono Colaborador del mes",
+      "Bono Liderazgo"
+    ]
+  },
+  {
+    "opcion": "Incidencias",
+    "filas": 47,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda",
+      "Facturación",
+      "Jefe Superior de Pagos",
+      "Operador de Alta Demanda",
+      "Encargada de Cartera Media",
+      "Asistente Virtual de Pagos",
+      "Diseño y Marketing"
+    ],
+    "conceptos": [
+      "Falta de Uniforme Completo",
+      "Falta de Uniforme (Jefatura)",
+      "Indisciplina Recurrente Activa",
+      "Comisión de Auditoría Activa (Caza-Errores)",
+      "Detección Error Pago",
+      "Operación Extra",
+      "Bono por Reporte de Abandono Comercial",
+      "Detección de Error en Datos Manuales / Códigos",
+      "Bono Co-Fiscalización / Alerta Temprana",
+      "Error de Datos",
+      "Abandono Chat",
+      "Abandono Chat (Solidario)",
+      "Mal Flujo CMR / Safety",
+      "Dejar Conversación / Proceso al Aire",
+      "Error en Registro Manual o Código",
+      "Error Supervisión",
+      "Queja Tardía / Omisión de Reporte",
+      "Error en cuadro de comisiones",
+      "Error con solución",
+      "Error sin solución",
+      "Error de Pago Crítico"
+    ]
+  },
+  {
+    "opcion": "Propuesta de Innovación",
+    "filas": 8,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda",
+      "Facturación",
+      "Jefe Superior de Pagos",
+      "Operador de Alta Demanda",
+      "Encargada de Cartera Media",
+      "Asistente Virtual de Pagos",
+      "Diseño y Marketing"
+    ],
+    "conceptos": [
+      "Bono por Propuesta de Innovación. (Toda Área)",
+      "Bono por Aporte e Innovación Operativa (Extra)",
+      "Bono por Propuesta de Innovación (Toda Área)"
+    ]
+  },
+  {
+    "opcion": "Registro de Clientes",
+    "filas": 13,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda",
+      "Jefe Superior de Pagos",
+      "Operador de Alta Demanda",
+      "Encargada de Cartera Media",
+      "Asistente Virtual de Pagos",
+      "Diseño y Marketing"
+    ],
+    "conceptos": [
+      "Registro Nuevo y efectivización",
+      "Auditar los nuevos registros y efectivización.",
+      "TIKTOK LIVE"
+    ]
+  },
+  {
+    "opcion": "Calificaciones",
+    "filas": 7,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda",
+      "Jefe Superior de Pagos",
+      "Operador de Alta Demanda",
+      "Encargada de Cartera Media",
+      "Asistente Virtual de Pagos"
+    ],
+    "conceptos": [
+      "Atención Presencial Calificada",
+      "Atención/Registro Presencial"
+    ]
+  },
+  {
+    "opcion": "Referidos",
+    "filas": 8,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda",
+      "Facturación",
+      "Jefe Superior de Pagos",
+      "Operador de Alta Demanda",
+      "Encargada de Cartera Media",
+      "Asistente Virtual de Pagos",
+      "Diseño y Marketing"
+    ],
+    "conceptos": [
+      "Referido"
+    ]
+  },
+  {
+    "opcion": "Llamadas",
+    "filas": 2,
+    "roles": [
+      "Atención al Cliente",
+      "Jefe de Tienda"
+    ],
+    "conceptos": [
+      "Llamada / Contacto"
+    ]
+  },
+  {
+    "opcion": "Tarjetas Erróneas",
+    "filas": 1,
+    "roles": [
+      "Atención al Cliente"
+    ],
+    "conceptos": [
+      "Seguridad tarjeta"
+    ]
+  },
+  {
+    "opcion": "Cierre Diario de Pagos",
+    "filas": 16,
+    "roles": [
+      "Jefe Superior de Pagos",
+      "Operador de Alta Demanda",
+      "Encargada de Cartera Media",
+      "Asistente Virtual de Pagos"
+    ],
+    "conceptos": [
+      "Cuadre perfecto",
+      "Penalidad por Cierre Diario Incompleto",
+      "Retraso Vouchers",
+      "Descuadre"
+    ]
+  },
+  {
+    "opcion": "Marketing",
+    "filas": 2,
+    "roles": [
+      "Diseño y Marketing"
+    ],
+    "conceptos": [
+      "Bono por Video Viral",
+      "Recuperación"
+    ]
+  }
+]

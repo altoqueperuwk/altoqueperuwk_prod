@@ -1,0 +1,107 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Registro de Clientes"
+- main:
+  - heading "Registro de Clientes" [level=1]
+  - article:
+    - heading "En Seguimiento" [level=2]
+    - paragraph: "0"
+    - paragraph: Esperando pago dentro del plazo
+  - article:
+    - heading "Bono Habilitado" [level=2]
+    - paragraph: "0"
+    - paragraph: Primera operación pagada a tiempo
+  - article:
+    - heading "No Cumple" [level=2]
+    - paragraph: "0"
+    - paragraph: Sin pago válido en siete días
+  - article:
+    - heading "Comisión" [level=2]
+    - paragraph: S/ 0.00
+    - paragraph: Comisiones de la consulta seleccionada
+  - heading "Registrar Cliente Nuevo" [level=2]
+  - generic: Tipo Doc.
+  - button "DNI Tipo Doc.":
+    - paragraph: DNI
+  - combobox
+  - text: Nro. Documento
+  - generic: "*"
+  - textbox "Nro. Documento *":
+    - /placeholder: 8 dígitos
+  - text: Nombre
+  - generic: "*"
+  - textbox "Nombre *":
+    - /placeholder: Ingrese el nombre
+  - generic: Whatsapp
+  - textbox "Whatsapp":
+    - /placeholder: 9 dígitos
+  - generic: Comunidad
+  - button "ATK1 Comunidad":
+    - paragraph: ATK1
+  - combobox
+  - button "Guardar" [disabled]:
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - paragraph: Incluye altas de TikTok Live identificadas por canal, sin duplicar la comisión por cliente.
+  - status:
+    - generic: Datos completos
+    - generic: "En Revisión: 0"
+    - text: "Corte:"
+    - paragraph: 02/11/2026
+    - paragraph: 9:12 p. m.
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: DNI o nombre del cliente
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Desde
+  - group "Desde":
+    - button "Calendario Desde":
+      - generic: 1 nov. 2026
+  - textbox: 2026-11-01
+  - generic: Hasta
+  - group "Hasta":
+    - button "Calendario Hasta":
+      - generic: 30 nov. 2026
+  - textbox: 2026-11-30
+  - generic: Periodo
+  - 'button "Periodo: noviembre de 2026"':
+    - generic: noviembre de 2026
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar":
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "DNI Cliente Registro Vence Canal Operación Monto operado Estado operación Comisión Estado bono Acciones":
+          - columnheader "DNI"
+          - columnheader "Cliente"
+          - columnheader "Registro"
+          - columnheader "Vence"
+          - columnheader "Canal"
+          - columnheader "Operación"
+          - columnheader "Monto operado"
+          - columnheader "Estado operación"
+          - columnheader "Comisión"
+          - columnheader "Estado bono"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "Sin clientes con estos filtros No hay datos disponibles en este momento.":
+          - cell "Sin clientes con estos filtros No hay datos disponibles en este momento.":
+            - paragraph: Sin clientes con estos filtros
+            - paragraph: No hay datos disponibles en este momento.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:
+  - paragraph: El plazo es de 168 horas desde el registro. Una operación pendiente no habilita el bono; debe pagarse dentro del plazo. El importe y su pago se determinan en Sueldos.

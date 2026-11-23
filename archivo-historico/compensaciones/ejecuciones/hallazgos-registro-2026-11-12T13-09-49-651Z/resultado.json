@@ -1,0 +1,50 @@
+{
+  "environment": "development",
+  "rollback": true,
+  "remainingTestEvents": 0,
+  "tests": [
+    {
+      "name": "SafetyPay: monto/código: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "Concepto ATC_MAL_FLUJO no habilitado"
+    },
+    {
+      "name": "Conversación: abandono: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "Concepto ATC_ABANDONO_CHAT no habilitado"
+    },
+    {
+      "name": "Conversación: proceso: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "Concepto ATC_PROCESO_AIRE no habilitado"
+    },
+    {
+      "name": "Registro: datos: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "Concepto ATC_ERROR_DATOS no habilitado"
+    },
+    {
+      "name": "Registro: manual: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "Concepto ATC_ERROR_REGISTRO no habilitado"
+    },
+    {
+      "name": "Registro: códigos: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "Concepto ATC_ERROR_REGISTRO no habilitado"
+    },
+    {
+      "name": "Concepto de otra ruta, cliente inválido y responsable propio bloqueados",
+      "passed": false,
+      "error": "Concepto ATC_MAL_FLUJO no habilitado"
+    },
+    {
+      "name": "Reintentar envío no duplica ni rechaza un registro ya enviado",
+      "passed": false,
+      "error": "Concepto ATC_MAL_FLUJO no habilitado"
+    }
+  ],
+  "passed": 0,
+  "failed": 8,
+  "artifact": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\hallazgos-registro-2026-11-12T13-09-49-651Z"
+}

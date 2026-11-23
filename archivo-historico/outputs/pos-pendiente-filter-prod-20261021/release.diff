@@ -1,0 +1,230 @@
+diff --git a/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql b/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql
+index 0cd5db1..12e0296 100644
+--- a/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql
++++ b/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql
+@@ -271,8 +271,8 @@ CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_bandeja_unificada(p_tab cha
+  RETURNS SETOF jsonb
+  LANGUAGE sql
+  STABLE SECURITY DEFINER
+-AS $function$
+-  WITH args AS (
++AS $pos_filter$
++WITH args AS (
+     SELECT
+       LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta,
+       UPPER(BTRIM(COALESCE(p_filtro_estado, 'TODOS'))) AS filtro_estado,
+@@ -321,6 +321,14 @@ AS $function$
+     AND (
+       a.filtro_estado = 'TODOS'
+       OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = a.filtro_estado
++      OR (
++        a.filtro_estado = 'PENDIENTE'
++        AND (
++          UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) = 'POS'
++          OR LOWER(BTRIM(COALESCE(op.ruta_origen, ''))) = 'pos'
++        )
++        AND (op.id_estado = 7 OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'SOLICITADO')
++      )
+     )
+     AND (
+       (
+@@ -355,7 +363,7 @@ AS $function$
+     op.id ASC
+   OFFSET 0
+   ) ordered_op;
+-$function$
++$pos_filter$;
+ 
+ /*
+ Funcion: f_get_tb_operacion_retencion_bandeja_badges
+@@ -671,7 +679,11 @@ AS $function$
+ $function$
+ 
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+-WHERE p.proname IN ('f_get_tb_operacion_bandeja_unificada', 'f_get_tb_operacion_retencion_bandeja_badges', 'f_get_tb_operacion_retencion_empresa_badges')
+-ORDER BY n.nspname,p.proname;
++SELECT 'DROP FUNCTION IF EXISTS ' ||
++       n.nspname || '.' ||
++       p.proname || '(' ||
++       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p
++JOIN pg_namespace n ON n.oid = p.pronamespace
++WHERE p.proname IN ('f_get_tb_operacion_bandeja_unificada')
++ORDER BY n.nspname, p.proname;
+diff --git a/backend/documentacion_funcional/81_filtro_pendientes_pos_bandeja_bancaria_desarrollo.md b/backend/documentacion_funcional/81_filtro_pendientes_pos_bandeja_bancaria_desarrollo.md
+new file mode 100644
+index 0000000..afac33e
+--- /dev/null
++++ b/backend/documentacion_funcional/81_filtro_pendientes_pos_bandeja_bancaria_desarrollo.md
+@@ -0,0 +1,40 @@
++# POS solicitado en filtro Pendientes — desarrollo
++
++Fecha: 21/10/2026. Implementado primero en desarrollo y posteriormente compilado en producción con autorización expresa. Publicación Git de este ajuste preparada de forma acotada; verificar el registro de entrega para confirmar el push.
++
++## Causa
++
++La bandeja bancaria muestra POS con estado real 7/Solicitado como Pendiente. Sin embargo, tanto la RPC unificada como el filtro local del hook comparaban literalmente nombre_estado con Pendiente. La fila desaparecía al filtrar o actualizarla localmente bajo ese filtro.
++
++## Corrección
++
++- `10.retenciones_scotiabank_banbif.sql`: `f_get_tb_operacion_bandeja_unificada` incluye POS Solicitado en el filtro Pendiente, además de las coincidencias literales existentes. POS se reconoce por tipo_servicio POS o ruta_origen pos; solicitado por ID 7 o nombre Solicitado. Se mantienen las restricciones previas de ruta, empresa/cuenta, histórico y eliminados.
++- `bancaria-estado-label.ts`: nueva función `matchesBancariaEstadoFilter` para reflejar esa equivalencia en el filtro del cliente. No extiende la equivalencia a solicitudes de pago de deuda ni a otros estados POS.
++- `use-bancaria-bandeja.ts`: utiliza el predicado en la selección local y en la actualización de filas.
++- Pruebas en `bancaria-estado-label.test.ts` y `use-bancaria-bandeja.test.ts`: pendientes, pagados, todos, normalización, eliminados, rechazados, solicitudes de otros servicios y actualización local de POS solicitado→pagado.
++
++No se cambia el estado real de ninguna operación, la etiqueta visual existente, la firma de la RPC, las reglas de pago ni los KPIs. No se amplía la consulta a Todos para filtrar después: el servidor conserva el filtro acotado.
++
++## Validación ejecutada
++
++- Trece pruebas frontend satisfactorias (predicado, etiqueta y hook).
++- Compilación en desarrollo de únicamente la función unificada, reemplazando su cuerpo y preservando OID, firma, permisos, propietario y configuración.
++- Comparación previa del cuerpo desplegado contra la versión local sin el ajuste: idénticos; no se arrastraron cambios ajenos.
++- Caso real BBVA, empresa 7, cuenta 6: Todos conserva 3 filas, Pagado conserva 1 fila y Pendiente pasa de 1 a 2 filas, incorporando únicamente POS ID 23305.
++- Comprobación del conjunto exacto esperado de pendientes y conservación de las filas pendientes previas.
++- Sin escrituras en tablas de operaciones/caja, sin ALTER TABLE ni DROP FUNCTION ejecutados. La consulta generadora de DROP al final del SQL es informativa y limitada a la función afectada.
++- Sin pruebas DOM en esta entrega; se comprobó el filtro mediante pruebas del hook y la RPC real de desarrollo.
++
++Script de despliegue/validación: `scripts/dev-pos-pendiente-filter.cjs` (conexión limitada a desarrollo). Evidencias: `outputs/pos-pendiente-filter-dev-20261021/`, incluyendo definición anterior y SQL de restauración no ejecutado.
++
++## Homologación productiva autorizada y ejecutada
++
++Se compiló únicamente `f_get_tb_operacion_bandeja_unificada`, conservando firma, retorno, OID, propietario, configuración y permisos. Se verificó que el cuerpo previo productivo coincide con la línea base de desarrollo, salvo el ajuste aprobado. No se ejecutó el archivo SQL completo, que contiene sentencias y funciones fuera del alcance.
++
++En una transacción consistente se compararon Todos, Pendiente y Pagado para once combinaciones empresa/cuenta con POS abiertos en las rutas bancarias (BCP, BBVA, Interbank y BanBif presentes). Todos y Pagado quedaron idénticos en cada combinación. Se verificó el conjunto exacto esperado de pendientes: se incorporaron únicamente seis POS solicitados que antes se omitían (cuatro BCP/Abitex, uno Interbank/empresa 3 y uno Interbank/Impulsa). No se perdieron pendientes existentes. Se comparó además la lectura histórica Todos de BBVA del 20/10/2026, sin diferencias. La definición fue releída y confirmada después de COMMIT.
++
++Sin modificación de operaciones ni movimientos. Se notificó recarga de esquema a PostgREST. No hubo pruebas DOM productivas ni acciones de pago.
++
++Evidencias: `outputs/pos-pendiente-filter-prod-20261021/`, con `before.json`, `rollback.sql` (no ejecutado), `applied.sql` y `deployed.json`. Script: `scripts/prod-pos-pendiente-release.cjs`.
++
++Alcance Git: una función dentro del SQL 10, los cuatro archivos frontend del ajuste y este documento; no incluir el resto de modificaciones locales, SQL SafetyPay ni el plan de políticas de recaudación. Validar pruebas y TypeScript sobre el commit aislado antes de push a develop/main. El despliegue del frontend en Cloudflare debe confirmarse por separado.
+diff --git a/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.test.ts b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.test.ts
+new file mode 100644
+index 0000000..8b56a90
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.test.ts
+@@ -0,0 +1,41 @@
++import { act, renderHook, waitFor } from "@testing-library/react";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { operacionesRpcService } from "@/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service";
++import type { OperacionProceso } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
++import { useBancariaBandeja } from "./use-bancaria-bandeja";
++
++vi.mock("@/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service", () => ({
++    operacionesRpcService: { getOperacionesBandejaUnificada: vi.fn() },
++}));
++vi.mock("@/features/operaciones/pago-deuda/components/pago-deuda-board", () => ({
++    getPagoDeudaEstadoVisual: vi.fn(),
++}));
++
++const row = (id: number, id_estado: number, nombre_estado: string) => ({
++    id, id_estado, nombre_estado, tipo_servicio: "POS", ruta_origen: "pos", ruta_destino: "bbva",
++    id_empresa_salida: 7, id_empresa_cuenta_salida: 6, flag_derivado: false,
++    fecha_registro: "2026-10-20T14:46:00Z",
++}) as OperacionProceso;
++const requested = row(23305, 7, "Solicitado");
++const paid = row(23289, 4, "Pagado");
++const request = vi.mocked(operacionesRpcService.getOperacionesBandejaUnificada);
++beforeEach(() => { vi.clearAllMocks(); request.mockResolvedValue([requested, paid]); });
++
++describe("bandeja unificada: POS solicitado visualmente pendiente", () => {
++    const args = { activeAccountId: 6, activeCompanyId: 7, activeFilter: "Pendientes", dni: "", ruta: "bbva" as const, tab: "Unificado" as const };
++    it("conserva el POS solicitado al filtrar Pendientes y después de actualizarlo", async () => {
++        const { result } = renderHook(() => useBancariaBandeja(args));
++        await waitFor(() => expect(result.current.operaciones.map(x => x.id)).toEqual([23305]));
++        expect(request).toHaveBeenCalledWith(expect.objectContaining({ p_ruta: "bbva", p_tab: "UNIFICADO", p_filtro_estado: "Pendiente" }));
++        act(() => result.current.replaceOperacion({ ...requested, monto_deposito_cliente: 700 }));
++        expect(result.current.operaciones.map(x => x.id)).toEqual([23305]);
++        act(() => result.current.replaceOperacion({ ...requested, id_estado: 4, nombre_estado: "Pagado" }));
++        expect(result.current.operaciones).toEqual([]);
++    });
++    it("mantiene Todos y Pagados sin mezclar estados", async () => {
++        const { result, rerender } = renderHook(({ filter }) => useBancariaBandeja({ ...args, activeFilter: filter }), { initialProps: { filter: "Todos" } });
++        await waitFor(() => expect(result.current.operaciones).toHaveLength(2));
++        rerender({ filter: "Pagados" });
++        await waitFor(() => expect(result.current.operaciones.map(x => x.id)).toEqual([23289]));
++    });
++});
+diff --git a/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts
+index eb0f7ac..8446ede 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts
++++ b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts
+@@ -1,4 +1,5 @@
+ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
++import { matchesBancariaEstadoFilter } from "@/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label";
+ import { operacionesRpcService } from "@/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service";
+ import type {
+     OperacionCajaMovimiento,
+@@ -243,7 +244,7 @@ export const useBancariaBandeja = ({
+     const matchesCurrentOperacionView = useCallback(
+         (row: OperacionProceso) => {
+             if (tab !== "Pago Deuda" && activeFilter !== "Todos" && estadoByFilter[activeFilter]) {
+-                if ((row.nombre_estado ?? "").toUpperCase() !== estadoByFilter[activeFilter].toUpperCase()) return false;
++                if (!matchesBancariaEstadoFilter(row, estadoByFilter[activeFilter])) return false;
+             }
+ 
+             if (tab === "Unificado") {
+diff --git a/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts
+index d437881..73690ce 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts
++++ b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from "vitest";
+-import { getBancariaEstadoLabel } from "./bancaria-estado-label";
++import { getBancariaEstadoLabel, matchesBancariaEstadoFilter } from "./bancaria-estado-label";
+ 
+ describe("getBancariaEstadoLabel", () => {
+     it("muestra Eliminado para la operación 23306 con estado 10", () => {
+@@ -18,3 +18,27 @@ describe("getBancariaEstadoLabel", () => {
+         expect(getBancariaEstadoLabel({ id_estado: id, nombre_estado: id === 7 ? "Solicitado" : "Pendiente" })).toBe("Pendiente");
+     });
+ });
++
++describe("matchesBancariaEstadoFilter", () => {
++    const pos = { id_estado: 7, nombre_estado: "Solicitado", tipo_servicio: "POS", ruta_origen: "pos" };
++    it("incluye POS solicitado en Pendiente, sin convertirlo en Pagado", () => {
++        expect(matchesBancariaEstadoFilter(pos, "Pendiente")).toBe(true);
++        expect(matchesBancariaEstadoFilter(pos, "Pagado")).toBe(false);
++        expect(matchesBancariaEstadoFilter(pos, "Todos")).toBe(true);
++    });
++    it("no amplía la equivalencia a pago deuda solicitado", () => {
++        expect(matchesBancariaEstadoFilter({ ...pos, tipo_servicio: "PAGO DEUDA", ruta_origen: "pagodeuda" }, "Pendiente")).toBe(false);
++    });
++    it("normaliza nombres y reconoce POS por ruta de origen", () => {
++        expect(matchesBancariaEstadoFilter({ ...pos, id_estado: null, nombre_estado: " Solicitado ", tipo_servicio: "", ruta_origen: " POS " }, " pendiente ")).toBe(true);
++    });
++    it("no incluye eliminados ni POS pagados o rechazados como pendientes", () => {
++        expect(matchesBancariaEstadoFilter({ ...pos, id_estado: 10 }, "Pendiente")).toBe(false);
++        expect(matchesBancariaEstadoFilter({ ...pos, id_estado: 4, nombre_estado: "Pagado" }, "Pendiente")).toBe(false);
++        expect(matchesBancariaEstadoFilter({ ...pos, id_estado: 9, nombre_estado: "Rechazado" }, "Pendiente")).toBe(false);
++    });
++    it("conserva el filtro literal de efectivización y de pagados", () => {
++        expect(matchesBancariaEstadoFilter({ ...pos, tipo_servicio: "EFECTIVIZACION", ruta_origen: "bbva", id_estado: 3, nombre_estado: "Pendiente" }, "Pendiente")).toBe(true);
++        expect(matchesBancariaEstadoFilter({ ...pos, id_estado: 4, nombre_estado: "Pagado" }, "Pagado")).toBe(true);
++    });
++});
+diff --git a/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts
+index 3b936b9..55d2d82 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts
++++ b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts
+@@ -5,3 +5,19 @@ export const getBancariaEstadoLabel = (row: Pick<OperacionProceso, "id_estado" |
+     if (Number(row.id_estado) === 10 || estado === "ELIMINADO") return "Eliminado";
+     return estado === "PAGADO" ? "Pagado" : "Pendiente";
+ };
++
++// En la bandeja bancaria, POS Solicitado se presenta como Pendiente.
++// No ampliar esta equivalencia a pago de deuda u otros estados operativos.
++export const matchesBancariaEstadoFilter = (
++    row: Pick<OperacionProceso, "id_estado" | "nombre_estado" | "tipo_servicio" | "ruta_origen">,
++    filter: string,
++) => {
++    const expected = filter.trim().toUpperCase();
++    const actual = (row.nombre_estado ?? "").trim().toUpperCase();
++    if (expected === "TODOS") return true;
++    if (Number(row.id_estado) === 10 || actual === "ELIMINADO") return expected === "ELIMINADO";
++    if (actual === expected) return true;
++    const isPos = (row.tipo_servicio ?? "").trim().toUpperCase() === "POS"
++        || (row.ruta_origen ?? "").trim().toLowerCase() === "pos";
++    return expected === "PENDIENTE" && isPos && (Number(row.id_estado) === 7 || actual === "SOLICITADO");
++};

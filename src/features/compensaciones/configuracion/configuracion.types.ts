@@ -50,6 +50,8 @@ export interface Cargo {
     orden: number;
     idEstado: number;
     estado: string;
+    /** Minutos de tolerancia de tardanza del cargo; null usa la tolerancia de la jornada. */
+    minutosTolerancia?: number | null;
 }
 export interface Jornada {
     id: number;
@@ -145,6 +147,7 @@ export interface MetaSede {
     periodo: string;
     valorMeta: number;
     unidad: string;
+    configuracion: Record<string, unknown>;
     idEstado: number;
     estado: string;
 }
@@ -166,6 +169,7 @@ export interface PenalidadTipo {
     montoReferencia: number;
     montoBono: number | null;
     requiereRespuesta: boolean;
+    configuracion: Record<string, unknown>;
     idEstado: number;
     estado: string;
 }

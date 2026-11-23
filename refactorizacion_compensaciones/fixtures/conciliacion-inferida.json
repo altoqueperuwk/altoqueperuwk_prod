@@ -1,0 +1,20 @@
+{
+  "label": "FICTICIO — referencia independiente para beta",
+  "month": "2028-02",
+  "assumptions": [
+    "Jefe ficticio con sueldo mensual S/ 1,500 y asistencia completa de lunes a sábado.",
+    "Meta ficticia S/ 1,000; una operación SafetyPay pagada, atribuida al usuario del colaborador.",
+    "Bono mensual fijo de jefatura S/ 200, con revisión independiente y sustento.",
+    "Sin otras comisiones, bonos ni descuentos en este caso aislado.",
+    "Pago ficticio completo; el cierre conserva la configuración e importes aprobados."
+  ],
+  "expected": {
+    "total_sueldo": 1500,
+    "total_bonos": 200,
+    "total_comisiones": 0,
+    "total_descuentos": 0,
+    "total_pagar": 1700,
+    "total_pagado": 1700,
+    "total_pendiente": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "d16475b3f7d00782495413dff13b13f7312a2c5ecadda83f9d03106f06442d4a",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Seis tipos y rutas de captura propias; catalogo de persona unica; sin administracion ni acceso directo a tabla/helpers",
+    "Campana idempotente; borrador editable con historial, envio y duplicado bloqueados; una unidad, sin autoaprobacion ni video con umbral incompleto",
+    "Recuperacion: DNI y operacion final pagada, campana anterior, mas de60 dias estrictos; sesenta exactos o atribucion posterior no habilitan",
+    "Alerta: expediente unico, asesor y sede, hora real, sin importe al registrar, menos de20min denegado y revision independiente",
+    "Innovacion/Referidos/LIVE propios con evidencia; alta general denegada; sin lectura ajena; datos y storage sinteticos revertidos y permisos intactos"
+  ]
+}

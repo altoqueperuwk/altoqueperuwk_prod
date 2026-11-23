@@ -348,17 +348,14 @@ BEGIN
           SELECT 1
           FROM public.tb_operacion_proceso opp
           WHERE opp.id_cliente = cliente.id
+            AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(opp.id)->>'pagada')::boolean
             AND UPPER(BTRIM(COALESCE(opp.nombre_estado, ''))) = 'PAGADO'
             AND NOT EXISTS (
               SELECT 1 FROM public.tb_operacion_proceso_eliminada oe
               WHERE oe.id_operacion_proceso = opp.id
             )
-            AND COALESCE(
-              opp.fecha_pagado, opp.fecha_deposito_cliente, opp.fecha_registro
-            ) >= cliente.fecha_registro
-            AND COALESCE(
-              opp.fecha_pagado, opp.fecha_deposito_cliente, opp.fecha_registro
-            ) <= cliente.fecha_registro + INTERVAL '7 days'
+            AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(opp.id)->>'fecha_pago')::timestamptz >= cliente.fecha_registro
+            AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(opp.id)->>'fecha_pago')::timestamptz <= cliente.fecha_registro + INTERVAL '7 days'
         ))::integer AS clientes_convertidos_7_dias
       FROM public.tb_cliente cliente
       WHERE cliente.id_usuario = b.id_usuario
@@ -1292,24 +1289,7 @@ GRANT EXECUTE ON FUNCTION public.f_patch_tb_compensacion_exportacion_anular(
 -- El backend de documentos genera el binario y calcula su hash. PostgreSQL
 -- entrega el payload canonico y conserva la evidencia de cada exportacion.
 
-SELECT 'DROP FUNCTION IF EXISTS ' ||
-       n.nspname || '.' ||
-       p.proname || '(' ||
+SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' ||
        pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
-FROM pg_proc p
-JOIN pg_namespace n ON n.oid = p.pronamespace
-WHERE p.proname IN (
-  'f_private_compensacion_reporte_contexto',
-  'f_private_compensacion_reporte_liquidaciones',
-  'f_private_compensacion_reporte_detalles',
-  'f_get_tb_compensacion_reporte_financiero',
-  'f_get_tb_compensacion_reporte_conceptos',
-  'f_get_tb_compensacion_reporte_sedes',
-  'f_get_tb_compensacion_reporte_asistencia',
-  'f_get_tb_compensacion_reporte_productividad',
-  'f_get_tb_compensacion_reporte_pagos',
-  'f_post_tb_compensacion_exportacion',
-  'f_get_tb_compensacion_exportacion',
-  'f_patch_tb_compensacion_exportacion_anular'
-)
-ORDER BY n.nspname, p.proname;
+FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+WHERE p.proname IN ('f_get_tb_compensacion_reporte_productividad') ORDER BY n.nspname,p.proname;

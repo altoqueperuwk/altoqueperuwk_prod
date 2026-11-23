@@ -1,0 +1,8 @@
+{
+  "commit": "1326c1191122b7320a120faba11b64d630b97b6b",
+  "files": [
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts",
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts"
+  ],
+  "verified": true
+}

@@ -1,0 +1,345 @@
+{
+  "environment": "development",
+  "window_start_ms": 0,
+  "window_end_ms": 20000,
+  "functions": [
+    {
+      "fn": "f_get_tb_operacion_bandeja_unificada",
+      "samples": {
+        "1": {
+          "calls": 4,
+          "max_ms": 5489
+        },
+        "2": {
+          "calls": 4,
+          "max_ms": 1389
+        }
+      },
+      "calls": 8,
+      "min_ms": 899,
+      "max_ms": 5489
+    },
+    {
+      "fn": "f_get_tb_pago_deuda_match_flags_lote",
+      "samples": {
+        "1": {
+          "calls": 1,
+          "max_ms": 1487
+        },
+        "2": {
+          "calls": 1,
+          "max_ms": 1041
+        }
+      },
+      "calls": 2,
+      "min_ms": 1041,
+      "max_ms": 1487
+    },
+    {
+      "fn": "f_get_tb_banco",
+      "samples": {
+        "1": {
+          "calls": 1,
+          "max_ms": 223
+        },
+        "2": {
+          "calls": 1,
+          "max_ms": 1177
+        }
+      },
+      "calls": 2,
+      "min_ms": 223,
+      "max_ms": 1177
+    },
+    {
+      "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "samples": {
+        "1": {
+          "calls": 4,
+          "max_ms": 957
+        },
+        "2": {
+          "calls": 4,
+          "max_ms": 1022
+        }
+      },
+      "calls": 8,
+      "min_ms": 528,
+      "max_ms": 1022
+    },
+    {
+      "fn": "f_get_tb_operacion_retencion_empresa_badges",
+      "samples": {
+        "1": {
+          "calls": 2,
+          "max_ms": 958
+        },
+        "2": {
+          "calls": 2,
+          "max_ms": 1000
+        }
+      },
+      "calls": 4,
+      "min_ms": 837,
+      "max_ms": 1000
+    },
+    {
+      "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+      "samples": {
+        "1": {
+          "calls": 4,
+          "max_ms": 341
+        },
+        "2": {
+          "calls": 4,
+          "max_ms": 709
+        }
+      },
+      "calls": 8,
+      "min_ms": 290,
+      "max_ms": 709
+    },
+    {
+      "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+      "samples": {
+        "1": {
+          "calls": 4,
+          "max_ms": 532
+        },
+        "2": {
+          "calls": 4,
+          "max_ms": 709
+        }
+      },
+      "calls": 8,
+      "min_ms": 419,
+      "max_ms": 709
+    },
+    {
+      "fn": "f_get_tb_empresa_cuenta_bancaria",
+      "samples": {
+        "1": {
+          "calls": 4,
+          "max_ms": 573
+        },
+        "2": {
+          "calls": 4,
+          "max_ms": 559
+        }
+      },
+      "calls": 8,
+      "min_ms": 237,
+      "max_ms": 573
+    },
+    {
+      "fn": "f_get_tb_estado",
+      "samples": {
+        "1": {
+          "calls": 6,
+          "max_ms": 390
+        },
+        "2": {
+          "calls": 6,
+          "max_ms": 566
+        }
+      },
+      "calls": 12,
+      "min_ms": 211,
+      "max_ms": 566
+    },
+    {
+      "fn": "f_get_tb_comunidad",
+      "samples": {
+        "1": {
+          "calls": 7,
+          "max_ms": 254
+        },
+        "2": {
+          "calls": 7,
+          "max_ms": 545
+        }
+      },
+      "calls": 14,
+      "min_ms": 174,
+      "max_ms": 545
+    },
+    {
+      "fn": "f_get_compensacion_calificacion_propia_contexto",
+      "samples": {
+        "1": {
+          "calls": 3,
+          "max_ms": 269
+        },
+        "2": {
+          "calls": 3,
+          "max_ms": 516
+        }
+      },
+      "calls": 6,
+      "min_ms": 200,
+      "max_ms": 516
+    },
+    {
+      "fn": "f_get_tb_operacion_recordatorio_resumen",
+      "samples": {
+        "1": {
+          "calls": 2,
+          "max_ms": 359
+        },
+        "2": {
+          "calls": 2,
+          "max_ms": 485
+        }
+      },
+      "calls": 4,
+      "min_ms": 294,
+      "max_ms": 485
+    },
+    {
+      "fn": "f_get_tb_ruta_operacion_caja",
+      "samples": {
+        "1": {
+          "calls": 2,
+          "max_ms": 351
+        },
+        "2": {
+          "calls": 2,
+          "max_ms": 466
+        }
+      },
+      "calls": 4,
+      "min_ms": 270,
+      "max_ms": 466
+    },
+    {
+      "fn": "f_get_tb_codigo_servicio",
+      "samples": {
+        "1": {
+          "calls": 7,
+          "max_ms": 373
+        },
+        "2": {
+          "calls": 7,
+          "max_ms": 462
+        }
+      },
+      "calls": 14,
+      "min_ms": 185,
+      "max_ms": 462
+    },
+    {
+      "fn": "f_get_tb_reglas_efectivizacion",
+      "samples": {
+        "1": {
+          "calls": 2,
+          "max_ms": 304
+        },
+        "2": {
+          "calls": 2,
+          "max_ms": 454
+        }
+      },
+      "calls": 4,
+      "min_ms": 242,
+      "max_ms": 454
+    },
+    {
+      "fn": "f_get_tb_caja_operativa_cierre",
+      "samples": {
+        "1": {
+          "calls": 2,
+          "max_ms": 450
+        },
+        "2": {
+          "calls": 2,
+          "max_ms": 301
+        }
+      },
+      "calls": 4,
+      "min_ms": 203,
+      "max_ms": 450
+    },
+    {
+      "fn": "f_get_tb_caja_operativa",
+      "samples": {
+        "1": {
+          "calls": 3,
+          "max_ms": 322
+        },
+        "2": {
+          "calls": 3,
+          "max_ms": 446
+        }
+      },
+      "calls": 6,
+      "min_ms": 231,
+      "max_ms": 446
+    },
+    {
+      "fn": "f_get_tb_empresa",
+      "samples": {
+        "1": {
+          "calls": 1,
+          "max_ms": 227
+        },
+        "2": {
+          "calls": 1,
+          "max_ms": 306
+        }
+      },
+      "calls": 2,
+      "min_ms": 227,
+      "max_ms": 306
+    },
+    {
+      "fn": "f_get_tb_usuario",
+      "samples": {
+        "1": {
+          "calls": 2,
+          "max_ms": 286
+        },
+        "2": {
+          "calls": 2,
+          "max_ms": 250
+        }
+      },
+      "calls": 4,
+      "min_ms": 228,
+      "max_ms": 286
+    },
+    {
+      "fn": "f_get_tb_navegacion_x_usuario",
+      "samples": {
+        "1": {
+          "calls": 1,
+          "max_ms": 212
+        },
+        "2": {
+          "calls": 1,
+          "max_ms": 246
+        }
+      },
+      "calls": 2,
+      "min_ms": 212,
+      "max_ms": 246
+    }
+  ],
+  "samples": [
+    {
+      "sample": 1,
+      "run": 1792467805987,
+      "rpc_count": 62,
+      "long_tasks": 68,
+      "long_task_max_ms": 581,
+      "long_task_total_ms": 11086
+    },
+    {
+      "sample": 2,
+      "run": 1792467870172.3,
+      "rpc_count": 62,
+      "long_tasks": 11,
+      "long_task_max_ms": 869,
+      "long_task_total_ms": 3254
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "applied": false,
+  "environment": "development",
+  "checks": [
+    "helper_privado_anon",
+    "helper_privado_authenticated",
+    "contrato_f_post_tb_compensacion_evento",
+    "contrato_f_post_tb_compensacion_evento_resolver"
+  ],
+  "changes": [
+    {
+      "file": "27.compensaciones_evidencias_funciones.sql",
+      "name": "f_private_compensacion_evento_tarifa_registro",
+      "sha256": "93318f2697a4becefba4e5dc0b24b09051ae580e1326d08251365404d7882ac4"
+    },
+    {
+      "file": "27.compensaciones_evidencias_funciones.sql",
+      "name": "f_post_tb_compensacion_evento",
+      "sha256": "51fd584600a5b67e751991c0684447b000764baece934fe18f8d50280077c8da"
+    },
+    {
+      "file": "27.compensaciones_evidencias_funciones.sql",
+      "name": "f_post_tb_compensacion_evento_resolver",
+      "sha256": "5caba26580fbd5c1c967b3c438dc6c80fe4a137b10f59861eb5857052d2371c9"
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-02-2026-10-04T11-48-43-737Z",
+  "status": "failed_rolled_back",
+  "error": {
+    "code": "23505",
+    "message": "duplicate key value violates unique constraint \"tb_compensacion_plan_pkey\""
+  }
+}

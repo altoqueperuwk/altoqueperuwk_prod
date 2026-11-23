@@ -1,0 +1,62 @@
+{
+  "development": true,
+  "status": "failed",
+  "applied": false,
+  "fixturesReverted": true,
+  "sourceHashes": {
+    "66.compensaciones_facturacion.sql": "a2dc372a48e86603b5c8b696950609e1a25554cd559986a79fb16de0c9a65db8",
+    "69.compensaciones_facturacion_descuentos.sql": "d31d0328c62a001c300c5b8f1476d1b0538498f1e5acb7384c66e30bd57f9eb1",
+    "20.compensaciones_seguridad_personal_funciones.sql": "6b5559741054433d731c72d1d02e9d551e04fcddf5b6f996cd81b508a308e4d5",
+    "29.compensaciones_incidencias_funciones.sql": "adc40a043e0d22e949f2dadfed469746442fa3e16d926349327da3df49b170f7",
+    "59.compensaciones_mis_bonos_descuentos.sql": "0c893aacb5efde539686accf69093cb509ac7bbc8722a32ba5ac89ec39e2ea2b",
+    "67.compensaciones_facturacion_auditoria.sql": "1461fe2365fed2eb8d0ab81dbc39e1ea5e746dc32414ef614603ec0ea9af5208",
+    "30.compensaciones_preliquidacion_funciones.sql": "13c2139119ab9d67936113ef544a292d6288843b7f45883882d8ee1762ffe0ab",
+    "68.compensaciones_facturacion_permisos.sql": "176b64163c30c8df57f48f785ee0fd3c40b7fbdf2522bb2e068f4edbcb524839"
+  },
+  "installationOrder": [
+    "66.compensaciones_facturacion.sql",
+    "69.compensaciones_facturacion_descuentos.sql",
+    "20.compensaciones_seguridad_personal_funciones.sql",
+    "29.compensaciones_incidencias_funciones.sql",
+    "59.compensaciones_mis_bonos_descuentos.sql",
+    "67.compensaciones_facturacion_auditoria.sql",
+    "30.compensaciones_preliquidacion_funciones.sql",
+    "68.compensaciones_facturacion_permisos.sql"
+  ],
+  "checks": [
+    "local-recoverable-definitions-acls-and-permission-backups-before-install",
+    "installation-order-66-69-20-29-59-67-30-68-with-admin-jwt",
+    "permission-migration-idempotent-atc-head-and-operational-permissions-unchanged",
+    "all-installed-private-and-public-function-acls",
+    "facturacion-own-scope-and-no-payroll-or-administrative-capabilities",
+    "dashboard-and-own-summary-ten-pdf-concepts-and-configured-rates",
+    "actual-authenticated-and-anonymous-role-boundaries",
+    "dedicated-audit-rejects-generic-observe-patch-reference-and-event-context",
+    "error-monto-before-payment-and-cuenta-after-payment-admin-only-20"
+  ],
+  "dependencyUpdates": [
+    {
+      "function": "f_private_compensacion_incidencia_penalidad_registrada",
+      "installed": false,
+      "reason": "already-current"
+    }
+  ],
+  "limitations": [
+    "Rollback does not rewind PostgreSQL sequences.",
+    "Single-session verification; concurrency is not stress-tested."
+  ],
+  "targetFingerprint": "6fd97451d8e5819d5c2a374a0208debe",
+  "failedStage": "fixtures",
+  "errorCode": "ERR_ASSERTION",
+  "scriptLocations": [
+    {
+      "line": 111,
+      "column": 12
+    },
+    {
+      "line": 294,
+      "column": 5
+    }
+  ],
+  "completedAt": "2026-10-29T21:00:36.398Z"
+}

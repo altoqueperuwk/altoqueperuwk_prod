@@ -1,5 +1,7 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { isDerivedOriginForContext, isDerivedReceiverOperation } from "../utils/derivation-context";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { motion } from "motion/react";
+import { getMatchDistribution } from "@/features/operaciones/pago-deuda/utils/match-distribution";
 import { ChevronLeft, ChevronRight, Coins01, Copy01, CreditCardCheck, Edit03, Percent01, RefreshCcw02, Send01, Trash01 } from "@untitledui/icons";
 import { Dialog, Modal, ModalOverlay } from "@/components/application/modals/modal";
 import { Button } from "@/components/base/buttons/button";
@@ -29,7 +31,9 @@ import { isInteractiveElement } from "@/features/operaciones/efectivizacion/shar
 import { buildOperacionPagadoPayload, buildOperacionReanudarPayload } from "@/features/operaciones/efectivizacion/shared/utils/rpc-payloads";
 import { cx } from "@/utils/cx";
 import { getUnifiedFlowLabel } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja";
-import { useVirtualTableRows } from "@/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows";
+import { VirtualTableBody } from "@/features/operaciones/efectivizacion/shared/components/virtual-table-body";
+import { getBancariaEstadoLabel } from "@/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label";
+import "@/features/operaciones/efectivizacion/shared/components/operation-row-styles.css";
 
 interface EstadoRef {
     id: number;
@@ -118,54 +122,7 @@ const isFrozenOriginOperation = (
     mode: "efectivizacion" | "unificado" | "derivaciones" | "pos" | "eliminados",
     activeCompanyId: number | null,
     activeAccountId: number | null,
-) => {
-    if (
-        (mode !== "efectivizacion" && mode !== "unificado") ||
-        row.flag_derivado !== true ||
-        activeCompanyId == null ||
-        row.id_empresa_salida_origen == null
-    ) {
-        return false;
-    }
-
-    if (Number(row.id_empresa_salida_origen) !== Number(activeCompanyId)) {
-        return false;
-    }
-
-    return (
-        activeAccountId == null ||
-        row.id_empresa_cuenta_salida_origen == null ||
-        Number(row.id_empresa_cuenta_salida_origen) === Number(activeAccountId)
-    );
-};
-const isDerivedReceiverOperation = (
-    row: OperacionProceso,
-    activeCompanyId: number | null,
-    activeAccountId: number | null,
-) => {
-    if (
-        row.flag_derivado !== true ||
-        activeCompanyId == null ||
-        row.id_empresa_salida == null ||
-        Number(row.id_empresa_salida) !== Number(activeCompanyId)
-    ) {
-        return false;
-    }
-
-    const matchesDestinationAccount = activeAccountId == null
-        ? true
-        : row.id_empresa_cuenta_salida == null || Number(row.id_empresa_cuenta_salida) === Number(activeAccountId);
-    if (!matchesDestinationAccount) return false;
-
-    const matchesOrigin = Number(row.id_empresa_salida_origen) === Number(activeCompanyId)
-        && (
-            activeAccountId != null
-                ? row.id_empresa_cuenta_salida_origen == null || Number(row.id_empresa_cuenta_salida_origen) === Number(activeAccountId)
-                : Number(row.id_empresa_cuenta_salida) === Number(row.id_empresa_cuenta_salida_origen)
-        );
-
-    return !matchesOrigin;
-};
+) => (mode === "efectivizacion" || mode === "unificado") && isDerivedOriginForContext(row, activeCompanyId, activeAccountId);
 const getDerivationDisplay = (
     row: OperacionProceso,
     mode: "efectivizacion" | "unificado" | "derivaciones" | "pos" | "eliminados",
@@ -389,7 +346,9 @@ export const BancariaEfectivizacionTable = ({
     const pagoDeudaMatchRequestId = useRef(0);
     const lastMatchRefreshKey = useRef<string | number>(matchRefreshKey);
     const [pdMatchRow, setPdMatchRow] = useState<OperacionProceso | null>(null);
-    const [pdSelectedMatchId, setPdSelectedMatchId] = useState<number | null>(null);
+    const [pdSelectedMatchIds, setPdSelectedMatchIds] = useState<number[]>([]);
+    const pdDistribution = getMatchDistribution(pdMatchRow?.monto_deposito_cliente, pdMatchRow ? (pagoDeudaMatches[pdMatchRow.id] ?? []) : [], pdSelectedMatchIds);
+    const togglePdMatch = (id: number) => setPdSelectedMatchIds((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
     const [interbankTransfer, setInterbankTransfer] = useState<{ row: OperacionProceso; value: string } | null>(null);
     const [dniEdit, setDniEdit] = useState<{ row: OperacionProceso; value: string } | null>(null);
     const [dniDrafts, setDniDrafts] = useState<Record<number, string>>({});
@@ -441,11 +400,6 @@ export const BancariaEfectivizacionTable = ({
         [page, pageSize, rows, showPagination],
     );
     const isVirtualized = virtualizeRows && !showPagination && visibleRows.length > 60;
-    const { scrollRef, virtualizer, items, paddingTop, paddingBottom } = useVirtualTableRows(visibleRows, isVirtualized, 64);
-    const RowsWrapper = isVirtualized ? Fragment : AnimatePresence;
-    const renderedRows = isVirtualized
-        ? items.map((item) => ({ row: visibleRows[item.index], index: item.index }))
-        : visibleRows.map((row, index) => ({ row, index }));
     const RowComponent = virtualizeRows ? "tr" : motion.tr;
     const visibleIds = visibleRows
         .filter((row) => !isFrozenOriginOperation(row, mode, activeCompanyId, activeAccountId))
@@ -1029,21 +983,18 @@ export const BancariaEfectivizacionTable = ({
         onMetricsChanged();
     };
 
-    const handlePagoDeudaMatch = async (row: OperacionProceso, matchId?: number) => {
+    const handlePagoDeudaMatch = async (row: OperacionProceso, matchIds: number[]) => {
         const matches = pagoDeudaMatches[row.id] ?? [];
         if (!matches.length) return;
 
-        const target = matchId ? matches.find((m) => m.id === matchId) : matches[0];
-        if (!target) return;
-
-        if (!matchId && matches.length > 1) {
-            return;
-        }
+        const selection = getMatchDistribution(row.monto_deposito_cliente, matches, matchIds);
+        if (!selection.valid) return;
 
         setSavingIds((current) => [...current, row.id]);
         try {
-            const saved = await pagoDeudaService.patchMatch({
-                p_id_pago_deuda: target.id,
+            const request = matchIds.length > 1 ? pagoDeudaService.patchMatchMultiple : pagoDeudaService.patchMatch;
+            const saved = await request({
+                ...(matchIds.length > 1 ? { p_ids_pago_deuda: matchIds } : { p_id_pago_deuda: matchIds[0] }),
                 p_id_operacion_efectivizacion: row.id,
                 p_id_usuario_gestor: user.userId,
                 p_nombre_usuario_gestor: user.userName,
@@ -1096,7 +1047,7 @@ export const BancariaEfectivizacionTable = ({
     const closePagoDeudaMatchModal = () => {
         pagoDeudaMatchRequestId.current += 1;
         setPdMatchRow(null);
-        setPdSelectedMatchId(null);
+        setPdSelectedMatchIds([]);
         setPagoDeudaMatchLoadingId(null);
         setPagoDeudaMatchError(null);
     };
@@ -1107,7 +1058,7 @@ export const BancariaEfectivizacionTable = ({
         const cached = pagoDeudaMatchCache.current.get(row.id);
 
         setPdMatchRow(row);
-        setPdSelectedMatchId(null);
+        setPdSelectedMatchIds([]);
         setPagoDeudaMatchError(null);
 
         if (cached?.fingerprint === fingerprint) return;
@@ -1140,11 +1091,11 @@ export const BancariaEfectivizacionTable = ({
     };
 
     const handleSavePagoDeudaMatch = async () => {
-        if (!pdMatchRow || !pdSelectedMatchId) return;
+        if (!pdMatchRow || !pdDistribution.valid) return;
         const row = pdMatchRow;
-        const matchId = pdSelectedMatchId;
+        const matchIds = [...pdSelectedMatchIds];
         closePagoDeudaMatchModal();
-        await handlePagoDeudaMatch(row, matchId);
+        await handlePagoDeudaMatch(row, matchIds);
     };
 
     const handleDirectoCaja = async (row: OperacionProceso) => {
@@ -1316,9 +1267,9 @@ export const BancariaEfectivizacionTable = ({
 
     return (
         <div className="overflow-hidden border-t border-secondary" data-copy-table="cierre-caja" aria-busy={isLoading || isRefreshing}>
-            <div ref={scrollRef} className="overflow-x-auto">
+            <div className="overflow-x-auto">
                 <table
-                    className={cx("w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
+                    className={cx("operation-data-table w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
                     style={isVirtualized ? { minWidth: virtualTableWidth } : undefined}
                 >
                     {isVirtualized && <colgroup>
@@ -1342,8 +1293,12 @@ export const BancariaEfectivizacionTable = ({
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-secondary bg-primary">
-                        {isLoading ? (
+                    <VirtualTableBody
+                        rows={visibleRows}
+                        enabled={isVirtualized}
+                        columnCount={tableColSpan}
+                        isLoading={isLoading}
+                        loading={(
                             Array.from({ length: 5 }).map((_, index) => (
                                 <tr key={index}>
                                     <td colSpan={tableColSpan} className="px-2 py-3">
@@ -1351,12 +1306,8 @@ export const BancariaEfectivizacionTable = ({
                                     </td>
                                 </tr>
                             ))
-                        ) : visibleRows.length ? (
-                            <RowsWrapper {...(!isVirtualized ? { initial: false } : {})}>
-                            {isVirtualized && paddingTop > 0 && (
-                                <tr key="virtual-spacer-top" aria-hidden="true"><td colSpan={tableColSpan} className="border-0 p-0" style={{ height: paddingTop }} /></tr>
-                            )}
-                            {renderedRows.map(({ row, index }) => {
+                        )}
+                        renderRow={(row, index, measureRow) => {
                                 const frozenOrigin = isFrozenOriginOperation(row, mode, activeCompanyId, activeAccountId);
                                 const frozenPaid = isFrozenPaidOperation(row, mode);
                                 const frozenRow = frozenOrigin || frozenPaid;
@@ -1396,11 +1347,12 @@ export const BancariaEfectivizacionTable = ({
                                     <RowComponent
                                         key={row.id}
                                         data-index={isVirtualized ? index : undefined}
-                                        ref={isVirtualized ? virtualizer.measureElement : undefined}
+                                        ref={measureRow}
+                                        data-operation-selected={(selectedIdSet.has(row.id) && !frozenRow) || undefined}
                                         className={cx(
+                                            "operation-data-row",
                                             frozenPaid && "bg-secondary grayscale opacity-75",
-                                            hasSelection && !rowSaving && !frozenRow && "cursor-pointer transition-colors hover:bg-primary_hover",
-                                            selectedIdSet.has(row.id) && !frozenRow && "bg-warning-primary/20 hover:bg-warning-primary/30",
+                                            hasSelection && !rowSaving && !frozenRow && "cursor-pointer",
                                         )}
                                         {...(!virtualizeRows ? {
                                             initial: { opacity: 0, y: 4 },
@@ -1627,7 +1579,7 @@ export const BancariaEfectivizacionTable = ({
                                         </td>}
                                         <td className="px-2 py-2 align-top">
                                             {isPlain ? (
-                                                <span className="text-sm text-secondary">{isPagado(row) ? "Pagado" : "Pendiente"}</span>
+                                                <span className="text-sm text-secondary">{getBancariaEstadoLabel(row)}</span>
                                             ) : <Button
                                                 size="xs"
                                                 color={isPagado(row) ? "secondary" : "primary"}
@@ -1641,7 +1593,7 @@ export const BancariaEfectivizacionTable = ({
                                                     if (estadoPagado) void handleEstado(row, String(estadoPagado.id));
                                                 }}
                                             >
-                                                {isPagado(row) ? "Pagado" : "Pendiente"}
+                                                {getBancariaEstadoLabel(row)}
                                             </Button>}
                                         </td>
                                         <td className="px-2 py-2 align-top">
@@ -1756,17 +1708,13 @@ export const BancariaEfectivizacionTable = ({
                                                 </td>}
                                     </RowComponent>
                                 );
-                            })}
-                            {isVirtualized && paddingBottom > 0 && (
-                                <tr key="virtual-spacer-bottom" aria-hidden="true"><td colSpan={tableColSpan} className="border-0 p-0" style={{ height: paddingBottom }} /></tr>
-                            )}
-                            </RowsWrapper>
-                        ) : (
+                            }}
+                        empty={(
                             <tr>
                                 <td colSpan={tableColSpan} className="px-4 py-10 text-center text-sm text-tertiary">{emptyText}</td>
                             </tr>
                         )}
-                    </tbody>
+                    />
                 </table>
             </div>
             {showPagination && <div className="flex flex-wrap items-center justify-center gap-3 border-t border-secondary px-4 py-3">
@@ -1920,13 +1868,13 @@ export const BancariaEfectivizacionTable = ({
                                                     <tr
                                                         key={match.id}
                                                         className="cursor-pointer transition hover:bg-secondary_hover"
-                                                        onClick={() => setPdSelectedMatchId(match.id)}
+                                                        onClick={() => togglePdMatch(match.id)}
                                                     >
-                                                        <td className="px-3 py-3 align-middle">
+                                                        <td className="px-3 py-3 align-middle" onClick={(event) => event.stopPropagation()}>
                                                             <Checkbox
                                                                 aria-label={`Seleccionar Pago Deuda ${match.id}`}
-                                                                isSelected={pdSelectedMatchId === match.id}
-                                                                onChange={() => setPdSelectedMatchId(match.id)}
+                                                                isSelected={pdSelectedMatchIds.includes(match.id)}
+                                                                onChange={() => togglePdMatch(match.id)}
                                                             />
                                                         </td>
                                                         <td className="px-3 py-3 align-middle font-medium text-primary">{match.dni_cliente ?? "-"}</td>
@@ -1941,12 +1889,17 @@ export const BancariaEfectivizacionTable = ({
                                 })()}
                             </div>
 
+                            <p className="mt-3 text-sm text-secondary" role="status">
+                                Seleccionado: {formatMoney(pdDistribution.total)} · Retorno: {formatMoney(pdMatchRow?.monto_deposito_cliente)}
+                                {pdSelectedMatchIds.length > 1 && !pdDistribution.valid ? " · La suma pendiente debe coincidir con el retorno." : ""}
+                                {pdSelectedMatchIds.length === 1 && !pdDistribution.valid ? " · Selecciona las otras operaciones que completan el retorno." : ""}
+                            </p>
                             <div className="mt-5 flex justify-end gap-2">
                                 <Button color="secondary" onClick={closePagoDeudaMatchModal}>
                                     Cancelar
                                 </Button>
                                 <Button
-                                    isDisabled={!pdSelectedMatchId || (pdMatchRow ? savingIdSet.has(pdMatchRow.id) : false)}
+                                    isDisabled={!pdDistribution.valid || (pdMatchRow ? savingIdSet.has(pdMatchRow.id) : false)}
                                     isLoading={pdMatchRow ? savingIdSet.has(pdMatchRow.id) : false}
                                     onClick={() => void handleSavePagoDeudaMatch()}
                                 >

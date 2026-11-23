@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "ocho_colaboradores_existentes",
+    "fecha_sin_asistencia_preexistente",
+    "dieciseis_marcaciones_procesadas",
+    "doce_validas",
+    "una_duplicada",
+    "tres_invalidas_aisladas",
+    "COLABORADOR_NO_IDENTIFICADO"
+  ],
+  "status": "failed",
+  "rolledBack": true,
+  "date": "2026-10-08",
+  "error": "FECHA_INVALIDA: expected false to be true // Object.is equality"
+}

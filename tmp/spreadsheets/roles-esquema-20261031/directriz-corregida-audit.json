@@ -1,0 +1,235 @@
+{
+  "date": "2026-10-31",
+  "source": "DOM administrador https://registros-atk.vercel.app/",
+  "menuLegacyReviewed": 20,
+  "legacyRetained": 20,
+  "proposedExtensions": 3,
+  "globalCatalog": 23,
+  "pdfRows": 124,
+  "pdfConceptManagementOptions": [
+    "SafetyPay",
+    "Sueldos",
+    "Asistencia",
+    "Reportes de Penalidad",
+    "Estadísticas",
+    "Propuesta de Innovación",
+    "Todos los Registros",
+    "Calificaciones",
+    "Referidos",
+    "Llamadas",
+    "Tarjetas Erróneas",
+    "Auditoría de Pagos",
+    "Cierre Diario de Pagos",
+    "Marketing"
+  ],
+  "directive": "Conservar funciones y nombres legacy. Sueldos gestiona; Dashboard resume. No confundir beneficiario PDF con permiso de menú.",
+  "catalog": [
+    {
+      "group": "General",
+      "accessProposed": "Administrador / cada usuario",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Vista general según alcance. Mi Dashboard es la consulta personal dentro de Dashboard, no reemplaza gestiones.",
+      "legacy": "Dashboard",
+      "system": "Dashboard"
+    },
+    {
+      "group": "General",
+      "accessProposed": "Administrador / Jefatura",
+      "type": "Conservada",
+      "scope": "Equipo",
+      "description": "Conservar análisis por sede y colaborador; no sustituirlo por el resumen personal.",
+      "legacy": "Estadisticas",
+      "system": "Estadísticas"
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "Todos: consulta propia; responsables: gestión",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Mantener marcaciones, historial, solicitudes y correcciones. No trasladar esas acciones al Dashboard.",
+      "legacy": "Asistencia",
+      "system": "Asistencia"
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "description": "Mantener sueldo base, asistencia, extras, bonos, comisiones, descuentos, pagos, exportación y herramientas de gratificación/CTS. Dashboard solo resume al beneficiario.",
+      "legacy": "Sueldos",
+      "system": "Sueldos"
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "Administrador / Jefatura: su equipo",
+      "type": "Conservada",
+      "scope": "Equipo",
+      "description": "Mantener fichas, cargo, sede, jornada y cuentas. Beneficiarios del PDF no equivalen a permisos de gestión.",
+      "legacy": "Colaboradores",
+      "system": "Colaboradores"
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "ATC / Jefatura / Pagos; Admin: revisión",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Mantener respuestas, estrellas y estados. Ampliar el vínculo a atención/operación sin confundir atender con aprobar.",
+      "legacy": "Calificaciones",
+      "system": "Calificaciones"
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC / Jefatura; Admin: todas las sedes",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Conservar captura de códigos, metas, reparto y consulta por sede. Resolver diferencias del PDF sin borrar la operación SafetyPay.",
+      "legacy": "Safetypay",
+      "system": "SafetyPay"
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "Todos: registro propio; Admin: aprobación",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Mantener captación de referido, operación, monto y comisión; resultado monetario en Sueldos.",
+      "legacy": "Referidos",
+      "system": "Referidos"
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC / Jefatura; Admin: control",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Mantener captura de llamada y aprobación. Comisión aprobada se refleja en Sueldos.",
+      "legacy": "Llamadas",
+      "system": "Llamadas"
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC: captura; Jefatura/Admin: revisión",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Mantener tarjeta de terceros y evidencia; bono aprobado se refleja en Sueldos.",
+      "legacy": "Tarjetas erroneas",
+      "system": "Tarjetas Erróneas"
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC / Jefatura / Pagos / Marketing; Admin: global",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Conservar nombre familiar y seguimiento de siete días. Proponer canal TikTok dentro del flujo, con evidencia; no asumir enlace bancario ya implementado.",
+      "legacy": "Todos los Registros",
+      "system": "Todos los Registros"
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Administrador / responsables autorizados",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Conservar reporte y decisión de sede. Ampliar catálogo del PDF según responsabilidades; el afectado consulta sus cargos en Dashboard/Sueldos autorizados.",
+      "legacy": "Reportes de penalidad",
+      "system": "Reportes de Penalidad"
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Pagos / Jefatura / Facturación / Admin",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Mantener hallazgo, reportante, responsable y decisión. Los errores bancarios de Facturación requieren ampliar el flujo observado, no equipararlos al error ATC.",
+      "legacy": "Auditoría de pagos",
+      "system": "Auditoría de Pagos"
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Administrador / cierre autorizado",
+      "type": "Conservada",
+      "scope": "Admin",
+      "description": "Mantener cierre y congelamiento del mes, pendientes e historial. No es un cierre bancario diario.",
+      "legacy": "Cierre mensual",
+      "system": "Cierre Mensual"
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "description": "Mantener consulta del JSON archivado de cierres anteriores. No eliminar esta capacidad por no generar un bono.",
+      "legacy": "Archivo mensual",
+      "system": "Archivo Mensual"
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Cada usuario según alcance; responsables: control",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "description": "Mantener alertas de día seis, expirados, duplicados y pendientes; Dashboard puede resumirlas, no reemplazar el centro.",
+      "legacy": "Alertas",
+      "system": "Alertas"
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "description": "Mantener calendario, parámetros, reglas y metas. No confundir configuración con captura o consulta de un bono.",
+      "legacy": "Administracion",
+      "system": "Administración"
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "description": "Mantener jefe e integrantes de cada grupo. Alimenta el equipo y liderazgo sin modificar roles ni sueldo.",
+      "legacy": "Grupos por DNI",
+      "system": "Grupos por DNI"
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador / auditor autorizado",
+      "type": "Conservada",
+      "scope": "Admin",
+      "description": "Mantener trazabilidad por usuario, módulo y acción; no sustituirla por estados del bono.",
+      "legacy": "Historial de cambios",
+      "system": "Historial de Cambios"
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador / responsables según alcance",
+      "type": "Conservada",
+      "scope": "Equipo",
+      "description": "Mantener reportes generales financieros y por colaborador. La consulta personal del Dashboard no reemplaza esta función.",
+      "legacy": "Reportes",
+      "system": "Reportes"
+    },
+    {
+      "group": "Ampliación",
+      "accessProposed": "Todos: proponer; Admin: evaluar",
+      "type": "Nueva",
+      "scope": "Según Rol",
+      "description": "Nueva opción de captura/evaluación. Legacy solo tiene ajuste manual de innovación en Sueldos; el aprobado continúa formando parte de Sueldos.",
+      "legacy": "Sueldos > Ajustes de bonos (parcial)",
+      "system": "Propuesta de Innovación"
+    },
+    {
+      "group": "Ampliación",
+      "accessProposed": "Pagos: cuatro niveles; responsables: revisión",
+      "type": "Nueva",
+      "scope": "Equipo",
+      "description": "Nuevo control de cuadre, cierre diario y vouchers. Convive con Cierre Mensual; bonos/descuentos validados pasan a Sueldos.",
+      "legacy": "Sin opción específica confirmada",
+      "system": "Cierre Diario de Pagos"
+    },
+    {
+      "group": "Ampliación",
+      "accessProposed": "Diseño y Marketing / Admin: validación",
+      "type": "Nueva",
+      "scope": "Según Rol",
+      "description": "Nuevo registro de evidencia para video viral y recuperación por campaña; no equivale al cargo Marketing de Colaboradores.",
+      "legacy": "Sin opción específica confirmada",
+      "system": "Marketing"
+    }
+  ]
+}

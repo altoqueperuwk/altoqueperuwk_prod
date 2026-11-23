@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-05",
+  "desktop": [
+    {
+      "alerts": [],
+      "path": "/compensaciones/resumen",
+      "scrollWidth": 1280,
+      "title": "Resumen",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/colaboradores",
+      "scrollWidth": 1280,
+      "title": "Colaboradores",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/asistencia",
+      "scrollWidth": 1280,
+      "title": "Asistencia",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/evidencias",
+      "scrollWidth": 1280,
+      "title": "Bonos y comisiones",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/incidencias",
+      "scrollWidth": 1280,
+      "title": "Penalidades y auditoría",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/liquidaciones",
+      "scrollWidth": 1280,
+      "title": "Sueldos",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/cierres",
+      "scrollWidth": 1280,
+      "title": "Cierre mensual",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/configuracion",
+      "scrollWidth": 1280,
+      "title": "Administración",
+      "width": 1280
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/reportes",
+      "scrollWidth": 1280,
+      "title": "Reportes",
+      "width": 1280
+    }
+  ],
+  "mobile": [
+    {
+      "alerts": [],
+      "path": "/compensaciones/resumen",
+      "scrollWidth": 390,
+      "title": "Resumen",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/colaboradores",
+      "scrollWidth": 390,
+      "title": "Colaboradores",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/asistencia",
+      "scrollWidth": 390,
+      "title": "Asistencia",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/evidencias",
+      "scrollWidth": 390,
+      "title": "Bonos y comisiones",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/incidencias",
+      "scrollWidth": 390,
+      "title": "Penalidades y auditoría",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/liquidaciones",
+      "scrollWidth": 390,
+      "title": "Sueldos",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/cierres",
+      "scrollWidth": 390,
+      "title": "Cierre mensual",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/configuracion",
+      "scrollWidth": 390,
+      "title": "Administración",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/reportes",
+      "scrollWidth": 390,
+      "title": "Reportes",
+      "width": 390
+    }
+  ],
+  "limitations": "Smoke visual; no aceptación financiera ni guardados. Algunas capturas de ruta son transitorias."
+}

@@ -1,0 +1,134 @@
+{
+  "environment": "development",
+  "applied": false,
+  "rollbackTest": true,
+  "checks": [
+    {
+      "name": "Cuentas de prueba activas y enlazadas",
+      "passed": true,
+      "details": {
+        "ivonne": true,
+        "nicolle": true,
+        "administrador": true
+      }
+    },
+    {
+      "name": "Roles esperados para el test",
+      "passed": true
+    },
+    {
+      "name": "GET usuarios 24: solo perfil propio",
+      "passed": true,
+      "details": {
+        "filas": 1,
+        "propia": true
+      }
+    },
+    {
+      "name": "GET usuarios 24: ID ajeno no devuelve fila",
+      "passed": true,
+      "details": {
+        "filas": 0
+      }
+    },
+    {
+      "name": "GET permisos 24: catálogo administrativo denegado",
+      "passed": true
+    },
+    {
+      "name": "Navegación 24: no puede suplantar otra identidad",
+      "passed": true
+    },
+    {
+      "name": "GET usuarios 30: solo perfil propio",
+      "passed": true,
+      "details": {
+        "filas": 1,
+        "propia": true
+      }
+    },
+    {
+      "name": "GET usuarios 30: ID ajeno no devuelve fila",
+      "passed": true,
+      "details": {
+        "filas": 0
+      }
+    },
+    {
+      "name": "GET permisos 30: catálogo administrativo denegado",
+      "passed": true
+    },
+    {
+      "name": "Navegación 30: no puede suplantar otra identidad",
+      "passed": true
+    },
+    {
+      "name": "Administrador conserva catálogo de usuarios",
+      "passed": true,
+      "details": {
+        "filas": 30
+      }
+    },
+    {
+      "name": "Administrador conserva catálogo de permisos",
+      "passed": true
+    },
+    {
+      "name": "Administrador consulta su propia navegación",
+      "passed": true
+    },
+    {
+      "name": "ACL: anon sin lectura; ATC sin edición; service_role preservado",
+      "passed": true,
+      "details": {
+        "anon_user_get": false,
+        "auth_user_patch": false,
+        "service_user_patch": true
+      }
+    }
+  ],
+  "evidenceDir": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\atc-seguridad-2026-10-22T02-18-51-890Z",
+  "migrationSha256": "60247f5db2347ceae71bbfac0c1b58447eb2b7072848b53315a4d5c78d3aa96f",
+  "target": {
+    "host": "aws-0-us-east-2.pooler.supabase.com",
+    "database": "postgres",
+    "projectRefConfirmed": true
+  },
+  "baseline": [
+    {
+      "firma": "f_get_tb_navegacion_x_usuario(bigint)",
+      "definicionSha256": "1fbd417cb04c7574ae371736c1a1142ae56b18691955108e56c66ac71140dd1c",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "firma": "f_get_tb_permiso_usuario(bigint,bigint,bigint,bigint,bigint,timestamp with time zone,timestamp with time zone)",
+      "definicionSha256": "ee649c60f1f17f2126fb8a2c65273b2de6a45d5ecd3761106b072989ef9e5e08",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "firma": "f_get_tb_permiso_usuario_his(bigint,bigint,bigint,bigint,bigint,timestamp with time zone,timestamp with time zone)",
+      "definicionSha256": "800ed31971866597fcee0d922e845106bc8391b28fcd2d03ce954d028e7e909d",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "firma": "f_get_tb_usuario(bigint,character varying,character varying,character varying,character varying,boolean,bigint,bigint,timestamp with time zone,timestamp with time zone,bigint)",
+      "definicionSha256": "a840975a89ef570833a023fe5602838543276e1aa37616989bbade2e462675be",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "firma": "f_get_tb_usuario_his(bigint,character varying,character varying,character varying,character varying,boolean,bigint,bigint,timestamp with time zone,timestamp with time zone,bigint)",
+      "definicionSha256": "c102b535f80e5ca682f7276a8e6a2c62ea42a0259ff72e4f32e49cb363a25de0",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "firma": "f_patch_tb_usuario(bigint,character varying,character varying,character varying,character varying,boolean,bigint,bigint,bigint)",
+      "definicionSha256": "80c7480f16ee14ae01b5c54505e81f4996fb86a169ee1b9154d1d50c4d8d7bb8",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "firma": "f_patch_tb_usuario_auth(uuid,character varying,bigint,character varying,character varying,character varying,boolean,bigint,bigint,bigint)",
+      "definicionSha256": "0f4c853f0695641f66af9625a50549f98dbe03ae8e0d3fad0e13eee6d54fb99f",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    }
+  ]
+}

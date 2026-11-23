@@ -1,0 +1,79 @@
+{
+  "types": [
+    {
+      "codigo": "VIDEO_VIRAL",
+      "categoria": "OTRO"
+    },
+    {
+      "codigo": "RECUPERACION_CLIENTE",
+      "categoria": "OTRO"
+    },
+    {
+      "codigo": "ALERTA_TEMPRANA",
+      "categoria": "OTRO"
+    }
+  ],
+  "penalties": [
+    {
+      "id": "7",
+      "codigo": "ATC_ABANDONO_CHAT",
+      "monto_referencia": "2.00",
+      "monto_bono_reportante": "1.00"
+    },
+    {
+      "id": "8",
+      "codigo": "ATC_ERROR_DATOS",
+      "monto_referencia": "2.00",
+      "monto_bono_reportante": "1.00"
+    },
+    {
+      "id": "4",
+      "codigo": "ATC_ERROR_REGISTRO",
+      "monto_referencia": "2.00",
+      "monto_bono_reportante": "1.00"
+    },
+    {
+      "id": "1",
+      "codigo": "ATC_FRAUDE_DIGITAL",
+      "monto_referencia": "0.00",
+      "monto_bono_reportante": null
+    },
+    {
+      "id": "2",
+      "codigo": "ATC_INDISCIPLINA",
+      "monto_referencia": "15.00",
+      "monto_bono_reportante": null
+    },
+    {
+      "id": "6",
+      "codigo": "ATC_MAL_FLUJO",
+      "monto_referencia": "2.00",
+      "monto_bono_reportante": "1.00"
+    },
+    {
+      "id": "5",
+      "codigo": "ATC_PROCESO_AIRE",
+      "monto_referencia": "2.00",
+      "monto_bono_reportante": "1.00"
+    },
+    {
+      "id": "3",
+      "codigo": "ATC_UNIFORME",
+      "monto_referencia": "10.00",
+      "monto_bono_reportante": null
+    },
+    {
+      "id": "27",
+      "codigo": "MKT_INDISCIPLINA",
+      "monto_referencia": "15.00",
+      "monto_bono_reportante": null
+    },
+    {
+      "id": "28",
+      "codigo": "MKT_UNIFORME",
+      "monto_referencia": "10.00",
+      "monto_bono_reportante": null
+    }
+  ],
+  "tables": []
+}

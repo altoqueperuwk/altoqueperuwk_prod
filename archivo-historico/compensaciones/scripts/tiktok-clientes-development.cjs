@@ -1,0 +1,70 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {connection,root}=require('./db-development.cjs');
+const c=connection(path.join(root,'tmp/liderazgo-runtime/node_modules/pg'));
+const read=(name)=>fs.readFileSync(path.join(root,'backend/backend_implementacion',name),'utf8');
+const extract=(source,name)=>{const value=source.match(new RegExp(`CREATE OR REPLACE FUNCTION public\\.${name}\\([\\s\\S]*?\\n\\$\\$;`));assert.ok(value,name);return value[0];};
+(async()=>{await c.connect();try{
+ await c.query('BEGIN');
+ await c.query(read('58.compensaciones_tiktok_clientes_seguimiento.sql'));
+ await c.query(read('58.compensaciones_tiktok_clientes_seguimiento.sql'));
+ // Parche acotado del motor desplegado: conserva otras modificaciones pendientes de Sueldos.
+ let sim=(await c.query("SELECT pg_get_functiondef(oid) def FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname='f_private_compensacion_liquidacion_simular'")).rows[0].def;
+ const needle='UNION ALL SELECT linea FROM detalle_eventos';assert.ok(sim.includes(needle));
+ if(!sim.includes('f_private_compensacion_tiktok_detalles'))sim=sim.replace(needle,needle+'\n  UNION ALL SELECT j FROM public.f_private_compensacion_tiktok_detalles(p_id_periodo,p_id_colaborador) j');
+ const eventWhere="WHERE te.categoria NOT IN ('PENALIDAD', 'AUDITORIA_PAGO')";assert.ok(sim.includes(eventWhere));
+ if(!sim.includes("ev.datos->>'flujo' IS DISTINCT FROM 'TIKTOK_CLIENTE_NUEVO_7_DIAS'"))sim=sim.replace(eventWhere,eventWhere+"\n AND ev.datos->>'flujo' IS DISTINCT FROM 'TIKTOK_CLIENTE_NUEVO_7_DIAS'");
+ await c.query(sim);
+ const source=read('27.compensaciones_evidencias_funciones.sql');
+ for(const name of ['f_private_compensacion_tiktok_validar','f_get_compensacion_tiktok_operaciones'])await c.query(extract(source,name));
+ let createEvent=(await c.query("SELECT pg_get_functiondef(oid) def FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname='f_post_tb_compensacion_evento'")).rows[0].def;
+ if(!createEvent.includes('TikTok Live requiere el registro automático')){
+   const createNeedle="IF v_tipo.codigo = 'BONO_PUNTUALIDAD' THEN";assert.ok(createEvent.includes(createNeedle));
+   createEvent=createEvent.replace(createNeedle,"IF v_tipo.codigo = 'TIKTOK_LIVE' THEN RAISE EXCEPTION 'TikTok Live requiere el registro automático de cliente nuevo con captura'; END IF;\n  "+createNeedle);
+   await c.query(createEvent);
+ }
+ await c.query('SAVEPOINT fixtures');
+ const actor=(await c.query('SELECT id,auth_user_id FROM tb_usuario WHERE id=24 AND id_rol=4')).rows[0];assert.ok(actor);
+ await c.query("SELECT set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[actor.auth_user_id,JSON.stringify({sub:actor.auth_user_id,role:'authenticated'})]);
+ const doc=String(98000000+Math.floor(Math.random()*1000000));
+ const evidence={tipo:'IMAGEN_TIKTOK',bucket:'compensaciones-tiktok-live',path:actor.auth_user_id+'/12345678-1234-4234-8234-123456789abc.png',nombre:'qa.png',mime_type:'image/png',size:128};
+ await c.query('INSERT INTO storage.objects(bucket_id,name,owner,owner_id,metadata) VALUES($1,$2,$3::uuid,$3::text,$4::jsonb)',[evidence.bucket,evidence.path,actor.auth_user_id,JSON.stringify({mimetype:'image/png',size:128})]);
+ const denied=async(fn,pattern)=>{await c.query('SAVEPOINT denied');await assert.rejects(fn,pattern);await c.query('ROLLBACK TO SAVEPOINT denied');};
+ await denied(()=>c.query("SELECT f_post_compensacion_tiktok_cliente($1,'QA TikTok',1,NULL,NULL,'{}'::jsonb)",[doc]),/captura/);
+ assert.equal((await c.query('SELECT count(*)::integer n FROM tb_cliente WHERE numero_documento=$1',[doc])).rows[0].n,0);
+ const registration=(await c.query("SELECT f_post_compensacion_tiktok_cliente($1,'QA TikTok nuevo',1,NULL,NULL,$2::jsonb) v",[doc,JSON.stringify(evidence)])).rows[0].v;
+ await denied(()=>c.query("SELECT f_post_tb_compensacion_evento((SELECT id FROM tb_compensacion_evento_tipo WHERE codigo='TIKTOK_LIVE'),now())"),/registro automático/);
+ const client=registration.id;
+ await denied(()=>c.query("SELECT f_post_compensacion_tiktok_cliente($1,'Duplicado',1,NULL,NULL,$2::jsonb)",[doc,JSON.stringify(evidence)]),/ya existe/);
+ const month=(await c.query("SELECT to_char(fecha_registro AT TIME ZONE 'America/Lima','YYYY-MM-01') mes FROM tb_cliente WHERE id=$1",[client])).rows[0].mes;
+ const row=async()=>(await c.query('SELECT f_get_compensacion_tiktok_clientes($1,1,100,NULL,$2) v',[month,doc])).rows[0].v.items[0];
+ assert.equal((await row()).estado,'ESPERANDO_OPERACION');
+ const seed=(await c.query("SELECT * FROM tb_operacion_proceso WHERE upper(tipo_servicio)='EFECTIVIZACION' ORDER BY id DESC LIMIT 1")).rows[0];assert.ok(seed);
+ const cols=(await c.query("SELECT string_agg(quote_ident(attname),',' ORDER BY attnum) cols FROM pg_attribute WHERE attrelid='public.tb_operacion_proceso'::regclass AND attnum>0 AND NOT attisdropped AND attgenerated='' AND attname<>'id'")).rows[0].cols;
+ const clone=async(overrides)=>(await c.query(`INSERT INTO tb_operacion_proceso(${cols}) SELECT ${cols} FROM jsonb_populate_record(NULL::tb_operacion_proceso,$1::jsonb) RETURNING id`,[JSON.stringify({...seed,id_cliente:client,dni_cliente:doc,nombre_cliente:'QA TikTok nuevo',id_usuario:1,id_operacion_padre:null,id_operacion_match:null,tipo_servicio:'EFECTIVIZACION',nombre_estado:'Pendiente',fecha_registro:new Date(),fecha_deposito_cliente:new Date(),fecha_pagado:null,monto_deposito_cliente:1000,codigo_operacion_deposito_cliente:'QA-TIKTOK-'+doc,...overrides})])).rows[0].id;
+ const op=await clone({});assert.equal((await row()).estado,'OPERACION_PENDIENTE');
+ await c.query("UPDATE tb_operacion_proceso SET nombre_estado='Pagado',fecha_pagado=(SELECT fecha_registro+interval '168 hours' FROM tb_cliente WHERE id=$2) WHERE id=$1",[op,client]);
+ let enabled=await row();assert.equal(enabled.estado,'BONO_HABILITADO');assert.equal(enabled.estado_operacion,'Pagado');assert.ok(enabled.id_regla,'Se requiere regla TikTok publicada');
+ await c.query('UPDATE tb_operacion_proceso SET fecha_pagado=now() WHERE id=$1',[op]);enabled=await row();
+ const period=(await c.query("SELECT id FROM tb_compensacion_periodo WHERE fecha_inicio<=($1::timestamptz AT TIME ZONE 'America/Lima')::date AND fecha_fin>=($1::timestamptz AT TIME ZONE 'America/Lima')::date ORDER BY id DESC LIMIT 1",[enabled.fecha_efectiva])).rows[0];assert.ok(period,'Periodo de pago configurado');
+ const lines=async()=>(await c.query('SELECT f_private_compensacion_liquidacion_simular($1,$2) v',[period.id,enabled.id_colaborador])).rows[0].v.detalles.filter(d=>d.datos_origen?.fuente_operacion==='TIKTOK_CLIENTE_NUEVO_7_DIAS'&&String(d.datos_origen.id)===String(client));
+ assert.equal((await lines()).length,1);assert.equal(Number((await lines())[0].importe),Number(enabled.ganancia));
+ await clone({nombre_estado:'Pagado',fecha_pagado:enabled.fecha_efectiva,codigo_operacion_deposito_cliente:'QA-TIKTOK-SECOND-'+doc});
+ assert.equal((await lines()).length,1);
+ await c.query('SAVEPOINT before_registration');
+ await c.query("UPDATE tb_operacion_proceso SET fecha_pagado=(SELECT fecha_registro-interval '1 second' FROM tb_cliente WHERE id=$1) WHERE id_cliente=$1",[client]);
+ assert.notEqual((await row()).estado,'BONO_HABILITADO');assert.equal((await lines()).length,0);
+ await c.query('ROLLBACK TO SAVEPOINT before_registration');
+ await denied(()=>c.query('SELECT f_private_compensacion_tiktok_validar($1)',[registration.id_evento]),/automáticamente/);
+ await c.query("UPDATE tb_operacion_proceso SET fecha_pagado=(SELECT fecha_registro+interval '168 hours 1 second' FROM tb_cliente WHERE id=$1) WHERE id_cliente=$1",[client]);
+ assert.notEqual((await row()).estado,'BONO_HABILITADO');assert.equal((await lines()).length,0);
+ await c.query("UPDATE tb_cliente SET fecha_registro=now()-interval '169 hours' WHERE id=$1",[client]);
+ const expired=(await c.query("SELECT f_get_compensacion_tiktok_clientes((SELECT (fecha_registro AT TIME ZONE 'America/Lima')::date FROM tb_cliente WHERE id=$1),1,100,NULL,$2) v",[client,doc])).rows[0].v.items[0];assert.equal(expired.estado,'BLOQUEADO');
+ const other=(await c.query('SELECT id,auth_user_id FROM tb_usuario WHERE id_rol=4 AND id<>24 AND auth_user_id IS NOT NULL LIMIT 1')).rows[0];
+ if(other){await c.query("SELECT set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[other.auth_user_id,JSON.stringify({sub:other.auth_user_id,role:'authenticated'})]);
+   await c.query('SAVEPOINT scope_check');
+   try {const otherRows=(await c.query('SELECT f_get_compensacion_tiktok_clientes($1,1,100,NULL,$2) v',[month,doc])).rows[0].v.items;assert.equal(otherRows.length,0);}
+   catch(error){assert.match(error.message,/acceso/);await c.query('ROLLBACK TO SAVEPOINT scope_check');}}
+ await c.query('ROLLBACK TO SAVEPOINT fixtures');
+ await c.query(process.argv.includes('--apply-development')?'COMMIT':'ROLLBACK');
+ console.log(JSON.stringify({development:true,applied:process.argv.includes('--apply-development'),fixturesReverted:true,checks:['evidence-required','atomic-new-client','duplicate-denied','manual-entry-denied','pending','paid-168h-boundary','single-bonus','before-registration-denied','late-payment-denied','expired','scope','payroll-consistent']}));
+}catch(e){await c.query('ROLLBACK').catch(()=>{});console.error(e.message,e.where??'');process.exitCode=1;}finally{await c.end();}})();

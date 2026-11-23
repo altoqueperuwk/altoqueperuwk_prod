@@ -1,0 +1,92 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Referidos"
+- main:
+  - heading "Referidos" [level=1]
+  - paragraph: Consulta tus referidos y sus operaciones vinculadas. La comisión requiere validación del revisor autorizado.
+  - heading "Pendientes" [level=2]
+  - paragraph: "0"
+  - paragraph: "Referidos visibles: 0"
+  - paragraph: 0 efectivizaciones pendientes
+  - heading "Aprobados" [level=2]
+  - paragraph: "0"
+  - paragraph: Referidos validados por un revisor autorizado.
+  - heading "Rechazados" [level=2]
+  - paragraph: "0"
+  - paragraph: Referidos rechazados en la consulta.
+  - heading "Comisión Validada" [level=2]
+  - paragraph: S/ 0.00
+  - paragraph: Acumulada de las operaciones validadas.
+  - region "Registrar referido":
+    - heading "Registrar Referido" [level=2]
+    - text: Nro. Documento
+    - generic: "*"
+    - textbox "Nro. Documento *":
+      - /placeholder: 8 dígitos
+    - text: Nombre
+    - generic: "*"
+    - textbox "Nombre *":
+      - /placeholder: Ingrese el nombre
+    - text: Monto
+    - generic: "*"
+    - spinbutton "Monto *"
+    - text: Banco
+    - generic: "*"
+    - button "Seleccionar banco Banco *":
+      - paragraph: Seleccionar banco
+    - combobox
+    - generic: Notas
+    - textbox "Notas":
+      - /placeholder: Contexto del referido (opcional)
+    - button "Ampliar nota":
+    - button "Guardar":
+      - generic: Guardar
+    - paragraph: "Monto declarado: S/ 0.00 · Comisión pendiente de validación según la configuración vigente."
+    - paragraph: No aplica a pago de tarjeta, tarjetas comerciales ni operaciones con comisión distinta al 1%. Requiere validación del administrador.
+  - region "Listado de referidos":
+    - heading "Filtros de Búsqueda" [level=2]
+    - generic: Buscar
+    - textbox "Buscar":
+      - /placeholder: DNI, nombre o colaborador
+    - generic: Estado
+    - button "Todo estado Estado":
+      - paragraph: Todo estado
+    - combobox
+    - generic: Mes
+    - 'button "Mes: noviembre de 2026"':
+      - generic: noviembre de 2026
+    - button "Limpiar":
+      - generic: Limpiar
+    - button "Actualizar":
+      - generic: Actualizar
+    - button "Todo el tiempo":
+      - generic: Todo el tiempo
+    - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+      - table:
+        - rowgroup:
+          - row "DNI Cliente Efectivizaciones Subido por Banco Monto Vinculado Comisión referido Estado Subido Notas Acciones":
+            - columnheader "DNI"
+            - columnheader "Cliente"
+            - columnheader "Efectivizaciones"
+            - columnheader "Subido por"
+            - columnheader "Banco"
+            - columnheader "Monto Vinculado"
+            - columnheader "Comisión referido"
+            - columnheader "Estado"
+            - columnheader "Subido"
+            - columnheader "Notas"
+            - columnheader "Acciones"
+        - rowgroup:
+          - row "No hay referidos en el período Revisa el mes y los filtros.":
+            - cell "No hay referidos en el período Revisa el mes y los filtros.":
+              - paragraph: No hay referidos en el período
+              - paragraph: Revisa el mes y los filtros.
+    - generic: Página 1 de 1
+    - button "20 por página Filas por página":
+      - paragraph: 20 por página
+    - combobox
+    - button "Página anterior" [disabled]:
+    - button "Página siguiente" [disabled]:

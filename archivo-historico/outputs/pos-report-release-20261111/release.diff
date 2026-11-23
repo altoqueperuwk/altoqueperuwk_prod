@@ -1,0 +1,170 @@
+diff --git a/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql b/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
+index 0ab4a20..491d7ff 100644
+--- a/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
++++ b/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
+@@ -4841,6 +4841,8 @@ BEGIN
+   FROM (
+     SELECT
+       op.codigo_operacion_deposito_cliente AS operacion,
++      op.nombre_pos,
++      op.nombre_empresa_pos,
+       op.dni_cliente AS dni,
+       op.nombre_empresa_salida AS empresa,
+       op.nombre_banco_empresa_cuenta_salida AS cuenta,
+@@ -8622,11 +8624,7 @@ $function$
+ 
+ 
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN ('f_lock_tb_cajas_operativas', 'f_post_tb_operacion_caja_desde_proceso')
+-ORDER BY n.nspname, p.proname;
++SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
++WHERE p.proname IN ('f_get_reporte_cierre')
++ORDER BY n.nspname,p.proname;
+diff --git a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial.tsx b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial.tsx
+index eed75f5..f8508d3 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial.tsx
++++ b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial.tsx
+@@ -52,6 +52,8 @@ interface PagoDeudaRow extends ReportRowBase {
+ }
+ 
+ interface PosRow extends ReportRowBase {
++    nombre_pos?: string | null;
++    nombre_empresa_pos?: string | null;
+     empresa?: string | null;
+     cuenta?: string | null;
+     deposito?: number | null;
+@@ -632,8 +634,8 @@ export const BancariaReporteCierrePdfOficial = ({ data }: BancariaReporteCierreP
+                 {pos.length > 0 && (
+                     <section>
+                         <SectionHeader title="POS" count={pos.length} />
+-                        <Table headers={["Cod. Op.", "DNI", "Deposito", "% Comision", "S/ Comision", "Empresa", "Cuenta", "Transferencia", "Estado", "Fecha"]} footer={<tr className="total-row"><FooterCell colSpan={7}>Totales</FooterCell><FooterCell numeric>{formatMoney(sum(pos, (row) => row.transferencia))}</FooterCell><FooterCell colSpan={2} /></tr>}>
+-                            {pos.map((row, index) => <tr key={index}><Cell>{valueOrDash(row.operacion ?? row.codigo_operacion_deposito_cliente)}</Cell><Cell>{valueOrDash(row.dni ?? row.dni_cliente)}</Cell><Cell numeric>{formatMoney(row.deposito)}</Cell><Cell numeric>{formatPercent(row.porcentaje_comision)}</Cell><Cell numeric>{formatMoney(row.soles_comision)}</Cell><Cell>{valueOrDash(row.empresa)}</Cell><Cell>{valueOrDash(row.cuenta)}</Cell><Cell numeric>{formatMoney(row.transferencia)}</Cell><Cell><StatusPill value={row.estado ?? row.nombre_estado} /></Cell><Cell>{formatDate(row.fecha ?? row.fecha_registro)}</Cell></tr>)}
++                        <Table headers={["Cod. Op.", "POS", "Empresa POS", "DNI", "Deposito", "% Comision", "S/ Comision", "Empresa", "Cuenta", "Transferencia", "Estado", "Fecha"]} footer={<tr className="total-row"><FooterCell colSpan={9}>Totales</FooterCell><FooterCell numeric>{formatMoney(sum(pos, (row) => row.transferencia))}</FooterCell><FooterCell colSpan={2} /></tr>}>
++                            {pos.map((row, index) => <tr key={index}><Cell>{valueOrDash(row.operacion ?? row.codigo_operacion_deposito_cliente)}</Cell><Cell>{row.nombre_pos || "—"}</Cell><Cell>{row.nombre_empresa_pos || "—"}</Cell><Cell>{valueOrDash(row.dni ?? row.dni_cliente)}</Cell><Cell numeric>{formatMoney(row.deposito)}</Cell><Cell numeric>{formatPercent(row.porcentaje_comision)}</Cell><Cell numeric>{formatMoney(row.soles_comision)}</Cell><Cell>{valueOrDash(row.empresa)}</Cell><Cell>{valueOrDash(row.cuenta)}</Cell><Cell numeric>{formatMoney(row.transferencia)}</Cell><Cell><StatusPill value={row.estado ?? row.nombre_estado} /></Cell><Cell>{formatDate(row.fecha ?? row.fecha_registro)}</Cell></tr>)}
+                         </Table>
+                     </section>
+                 )}
+diff --git a/src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx b/src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx
+index d541d8e..42104ba 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx
++++ b/src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx
+@@ -557,9 +557,9 @@ export const BancariaPage = ({ ruta }: BancariaPageProps) => {
+ 
+         addSection(
+             "POS",
+-            ["Cod. Op.", "DNI", "Deposito", "% Comision", "S/ Comision", "Empresa", "Cuenta", "Transferencia", "Estado", "Fecha"],
++            ["Cod. Op.", "POS", "Empresa POS", "DNI", "Deposito", "% Comision", "S/ Comision", "Empresa", "Cuenta", "Transferencia", "Estado", "Fecha"],
+             pos.map((row) => [
+-                text(row.operacion ?? row.codigo_operacion_deposito_cliente),
++                text(row.operacion ?? row.codigo_operacion_deposito_cliente), text(row.nombre_pos || "—"), text(row.nombre_empresa_pos || "—"),
+                 text(row.dni ?? row.dni_cliente),
+                 money(row.deposito),
+                 percent(row.porcentaje_comision),
+@@ -570,7 +570,7 @@ export const BancariaPage = ({ ruta }: BancariaPageProps) => {
+                 text(row.estado ?? row.nombre_estado),
+                 date(row.fecha ?? row.fecha_registro),
+             ]),
+-            [7],
++            [9],
+         );
+ 
+         const movementOrigin = (value: unknown) => {
+@@ -718,7 +718,8 @@ export const BancariaPage = ({ ruta }: BancariaPageProps) => {
+                 .set(pdfOptions)
+                 .from(reportElement as HTMLElement)
+                 .save();
+-        } catch {
++        } catch (error) {
++            console.error("Error al generar el PDF de cierre", error);
+             addToast("error", "No se pudo generar el PDF.");
+         } finally {
+             root?.unmount();
+diff --git a/src/features/reportes/services/reporte-cierre-caja-download.tsx b/src/features/reportes/services/reporte-cierre-caja-download.tsx
+index d2bc3f2..3dffa2b 100644
+--- a/src/features/reportes/services/reporte-cierre-caja-download.tsx
++++ b/src/features/reportes/services/reporte-cierre-caja-download.tsx
+@@ -215,7 +215,7 @@ export const buildCierreExcel = async (data: ReporteCierreCajaData) => {
+     addSection("Derivados atendidos", efectivizacionHeaders, efectivizacionRows(derivadosAtendidos), [6, 8, 9, 10, 11]);
+     addSection("Derivados enviados", efectivizacionHeaders, efectivizacionRows(derivadosEnviados), [6, 8, 9, 10, 11]);
+     addSection("Pago Deuda", ["DNI", "Empresa Salida", "Cuenta Salida", "Transferencia", "Empresa Ingreso", "Cuenta Ingreso", "Deposito", "% Comision", "S/ Comision", "Fecha"], pagoDeuda.map((row) => [text(row.dni ?? row.dni_cliente), text(row.empresa_salida ?? row.nombre_empresa_salida), text(row.cuenta_salida ?? row.cuenta), money(row.transferencia ?? row.monto_transferencia), text(row.empresa_ingreso ?? row.nombre_empresa_ingreso), text(row.cuenta_ingreso), money(row.deposito ?? row.monto_devolucion), percent(row.porcentaje_comision ?? row.comision_servicio), money(row.soles_comision), date(row.fecha ?? row.fecha_registro)]), [3, 6]);
+-    addSection("POS", ["Cod. Op.", "DNI", "Deposito", "% Comision", "S/ Comision", "Empresa", "Cuenta", "Transferencia", "Estado", "Fecha"], pos.map((row) => [text(row.operacion ?? row.codigo_operacion_deposito_cliente), text(row.dni ?? row.dni_cliente), money(row.deposito), percent(row.porcentaje_comision), money(row.soles_comision), text(row.empresa), text(row.cuenta), money(row.transferencia), text(row.estado ?? row.nombre_estado), date(row.fecha ?? row.fecha_registro)]), [7]);
++    addSection("POS", ["Cod. Op.", "POS", "Empresa POS", "DNI", "Deposito", "% Comision", "S/ Comision", "Empresa", "Cuenta", "Transferencia", "Estado", "Fecha"], pos.map((row) => [text(row.operacion ?? row.codigo_operacion_deposito_cliente), text(row.nombre_pos || "—"), text(row.nombre_empresa_pos || "—"), text(row.dni ?? row.dni_cliente), money(row.deposito), percent(row.porcentaje_comision), money(row.soles_comision), text(row.empresa), text(row.cuenta), money(row.transferencia), text(row.estado ?? row.nombre_estado), date(row.fecha ?? row.fecha_registro)]), [9]);
+     const movementOrigin = (value: unknown) => {
+         const key = String(value ?? "").trim().toUpperCase().replaceAll("_", " ");
+         return ({
+diff --git a/src/features/reportes/services/reporte-cierre-caja.service.test.ts b/src/features/reportes/services/reporte-cierre-caja.service.test.ts
+index 9df70b3..b09e950 100644
+--- a/src/features/reportes/services/reporte-cierre-caja.service.test.ts
++++ b/src/features/reportes/services/reporte-cierre-caja.service.test.ts
+@@ -59,7 +59,7 @@ describe("getReporteCierreHistorico", () => {
+                         nombre_empresa_salida_origen: "Empresa Origen",
+                         nombre_banco_empresa_cuenta_salida_origen: "BCP",
+                     }),
+-                    operation({ id: 4, ruta_origen: "pos" }),
++                    operation({ id: 4, ruta_origen: "pos", nombre_pos: "CULQI", nombre_empresa_pos: "Hueso Cash S.A." }),
+                 ],
+                 f_get_tb_pago_deuda_bandeja: [
+                     operation({
+@@ -121,6 +121,7 @@ describe("getReporteCierreHistorico", () => {
+         expect(report.efectivizacion).toHaveLength(2);
+         expect(report.derivados).toHaveLength(1);
+         expect(report.pos).toHaveLength(1);
++        expect((report.pos as Record<string, unknown>[])[0]).toMatchObject({ nombre_pos: "CULQI", nombre_empresa_pos: "Hueso Cash S.A." });
+         expect(report.pago_deuda).toHaveLength(1);
+         expect(report.movimientos).toHaveLength(1);
+         expect((report.efectivizacion as Array<Record<string, unknown>>)[1]).toMatchObject({
+diff --git a/src/features/reportes/services/reporte-pos-export.test.tsx b/src/features/reportes/services/reporte-pos-export.test.tsx
+new file mode 100644
+index 0000000..c07d5c2
+--- /dev/null
++++ b/src/features/reportes/services/reporte-pos-export.test.tsx
+@@ -0,0 +1,42 @@
++// @vitest-environment jsdom
++import { expect, it } from "vitest";
++import ExcelJS from "exceljs";
++import { renderToStaticMarkup } from "react-dom/server";
++import { mkdirSync, writeFileSync } from "node:fs";
++import { buildCierreExcel } from "./reporte-cierre-caja-download";
++import { BancariaReporteCierrePdfOficial } from "@/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial";
++
++const headers = ["Cod. Op.", "POS", "Empresa POS", "DNI", "Deposito", "% Comision", "S/ Comision", "Empresa", "Cuenta", "Transferencia", "Estado", "Fecha"];
++const data = { empresa: "A Cuenta WK S.A.", banco: "BBVA", ruta: "bbva", pos: [{
++    operacion: "45654654", nombre_pos: "CULQI", nombre_empresa_pos: "Hueso Cash S.A.", dni: "47356534",
++    deposito: 1000, porcentaje_comision: 8, soles_comision: 80, empresa: "A Cuenta WK S.A.", cuenta: "BBVA",
++    transferencia: 920, estado: "Pagado", fecha: "2026-11-11T19:57:00-05:00",
++}] };
++
++it("exporta POS y Empresa POS en orden y mantiene transferencia y totales", async () => {
++    const blob = await buildCierreExcel(data);
++    const bytes = new Uint8Array(await blob.arrayBuffer());
++    const workbook = new ExcelJS.Workbook();
++    await workbook.xlsx.load(bytes as never);
++    const sheet = workbook.worksheets[0];
++    let headerRow = 0;
++    sheet.eachRow((row, index) => { if (row.getCell(1).text === "Cod. Op." && row.getCell(2).text === "POS") headerRow = index; });
++    expect(headerRow).toBeGreaterThan(0);
++    expect(Array.from({ length: 12 }, (_, i) => sheet.getRow(headerRow).getCell(i + 1).value)).toEqual(headers);
++    expect(Array.from({ length: 11 }, (_, i) => sheet.getRow(headerRow + 1).getCell(i + 1).value)).toEqual(["45654654", "CULQI", "Hueso Cash S.A.", "47356534", 1000, "8%", 80, "A Cuenta WK S.A.", "BBVA", 920, "Pagado"]);
++    expect(sheet.getRow(headerRow + 2).getCell(10).value).toBe(920);
++    mkdirSync("outputs/pos-export-dev-20261111", { recursive: true });
++    writeFileSync("outputs/pos-export-dev-20261111/example.xlsx", bytes);
++});
++
++it("renderiza las columnas y el total bajo Transferencia en el PDF oficial", () => {
++    const html = renderToStaticMarkup(<BancariaReporteCierrePdfOficial data={data as never} />);
++    const dom = new DOMParser().parseFromString(html, "text/html");
++    const table = Array.from(dom.querySelectorAll("table")).find(t => t.textContent?.includes("CULQI"));
++    expect(table).toBeTruthy();
++    expect(Array.from(table!.querySelectorAll("th")).map(x => x.textContent)).toEqual(headers);
++    expect(table!.querySelector(".total-row td")?.getAttribute("colspan")).toBe("9");
++    writeFileSync("outputs/pos-export-dev-20261111/example.html", '<meta charset="utf-8">' + html);
++    const legacy = renderToStaticMarkup(<BancariaReporteCierrePdfOficial data={{ ...data, pos: [{ ...data.pos[0], nombre_pos: null, nombre_empresa_pos: null }] } as never} />);
++    expect(legacy).toContain("—");
++});

@@ -1,0 +1,13 @@
+{
+  "environment": "development",
+  "productionTouched": false,
+  "fixturesRolledBack": true,
+  "applied": false,
+  "checks": [
+    "Cliente nuevo y llamada pendiente se crean juntos con celular",
+    "Reintento devuelve el mismo ID sin duplicar llamada ni cliente",
+    "Celular omitido es válido y no elimina el celular existente",
+    "Búsqueda por usuario funciona sin ampliar el alcance personal",
+    "ATC no registra para otra asesora, Nicolle no ve la llamada ajena y anon no ejecuta la RPC"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "environment": "development",
+  "frontend": {
+    "command": "npx vitest run src/features/compensaciones/shared/seguimiento-jefatura.service.test.ts src/features/compensaciones/incidencias/hallazgo-expediente-dialog.test.tsx src/features/compensaciones/evidencias/jefatura-detalles.test.tsx src/features/compensaciones/evidencias/safetypay-meta-page.test.tsx src/features/compensaciones/incidencias/caza-errores-form.test.tsx src/features/compensaciones/bonos-descuentos src/features/compensaciones/resumen/resumen-personal.test.tsx src/features/compensaciones/incidencias/admin-incidencia-review.test.tsx",
+    "filesPassed": 11,
+    "testsPassed": 102,
+    "testsFailed": 0,
+    "postChromeVerification": "Expediente: 4 pruebas correctas; detalles de calidad/Liderazgo: 3 pruebas correctas. Se ajustó la espera de salida animada de filas en la prueba de cambio de vista.",
+    "build": "npm run build: correcto; advertencia conocida de chunks grandes"
+  },
+  "browser": {
+    "role": "Jefe de Tienda",
+    "loginByUser": true,
+    "mutationsSubmitted": false,
+    "verified": [
+      "SafetyPay: equipo de sede, cuotas 300/150 y sin captura como pendiente",
+      "Dashboard: seis consecuencias QA pendientes, sin importes aprobados",
+      "Liderazgo: seguimiento diario por integrante y causas de tardanza",
+      "Expediente original con corrección y únicamente consecuencia económica propia",
+      "Comisión sin botón de descargo de penalidad",
+      "Popups 1024x768 y 768x1024; documento sin overflow horizontal y cierre visible",
+      "Viewport restaurado; Dashboard disponible"
+    ],
+    "screenshots": [
+      "tmp/jefatura-seguimiento-ui/expediente-1024.png",
+      "tmp/jefatura-seguimiento-ui/expediente-768.png",
+      "tmp/jefatura-seguimiento-ui/liderazgo-1024.png",
+      "tmp/jefatura-seguimiento-ui/liderazgo-768.png"
+    ]
+  },
+  "mapping": {
+    "files": 1356,
+    "pdfRows": 135,
+    "concepts": 40,
+    "verificationErrors": []
+  },
+  "limits": [
+    "Control diario de cuota/calidad es manual auditado; no integración Pancake",
+    "Margen y candado económico mensual completo pendientes",
+    "Cálculo confirmado de Liderazgo y snapshots conservados",
+    "Sin aceptación productiva ni liquidación/cierre reales"
+  ]
+}

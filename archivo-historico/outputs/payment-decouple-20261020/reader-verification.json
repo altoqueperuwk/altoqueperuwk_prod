@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "route": "bcp",
+      "equal": true
+    },
+    {
+      "route": "interbank",
+      "equal": true
+    },
+    {
+      "route": "scotiabank",
+      "equal": true
+    },
+    {
+      "route": "bbva",
+      "equal": true
+    },
+    {
+      "route": "banbif",
+      "equal": true
+    }
+  ],
+  "allRouteRows": 9,
+  "references": [
+    {
+      "proname": "f_get_tb_ruta_operacion_kpi",
+      "pronargs": 5
+    },
+    {
+      "proname": "f_patch_tb_ruta_operacion_kpi_delta",
+      "pronargs": 5
+    },
+    {
+      "proname": "f_sync_tb_ruta_operacion_kpi_caja",
+      "pronargs": 2
+    },
+    {
+      "proname": "f_sync_tb_ruta_operacion_kpi_operacion",
+      "pronargs": 3
+    }
+  ],
+  "views": [
+    {
+      "schemaname": "public",
+      "viewname": "v_ruta_operacion_metadata"
+    }
+  ],
+  "materializedViews": [],
+  "permissions": {
+    "authenticated": false,
+    "anon": false
+  },
+  "unmigrated": [
+    {
+      "ruta": "deuda",
+      "equal": true
+    },
+    {
+      "ruta": "linkpago",
+      "equal": true
+    },
+    {
+      "ruta": "pos",
+      "equal": true
+    },
+    {
+      "ruta": "safetypay",
+      "equal": true
+    }
+  ]
+}

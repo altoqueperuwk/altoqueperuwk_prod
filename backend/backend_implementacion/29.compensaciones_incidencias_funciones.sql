@@ -3,13 +3,14 @@
 -- ============================================================================
 -- Objetivo:
 --   Gestionar reportes entre sedes y auditorias de pagos sobre el evento comun.
---   Una aprobacion congela atomicamente el descuento del responsable y, cuando
---   corresponda, el bono del reportante. No crea movimientos de caja.
+--   El registro conserva la penalidad aplicable y la aprobacion confirma esos
+--   valores para descuento/bono. No crea movimientos de caja.
 --
 -- Dependencias:
 --   17.compensaciones_personal_configuracion.sql
 --   18.compensaciones_asistencia_evidencias.sql
 --   20.compensaciones_seguridad_personal_funciones.sql
+--   22.compensaciones_matriz_funciones.sql (parametros efectivos)
 --   23.compensaciones_metas_excepciones_penalidades_funciones.sql
 -- ============================================================================
 
@@ -50,6 +51,10 @@ BEGIN
     RAISE EXCEPTION 'La incidencia no existe';
   END IF;
 
+  IF v_evento.datos->>'flujo'='FACTURACION_AUDITORIA_V1' AND v_accion<>'CONSULTAR' THEN
+    RAISE EXCEPTION 'El reporte se modifica y revisa exclusivamente en Auditoria de Facturacion';
+  END IF;
+
   IF NOT EXISTS (
     SELECT 1
     FROM public.tb_compensacion_evento_tipo t
@@ -65,6 +70,10 @@ BEGIN
   v_id_sucursal_alcance := NULLIF(v_contexto ->> 'id_sucursal_alcance', '')::bigint;
 
   IF v_accion IN ('REVISAR', 'APROBAR') THEN
+    IF v_alcance='SEDE' AND (v_id_colaborador_actor IN(v_evento.id_colaborador_beneficiario,v_evento.id_colaborador_responsable)
+       OR v_evento.id_usuario_registra=(v_contexto->>'id_usuario')::bigint) THEN
+      RAISE EXCEPTION 'Una incidencia propia o reportada por Jefatura requiere revision administrativa';
+    END IF;
     IF v_alcance = 'PROPIO' THEN
       RAISE EXCEPTION 'La revision de incidencias requiere alcance de sede o global';
     END IF;
@@ -114,6 +123,32 @@ REVOKE ALL ON FUNCTION public.f_private_compensacion_incidencia_validar_alcance(
 -- 2. CATALOGOS DISPONIBLES PARA EL FLUJO
 -- ============================================================================
 
+-- El importe registrado prevalece sobre el catalogo actual; registros antiguos
+-- con snapshot parcial conservan sus campos disponibles, sin inventar los demas.
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_incidencia_penalidad_registrada(p_id_evento bigint)
+RETURNS public.tb_compensacion_penalidad_tipo
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public
+AS $$
+DECLARE v_evento public.tb_compensacion_evento%ROWTYPE;
+  v_base public.tb_compensacion_penalidad_tipo%ROWTYPE; v_datos jsonb;
+BEGIN
+  SELECT * INTO v_evento FROM public.tb_compensacion_evento WHERE id = p_id_evento;
+  SELECT * INTO v_base FROM public.tb_compensacion_penalidad_tipo WHERE id = v_evento.id_penalidad_tipo;
+  v_datos := v_evento.datos->'penalidad_tipo_snapshot';
+  IF jsonb_typeof(v_datos) = 'object' THEN
+    IF (v_datos->>'id')::bigint IS DISTINCT FROM v_evento.id_penalidad_tipo THEN
+      RAISE EXCEPTION 'La penalidad registrada no corresponde a esta incidencia';
+    END IF;
+    SELECT * INTO v_base FROM jsonb_populate_record(NULL::public.tb_compensacion_penalidad_tipo,
+      to_jsonb(v_base) || v_datos);
+  END IF;
+  IF v_base.id IS NULL THEN RAISE EXCEPTION 'La penalidad registrada no esta disponible'; END IF;
+  RETURN v_base;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_incidencia_penalidad_registrada(bigint)
+  FROM PUBLIC, anon, authenticated;
+
 CREATE OR REPLACE FUNCTION public.f_get_tb_compensacion_incidencia_catalogo(
   p_id_colaborador_responsable bigint DEFAULT NULL,
   p_fecha_evento date DEFAULT CURRENT_DATE
@@ -152,6 +187,8 @@ BEGIN
   FROM public.tb_compensacion_evento_tipo t
   JOIN public.tb_estado et ON et.id = t.id_estado
   WHERE t.categoria IN ('PENALIDAD', 'AUDITORIA_PAGO')
+    AND (v_alcance<>'SEDE' OR t.codigo IN('REPORTE_PENALIDAD','AUDITORIA_ACTIVA'))
+    AND (NOT EXISTS(SELECT 1 FROM public.tb_usuario u WHERE u.auth_user_id=auth.uid() AND u.id_rol=5 AND NOT coalesce(u.flag_super_admin,false)) OR t.codigo='REPORTE_PENALIDAD')
     AND UPPER(et.nombre) = 'ACTIVO';
 
   WITH vigentes AS (
@@ -177,6 +214,7 @@ BEGIN
   JOIN public.tb_estado ec ON ec.id = c.id_estado
   JOIN public.tb_sucursal s ON s.id = v.id_sucursal
   WHERE UPPER(ec.nombre) = 'ACTIVO'
+    AND (v_alcance<>'SEDE' OR c.id=v_id_colaborador_actor)
     AND (
       v_alcance = 'GLOBAL'
       OR (v_alcance = 'SEDE' AND v.id_sucursal = v_id_sucursal_alcance)
@@ -185,18 +223,13 @@ BEGIN
 
   WITH vigentes AS (
     SELECT DISTINCT ON (a.id_colaborador)
-      a.id_colaborador, a.id_sucursal, a.id_cargo, pv.id AS id_plan_version
+      a.id_colaborador, a.id_sucursal, a.id_cargo
     FROM public.tb_compensacion_asignacion a
     JOIN public.tb_estado ea ON ea.id = a.id_estado
-    JOIN public.tb_compensacion_plan_version pv
-      ON pv.id_plan = a.id_plan
-     AND pv.estado_version = 'PUBLICADA'
-     AND pv.fecha_inicio <= v_fecha
-     AND (pv.fecha_fin IS NULL OR pv.fecha_fin >= v_fecha)
     WHERE a.fecha_inicio <= v_fecha
       AND (a.fecha_fin IS NULL OR a.fecha_fin >= v_fecha)
       AND UPPER(ea.nombre) = 'ACTIVO'
-    ORDER BY a.id_colaborador, a.fecha_inicio DESC, pv.numero_version DESC, a.id DESC
+    ORDER BY a.id_colaborador, a.fecha_inicio DESC, a.id DESC
   )
   SELECT COALESCE(jsonb_agg(jsonb_build_object(
     'id', c.id,
@@ -210,20 +243,17 @@ BEGIN
   JOIN public.tb_compensacion_colaborador c ON c.id = v.id_colaborador
   JOIN public.tb_estado ec ON ec.id = c.id_estado
   JOIN public.tb_sucursal s ON s.id = v.id_sucursal
-  WHERE UPPER(ec.nombre) = 'ACTIVO';
+  WHERE UPPER(ec.nombre) = 'ACTIVO'
+    AND (v_alcance<>'SEDE' OR (v.id_sucursal=v_id_sucursal_alcance AND (c.id=v_id_colaborador_actor
+      OR EXISTS(SELECT 1 FROM public.tb_usuario u WHERE u.id=c.id_usuario AND u.id_rol=4))));
 
   WITH asignacion_responsable AS (
-    SELECT a.id_cargo, pv.id AS id_plan_version
+    SELECT a.id_cargo, a.id_plan
     FROM public.tb_compensacion_asignacion a
-    JOIN public.tb_compensacion_plan_version pv
-      ON pv.id_plan = a.id_plan
-     AND pv.estado_version = 'PUBLICADA'
-     AND pv.fecha_inicio <= v_fecha
-     AND (pv.fecha_fin IS NULL OR pv.fecha_fin >= v_fecha)
     WHERE a.id_colaborador = p_id_colaborador_responsable
       AND a.fecha_inicio <= v_fecha
       AND (a.fecha_fin IS NULL OR a.fecha_fin >= v_fecha)
-    ORDER BY a.fecha_inicio DESC, pv.numero_version DESC, a.id DESC
+    ORDER BY a.fecha_inicio DESC, a.id DESC
     LIMIT 1
   )
   SELECT COALESCE(jsonb_agg(jsonb_build_object(
@@ -237,9 +267,8 @@ BEGIN
   ) ORDER BY pt.nombre), '[]'::jsonb)
   INTO v_penalidades
   FROM asignacion_responsable ar
-  JOIN public.tb_compensacion_penalidad_tipo pt
-    ON pt.id_plan_version = ar.id_plan_version
-   AND (pt.id_cargo IS NULL OR pt.id_cargo = ar.id_cargo)
+  JOIN LATERAL public.f_private_compensacion_penalidades_fecha(ar.id_plan, v_fecha) pt
+    ON (pt.id_cargo IS NULL OR pt.id_cargo = ar.id_cargo)
   JOIN public.tb_estado ep ON ep.id = pt.id_estado
   WHERE UPPER(ep.nombre) = 'ACTIVO';
 
@@ -305,11 +334,15 @@ BEGIN
       te.codigo AS tipo_evento_codigo,
       te.nombre AS tipo_evento_nombre,
       te.categoria,
-      pt.codigo AS penalidad_codigo,
-      pt.nombre AS penalidad_nombre,
-      pt.monto_referencia,
-      pt.monto_bono_reportante,
-      pt.requiere_respuesta,
+      COALESCE(ev.datos->'penalidad_tipo_snapshot'->>'codigo', pt.codigo) AS penalidad_codigo,
+      COALESCE(ev.datos->'penalidad_tipo_snapshot'->>'nombre', pt.nombre) AS penalidad_nombre,
+      COALESCE((ev.criterios_validacion_snapshot->>'importe_descuento')::numeric,
+        (ev.datos->'penalidad_tipo_snapshot'->>'monto_referencia')::numeric, pt.monto_referencia) AS monto_referencia,
+      COALESCE((ev.criterios_validacion_snapshot->>'importe_bono_reportante')::numeric,
+        CASE WHEN ev.datos->'penalidad_tipo_snapshot' ? 'monto_bono_reportante'
+          THEN (ev.datos->'penalidad_tipo_snapshot'->>'monto_bono_reportante')::numeric
+          ELSE pt.monto_bono_reportante END) AS monto_bono_reportante,
+      COALESCE((ev.datos->'penalidad_tipo_snapshot'->>'requiere_respuesta')::boolean, pt.requiere_respuesta) AS requiere_respuesta,
       reportante.nombre_completo AS reportante_nombre,
       reportante.numero_documento AS reportante_documento,
       responsable.nombre_completo AS responsable_nombre,
@@ -342,6 +375,8 @@ BEGIN
     LEFT JOIN public.tb_sucursal sr ON sr.id = ev.id_sucursal_responsable
     JOIN public.tb_usuario ur ON ur.id = ev.id_usuario_registra
     WHERE te.categoria IN ('PENALIDAD', 'AUDITORIA_PAGO')
+      AND te.codigo NOT IN('DETECCION_ERROR_PAGO','OPERACION_EXTRA')
+      AND (v_alcance<>'SEDE' OR te.codigo IN('REPORTE_PENALIDAD','AUDITORIA_ACTIVA'))
       AND (p_id IS NULL OR ev.id = p_id)
       AND (p_categoria IS NULL OR te.categoria = UPPER(TRIM(p_categoria)))
       AND (p_estado_evento IS NULL OR ev.estado_evento = UPPER(TRIM(p_estado_evento)))
@@ -480,12 +515,13 @@ DECLARE
   v_id_reportante bigint;
   v_id_sucursal_origen bigint;
   v_id_sucursal_responsable bigint;
-  v_id_plan_version bigint;
+  v_id_plan bigint;
   v_id_cargo_responsable bigint;
   v_tipo public.tb_compensacion_evento_tipo%ROWTYPE;
   v_penalidad public.tb_compensacion_penalidad_tipo%ROWTYPE;
   v_id bigint;
   v_ref jsonb;
+  v_fecha date := (p_fecha_evento AT TIME ZONE 'America/Lima')::date;
 BEGIN
   v_contexto := public.f_private_compensacion_contexto('INCIDENCIAS', 'REGISTRAR');
   v_id_actor := (v_contexto ->> 'id_usuario')::bigint;
@@ -521,28 +557,27 @@ BEGIN
   IF v_tipo.id IS NULL THEN
     RAISE EXCEPTION 'El tipo de incidencia no existe o esta inactivo';
   END IF;
+  IF EXISTS(SELECT 1 FROM public.tb_usuario u WHERE u.id=v_id_actor AND u.id_rol=5 AND NOT coalesce(u.flag_super_admin,false))
+     AND v_tipo.codigo<>'REPORTE_PENALIDAD' THEN
+    RAISE EXCEPTION 'Los bonos de deteccion y operacion extra usan Auditoria de Facturacion, no penalidades';
+  END IF;
 
   SELECT a.id_sucursal
   INTO v_id_sucursal_origen
   FROM public.tb_compensacion_asignacion a
   WHERE a.id_colaborador = v_id_reportante
-    AND a.fecha_inicio <= p_fecha_evento::date
-    AND (a.fecha_fin IS NULL OR a.fecha_fin >= p_fecha_evento::date)
+    AND a.fecha_inicio <= v_fecha
+    AND (a.fecha_fin IS NULL OR a.fecha_fin >= v_fecha)
   ORDER BY a.fecha_inicio DESC, a.id DESC
   LIMIT 1;
 
-  SELECT a.id_sucursal, a.id_cargo, pv.id
-  INTO v_id_sucursal_responsable, v_id_cargo_responsable, v_id_plan_version
+  SELECT a.id_sucursal, a.id_cargo, a.id_plan
+  INTO v_id_sucursal_responsable, v_id_cargo_responsable, v_id_plan
   FROM public.tb_compensacion_asignacion a
-  JOIN public.tb_compensacion_plan_version pv
-    ON pv.id_plan = a.id_plan
-   AND pv.estado_version = 'PUBLICADA'
-   AND pv.fecha_inicio <= p_fecha_evento::date
-   AND (pv.fecha_fin IS NULL OR pv.fecha_fin >= p_fecha_evento::date)
   WHERE a.id_colaborador = p_id_colaborador_responsable
-    AND a.fecha_inicio <= p_fecha_evento::date
-    AND (a.fecha_fin IS NULL OR a.fecha_fin >= p_fecha_evento::date)
-  ORDER BY a.fecha_inicio DESC, pv.numero_version DESC, a.id DESC
+    AND a.fecha_inicio <= v_fecha
+    AND (a.fecha_fin IS NULL OR a.fecha_fin >= v_fecha)
+  ORDER BY a.fecha_inicio DESC, a.id DESC
   LIMIT 1;
 
   IF v_id_sucursal_origen IS NULL THEN
@@ -550,7 +585,7 @@ BEGIN
   END IF;
 
   IF v_id_sucursal_responsable IS NULL THEN
-    RAISE EXCEPTION 'El responsable no tiene asignacion y matriz publicada para la fecha';
+    RAISE EXCEPTION 'El responsable no tiene asignacion vigente para la fecha';
   END IF;
 
   IF v_alcance = 'PROPIO' AND v_id_reportante IS DISTINCT FROM v_id_colaborador_actor THEN
@@ -560,17 +595,26 @@ BEGIN
   IF v_alcance = 'SEDE' AND v_id_sucursal_origen IS DISTINCT FROM v_id_sucursal_alcance THEN
     RAISE EXCEPTION 'El reportante no pertenece a su sede autorizada';
   END IF;
+  IF v_alcance='SEDE' AND (v_id_reportante IS DISTINCT FROM v_id_colaborador_actor
+     OR v_id_sucursal_responsable IS DISTINCT FROM v_id_sucursal_alcance
+     OR (p_id_colaborador_responsable IS DISTINCT FROM v_id_colaborador_actor AND NOT EXISTS(
+       SELECT 1 FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario
+       WHERE c.id=p_id_colaborador_responsable AND u.id_rol=4))) THEN
+    RAISE EXCEPTION 'Jefatura reporta como titular y solo sobre su personal ATC o sobre si misma';
+  END IF;
+  IF v_alcance='SEDE' AND v_tipo.codigo NOT IN('REPORTE_PENALIDAD','AUDITORIA_ACTIVA') THEN
+    RAISE EXCEPTION 'El tipo de incidencia no corresponde a Jefatura';
+  END IF;
 
   SELECT pt.* INTO v_penalidad
-  FROM public.tb_compensacion_penalidad_tipo pt
+  FROM public.f_private_compensacion_penalidades_fecha(v_id_plan, v_fecha) pt
   JOIN public.tb_estado es ON es.id = pt.id_estado
   WHERE pt.id = p_id_penalidad_tipo
-    AND pt.id_plan_version = v_id_plan_version
     AND (pt.id_cargo IS NULL OR pt.id_cargo = v_id_cargo_responsable)
     AND UPPER(es.nombre) = 'ACTIVO';
 
   IF v_penalidad.id IS NULL THEN
-    RAISE EXCEPTION 'La penalidad no aplica a la matriz o cargo vigente del responsable';
+    RAISE EXCEPTION 'La penalidad no aplica a la fecha o cargo del responsable';
   END IF;
 
   IF v_tipo.categoria = 'AUDITORIA_PAGO'
@@ -583,7 +627,7 @@ BEGIN
 
   IF EXISTS (
     SELECT 1 FROM public.tb_compensacion_periodo pe
-    WHERE pe.periodo = date_trunc('month', p_fecha_evento)::date
+    WHERE pe.periodo = date_trunc('month', v_fecha)::date
       AND pe.estado_periodo = 'CERRADO'
   ) THEN
     RAISE EXCEPTION 'No se pueden registrar incidencias en un periodo cerrado';
@@ -597,21 +641,14 @@ BEGIN
   ) VALUES (
     v_tipo.id, v_id_reportante, p_id_colaborador_responsable,
     v_id_sucursal_origen, v_id_sucursal_responsable, v_penalidad.id,
-    p_fecha_evento, date_trunc('month', p_fecha_evento)::date,
+    p_fecha_evento, date_trunc('month', v_fecha)::date,
     UPPER(TRIM(COALESCE(p_fuente, 'MANUAL'))), NULLIF(TRIM(p_clave_origen), ''),
     COALESCE(NULLIF(TRIM(p_titulo), ''), v_penalidad.nombre), TRIM(p_motivo),
     jsonb_build_object(
-      'penalidad_tipo_snapshot', jsonb_build_object(
-        'id', v_penalidad.id,
-        'codigo', v_penalidad.codigo,
-        'nombre', v_penalidad.nombre,
-        'id_plan_version', v_penalidad.id_plan_version,
-        'id_concepto_descuento', v_penalidad.id_concepto_descuento,
-        'monto_referencia', v_penalidad.monto_referencia,
-        'id_concepto_bono_reportante', v_penalidad.id_concepto_bono_reportante,
-        'monto_bono_reportante', v_penalidad.monto_bono_reportante,
-        'configuracion', v_penalidad.configuracion
-      )
+      'penalidad_tipo_snapshot', to_jsonb(v_penalidad),
+      'rol_reportante_registro', (SELECT u.id_rol FROM public.tb_compensacion_colaborador c
+        JOIN public.tb_usuario u ON u.id=c.id_usuario WHERE c.id=v_id_reportante),
+      'politica_penalidad', 'REGISTRO_V1'
     ),
     p_evidencia, 'BORRADOR', v_id_actor
   ) RETURNING id INTO v_id;
@@ -881,9 +918,7 @@ BEGIN
     RAISE EXCEPTION 'Solo el colaborador responsable puede presentar su descargo';
   END IF;
 
-  SELECT * INTO v_penalidad
-  FROM public.tb_compensacion_penalidad_tipo
-  WHERE id = v_evento.id_penalidad_tipo;
+  v_penalidad := public.f_private_compensacion_incidencia_penalidad_registrada(p_id);
 
   IF NOT v_penalidad.requiere_respuesta THEN
     RAISE EXCEPTION 'Este tipo de penalidad no requiere descargo';
@@ -946,6 +981,8 @@ DECLARE
   v_decision character varying := UPPER(TRIM(COALESCE(p_decision, '')));
   v_paso integer;
   v_snapshot jsonb;
+  v_importe_descuento numeric;
+  v_revision_admin boolean := false;
 BEGIN
   IF v_decision NOT IN ('APROBADO', 'RECHAZADO') THEN
     RAISE EXCEPTION 'La decision debe ser APROBADO o RECHAZADO';
@@ -961,7 +998,7 @@ BEGIN
 
   SELECT * INTO v_evento FROM public.tb_compensacion_evento WHERE id = p_id;
   SELECT * INTO v_tipo FROM public.tb_compensacion_evento_tipo WHERE id = v_evento.id_tipo_evento;
-  SELECT * INTO v_penalidad FROM public.tb_compensacion_penalidad_tipo WHERE id = v_evento.id_penalidad_tipo;
+  v_penalidad := public.f_private_compensacion_incidencia_penalidad_registrada(p_id);
 
   IF v_evento.estado_evento <> 'PENDIENTE' THEN
     RAISE EXCEPTION 'Solo se pueden resolver incidencias pendientes';
@@ -1003,6 +1040,16 @@ BEGIN
     RAISE EXCEPTION 'El periodo de imputacion ya esta cerrado';
   END IF;
 
+  IF v_decision = 'APROBADO' THEN
+    -- Orden fijo: tipo (evidencia compartida), despues persona/mes
+    -- (uniforme/indisciplina entre tipos o versiones). Antes de leer confirmados.
+    PERFORM pg_advisory_xact_lock(hashtextextended(
+      'compensacion:incidencia:tipo:'||v_evento.id_penalidad_tipo::text,0));
+    PERFORM pg_advisory_xact_lock(hashtextextended(
+      'compensacion:incidencia:persona:'||v_evento.id_colaborador_responsable::text
+      ||':'||v_evento.periodo_imputacion::text,0));
+  END IF;
+
   IF v_decision = 'APROBADO' AND EXISTS (
     SELECT 1
     FROM public.tb_compensacion_evento_referencia actual
@@ -1025,27 +1072,53 @@ BEGIN
   END IF;
 
   IF v_decision = 'APROBADO' THEN
+    v_importe_descuento := v_penalidad.monto_referencia;
+    IF v_penalidad.codigo IN ('JEFE_UNIFORME','JEFE_INDISCIPLINA') THEN
+      v_importe_descuento := public.f_private_compensacion_jefatura_descuento_incidente(p_id);
+    ELSIF v_penalidad.codigo = 'JEFE_ERROR_CUADRO' THEN
+      SELECT EXISTS (SELECT 1 FROM public.tb_usuario u WHERE u.id=v_id_actor
+        AND (u.id_rol=1 OR coalesce(u.flag_super_admin,false))) INTO v_revision_admin;
+      IF NOT v_revision_admin OR NULLIF(TRIM(p_comentario),'') IS NULL THEN
+        RAISE EXCEPTION 'El error de cuadro requiere confirmacion administrativa explicita y comentario';
+      END IF;
+      -- Confirma el hecho; el importe mensual depende de todas las comisiones.
+      v_importe_descuento := 0;
+    END IF;
     v_snapshot := jsonb_build_object(
       'id_penalidad_tipo', v_penalidad.id,
       'codigo_penalidad', v_penalidad.codigo,
       'id_plan_version', v_penalidad.id_plan_version,
       'id_concepto_descuento', v_penalidad.id_concepto_descuento,
-      'importe_descuento', v_penalidad.monto_referencia,
+      'importe_descuento', v_importe_descuento,
       'id_colaborador_responsable', v_evento.id_colaborador_responsable,
       'id_concepto_bono_reportante', v_penalidad.id_concepto_bono_reportante,
-      'importe_bono_reportante', COALESCE(v_penalidad.monto_bono_reportante, 0),
+      'importe_bono_reportante', CASE WHEN v_evento.datos->>'rol_reportante_registro'='5'
+        THEN 0 ELSE COALESCE(v_penalidad.monto_bono_reportante, 0) END,
       'id_colaborador_reportante', v_evento.id_colaborador_beneficiario,
       'categoria', v_tipo.categoria,
       'configuracion_penalidad', v_penalidad.configuracion,
       'fecha_decision', now()
     );
+    IF v_penalidad.codigo IN ('JEFE_UNIFORME','JEFE_INDISCIPLINA') THEN
+      v_snapshot := v_snapshot || jsonb_build_object(
+        'politica_descuento','JEFE_CRONOLOGICO_V1','pierde_bono_puntualidad',true,
+        'orden_hechos','fecha_evento,id','recalcular_en_preliquidacion',true);
+    ELSIF v_penalidad.codigo = 'JEFE_ERROR_CUADRO' THEN
+      v_snapshot := v_snapshot || jsonb_build_object('revision_admin_confirmada',true,
+        'id_usuario_revision_admin',v_id_actor,'calculo_mensual','JEFE_ERROR_CUADRO');
+    END IF;
+    IF v_penalidad.codigo IN('FAC_UNIFORME','FAC_INDISCIPLINA') THEN
+      v_importe_descuento:=public.f_private_compensacion_facturacion_descuento_incidente(p_id);
+      v_snapshot:=v_snapshot||jsonb_build_object('importe_descuento',v_importe_descuento,
+        'politica_descuento','FACTURACION_CRONOLOGICO_V1','recalcular_en_preliquidacion',true);
+    END IF;
 
     UPDATE public.tb_compensacion_evento
     SET estado_evento = 'APROBADO',
         base_calculo = 1,
         cantidad = 1,
-        tarifa_aplicada = v_penalidad.monto_referencia,
-        importe_aprobado = v_penalidad.monto_referencia,
+        tarifa_aplicada = v_importe_descuento,
+        importe_aprobado = v_importe_descuento,
         criterios_validacion_snapshot = v_snapshot,
         fecha_actualizacion = now()
     WHERE id = p_id;
@@ -1076,10 +1149,10 @@ BEGIN
     'id', p_id,
     'estado_evento', v_decision,
     'importe_descuento', CASE
-      WHEN v_decision = 'APROBADO' THEN v_penalidad.monto_referencia ELSE NULL
+      WHEN v_decision = 'APROBADO' THEN v_importe_descuento ELSE NULL
     END,
     'importe_bono_reportante', CASE
-      WHEN v_decision = 'APROBADO' THEN COALESCE(v_penalidad.monto_bono_reportante, 0)
+      WHEN v_decision = 'APROBADO' THEN COALESCE((v_snapshot->>'importe_bono_reportante')::numeric,0)
       ELSE NULL
     END,
     'mensaje', CASE
@@ -1253,15 +1326,40 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
+  'f_private_compensacion_incidencia_penalidad_registrada',
   'f_get_tb_compensacion_incidencia_catalogo',
   'f_get_tb_compensacion_incidencia',
   'f_post_tb_compensacion_incidencia',
-  'f_post_tb_compensacion_incidencia_referencia',
-  'f_patch_tb_compensacion_incidencia',
-  'f_post_tb_compensacion_incidencia_enviar',
   'f_post_tb_compensacion_incidencia_descargo',
-  'f_post_tb_compensacion_incidencia_resolver',
-  'f_post_tb_compensacion_incidencia_observar',
-  'f_post_tb_compensacion_incidencia_anular'
+  'f_post_tb_compensacion_incidencia_resolver'
 )
 ORDER BY n.nspname, p.proname;
+
+-- Inventario de firmas afectadas por Jefatura; no ejecuta DROP.
+SELECT 'DROP FUNCTION IF EXISTS '||n.nspname||'.'||p.proname||'('||pg_get_function_identity_arguments(p.oid)||');' AS drop_statement
+FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+WHERE p.proname IN('f_private_compensacion_incidencia_validar_alcance','f_get_tb_compensacion_incidencia_catalogo','f_get_tb_compensacion_incidencia','f_post_tb_compensacion_incidencia') ORDER BY n.nspname,p.proname;
+
+-- Unica firma modificada por la entrega de descuentos de Jefatura (SQL65).
+SELECT 'DROP FUNCTION IF EXISTS ' ||
+       n.nspname || '.' ||
+       p.proname || '(' ||
+       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE p.proname IN ('f_post_tb_compensacion_incidencia_resolver')
+ORDER BY n.nspname, p.proname;
+
+-- Firmas afectadas por Facturacion; consulta informativa, no ejecuta DROP.
+SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' ||
+       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+WHERE p.proname IN ('f_get_tb_compensacion_incidencia_catalogo','f_post_tb_compensacion_incidencia','f_post_tb_compensacion_incidencia_resolver','f_get_tb_compensacion_incidencia')
+ORDER BY n.nspname,p.proname;
+
+-- Firmas afectadas por Facturacion; consulta informativa, no ejecuta DROP.
+SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' ||
+       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+WHERE p.proname IN ('f_private_compensacion_incidencia_validar_alcance','f_get_tb_compensacion_incidencia_catalogo','f_post_tb_compensacion_incidencia','f_post_tb_compensacion_incidencia_resolver','f_get_tb_compensacion_incidencia')
+ORDER BY n.nspname,p.proname;

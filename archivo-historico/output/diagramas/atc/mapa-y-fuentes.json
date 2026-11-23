@@ -1,0 +1,175 @@
+{
+  "date": "2026-11-04",
+  "scope": "Opciones habilitables de ATC, sujetas a permisos individuales. Centro es una vista adicional de Dashboard.",
+  "pages": [
+    {
+      "page": "01 · Centro de Trabajo",
+      "route": "/compensaciones/resumen?vista=centro",
+      "pdf": "Sin concepto económico propio: acceso a las opciones del PDF de ATC (p. 2).",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "page": "02 · Dashboard",
+      "route": "/compensaciones/resumen",
+      "pdf": "PDF p. 2: bonos, comisiones y penalidades de ATC; incluye Colaborador del Mes.",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Jefe de Tienda / Sede",
+        "Administración / Gerencia",
+        "Área de Pagos",
+        "Facturación",
+        "Marketing"
+      ],
+      "nodes": 14,
+      "edges": 15
+    },
+    {
+      "page": "03 · Asistencia",
+      "route": "/compensaciones/asistencia",
+      "pdf": "PDF p. 2: Bono Puntualidad y Disciplina; Tardanza.",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Jefe de Tienda / Sede",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 12
+    },
+    {
+      "page": "04 · Registro de Clientes",
+      "route": "/compensaciones/atenciones",
+      "pdf": "PDF p. 2: Registro Nuevo y Efectivización; cliente nuevo y operación dentro de siete días.",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 13,
+      "edges": 13
+    },
+    {
+      "page": "05 · TikTok Live",
+      "route": "/compensaciones/otros-bonos/tiktok_live",
+      "pdf": "PDF p. 2: TIKTOK LIVE; registro, soporte y operación dentro de siete días.",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 13,
+      "edges": 13
+    },
+    {
+      "page": "06 · Calificaciones",
+      "route": "/compensaciones/calificaciones",
+      "pdf": "PDF p. 2: Atención Presencial Calificada; fuente de estrellas para Colaborador del Mes.",
+      "roles": [
+        "Atención al Cliente",
+        "Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Jefe de Tienda / Sede",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 12
+    },
+    {
+      "page": "07 · SafetyPay",
+      "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+      "pdf": "PDF p. 2: Meta de Área. ATC consulta la meta de su sede y registra códigos.",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Jefe de Tienda / Sede",
+        "Administración / Gerencia"
+      ],
+      "nodes": 11,
+      "edges": 11
+    },
+    {
+      "page": "08 · Referidos",
+      "route": "/compensaciones/referidos",
+      "pdf": "PDF p. 2: Referido; comisión sobre efectivización elegible.",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Jefe de Tienda / Sede",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 13
+    },
+    {
+      "page": "09 · Llamadas",
+      "route": "/compensaciones/llamadas",
+      "pdf": "PDF p. 2: Llamada / Contacto; llamada entrante contestada vía Pancake.",
+      "roles": [
+        "Atención al Cliente",
+        "Cliente",
+        "Sistema automático",
+        "Jefe de Tienda / Sede",
+        "Administración / Gerencia"
+      ],
+      "nodes": 10,
+      "edges": 10
+    },
+    {
+      "page": "10 · Tarjetas Erróneas",
+      "route": "/compensaciones/tarjetas-erroneas",
+      "pdf": "PDF p. 2: Seguridad Tarjeta; detección de tarjeta de terceros.",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Jefe de Tienda / Sede",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 13
+    },
+    {
+      "page": "11 · Propuesta de Innovación",
+      "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+      "pdf": "PDF p. 2: Bono por Propuesta de Innovación (Toda Área).",
+      "roles": [
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 12
+    }
+  ],
+  "sources": [
+    "src/features/compensaciones/shared/atc-route-policy.ts",
+    "src/features/compensaciones/shared/compensaciones-navigation.ts",
+    "output/manuales/atc/completo/contenido-manual.json",
+    "refactorizacion_compensaciones/avances/atc-orquestacion-3-20261102.md",
+    "backend/backend_implementacion/70.compensaciones_meta_sede_chats.sql",
+    "backend/backend_implementacion/71.compensaciones_meta_sede_revision.sql",
+    "backend/backend_implementacion/80.compensaciones_atc_tiktok_opcion.sql",
+    "backend/backend_implementacion/81.compensaciones_atc_innovacion_registro.sql",
+    "backend/backend_implementacion/96.compensaciones_administracion_registros_revision.sql",
+    "backend/backend_implementacion/97.compensaciones_administracion_incidencias_auditoria.sql",
+    "backend/backend_implementacion/98.compensaciones_administracion_sueldos_cierre.sql"
+  ],
+  "limits": [
+    "Lectura de código y manuales existentes; no se afirma una nueva inspección DOM con sesión ATC.",
+    "PDF ATC página 2: referencia conceptual; importes operativos proceden de configuración vigente.",
+    "Sin integración auténtica de Pancake.",
+    "Mis Bonos y Descuentos y Puntualidad no crean páginas duplicadas: sus alias conducen al Dashboard."
+  ]
+}

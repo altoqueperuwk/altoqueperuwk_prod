@@ -1,0 +1,95 @@
+{
+  "environment": "development",
+  "prefix": "DOM_BETA_FICTICIO",
+  "mode": "--seed-development",
+  "status": "failed_rolled_back",
+  "checks": [],
+  "targetFingerprint": "dbb7d4a27e1f4043dd812d61c32a02e5c0aa3170298cd9f7ff0f4572985bf591",
+  "manifest": {
+    "range": {
+      "from": "2026-10-01",
+      "to": "2026-10-31"
+    },
+    "ids": {
+      "tb_compensacion_colaborador": [
+        -96010,
+        -96011,
+        -96012,
+        -96013,
+        -96014
+      ],
+      "tb_compensacion_asignacion": [
+        -96020,
+        -96021,
+        -96022,
+        -96023,
+        -96024
+      ],
+      "tb_compensacion_plan": [
+        -96001
+      ],
+      "tb_compensacion_plan_version": [
+        -96002
+      ],
+      "tb_compensacion_regla": [
+        -96100,
+        -96101,
+        -96102,
+        -96103,
+        -96104,
+        -96105,
+        -96106,
+        -96107,
+        -96108,
+        -96109,
+        -96110,
+        -96111,
+        -96112
+      ],
+      "tb_compensacion_cuenta_pago": [
+        -96030,
+        -96031,
+        -96032,
+        -96033,
+        -96034
+      ],
+      "tb_asistencia_carga": [
+        -96200,
+        -96201
+      ],
+      "tb_asistencia_jornada": [
+        -96300,
+        -96301,
+        -96302,
+        -96303,
+        -96304,
+        -96305,
+        -96306,
+        -96307,
+        -96308,
+        -96309
+      ]
+    },
+    "rowHashes": {
+      "tb_compensacion_colaborador": "84493f7e478c20da82d3242bfe7a48551aceef14ba49c394875459771c6b937a",
+      "tb_compensacion_asignacion": "ac18659a6ba959654fa7ac29ca6e8eb3fe96e1ec739ee3d57a4519d539e53278",
+      "tb_compensacion_plan": "3dca91cc0d05f9d496d4bf8bcf8c3e0ba878d3ab7584d16c9cfb696bdaa8cf4a",
+      "tb_compensacion_plan_version": "31cfc936915776a5ba55fa55642233c0c1260eb79470946057ecaa4b86ecb94b",
+      "tb_compensacion_regla": "0a1ce2e40db8cded5237d1284e38adc6d4e84cfa7a5f5a549ab7798ca1cac797",
+      "tb_compensacion_cuenta_pago": "428f0f2716ac27e4f61778617fc29c1422763abc8876d9ec642851438cb8f296",
+      "tb_asistencia_carga": "c4cfc5c67a69cb470fc047a065f25bf6c1b9e2cd08cb62f8a4c6923ec0483037",
+      "tb_asistencia_jornada": "eed42c242e55bf25ae16cf4e5e78da57c16d1de3060397e7bcc6d1dc0baf34e3"
+    },
+    "adminId": "1",
+    "viewerId": "8",
+    "ownId": -96010,
+    "sites": [
+      "1",
+      "2"
+    ],
+    "prefix": "DOM_BETA_FICTICIO"
+  },
+  "error": {
+    "message": "Prueba fallida: sin_sesion"
+  }
+}

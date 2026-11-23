@@ -1,0 +1,23 @@
+{
+  "environment": "development",
+  "checks": [
+    "id_libre_user",
+    "id_libre_collaborator",
+    "id_libre_plan",
+    "id_libre_version",
+    "id_libre_assignment",
+    "id_libre_rule",
+    "id_libre_client",
+    "operaciones_libres",
+    "catalogos_disponibles"
+  ],
+  "races": [],
+  "fixtureCommitted": false,
+  "cleaned": false,
+  "month": "2026-10-01",
+  "status": "failed",
+  "error": {
+    "message": "inconsistent types deduced for parameter $5",
+    "code": "42P08"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "development": true,
+  "applied": false,
+  "sqlHash": "0281c3b8f4a48e3c309495df6ebdf9608b21e13e83fa5fdd11a71f4d431cdc38",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Catalogos y equipos exclusivos de Administracion, datos laborales minimos y paginacion validada; roles2–6 denegados",
+    "Retirar modulo asignado deniega RPC administrativa de Personal, Configuracion y Asistencia",
+    "Equipo explicito e idempotente; cambio de jefe cierra relacion anterior y conserva consulta historica; fechas, cargo y ciclos validados",
+    "Periodo aprobado protegido desde su primer mes al cambiar equipo o asignacion; no se toca historico consolidado",
+    "Guardar parametros crea snapshot vigente sin reescribir anteriores; previene sobrescritura concurrente y reintento no duplica snapshot",
+    "Reglas publicadas no editables; ficha mantiene contrato B2_01 y consulta por fecha"
+  ]
+}

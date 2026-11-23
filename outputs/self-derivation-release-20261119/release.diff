@@ -1,0 +1,174 @@
+diff --git a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+index 7cba8aa..6216548 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
++++ b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+@@ -1,3 +1,4 @@
++import { isDerivedOriginForContext, isDerivedReceiverOperation } from "../utils/derivation-context";
+ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+ import { motion } from "motion/react";
+ import { getMatchDistribution } from "@/features/operaciones/pago-deuda/utils/match-distribution";
+@@ -121,54 +122,7 @@ const isFrozenOriginOperation = (
+     mode: "efectivizacion" | "unificado" | "derivaciones" | "pos" | "eliminados",
+     activeCompanyId: number | null,
+     activeAccountId: number | null,
+-) => {
+-    if (
+-        (mode !== "efectivizacion" && mode !== "unificado") ||
+-        row.flag_derivado !== true ||
+-        activeCompanyId == null ||
+-        row.id_empresa_salida_origen == null
+-    ) {
+-        return false;
+-    }
+-
+-    if (Number(row.id_empresa_salida_origen) !== Number(activeCompanyId)) {
+-        return false;
+-    }
+-
+-    return (
+-        activeAccountId == null ||
+-        row.id_empresa_cuenta_salida_origen == null ||
+-        Number(row.id_empresa_cuenta_salida_origen) === Number(activeAccountId)
+-    );
+-};
+-const isDerivedReceiverOperation = (
+-    row: OperacionProceso,
+-    activeCompanyId: number | null,
+-    activeAccountId: number | null,
+-) => {
+-    if (
+-        row.flag_derivado !== true ||
+-        activeCompanyId == null ||
+-        row.id_empresa_salida == null ||
+-        Number(row.id_empresa_salida) !== Number(activeCompanyId)
+-    ) {
+-        return false;
+-    }
+-
+-    const matchesDestinationAccount = activeAccountId == null
+-        ? true
+-        : row.id_empresa_cuenta_salida == null || Number(row.id_empresa_cuenta_salida) === Number(activeAccountId);
+-    if (!matchesDestinationAccount) return false;
+-
+-    const matchesOrigin = Number(row.id_empresa_salida_origen) === Number(activeCompanyId)
+-        && (
+-            activeAccountId != null
+-                ? row.id_empresa_cuenta_salida_origen == null || Number(row.id_empresa_cuenta_salida_origen) === Number(activeAccountId)
+-                : Number(row.id_empresa_cuenta_salida) === Number(row.id_empresa_cuenta_salida_origen)
+-        );
+-
+-    return !matchesOrigin;
+-};
++) => (mode === "efectivizacion" || mode === "unificado") && isDerivedOriginForContext(row, activeCompanyId, activeAccountId);
+ const getDerivationDisplay = (
+     row: OperacionProceso,
+     mode: "efectivizacion" | "unificado" | "derivaciones" | "pos" | "eliminados",
+diff --git a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs.tsx b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs.tsx
+index 065745e..e8b770f 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs.tsx
++++ b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs.tsx
+@@ -1,3 +1,4 @@
++import { isDerivedOriginForContext } from "../utils/derivation-context";
+ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+ import { motion } from "motion/react";
+ import { Tabs } from "@/components/application/tabs/tabs";
+@@ -432,20 +433,6 @@ const getUnifiedOperationFlow = (row: Pick<OperacionProceso, "flag_derivado" | "
+     if (String(row.ruta_origen ?? "").toLowerCase() === "pos") return "POS" as const;
+     return "Efectivizacion" as const;
+ };
+-const isDerivedOriginForContext = (
+-    row: OperacionProceso,
+-    activeCompanyId: number | null,
+-    activeAccountId: number | null,
+-) => {
+-    if (!row.flag_derivado || activeCompanyId == null || row.id_empresa_salida_origen == null) return false;
+-    if (Number(row.id_empresa_salida_origen) !== Number(activeCompanyId)) return false;
+-
+-    return (
+-        activeAccountId == null ||
+-        row.id_empresa_cuenta_salida_origen == null ||
+-        Number(row.id_empresa_cuenta_salida_origen) === Number(activeAccountId)
+-    );
+-};
+ const isPagoDeudaDerivable = (row: OperacionProceso) => getPagoDeudaEstadoVisual(row).action === "transferencia";
+ const quickActionRuleTabs: BancariaTab[] = ["Efectivizacion", "Unificado", "Derivados", "POS"];
+ const toNumber = (value: unknown) => Number(value ?? 0);
+diff --git a/src/features/operaciones/efectivizacion/bancaria/utils/derivation-context.test.ts b/src/features/operaciones/efectivizacion/bancaria/utils/derivation-context.test.ts
+new file mode 100644
+index 0000000..0ffaee1
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/bancaria/utils/derivation-context.test.ts
+@@ -0,0 +1,38 @@
++import { describe, expect, it } from "vitest";
++import { isSelfDerivedOperation, isDerivedOriginForContext, isDerivedReceiverOperation } from "./derivation-context";
++const legacy = {flag_derivado:true,ruta_origen:"interbank",ruta_destino:"interbank",id_empresa_salida:3,id_empresa_salida_origen:3,id_empresa_cuenta_salida:20,id_empresa_cuenta_salida_origen:20};
++describe("derivaciones a la misma cuenta",()=>{
++    it.each(["bcp","bbva","interbank","scotiabank","banbif","safetypay"])("habilita el destino retroactivo en %s sin reescribir el registro",ruta=>{
++        const row={...legacy,ruta_origen:ruta,ruta_destino:ruta};
++        expect(isSelfDerivedOperation(row)).toBe(true);
++        expect(isDerivedOriginForContext(row,3,20)).toBe(false);
++        expect(isDerivedReceiverOperation(row,3,20)).toBe(true);
++        expect(isDerivedReceiverOperation(row,3,null)).toBe(true);
++        expect(isDerivedReceiverOperation(row,5,20)).toBe(false);
++        expect(isDerivedReceiverOperation(row,3,99)).toBe(false);
++    });
++    it("mantiene congelado el origen cuando la empresa destino es otra",()=>{
++        const row={...legacy,id_empresa_salida:5,id_empresa_cuenta_salida:30};
++        expect(isSelfDerivedOperation(row)).toBe(false);
++        expect(isDerivedOriginForContext(row,3,20)).toBe(true);
++        expect(isDerivedReceiverOperation(row,3,20)).toBe(false);
++        expect(isDerivedReceiverOperation(row,5,30)).toBe(true);
++    });
++    it("distingue cuentas diferentes de una misma empresa",()=>{
++        const row={...legacy,id_empresa_cuenta_salida:30};
++        expect(isSelfDerivedOperation(row)).toBe(false);
++        expect(isDerivedOriginForContext(row,3,20)).toBe(true);
++        expect(isDerivedOriginForContext(row,3,30)).toBe(false);
++        expect(isDerivedReceiverOperation(row,3,20)).toBe(false);
++        expect(isDerivedReceiverOperation(row,3,30)).toBe(true);
++    });
++    it.each(["id_empresa_salida","id_empresa_salida_origen","id_empresa_cuenta_salida","id_empresa_cuenta_salida_origen"] as const)("no infiere igualdad con %s ausente",key=>{
++        expect(isSelfDerivedOperation({...legacy,[key]:null})).toBe(false);
++    });
++    it("respeta otras rutas y operaciones sin derivar",()=>{
++        expect(isSelfDerivedOperation({...legacy,ruta_destino:"bcp"})).toBe(false);
++        expect(isSelfDerivedOperation({...legacy,flag_derivado:false})).toBe(false);
++        expect(isDerivedOriginForContext({...legacy,flag_derivado:false},3,20)).toBe(false);
++        expect(isDerivedReceiverOperation({...legacy,flag_derivado:false},3,20)).toBe(false);
++    });
++});
+diff --git a/src/features/operaciones/efectivizacion/bancaria/utils/derivation-context.ts b/src/features/operaciones/efectivizacion/bancaria/utils/derivation-context.ts
+new file mode 100644
+index 0000000..38d1242
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/bancaria/utils/derivation-context.ts
+@@ -0,0 +1,29 @@
++import type { OperacionProceso } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
++
++type DerivationContext = Pick<OperacionProceso, "flag_derivado" | "ruta_origen" | "ruta_destino" | "id_empresa_salida" | "id_empresa_cuenta_salida" | "id_empresa_salida_origen" | "id_empresa_cuenta_salida_origen">;
++
++// Legacy self-derivations are still payable at their only destination account.
++// Never infer equality from missing account metadata.
++export const isSelfDerivedOperation = (row: DerivationContext) => row.flag_derivado === true
++    && row.id_empresa_salida != null && row.id_empresa_salida_origen != null
++    && row.id_empresa_cuenta_salida != null && row.id_empresa_cuenta_salida_origen != null
++    && Number(row.id_empresa_salida) === Number(row.id_empresa_salida_origen)
++    && Number(row.id_empresa_cuenta_salida) === Number(row.id_empresa_cuenta_salida_origen)
++    && Boolean(row.ruta_origen?.trim()) && Boolean(row.ruta_destino?.trim())
++    && row.ruta_origen?.trim().toLowerCase() === row.ruta_destino?.trim().toLowerCase();
++
++export const isDerivedOriginForContext = (row: DerivationContext, companyId: number | null, accountId: number | null) => {
++    if (!row.flag_derivado || isSelfDerivedOperation(row) || companyId == null || row.id_empresa_salida_origen == null) return false;
++    if (Number(row.id_empresa_salida_origen) !== Number(companyId)) return false;
++    return accountId == null || row.id_empresa_cuenta_salida_origen == null || Number(row.id_empresa_cuenta_salida_origen) === Number(accountId);
++};
++
++export const isDerivedReceiverOperation = (row: DerivationContext, companyId: number | null, accountId: number | null) => {
++    if (row.flag_derivado !== true || companyId == null || row.id_empresa_salida == null || Number(row.id_empresa_salida) !== Number(companyId)) return false;
++    if (accountId != null && row.id_empresa_cuenta_salida != null && Number(row.id_empresa_cuenta_salida) !== Number(accountId)) return false;
++    if (isSelfDerivedOperation(row)) return true;
++    const matchesOrigin = Number(row.id_empresa_salida_origen) === Number(companyId)
++        && (accountId != null ? row.id_empresa_cuenta_salida_origen == null || Number(row.id_empresa_cuenta_salida_origen) === Number(accountId)
++            : Number(row.id_empresa_cuenta_salida) === Number(row.id_empresa_cuenta_salida_origen));
++    return !matchesOrigin;
++};

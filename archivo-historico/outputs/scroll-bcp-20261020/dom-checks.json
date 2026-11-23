@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "first": "0",
+      "gapPx": 0,
+      "last": "26",
+      "mounted": 27,
+      "scrollTop": 1141,
+      "visible": 0
+    },
+    {
+      "first": "6",
+      "gapPx": 0,
+      "last": "71",
+      "mounted": 66,
+      "scrollTop": 4038,
+      "visible": 14
+    },
+    {
+      "first": "31",
+      "gapPx": 0,
+      "last": "96",
+      "mounted": 66,
+      "scrollTop": 5643,
+      "visible": 14
+    },
+    {
+      "first": "68",
+      "gapPx": 0,
+      "last": "133",
+      "mounted": 66,
+      "scrollTop": 7957,
+      "visible": 14
+    },
+    {
+      "first": "76",
+      "gapPx": 0,
+      "last": "141",
+      "mounted": 66,
+      "scrollTop": 8448,
+      "visible": 14
+    },
+    {
+      "first": "750",
+      "gapPx": 0,
+      "last": "799",
+      "mounted": 50,
+      "scrollTop": 51479,
+      "visible": 14
+    },
+    {
+      "first": "739",
+      "gapPx": 0,
+      "last": "799",
+      "mounted": 61,
+      "scrollTop": 50747,
+      "visible": 14
+    },
+    {
+      "first": "690",
+      "gapPx": 0,
+      "last": "755",
+      "mounted": 66,
+      "scrollTop": 47683,
+      "visible": 14
+    }
+  ],
+  "endRowState": {
+    "first": "761",
+    "last": "799",
+    "scrollTop": 51920
+  },
+  "selectionPreserved": true,
+  "additionalRpc": [
+    {
+      "fn": "f_get_tb_operacion_recordatorio_resumen",
+      "start_ms": 30820
+    },
+    {
+      "fn": "f_get_tb_operacion_recordatorio_resumen",
+      "start_ms": 60807
+    }
+  ],
+  "scope": "sampled DOM positions, not continuous frame profiling"
+}

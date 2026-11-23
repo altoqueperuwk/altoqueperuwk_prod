@@ -1,0 +1,34 @@
+[
+  {
+    "indexname": "tb_operacion_proceso_pkey",
+    "indexdef": "CREATE UNIQUE INDEX tb_operacion_proceso_pkey ON public.tb_operacion_proceso USING btree (id)"
+  },
+  {
+    "indexname": "idx_tb_operacion_proceso_excel_duplicidad",
+    "indexdef": "CREATE INDEX idx_tb_operacion_proceso_excel_duplicidad ON public.tb_operacion_proceso USING btree (id_codigo_servicio, upper(btrim((COALESCE(codigo_operacion_deposito_cliente, ''::character varying))::text)), round(COALESCE(monto_deposito_cliente, (0)::numeric), 2), fecha_deposito_cliente)"
+  },
+  {
+    "indexname": "idx_tb_operacion_proceso_kpi_ingreso_cierre",
+    "indexdef": "CREATE INDEX idx_tb_operacion_proceso_kpi_ingreso_cierre ON public.tb_operacion_proceso USING btree (id_caja_cierre_ingreso, id_empresa_ingreso, id_empresa_cuenta_ingreso)"
+  },
+  {
+    "indexname": "idx_tb_operacion_proceso_kpi_salida_cierre",
+    "indexdef": "CREATE INDEX idx_tb_operacion_proceso_kpi_salida_cierre ON public.tb_operacion_proceso USING btree (id_caja_cierre_salida, id_empresa_salida, id_empresa_cuenta_salida)"
+  },
+  {
+    "indexname": "idx_tb_operacion_proceso_kpi_estado_ruta",
+    "indexdef": "CREATE INDEX idx_tb_operacion_proceso_kpi_estado_ruta ON public.tb_operacion_proceso USING btree (ruta_destino, ruta_origen, id_estado, nombre_estado)"
+  },
+  {
+    "indexname": "idx_tb_operacion_proceso_pos",
+    "indexdef": "CREATE INDEX idx_tb_operacion_proceso_pos ON public.tb_operacion_proceso USING btree (id_pos, id_empresa_pos)"
+  },
+  {
+    "indexname": "idx_tb_operacion_proceso_compensacion_gestor_pagado",
+    "indexdef": "CREATE INDEX idx_tb_operacion_proceso_compensacion_gestor_pagado ON public.tb_operacion_proceso USING btree (COALESCE(id_usuario_gestor, id_usuario), COALESCE(fecha_pagado, fecha_deposito_cliente, fecha_registro), id) WHERE (upper(btrim((COALESCE(nombre_estado, ''::character varying))::text)) = 'PAGADO'::text)"
+  },
+  {
+    "indexname": "idx_tb_operacion_proceso_compensacion_cliente_pagado",
+    "indexdef": "CREATE INDEX idx_tb_operacion_proceso_compensacion_cliente_pagado ON public.tb_operacion_proceso USING btree (id_cliente, COALESCE(fecha_pagado, fecha_deposito_cliente, fecha_registro), id) WHERE (upper(btrim((COALESCE(nombre_estado, ''::character varying))::text)) = 'PAGADO'::text)"
+  }
+]

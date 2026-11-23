@@ -14,6 +14,9 @@
 --   Los contratos RPC se incorporaran despues de validar el modelo.
 -- ============================================================================
 
+-- Parametros efectivos: snapshots internos, sin publicacion manual.
+-- La tabla se crea despues de sus dependencias al final del archivo.
+
 -- ============================================================================
 -- 1. TB_COMPENSACION_CARGO
 -- ============================================================================
@@ -50,6 +53,30 @@ CREATE TRIGGER trg_tb_compensacion_cargo_his
 AFTER INSERT OR UPDATE ON public.tb_compensacion_cargo
 FOR EACH ROW
 EXECUTE FUNCTION public.f_private_append_snapshot_his();
+
+-- SQL118: tolerancia de tardanza por cargo (minutos). NULL usa la tolerancia de la jornada y,
+-- sin ella, 5 minutos. La tabla espejo recibe la misma columna al final porque el trigger
+-- copia la fila completa por posicion.
+ALTER TABLE public.tb_compensacion_cargo
+  ADD COLUMN IF NOT EXISTS minutos_tolerancia integer;
+ALTER TABLE public.tb_compensacion_cargo_his
+  ADD COLUMN IF NOT EXISTS minutos_tolerancia integer;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.tb_compensacion_cargo'::regclass
+      AND conname = 'tb_compensacion_cargo_tolerancia_ck'
+  ) THEN
+    ALTER TABLE public.tb_compensacion_cargo
+      ADD CONSTRAINT tb_compensacion_cargo_tolerancia_ck
+      CHECK (minutos_tolerancia IS NULL OR minutos_tolerancia BETWEEN 0 AND 1440);
+  END IF;
+END $$;
+-- Valor inicial equivalente al comportamiento anterior (5 minutos) solo para cargos sin valor.
+UPDATE public.tb_compensacion_cargo
+SET minutos_tolerancia = 5
+WHERE minutos_tolerancia IS NULL;
 
 -- ============================================================================
 -- 2. TB_COMPENSACION_JORNADA
@@ -165,6 +192,31 @@ $$;
 CREATE INDEX IF NOT EXISTS idx_compensacion_colaborador_nombre
   ON public.tb_compensacion_colaborador (nombre_completo);
 
+-- Condiciones individuales: vigencias internas, sin planes/versiones en la UI.
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_colaborador_importe (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  id_colaborador bigint NOT NULL REFERENCES public.tb_compensacion_colaborador(id),
+  fecha_desde date NOT NULL,
+  sueldo_mensual numeric(14,2),
+  penalidad_minuto numeric(14,2),
+  bono_puntualidad numeric(14,2),
+  id_usuario bigint NOT NULL REFERENCES public.tb_usuario(id),
+  fecha_registro timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (id_colaborador, fecha_desde),
+  CHECK (sueldo_mensual >= 0 AND sueldo_mensual <= 99999999),
+  CHECK (penalidad_minuto >= 0 AND penalidad_minuto <= 99999999),
+  CHECK (bono_puntualidad >= 0 AND bono_puntualidad <= 99999999)
+);
+ALTER TABLE public.tb_compensacion_colaborador_importe ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tb_compensacion_colaborador_importe FROM PUBLIC, anon, authenticated;
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_colaborador_importe_his AS
+TABLE public.tb_compensacion_colaborador_importe WITH NO DATA;
+ALTER TABLE public.tb_compensacion_colaborador_importe_his ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tb_compensacion_colaborador_importe_his FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_tb_compensacion_colaborador_importe_his ON public.tb_compensacion_colaborador_importe;
+CREATE TRIGGER trg_tb_compensacion_colaborador_importe_his AFTER INSERT OR UPDATE
+ON public.tb_compensacion_colaborador_importe FOR EACH ROW EXECUTE FUNCTION public.f_private_append_snapshot_his();
+
 CREATE TABLE IF NOT EXISTS public.tb_compensacion_colaborador_his AS
 TABLE public.tb_compensacion_colaborador
 WITH NO DATA;
@@ -179,6 +231,29 @@ EXECUTE FUNCTION public.f_private_append_snapshot_his();
 -- ============================================================================
 -- 4. TB_COMPENSACION_PLAN
 -- ============================================================================
+
+-- Equipo real con vigencia mensual. La sede no sustituye esta relacion.
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_equipo_liderazgo (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  id_jefe bigint NOT NULL REFERENCES public.tb_compensacion_colaborador(id),
+  id_subordinado bigint NOT NULL REFERENCES public.tb_compensacion_colaborador(id),
+  fecha_desde date NOT NULL,
+  fecha_hasta date,
+  id_usuario bigint NOT NULL REFERENCES public.tb_usuario(id),
+  fecha_registro timestamptz NOT NULL DEFAULT now(),
+  CHECK (id_jefe <> id_subordinado),
+  CHECK (fecha_desde = date_trunc('month',fecha_desde)::date),
+  CHECK (fecha_hasta IS NULL OR (fecha_hasta >= fecha_desde AND fecha_hasta = (date_trunc('month',fecha_hasta)+interval '1 month - 1 day')::date)),
+  UNIQUE (id_subordinado,fecha_desde)
+);
+ALTER TABLE public.tb_compensacion_equipo_liderazgo ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tb_compensacion_equipo_liderazgo FROM PUBLIC,anon,authenticated;
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_equipo_liderazgo_his AS TABLE public.tb_compensacion_equipo_liderazgo WITH NO DATA;
+ALTER TABLE public.tb_compensacion_equipo_liderazgo_his ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tb_compensacion_equipo_liderazgo_his FROM PUBLIC,anon,authenticated;
+DROP TRIGGER IF EXISTS trg_tb_compensacion_equipo_liderazgo_his ON public.tb_compensacion_equipo_liderazgo;
+CREATE TRIGGER trg_tb_compensacion_equipo_liderazgo_his AFTER INSERT OR UPDATE ON public.tb_compensacion_equipo_liderazgo
+FOR EACH ROW EXECUTE FUNCTION public.f_private_append_snapshot_his();
 
 CREATE TABLE IF NOT EXISTS public.tb_compensacion_plan (
   id bigint GENERATED ALWAYS AS IDENTITY NOT NULL,
@@ -965,8 +1040,8 @@ BEGIN
     ('BONO_RECUPERACION', 'Bono recuperacion de cliente', 'BONO', 'INGRESO', 'UNIDAD', true, true, 170),
     ('BONO_CUMPLIMIENTO_VIRTUAL', 'Bono cumplimiento general del asistente virtual', 'BONO', 'INGRESO', 'MONTO', true, true, 180),
     ('BONO_REPORTE_INCIDENCIA', 'Bono por reporte de incidencia', 'BONO', 'INGRESO', 'UNIDAD', true, true, 190),
-    ('COMISION_REGISTRO_EFECTIVIZACION', 'Registro nuevo y efectivizacion', 'COMISION', 'INGRESO', 'UNIDAD', false, false, 200),
-    ('COMISION_CALIFICACION_PRESENCIAL', 'Atencion presencial calificada', 'COMISION', 'INGRESO', 'UNIDAD', true, true, 210),
+    ('COMISION_REGISTRO_EFECTIVIZACION', 'Registro Nuevo', 'COMISION', 'INGRESO', 'UNIDAD', false, false, 200),
+    ('COMISION_CALIFICACION_PRESENCIAL', 'Atención Calificada', 'COMISION', 'INGRESO', 'UNIDAD', true, true, 210),
     ('COMISION_REFERIDO', 'Comision por referido', 'COMISION', 'INGRESO', 'PORCENTAJE', true, true, 220),
     ('COMISION_LLAMADA', 'Llamada o contacto', 'COMISION', 'INGRESO', 'UNIDAD', true, true, 230),
     ('COMISION_TIKTOK_LIVE', 'Comision TikTok Live', 'COMISION', 'INGRESO', 'UNIDAD', true, true, 240),
@@ -1048,14 +1123,14 @@ BEGIN
     v.tipo_calculo, v.monto, v.porcentaje, NULL, NULL,
     NULL, v.prioridad, v.configuracion::jsonb, v_id_estado, v_id_usuario
   FROM (VALUES
-    ('ATENCION_CLIENTE', 'SUELDO_BASE', 'FIJO', 1250.00::numeric, NULL::numeric, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_9_PDF"}'),
-    ('JEFE_TIENDA', 'SUELDO_BASE', 'FIJO', 1500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_9_PDF"}'),
-    ('FACTURACION', 'SUELDO_BASE', 'FIJO', 1500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_9_PDF"}'),
-    ('JEFE_SUPERIOR_PAGOS', 'SUELDO_BASE', 'FIJO', 3000.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_9_PDF"}'),
-    ('OPERADOR_ALTA_DEMANDA', 'SUELDO_BASE', 'FIJO', 2500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_9_PDF"}'),
-    ('ENCARGADO_CARTERA_MEDIA', 'SUELDO_BASE', 'FIJO', 2000.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_9_PDF"}'),
+    ('ATENCION_CLIENTE', 'SUELDO_BASE', 'FIJO', 1250.00::numeric, NULL::numeric, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
+    ('JEFE_TIENDA', 'SUELDO_BASE', 'FIJO', 1500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
+    ('FACTURACION', 'SUELDO_BASE', 'FIJO', 1500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
+    ('JEFE_SUPERIOR_PAGOS', 'SUELDO_BASE', 'FIJO', 3000.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
+    ('OPERADOR_ALTA_DEMANDA', 'SUELDO_BASE', 'FIJO', 2500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
+    ('ENCARGADO_CARTERA_MEDIA', 'SUELDO_BASE', 'FIJO', 2000.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
     ('ASISTENTE_VIRTUAL_PAGOS', 'SUELDO_BASE', 'FIJO', 1500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
-    ('DISENO_MARKETING', 'SUELDO_BASE', 'FIJO', 1500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_9_PDF"}'),
+    ('DISENO_MARKETING', 'SUELDO_BASE', 'FIJO', 1500.00, NULL, 100, '{"metodo_prorrateo":"DIAS_CALENDARIO","fuente":"ESQUEMA_12_MD"}'),
 
     ('ATENCION_CLIENTE', 'BONO_PUNTUALIDAD', 'FIJO', 50.00, NULL, 50, '{"fuente":"EVIDENCIA_MENSUAL"}'),
     ('JEFE_TIENDA', 'BONO_PUNTUALIDAD', 'FIJO', 70.00, NULL, 50, '{"fuente":"EVIDENCIA_MENSUAL"}'),
@@ -1081,18 +1156,18 @@ BEGIN
     ('ATENCION_CLIENTE', 'COMISION_CALIFICACION_PRESENCIAL', 'POR_UNIDAD', 2.00, NULL, 40, '{"estrellas_minimas":4,"fuente":"EVIDENCIA"}'),
     ('ATENCION_CLIENTE', 'COMISION_REFERIDO', 'PORCENTAJE', NULL, 0.40, 40, '{"fuente":"EVIDENCIA","tasa_cliente_requerida":1}'),
     ('ATENCION_CLIENTE', 'COMISION_LLAMADA', 'POR_UNIDAD', 0.20, NULL, 40, '{"fuente":"EVIDENCIA"}'),
-    ('ATENCION_CLIENTE', 'COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 0.70, NULL, 40, '{"fuente":"EVIDENCIA","dias_maximos_operacion":7}'),
+    ('ATENCION_CLIENTE', 'COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 0.70, NULL, 40, '{"fuente":"EVIDENCIA"}'),
 
     ('JEFE_TIENDA', 'BONO_META_SEDE', 'FIJO', 200.00, NULL, 40, '{"umbral_porcentaje":100,"fuente":"META_SEDE"}'),
     ('JEFE_TIENDA', 'BONO_INNOVACION', 'FIJO', 50.00, NULL, 40, '{"fuente":"EVIDENCIA"}'),
     ('JEFE_TIENDA', 'BONO_REGISTRO_PRESENCIAL', 'POR_UNIDAD', 0.30, NULL, 40, '{"fuente":"EVIDENCIA"}'),
-    ('JEFE_TIENDA', 'BONO_LIDERAZGO', 'POR_UNIDAD', 30.00, NULL, 40, '{"fuente":"EVIDENCIA","unidad":"SUBORDINADO_PUNTUAL"}'),
+    ('JEFE_TIENDA', 'BONO_LIDERAZGO', 'POR_UNIDAD', 30.00, NULL, 40, '{"fuente":"EQUIPO_MES_ANTERIOR","unidad":"SUBORDINADO_PUNTUAL"}'),
     ('JEFE_TIENDA', 'COMISION_REGISTRO_EFECTIVIZACION', 'POR_UNIDAD', 0.30, NULL, 40, '{"fuente_operacion":"CLIENTE_NUEVO_EFECTIVIZADO_7_DIAS"}'),
     ('JEFE_TIENDA', 'COMISION_CALIFICACION_PRESENCIAL', 'POR_UNIDAD', 2.00, NULL, 40, '{"estrellas_minimas":4,"fuente":"EVIDENCIA"}'),
     ('JEFE_TIENDA', 'COMISION_AUDITORIA_ACTIVA', 'POR_UNIDAD', 1.00, NULL, 40, '{"fuente":"EVIDENCIA"}'),
     ('JEFE_TIENDA', 'COMISION_LLAMADA', 'POR_UNIDAD', 0.20, NULL, 40, '{"fuente":"EVIDENCIA"}'),
     ('JEFE_TIENDA', 'COMISION_REFERIDO', 'PORCENTAJE', NULL, 0.40, 40, '{"fuente":"EVIDENCIA","tasa_cliente_requerida":1}'),
-    ('JEFE_TIENDA', 'COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 0.30, NULL, 40, '{"fuente":"EVIDENCIA","dias_maximos_operacion":7}'),
+    ('JEFE_TIENDA', 'COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 0.30, NULL, 40, '{"fuente":"EVIDENCIA"}'),
 
     ('FACTURACION', 'BONO_DETECCION_ERROR_PAGO', 'POR_UNIDAD', 20.00, NULL, 40, '{"fuente":"EVIDENCIA"}'),
     ('FACTURACION', 'BONO_OPERACION_EXTRA', 'POR_UNIDAD', 0.20, NULL, 40, '{"fuente":"EVIDENCIA"}'),
@@ -1109,7 +1184,7 @@ BEGIN
     ('DISENO_MARKETING', 'BONO_RECUPERACION', 'POR_UNIDAD', 5.00, NULL, 40, '{"inactividad_dias_minimos":60,"fuente":"EVIDENCIA"}'),
     ('DISENO_MARKETING', 'COMISION_ALERTA_TEMPRANA', 'POR_UNIDAD', 0.50, NULL, 40, '{"fuente":"EVIDENCIA"}'),
     ('DISENO_MARKETING', 'COMISION_REFERIDO', 'PORCENTAJE', NULL, 0.40, 40, '{"fuente":"EVIDENCIA","tasa_cliente_requerida":1}'),
-    ('DISENO_MARKETING', 'COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 1.00, NULL, 40, '{"fuente":"EVIDENCIA","dias_maximos_operacion":7}')
+    ('DISENO_MARKETING', 'COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 1.00, NULL, 40, '{"fuente":"EVIDENCIA"}')
   ) AS v(cargo_codigo, concepto_codigo, tipo_calculo, monto, porcentaje, prioridad, configuracion)
   JOIN public.tb_compensacion_cargo ca ON ca.codigo = v.cargo_codigo
   JOIN public.tb_compensacion_concepto co ON co.codigo = v.concepto_codigo
@@ -1138,7 +1213,7 @@ BEGIN
     ('BONO_INNOVACION', 'FIJO', 50.00, NULL, '{"fuente":"EVIDENCIA"}'),
     ('BONO_REGISTRO_PRESENCIAL', 'POR_UNIDAD', 0.30, NULL, '{"fuente":"EVIDENCIA"}'),
     ('COMISION_REFERIDO', 'PORCENTAJE', NULL, 0.40, '{"fuente":"EVIDENCIA","tasa_cliente_requerida":1}'),
-    ('COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 1.00, NULL, '{"fuente":"EVIDENCIA","dias_maximos_operacion":7}')
+    ('COMISION_TIKTOK_LIVE', 'POR_UNIDAD', 1.00, NULL, '{"fuente":"EVIDENCIA"}')
   ) AS v(concepto_codigo, tipo_calculo, monto, porcentaje, configuracion)
   JOIN public.tb_compensacion_concepto co ON co.codigo = v.concepto_codigo
   CROSS JOIN public.tb_compensacion_cargo ca
@@ -1527,3 +1602,125 @@ BEGIN
     );
 END;
 $seed_esquema_9$;
+
+-- B02: inferencia beta de prorrateo por calendario laboral programado.
+-- Desplegar este bloque AISLADO, despues del motor del archivo 30 actualizado.
+-- No modifica matrices publicadas ni configuraciones de otros planes/versiones.
+DO $refactor_b02_prorrateo$
+DECLARE
+  v_versiones_usadas bigint[] := ARRAY[]::bigint[];
+BEGIN
+  -- El archivo 17 tambien debe funcionar en una instalacion nueva, antes del 19.
+  IF to_regclass('public.tb_compensacion_liquidacion_tramo') IS NOT NULL THEN
+    SELECT COALESCE(array_agg(DISTINCT id_plan_version), ARRAY[]::bigint[])
+    INTO v_versiones_usadas
+    FROM public.tb_compensacion_liquidacion_tramo;
+  END IF;
+  UPDATE public.tb_compensacion_regla r
+  SET configuracion = r.configuracion || jsonb_build_object(
+        'metodo_prorrateo', 'DIAS_LABORABLES',
+        'inferencia_beta', 'B02_DIAS_LABORABLES'
+      ),
+      fecha_actualizacion = now()
+  FROM public.tb_compensacion_plan_version pv,
+       public.tb_compensacion_plan p,
+       public.tb_compensacion_concepto co,
+       public.tb_compensacion_cargo ca
+  WHERE pv.id = r.id_plan_version
+    AND p.id = pv.id_plan
+    AND co.id = r.id_concepto
+    AND ca.id = r.id_cargo
+    AND p.codigo = 'PLAN_COMPENSACIONES_GENERAL'
+    AND pv.numero_version = 1 AND pv.estado_version = 'BORRADOR'
+    AND co.codigo = 'SUELDO_BASE' AND r.tipo_calculo = 'FIJO'
+    AND ca.codigo IN ('ATENCION_CLIENTE', 'JEFE_TIENDA', 'FACTURACION',
+      'JEFE_SUPERIOR_PAGOS', 'OPERADOR_ALTA_DEMANDA',
+      'ENCARGADO_CARTERA_MEDIA', 'DISENO_MARKETING')
+    AND r.configuracion ->> 'fuente' IN ('ESQUEMA_12_MD', 'ESQUEMA_12_PDF')
+    AND r.configuracion ->> 'metodo_prorrateo' = 'DIAS_CALENDARIO'
+    AND NOT (pv.id = ANY(v_versiones_usadas));
+END;
+$refactor_b02_prorrateo$;
+
+-- B03: beta de feriados y horas extra, SOLO borrador inicial sin liquidaciones.
+-- En desarrollo existente ejecutar este bloque aislado tras los helpers 22/25/30.
+DO $refactor_b03_calendario_extras$
+DECLARE v_usadas bigint[] := ARRAY[]::bigint[]; v_estado bigint;
+BEGIN
+  SELECT id INTO v_estado FROM public.tb_estado WHERE UPPER(nombre) = 'ACTIVO' ORDER BY id LIMIT 1;
+  IF v_estado IS NULL THEN RAISE EXCEPTION 'Se requiere estado ACTIVO'; END IF;
+  IF to_regclass('public.tb_compensacion_liquidacion_tramo') IS NOT NULL THEN
+    SELECT COALESCE(array_agg(DISTINCT id_plan_version), ARRAY[]::bigint[]) INTO v_usadas
+    FROM public.tb_compensacion_liquidacion_tramo;
+  END IF;
+  INSERT INTO public.tb_compensacion_concepto(codigo,nombre,categoria,naturaleza,unidad,
+    requiere_evidencia,requiere_aprobacion,orden,id_estado)
+  VALUES('BONO_HORAS_EXTRA','Horas extra por tramos','BONO','INGRESO','MINUTO',false,true,195,v_estado)
+  ON CONFLICT(codigo) DO NOTHING;
+
+  UPDATE public.tb_compensacion_regla r
+  SET configuracion = r.configuracion || jsonb_build_object(
+    'fechas_no_laborables', ' ["2026-01-01","2026-04-02","2026-04-03","2026-05-01","2026-06-07","2026-06-29","2026-07-23","2026-07-28","2026-07-29","2026-08-06","2026-08-30","2026-10-08","2026-11-01","2026-12-08","2026-12-09","2026-12-25"]'::jsonb,
+    'calendario_anio', 2026, 'fuente_calendario', 'PROMPERU_FERIADOS_2026',
+    'inferencia_calendario_beta', 'B03_EXCLUIR_FERIADOS'
+  ), fecha_actualizacion = now()
+  FROM public.tb_compensacion_plan_version pv, public.tb_compensacion_plan p,
+    public.tb_compensacion_concepto co
+  WHERE pv.id = r.id_plan_version AND p.id = pv.id_plan AND co.id = r.id_concepto
+    AND p.codigo = 'PLAN_COMPENSACIONES_GENERAL' AND pv.numero_version = 1
+    AND pv.estado_version = 'BORRADOR' AND NOT (pv.id = ANY(v_usadas))
+    AND co.codigo = 'SUELDO_BASE' AND r.configuracion ->> 'metodo_prorrateo' = 'DIAS_LABORABLES'
+    AND NOT (r.configuracion ? 'fechas_no_laborables');
+
+  INSERT INTO public.tb_compensacion_regla(id_plan_version,id_concepto,id_cargo,tipo_calculo,
+    monto,prioridad,configuracion,id_estado,id_usuario)
+  SELECT pv.id, extra.id, sueldo.id_cargo, 'POR_MINUTO', 0, 55,
+    '{"fuente_asistencia":"MINUTOS_EXTRA","metodo_extra":"RECARGO_TRAMOS","limite_primer_tramo":120,"recargo_primero":25,"recargo_siguiente":35,"fuente":"INFERENCIA_BETA_B03"}'::jsonb,
+    v_estado, pv.id_usuario
+  FROM public.tb_compensacion_plan_version pv
+  JOIN public.tb_compensacion_plan p ON p.id = pv.id_plan
+  JOIN public.tb_compensacion_regla sueldo ON sueldo.id_plan_version = pv.id
+  JOIN public.tb_compensacion_concepto co ON co.id = sueldo.id_concepto AND co.codigo = 'SUELDO_BASE'
+  JOIN public.tb_compensacion_cargo ca ON ca.id = sueldo.id_cargo AND ca.codigo <> 'ASISTENTE_VIRTUAL_PAGOS'
+  JOIN public.tb_compensacion_concepto extra ON extra.codigo = 'BONO_HORAS_EXTRA'
+  WHERE p.codigo = 'PLAN_COMPENSACIONES_GENERAL' AND pv.numero_version = 1
+    AND pv.estado_version = 'BORRADOR' AND NOT (pv.id = ANY(v_usadas))
+    AND sueldo.configuracion ->> 'metodo_prorrateo' = 'DIAS_LABORABLES'
+    AND NOT EXISTS (SELECT 1 FROM public.tb_compensacion_regla r
+      WHERE r.id_plan_version = pv.id AND r.id_concepto = extra.id
+        AND r.id_cargo IS NOT DISTINCT FROM sueldo.id_cargo);
+END;
+$refactor_b03_calendario_extras$;
+
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_configuracion_efectiva (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  id_plan bigint NOT NULL REFERENCES public.tb_compensacion_plan(id),
+  id_plan_version_origen bigint NOT NULL REFERENCES public.tb_compensacion_plan_version(id),
+  fecha_desde date NOT NULL,
+  reglas_snapshot jsonb NOT NULL CHECK (jsonb_typeof(reglas_snapshot) = 'array'),
+  id_usuario bigint NOT NULL REFERENCES public.tb_usuario(id),
+  fecha_registro timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+-- NULL distingue guardados anteriores sin captura de penalidades. No backfill.
+ALTER TABLE public.tb_compensacion_configuracion_efectiva
+  ADD COLUMN IF NOT EXISTS penalidades_snapshot jsonb
+    CHECK (penalidades_snapshot IS NULL OR jsonb_typeof(penalidades_snapshot) = 'array');
+CREATE INDEX IF NOT EXISTS tb_compensacion_configuracion_efectiva_plan_fecha_idx
+  ON public.tb_compensacion_configuracion_efectiva(id_plan, fecha_desde DESC, id DESC);
+ALTER TABLE public.tb_compensacion_configuracion_efectiva ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tb_compensacion_configuracion_efectiva FROM PUBLIC, anon, authenticated;
+
+-- Vigencias internas de horarios compartidos. La primera captura anterior al
+-- cambio es una linea base conocida, no reconstruccion de horarios historicos.
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_jornada_vigencia (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  id_jornada bigint NOT NULL REFERENCES public.tb_compensacion_jornada(id),
+  fecha_desde date NOT NULL,
+  horario_snapshot jsonb NOT NULL CHECK (jsonb_typeof(horario_snapshot) = 'object'),
+  id_usuario bigint NOT NULL REFERENCES public.tb_usuario(id),
+  fecha_registro timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS tb_compensacion_jornada_vigencia_fecha_idx
+  ON public.tb_compensacion_jornada_vigencia(id_jornada, fecha_desde DESC, id DESC);
+ALTER TABLE public.tb_compensacion_jornada_vigencia ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tb_compensacion_jornada_vigencia FROM PUBLIC, anon, authenticated;

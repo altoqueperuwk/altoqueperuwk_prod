@@ -1,0 +1,17 @@
+{
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    "contrato_f_get_tb_compensacion_colaborador_ficha",
+    "contrato_f_post_tb_compensacion_meta_sede",
+    "contrato_f_patch_tb_compensacion_meta_sede",
+    "contrato_f_post_tb_compensacion_referido_resolver"
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-06-2026-10-04T12-53-32-099Z",
+  "stage": "pruebas-configuracion-simple-06",
+  "status": "failed_rolled_back",
+  "error": {
+    "message": "inconsistent types deduced for parameter $1",
+    "code": "42P08"
+  }
+}

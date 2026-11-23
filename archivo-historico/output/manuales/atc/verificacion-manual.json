@@ -1,0 +1,30 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "width": 1200,
+      "overflow": false,
+      "images": true
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "images": true
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "images": true
+    },
+    {
+      "step": "Paso 3 de 4",
+      "sustentoVisible": true
+    },
+    {
+      "dark": true
+    },
+    {
+      "printShowsAllSteps": 4
+    }
+  ]
+}

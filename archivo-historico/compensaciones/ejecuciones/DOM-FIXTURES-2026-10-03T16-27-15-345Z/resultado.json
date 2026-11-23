@@ -1,0 +1,96 @@
+{
+  "environment": "development",
+  "prefix": "DOM_BETA_FICTICIO",
+  "mode": "--seed-development",
+  "status": "failed_rolled_back",
+  "checks": [],
+  "targetFingerprint": "dbb7d4a27e1f4043dd812d61c32a02e5c0aa3170298cd9f7ff0f4572985bf591",
+  "manifest": {
+    "range": {
+      "from": "2026-10-01",
+      "to": "2026-10-31"
+    },
+    "ids": {
+      "tb_compensacion_colaborador": [
+        -96010,
+        -96011,
+        -96012,
+        -96013,
+        -96014
+      ],
+      "tb_compensacion_asignacion": [
+        -96020,
+        -96021,
+        -96022,
+        -96023,
+        -96024
+      ],
+      "tb_compensacion_plan": [
+        -96001
+      ],
+      "tb_compensacion_plan_version": [
+        -96002
+      ],
+      "tb_compensacion_regla": [
+        -96100,
+        -96101,
+        -96102,
+        -96103,
+        -96104,
+        -96105,
+        -96106,
+        -96107,
+        -96108,
+        -96109,
+        -96110,
+        -96111,
+        -96112
+      ],
+      "tb_compensacion_cuenta_pago": [
+        -96030,
+        -96031,
+        -96032,
+        -96033,
+        -96034
+      ],
+      "tb_asistencia_carga": [
+        -96200,
+        -96201
+      ],
+      "tb_asistencia_jornada": [
+        -96300,
+        -96301,
+        -96302,
+        -96303,
+        -96304,
+        -96305,
+        -96306,
+        -96307,
+        -96308,
+        -96309
+      ]
+    },
+    "rowHashes": {
+      "tb_compensacion_colaborador": "0eef6e9b41726a9d6b45518c630e02d2a2ded02aff114d137ff1a7e2991f5aa7",
+      "tb_compensacion_asignacion": "cd9a15c8ed5df4fead7d52372ed106c18b71e460f7cac8553d1d226b5c04f073",
+      "tb_compensacion_plan": "854a2294d6ccadaebf6b28adc9776bd1a23b4706a165a4b4e9eb5d654315e1ba",
+      "tb_compensacion_plan_version": "80916fbb9805efd674cc50c7470c3610de4e812725a2b6b565b7db9baaecc8c5",
+      "tb_compensacion_regla": "2ef6cea7f83326ddf9b6bed81ac6a52ff0d3efd9eb69c5aa0fa2cdd99d604547",
+      "tb_compensacion_cuenta_pago": "f7cc4860c7d63769a16cf864ee996deb52e63d35d4f36408e769d3b20b876878",
+      "tb_asistencia_carga": "52b964e22e727773f4f1794394edbd8005e3d61fcbe9cdbbdc73ed8859ca9514",
+      "tb_asistencia_jornada": "13935b56ecf9e4e593126a5981da152c1c065a938d60de044da7a6718327cfba"
+    },
+    "adminId": "1",
+    "viewerId": "8",
+    "ownId": -96010,
+    "sites": [
+      "1",
+      "2"
+    ],
+    "prefix": "DOM_BETA_FICTICIO"
+  },
+  "error": {
+    "code": "P0001",
+    "message": "Solo puede consultar su propia asistencia"
+  }
+}

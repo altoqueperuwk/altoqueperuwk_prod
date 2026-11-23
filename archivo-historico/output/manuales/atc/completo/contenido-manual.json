@@ -1,0 +1,122 @@
+{
+  "chapters": [
+    {
+      "id": "dashboard", "title": "Dashboard", "minutes": 5, "mode": "Consultar", "route": "/compensaciones/resumen",
+      "pdf": "Página 2 · Todos los bonos, comisiones y penalidades de ATC.",
+      "purpose": "Entender qué conceptos tienes, cuáles siguen pendientes y cuáles entraron a liquidación.",
+      "steps": ["Entra desde General → Dashboard. Centro de Trabajo es el acceso rápido a las mismas opciones del menú.", "Elige Periodo y Vista: Seguimiento o Liquidado. Usa Tipo, Concepto y Estado de Origen para acotar la consulta.", "Pulsa Actualizar. Abre el icono de Detalle de una fila para ver el origen de su importe."],
+      "read": "Cantidad y Pendientes son diferentes. Una fila puede tener importe provisional y seguir En Revisión. Liquidado tampoco certifica por sí solo que el dinero ya se pagó.",
+      "watch": "Si aparece Datos Incompletos o «—» en los totales, no lo interpretes como S/ 0.00 ni como un cierre definitivo. En octubre se observaron jornadas pendientes de consolidar y eventos sin decisión.",
+      "screens": [["01-dashboard-octubre.png", "Dashboard · octubre: conceptos e importes sujetos a revisión."], ["01-dashboard-puntualidad.png", "Detalle real: el bono de puntualidad figura Provisional."], ["02-centro.png", "Centro de Trabajo: diez opciones, sin ampliar tus permisos."]]
+    },
+    {
+      "id": "asistencia", "title": "Asistencia", "minutes": 5, "mode": "Consultar / Solicitar", "route": "/compensaciones/asistencia",
+      "pdf": "Página 2 · Bono Puntualidad y disciplina: S/ 50.00. Tardanza: S/ 0.50 por minuto, según tolerancia.",
+      "purpose": "Revisar tus entradas, salidas y tardanzas; pedir una corrección si una marcación está equivocada.",
+      "steps": ["Selecciona Periodo y Actualizar. Revisa Entrada, Salida, Tardanza y Estado del día.", "En la fila correspondiente, pulsa Solicitud de corrección. Ajusta los datos propuestos y escribe el motivo.", "Enviar solicitud remite el cambio al revisor. Consulta su Estado y Resultado de Revisión en Mis Solicitudes."],
+      "read": "El PDF fija entrada a las 9:00 a. m. con tolerancia de cinco minutos. Puntualidad es un bono mensual; Tardanza es una penalidad. El resultado económico se consulta en Dashboard.",
+      "watch": "Solicitar no cambia ni aprueba tu asistencia. ATC no importa marcaciones ni resuelve sus propias solicitudes. Uniforme e indisciplina los registran los superiores; no aparecen como formularios de ATC.",
+      "screens": [["11-asistencia-octubre.png", "Octubre: dos jornadas propias y acceso a la solicitud de corrección."], ["11-asistencia-correccion.png", "Formulario real de solicitud. Se abrió y cerró sin enviarlo."]]
+    },
+    {
+      "id": "clientes", "title": "Registro de Clientes", "minutes": 7, "mode": "Registrar / Seguimiento", "route": "/compensaciones/atenciones",
+      "pdf": "Página 2 · Registro Nuevo y efectivización · Comisión (+) · S/ 0.70.",
+      "purpose": "Registrar un cliente nuevo y seguir su primera operación pagada dentro de siete días.",
+      "steps": ["Completa Tipo Doc. y Nro. Documento. La validación automática comprueba si el cliente es nuevo; Guardar depende de ese resultado.", "Revisa Nombre, Whatsapp y Comunidad. ATK1 viene preseleccionada y puede cambiarse. Pulsa Guardar.", "Consulta Registro, Vence, Operación, Estado operación, Comisión y Estado bono. Usa Buscar por DNI o nombre y el Periodo correcto."],
+      "read": "El plazo es de 168 horas desde el registro. En Seguimiento → primera operación pagada válida → Bono Habilitado. Si no hay pago válido a tiempo, No Cumple. Pago Deuda requiere su cierre final; una operación pendiente no acredita comisión.",
+      "watch": "La comisión es por el cliente elegible, no por cada nueva operación que haga. La edición de datos solo procede mientras el flujo la permita: dentro del plazo, sin operación enlazada ni bono habilitado. No confundas este registro con un referido.",
+      "screens": [["03-clientes.png", "Formulario, KPI y filtros reales de Registro de Clientes."]]
+    },
+    {
+      "id": "tiktok", "title": "TikTok Live", "minutes": 5, "mode": "Registrar / Seguimiento", "route": "/compensaciones/otros-bonos/tiktok_live",
+      "pdf": "Página 2 · TIKTOK LIVE · Comisión LIVE (+) · S/ 0.70. Registro y operación dentro de los siete primeros días.",
+      "purpose": "Registrar un cliente captado durante el live, con captura que sustente tu atención.",
+      "steps": ["Valida el documento y completa Nombre, Whatsapp y Comunidad, como en Registro de Clientes.", "Adjunta la captura obligatoria: JPG, PNG o WEBP, hasta 5 MB. Revisa los datos y pulsa Guardar.", "Sigue Vence, Estado operación y Estado bono. Para habilitarse requiere pago válido dentro de las 168 horas."],
+      "read": "El canal TikTok identifica el origen del cliente. Registro de Clientes incluye esas altas por canal sin duplicar la comisión del mismo cliente.",
+      "watch": "Adjuntar evidencia no equivale a aprobar un pago. Los registros manuales antiguos se conservan, pero no se convierten automáticamente a este seguimiento nuevo.",
+      "screens": [["04-tiktok.png", "Formulario de TikTok Live y captura obligatoria."]]
+    },
+    {
+      "id": "calificaciones", "title": "Calificaciones", "minutes": 8, "mode": "Compartir / Vincular", "route": "/compensaciones/calificaciones",
+      "pdf": "Página 2 · Atención Presencial Calificada: S/ 2.00. También aporta al criterio de estrellas del Bono Colaborador del mes.",
+      "purpose": "Compartir tu enlace o QR para que el cliente califique y vincular las operaciones que sustentan esa atención.",
+      "steps": ["En Mi Enlace y QR usa Copiar QR, Descargar QR o Copiar enlace. Renovar genera un enlace/QR nuevo; no lo pulses para consultar.", "El cliente envía estrellas y comentario. La respuesta llega Pendiente. Busca por DNI y revisa Estrellas y Estado.", "En Operaciones pulsa Agregar cuando corresponda: selecciona las operaciones elegibles y guarda la selección. Después cambia a Visualizar. El revisor decide la calificación."],
+      "read": "El PDF exige cuatro o cinco estrellas y operaciones de comisión general del 1% o 2%, o Pago Deuda; excluye tasas preferenciales y comunidades. El modal observado permite Efectivización pagada y Pago Deuda con paso 4 completado.",
+      "watch": "Vincular no aprueba la calificación ni modifica su comisión. El QR de localhost mostrado en esta sesión no funciona en el celular del cliente; debe usarse el enlace del entorno publicado.",
+      "screens": [["05-calificaciones.png", "Mi Enlace y QR: acceso integrado dentro de Calificaciones."], ["05-calificaciones-tabla.png", "Octubre: cuatro estrellas, operación vinculada y comisión pendiente."], ["05-calificaciones-operaciones.png", "Visualizar: fuente pagada y estado al vincular."]]
+    },
+    {
+      "id": "safetypay", "title": "SafetyPay", "minutes": 7, "mode": "Registrar / Meta de Sede", "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+      "pdf": "Página 2 · Meta de Área · Bono (+) · S/ 300. El PDF de ATC indica 80% de la meta y reparto en toda la sede.",
+      "purpose": "Registrar códigos SafetyPay y consultar el avance de tu sede y sus operaciones.",
+      "steps": ["Elige Mes. Meta Sede muestra monto pagado, objetivo y porcentaje. Los códigos pendientes aún no suman a la meta.", "En Subir Código SafetyPay completa Operación, Documento, Código cliente, últimos cuatro de Tarjeta, Banco, Monto, Comunidad y Fecha de depósito. Pulsa Guardar.", "Busca el registro por DNI, tarjeta u operación. Filtra Banco, Código, Desde, Hasta y Riesgo. Revisa Estado; exporta con Descargar Excel si hay datos."],
+      "read": "El formulario registra la operación en el flujo Interbank → SafetyPay. Bancos por Monto, Códigos por Monto y Ranking por Cantidad explican la distribución de la consulta. ATC ve su sede; S/ 300 no significa S/ 300 por persona.",
+      "watch": "El KPI Bono Sede 80% es seguimiento y no un pago aprobado. Editar o eliminar solo corresponde a operaciones pendientes y autorizadas. Un duplicado de riesgo es una señal para revisar, no una aprobación ni anulación automática.",
+      "screens": [["06-safetypay.png", "Meta Sede Lince, porcentaje y KPI de control."], ["06-safetypay-registro.png", "Captura real del formulario y filtros de códigos."]]
+    },
+    {
+      "id": "referidos", "title": "Referidos", "minutes": 5, "mode": "Registrar / Validar Fuente", "route": "/compensaciones/referidos",
+      "pdf": "Página 2 · Referido · Comisión (+) · 0.40%. Sujeto al 1% de efectivización del referido.",
+      "purpose": "Reportar al cliente referido y consultar las efectivizaciones que sustentan su comisión.",
+      "steps": ["Completa Nro. Documento, Nombre, Monto, Banco y Notas opcionales. Pulsa Guardar.", "Busca al cliente y revisa Efectivizaciones, Monto Vinculado, Comisión referido y Estado.", "Consulta las operaciones vinculadas y el resultado del revisor autorizado. Monto declarado y monto efectivamente vinculado pueden ser diferentes."],
+      "read": "La pantalla excluye pago de tarjeta, tarjetas comerciales y operaciones con comisión distinta al 1%. El importe reconocido depende de operaciones válidas y revisión; no basta declarar un monto.",
+      "watch": "Guardar no valida la comisión. No dupliques el referido para intentar cobrar otra vez ni asumas que toda operación del DNI califica.",
+      "screens": [["07-referidos.png", "Captura real del registro y KPI de comisión validada."]]
+    },
+    {
+      "id": "llamadas", "title": "Llamadas", "minutes": 4, "mode": "Registrar / Sustentar", "route": "/compensaciones/llamadas",
+      "pdf": "Página 2 · Llamada / Contacto · Comisión (+) · S/ 0.20 por llamada entrante contestada vía Pancake.",
+      "purpose": "Registrar una llamada atendida con evidencia del contacto.",
+      "steps": ["Completa documento y nombre del cliente. Celular es opcional.", "Pega el enlace HTTPS del contacto en Evidencia y pulsa Guardar. Cancelar limpia la captura.", "Consulta la fila por cliente/DNI, Estado y Periodo. Revisa Comisión y las acciones de consulta del sustento."],
+      "read": "Pendiente espera revisión; Aprobada reconoce el resultado según la tarifa configurada. El KPI aprobado no prueba que el pago ya se haya realizado.",
+      "watch": "No existe una conexión real a Pancake disponible para esta revisión. El enlace sustenta el contacto; no demuestra una importación automática de llamadas.",
+      "screens": [["08-llamadas.png", "Registro de llamada con evidencia HTTPS obligatoria."]]
+    },
+    {
+      "id": "tarjetas", "title": "Tarjetas Erróneas", "minutes": 4, "mode": "Reportar Detección", "route": "/compensaciones/tarjetas-erroneas",
+      "pdf": "Página 2 · Seguridad tarjeta · Bono (+) · S/ 10.00 por detectar últimos cuatro dígitos de tarjetas de terceros.",
+      "purpose": "Documentar una detección de tarjeta de terceros y consultar su revisión.",
+      "steps": ["Completa documento, nombre y fecha de detección. Tipo viene fijo como Tarjeta de terceros.", "Describe el hecho en Notas y pega Evidencia HTTPS. Si existe una operación, indica su código exacto. Pulsa Guardar.", "Busca el reporte por cliente/DNI/notas, Estado y Mes. Consulta el detalle y el motivo de revisión."],
+      "read": "Un intento bloqueado con evidencia puede revisarse sin operación pagada. ATC reporta; no aprueba ni rechaza su propia detección.",
+      "watch": "La pantalla no tiene un campo específico para los últimos cuatro dígitos, aunque el PDF los menciona. Contextualiza la detección en Notas y sustento; no ingreses el número completo de tarjeta ni CVV. Registrar no otorga S/ 10 automáticamente.",
+      "screens": [["09-tarjetas.png", "Formulario actual de Seguridad Tarjeta leído por DOM directo."]]
+    },
+    {
+      "id": "innovacion", "title": "Propuesta de Innovación", "minutes": 4, "mode": "Proponer / Seguir Decisión", "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+      "pdf": "Página 2 · Bono por Propuesta de Innovación. (Toda Área) · Bono (+) · S/ 50.00.",
+      "purpose": "Presentar una idea de mejora y consultar la decisión de Administración.",
+      "steps": ["Usuario muestra tu nombre. Completa Título, Descripción y Fecha. Título y Descripción son obligatorios.", "Usa Ampliar nota para redactar la descripción. Borrador conserva la propuesta sin enviarla; Guardar la presenta para revisión.", "Consulta por título/descripción, Estado y Periodo. Revisa el detalle de la decisión y la implementación."],
+      "read": "El PDF exige que Gerencia apruebe e implemente la idea. Una propuesta registrada, enviada o solamente aprobada no basta para acreditar el premio.",
+      "watch": "El formulario actual no tiene Enlace de evidencia. No lo busques en esta captura. ATC no decide su propio premio ni cambia la tarifa.",
+      "screens": [["10-innovacion.png", "Usuario, Título, Descripción, Fecha, Borrador y Guardar."]]
+    }
+  ],
+  "concepts": [
+    ["Bono Puntualidad y disciplina", "Bono", "S/ 50.00", "Asistencia + Dashboard", "Entrada 9 a. m.; tolerancia 5 min. Puede perderse por retraso, indisciplina o falta de uniforme en el mes.", "asistencia"],
+    ["Bono Colaborador del mes", "Bono", "S/ 100 + S/ 100", "Dashboard; fuentes en Calificaciones y Pancake", "Dos criterios del PDF: más atenciones efectivas en Pancake y mejor resultado de calificaciones/atención presencial. Exige conservar puntualidad e indisciplina. Son premios sujetos a adjudicación, no importes para todos.", "dashboard"],
+    ["Bono por Propuesta de Innovación. (Toda Área)", "Bono", "S/ 50.00", "Propuesta de Innovación", "Idea aprobada e implementada por Gerencia.", "innovacion"],
+    ["Seguridad tarjeta", "Bono", "S/ 10.00", "Tarjetas Erróneas", "Detección de últimos cuatro dígitos de tarjetas de terceros.", "tarjetas"],
+    ["Meta de Área", "Bono", "S/ 300 compartidos", "SafetyPay", "PDF ATC: 80% de la meta; se reparte en la sede. No es monto individual garantizado.", "safetypay"],
+    ["Registro Nuevo y efectivización", "Comisión", "S/ 0.70", "Registro de Clientes", "Cliente nuevo y operación dentro de siete días; el seguimiento actual exige pago válido dentro de 168 horas.", "clientes"],
+    ["Atención Presencial Calificada", "Comisión", "S/ 2.00", "Calificaciones", "Cuatro o cinco estrellas; comisión general 1%/2% o Pago Deuda. Excluye preferenciales y comunidades.", "calificaciones"],
+    ["Referido", "Comisión", "0.40%", "Referidos", "Sujeto a efectivización del referido con comisión de 1%.", "referidos"],
+    ["Llamada / Contacto", "Comisión", "S/ 0.20", "Llamadas", "Llamada entrante contestada vía Pancake. Requiere sustento y revisión.", "llamadas"],
+    ["TIKTOK LIVE", "Comisión", "S/ 0.70", "TikTok Live", "Registro, soporte y operación dentro de siete días; captura obligatoria en el flujo actual.", "tiktok"],
+    ["Tardanza", "Penalidad", "− S/ 0.50 / min", "Asistencia + Dashboard", "PDF: por minuto después de las 9 a. m. si supera tolerancia. La marcación y revisión sustentan el cálculo.", "asistencia"],
+    ["Error de Datos", "Penalidad", "− S/ 2.00", "Dashboard → Concepto", "Dato erróneo detectado por Facturación o Jefe de Tienda. ATC consulta el resultado; no se autodescuenta.", "dashboard"],
+    ["Abandono Chat", "Penalidad", "− S/ 2.00", "Dashboard → Concepto", "Más de 20 min sin respuesta o ignorar comprobante/voucher por otra atención. Requiere hecho y revisión.", "dashboard"],
+    ["Mal Flujo CMR / Safety", "Penalidad", "− S/ 2.00", "Dashboard → Concepto", "Omitir protocolo, monto o generación del código. Requiere hecho y revisión.", "dashboard"],
+    ["Dejar Conversación / Proceso al Aire", "Penalidad", "− S/ 2.00", "Dashboard → Concepto", "Chat/proceso abandonado sin datos obligatorios de cuentas o tarjetas, detectado por Pagos.", "dashboard"],
+    ["Error en Registro Manual o Código", "Penalidad", "− S/ 2.00", "Dashboard → Concepto", "DNI, nombre, celular, correo o comunidad incorrectos; detectado por Pagos antes de transferir.", "dashboard"],
+    ["Falta de Uniforme Completo", "Penalidad", "− S/ 10.00 / día", "Dashboard → Concepto", "Jefe/Administrador registra y revisa. El PDF condiciona el descuento a haber perdido el bono mensual; no asumir descuento automático desde el primer hecho.", "dashboard"],
+    ["Indisciplina Recurrente Activa", "Penalidad", "− S/ 15.00 / incidencia", "Dashboard → Concepto", "Conducta acreditada por cámaras/auditoría; gestión de superiores. El PDF condiciona el descuento a haber perdido el bono mensual.", "dashboard"]
+  ],
+  "quiz": [
+    ["Un cliente nuevo ya tiene una operación Pendiente. ¿Se habilitó la comisión?", "No. Debe existir pago válido dentro de las 168 horas. Registro y pago son estados diferentes."],
+    ["¿Guardar las operaciones de una calificación aprueba sus S/ 2.00?", "No. Vincula las fuentes; el revisor debe validar estrellas, operación y condiciones."],
+    ["¿El bono Meta de Área es S/ 300 para cada ATC?", "No. El PDF de ATC indica un fondo compartido por la sede, condicionado a su meta."],
+    ["¿Una idea aprobada ya da derecho al premio de innovación?", "No. El PDF exige aprobación e implementación por Gerencia."],
+    ["¿Quién registra uniforme e indisciplina?", "Jefatura/Administración. ATC consulta su caso; el descuento requiere revisar la condición de pérdida previa del bono mensual."],
+    ["Si un total muestra «—» y Datos Incompletos, ¿significa que gané cero?", "No. Hay información sin consolidar o decisiones pendientes. Revisa el detalle; no es un cierre ni un pago confirmado."]
+  ]
+}

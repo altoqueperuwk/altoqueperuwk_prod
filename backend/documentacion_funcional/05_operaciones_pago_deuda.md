@@ -1,115 +1,39 @@
-# 05. Operaciones: Pago Deuda
+# Pago Deuda — Flujo y Contratos Vigentes
 
-> **Estado vigente 04/09/2026:** Consultar primero
-> [`36_mapa_funcional_vigente_2026-09.md`](36_mapa_funcional_vigente_2026-09.md).
-> En bancos se muestra como `Pago Deuda TC`. El
-> codigo de transferencia no es requisito para avanzar del paso 1 al paso 2.
-> La operacion de salida se valida contra el saldo de la caja destino; la bandeja
-> mantiene pasos visuales y el match con Efectivizacion se busca dentro de la
-> ventana operativa definida por el backend.
+Corte: 12/11/2026, America/Lima. Contraste de código local; no se ejecutó SQL, no se consultó una base ni se certificó producción durante esta revisión documental.
 
-## Estado vigente
+## Página y modelo
 
-La ruta global usa dos calendarios. `Desde` inicia en hoy y `Hasta` en el fin
-del mes de Lima. Cada cambio consulta nuevamente bandeja, KPI y reporte con
-`p_fecha_desde` y `p_fecha_hasta`, incluyendo los limites completos del dia.
+/operaciones/deuda, /operaciones/pago-deuda y /operaciones/pagodeuda montan PagoDeudaPage. Son aliases de una misma capacidad. El proceso mantiene una solicitud raíz y etapas vinculadas en tb_operacion_proceso; no confundir una fila BANCO con la totalidad del servicio.
 
-Pago Deuda se divide en cuatro pasos:
+| Etapa | Acción/fuente | Significado |
+| --- | --- | --- |
+| Solicitud | f_post_tb_pago_deuda_solicitud | Alta del servicio y condiciones; todavía no acredita finalización. |
+| Transferencia/salida | f_patch_tb_pago_deuda_salida y f_patch_tb_pago_deuda_pagado según la acción | Atención bancaria y efecto de caja bajo validaciones. |
+| Retorno | Match individual/múltiple y retorno directo cuando corresponda | Vincula devoluciones; no equivale a cobro final de comisión. |
+| Comisión | f_post_tb_pago_deuda_comision | Registro separado del cobro; flag_comision_registrada interviene en el estado visual final. |
 
-1. Solicitud.
-2. Transferencia al cliente.
-3. Retorno/devolucion.
-4. Comision separada.
+El frontend distingue Solicitado, Transferido, Devuelto y Pagado. No buscar cualquier operación con mismo DNI y nombre_estado Pagado para concluir que la deuda quedó terminada.
+Las relaciones por padre/match y las distribuciones deben mantenerse en consulta, reversa y reportes. Un retorno parcial o múltiple no autoriza contabilizar todo el monto como devolución completa de cada solicitud.
 
-La comision ya no se crea automaticamente en el match. Se registra por accion separada y usa la empresa/cuenta seleccionada para comision.
+## Match, concurrencia y reversa
 
-Flujos internos:
+El servicio expone f_get_tb_pago_deuda_match, consultas por lote, f_patch_tb_pago_deuda_match y f_patch_tb_pago_deuda_match_multiple. El servidor valida candidatos, importes, estado y concurrencia; no reconstruir el vínculo solo en frontend.
+Las RPC de pago/match incluidas en rpcWithLockRetry admiten reintentos ante55P03; no extrapolarlo a respuestas ambiguas de transporte ni aplicar pagos duplicados.
+Reiniciar transferencia, derivar banco, registrar directo y eliminar solicitud son operaciones distintas con precondiciones. Conservar caja/movimientos, comisiones y referencias; no corregirlas borrando filas aisladas.
 
-- `SOLICITUD`: solicitud raiz.
-- `BANCO`: operacion bancaria hija.
-- `RETORNO`: retorno enlazado por match.
-- `RETORNO_DIRECTO`: retorno directo sin solicitud.
+## Comisiones, cuenta e histórico
 
-Reglas:
+Cuenta de salida, empresa, gestor y destino de comisión forman parte del contrato. Revisar la atribución al receptor en las consultas/KPI correspondientes; no atribuir por defecto toda ganancia al banco solicitante.
+Para Compensaciones, el servicio elegible exige la etapa final definida por su regla; solicitud, transferencia, devolución y comisión no son cuatro beneficios independientes.
+Bandeja BANCO, consulta de solicitud y reporte de cierre pueden mostrar etapas distintas del mismo proceso. Usar las mismas fuentes/agrupación compartidas cuando se compara histórico.
 
-- `Transferencia` confirma la salida al cliente.
-- `Match` enlaza retorno compatible.
-- `PD Directo` clasifica la efectivizacion como retorno directo.
-- `Comision` registra un ingreso separado con origen `PAGO_DEUDA_COMISION`.
-- En `/operaciones/pagodeuda`, empresa/cuenta corresponden al destino de comision.
+## Fuentes actuales
 
-## Formulario de solicitud
+- [Servicio Pago Deuda](../../src/features/operaciones/pago-deuda/services/pago-deuda.service.ts).
+- [Frontend Pago Deuda](../../src/features/operaciones/pago-deuda).
+- [SQL del dominio](../backend_implementacion/04.pago_deuda.sql).
+- [Servicio bancario](../../src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts).
+- [Reportes](08_reportes_contrato_futuro.md) y [verificación](verificacion-y-despliegue-vigentes.md).
 
-El formulario en `/operaciones/pagodeuda` contiene los campos:
-
-`DNI | Nombre | Comunidad | Banco Transferir | Monto`
-
-Comportamiento:
-
-- al ingresar DNI se busca automaticamente el cliente en `tb_cliente` y se populan `Nombre` (bloqueado si existe) y `Comunidad`;
-- el boton `Cancelar` limpia todos los campos incluyendo el cliente encontrado;
-- `Guardar` registra la solicitud via `f_post_tb_pago_deuda_solicitud`;
-- `Comunidad` es obligatoria y se envia como `p_id_comunidad`;
-- el campo `Celular` fue eliminado del formulario.
-
-Layout: grid `md:grid-cols-6` con botones `Guardar` (izquierda, primary, icono `Check`) y `Cancelar` (derecha, secondary, icono `X`) ocupando 2 columnas cada uno (ancho completo).
-
-## Alcance
-
-`pago-deuda` es una familia propia dentro de `operaciones`. No debe documentarse como una simple variante de `efectivizacion-bancaria`, porque su naturaleza es de solicitud y atencion, no de caja bancaria completa.
-
-## Ruta incluida
-
-- `pago deuda`
-
-## Reglas funcionales aprobadas
-
-Esta familia:
-
-- no tiene caja inicial propia;
-- no tiene flujo completo de caja como un banco tradicional;
-- genera solicitud de atencion;
-- la atencion operativa real la resuelve el area bancaria correspondiente;
-- al final puede registrar la comision en una empresa/cuenta con caja real configurable.
-
-## Logica operativa
-
-El usuario solicitante:
-
-- registra la solicitud;
-- deja trazabilidad de la operacion;
-- no ejecuta la caja completa desde este mismo modulo.
-
-El usuario que atiende:
-
-- resuelve la salida de dinero o la devolucion;
-- lo hace desde su flujo operativo real;
-- y luego puede usar una caja real para registrar el ingreso de comision cuando corresponda.
-
-## Diferencia frente a efectivizacion asistida
-
-`pago-deuda` se parece en que no tiene caja propia, pero sigue siendo otra familia porque:
-
-- su semantica de negocio es solicitud de deuda;
-- su atencion final responde a una casuistica propia;
-- y su UI no debe mezclarse con `link pago` o `pos`.
-
-## Estructura frontend sugerida
-
-- `features/operaciones/pago-deuda/pages/`
-- `features/operaciones/pago-deuda/components/`
-- `features/operaciones/pago-deuda/hooks/`
-- `features/operaciones/pago-deuda/services/`
-- `features/operaciones/pago-deuda/schemas/`
-
-Esta familia si conserva modulo raiz propio porque su semantica y sus contratos no deben mezclarse con `efectivizacion`.
-
-## Regla para otra IA
-
-Si la ruta:
-
-- no tiene caja propia,
-- representa una solicitud de deuda,
-- y usa una caja real solo para impacto final configurable,
-
-entonces pertenece a `pago-deuda`.
+Los informes de match/comisión de octubre documentan pruebas/despliegues de su fecha. Esta revisión no ejecuta conciliaciones, transferencias, matches ni cobros reales.

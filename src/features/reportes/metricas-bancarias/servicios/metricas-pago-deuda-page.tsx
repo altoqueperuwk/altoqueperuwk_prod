@@ -281,9 +281,14 @@ export const MetricasPagoDeudaPage = () => {
                 { title: "Distribución por Banco Solicitado", columns: distributionColumns("Banco Solicitado"), rows: mapDistribution(data.distribucionBancos) },
                 {
                     title: "Distribución % Comisión",
-                    columns: financialColumns("Comisión", "porcentaje"),
+                    columns: [
+                        financialColumns("Comisión", "porcentaje")[0],
+                        { header: "Cuenta Comisión", key: "cuentaComision", width: 26 },
+                        ...financialColumns("Comisión", "porcentaje").slice(1),
+                    ],
                     rows: data.comisiones.map((row) => ({
                         porcentaje: row.porcentaje / 100,
+                        cuentaComision: row.cuentaComision ?? "Sin cuenta",
                         operaciones: row.operaciones,
                         atendidas: row.atendidas,
                         pendientes: row.pendientes,
@@ -430,10 +435,10 @@ export const MetricasPagoDeudaPage = () => {
             </Panel>
 
             <Panel title="Distribución % Comisión" context={tableContext} period={periodLabel}>
-                <TableShell empty={!isLoading && !commissions.length}><table className="w-full min-w-[1180px] border-collapse text-left text-sm"><thead className="bg-secondary text-xs uppercase text-tertiary"><tr>
+                <TableShell empty={!isLoading && !commissions.length}><table className="w-full min-w-[1320px] border-collapse text-left text-sm"><thead className="bg-secondary text-xs uppercase text-tertiary"><tr>
                     {([[
-                        "Comisión", "porcentaje", "left"], ["Solicitudes", "operaciones", "right"], ["Atendidas", "atendidas", "right"], ["Pendientes", "pendientes", "right"], ["Monto Solicitado", "recaudacion", "right"], ["Monto Transferido", "salida", "right"], ["Ganancia", "ganancias", "right"], ["Clientes Nuevos", "clientesNuevos", "right"], ["Tasa Atención", "tasaAtencion", "right"]] as const).map(([label, column, align]) => <SortableHeader key={column} label={label} column={column} sort={commissionSort} align={align} onSort={(value) => toggleSort(setCommissionSort, value)} />)}
-                </tr></thead><tbody className="divide-y divide-secondary">{commissions.map((row) => <tr key={row.porcentaje} className="bg-primary hover:bg-primary_hover"><td className="px-4 py-3 font-semibold text-primary">{row.porcentaje.toFixed(2)}%</td><td className="px-4 py-3 text-right tabular-nums text-secondary">{integerFormatter.format(row.operaciones)}</td><td className="px-4 py-3 text-right tabular-nums text-success-primary">{integerFormatter.format(row.atendidas)}</td><td className="px-4 py-3 text-right tabular-nums text-warning-primary">{integerFormatter.format(row.pendientes)}</td><td className="px-4 py-3 text-right tabular-nums text-success-primary">{formatMoney(row.recaudacion)}</td><td className="px-4 py-3 text-right tabular-nums text-error-primary">{formatMoney(row.salida)}</td><td className="px-4 py-3 text-right tabular-nums text-brand-secondary">{formatMoney(row.ganancias)}</td><td className="px-4 py-3 text-right tabular-nums text-secondary">{integerFormatter.format(row.clientesNuevos)}</td><td className="px-4 py-3 text-right font-medium tabular-nums text-primary">{row.tasaAtencion.toFixed(2)}%</td></tr>)}</tbody></table></TableShell>
+                        "Comisión", "porcentaje", "left"], ["Cuenta Comisión", "cuentaComision", "left"], ["Solicitudes", "operaciones", "right"], ["Atendidas", "atendidas", "right"], ["Pendientes", "pendientes", "right"], ["Monto Solicitado", "recaudacion", "right"], ["Monto Transferido", "salida", "right"], ["Ganancia", "ganancias", "right"], ["Clientes Nuevos", "clientesNuevos", "right"], ["Tasa Atención", "tasaAtencion", "right"]] as const).map(([label, column, align]) => <SortableHeader key={column} label={label} column={column} sort={commissionSort} align={align} onSort={(value) => toggleSort(setCommissionSort, value)} />)}
+                </tr></thead><tbody className="divide-y divide-secondary">{commissions.map((row) => <tr key={`${row.porcentaje}-${row.idCuentaComision ?? row.cuentaComision}`} className="bg-primary hover:bg-primary_hover"><td className="px-4 py-3 font-semibold text-primary">{row.porcentaje.toFixed(2)}%</td><td className="px-4 py-3 font-medium text-primary">{row.cuentaComision ?? "Sin cuenta"}</td><td className="px-4 py-3 text-right tabular-nums text-secondary">{integerFormatter.format(row.operaciones)}</td><td className="px-4 py-3 text-right tabular-nums text-success-primary">{integerFormatter.format(row.atendidas)}</td><td className="px-4 py-3 text-right tabular-nums text-warning-primary">{integerFormatter.format(row.pendientes)}</td><td className="px-4 py-3 text-right tabular-nums text-success-primary">{formatMoney(row.recaudacion)}</td><td className="px-4 py-3 text-right tabular-nums text-error-primary">{formatMoney(row.salida)}</td><td className="px-4 py-3 text-right tabular-nums text-brand-secondary">{formatMoney(row.ganancias)}</td><td className="px-4 py-3 text-right tabular-nums text-secondary">{integerFormatter.format(row.clientesNuevos)}</td><td className="px-4 py-3 text-right font-medium tabular-nums text-primary">{row.tasaAtencion.toFixed(2)}%</td></tr>)}</tbody></table></TableShell>
             </Panel>
 
             <Panel title="Distribución Comunidad" context={tableContext} period={periodLabel}>

@@ -1,0 +1,22 @@
+{
+  "checks": 13,
+  "results": [
+    "reproduce el fallo antiguo: equipo manual vacío ocultaba al ATC vigente de la sede",
+    "mismo ATC visible por asignaciones sin crear equipo manual",
+    "excluye otra sede, jefes, administración, usuarios/fichas/asignaciones/cargos inactivos, futuros y cesados",
+    "un traslado se evalúa por fecha y no rescata una asignación anterior solapada",
+    "propio únicamente con incluir_propio; nunca como responsable de su reporte",
+    "contexto de sede incoherente no habilita el equipo",
+    "una relación manual antigua no habilita otra sede",
+    "otros perfiles conservan el comportamiento del filtro adicional, sin sustituir su autorización",
+    "RPC real de catálogo para Jefatura devuelve responsables de su sede y excluye al actor",
+    "seleccionar un responsable autorizado permite cargar su catálogo de penalidades",
+    "consulta real de Colaboradores mantiene al actor y equipo autorizado sin otras sedes",
+    "RPC sigue rechazando responsables de otra sede",
+    "helper privado sin ejecución directa por authenticated"
+  ],
+  "responsibles": 8,
+  "penaltiesForSelected": 7,
+  "fixturesRolledBack": true,
+  "installed": "development"
+}

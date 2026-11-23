@@ -1,0 +1,24 @@
+{
+  "environment": "development",
+  "applied": true,
+  "checks": [
+    "Catálogo activo, categorías y rutas validados por SQL",
+    "Todas las asignaciones originales conservan sus IDs",
+    "Asesor: una ruta autorizada; otras pantallas y RPC denegadas; sin autoasignación",
+    "Asesor: Llamadas funciona sin Evidencias y revocar Referidos deniega sus RPC",
+    "Reejecutar la migración no restaura accesos revocados",
+    "Jefe: no puede asignar permisos fuera de sus usuarios delegados",
+    "Administrador: mantiene aprobación y gestión de accesos"
+  ],
+  "hashes": {
+    "01.core_catalogos_permisos.sql": "75f20e0c80612de680acbe5ea64d01a39cdbaade567184be5243f580c864df41",
+    "20.compensaciones_seguridad_personal_funciones.sql": "4caa7f587319f7b422921d8e37cfcaf172aaa12deee8e33fc96f260c607142bf",
+    "27.compensaciones_evidencias_funciones.sql": "51a9a22a922cf457c4665e00f211e06094cad48acef9b2bd79d3f6ecb0bc1731",
+    "28.compensaciones_referidos_funciones.sql": "ae7388df6b3861121a6d34b41ce5f4ba5c227abe5af1c7e0d56ed4a564c72ab7",
+    "37.compensaciones_llamadas_roles.sql": "bfc84eab547308451859fba39f0a5cec4ea18ea4e4a3d50ff307dca55f66e80c",
+    "38.compensaciones_referidos_operaciones_consulta.sql": "e9526d8f9e63a65b4430f75feb74e2efb88952c53605bc0572599477f0e4620d",
+    "39.compensaciones_referidos_reversion.sql": "cb390d3cba861238077e237f9d29b1dc04a5b5ec9d3ee1d1aa7a0266bfc8149d",
+    "40.compensaciones_puntualidad_automatica.sql": "6e971192435dda5ab1452e0a61b060cd746c0655f95e9736c940e8ffdcbcf63e",
+    "41.compensaciones_menu_permisos_alineacion.sql": "895ddcb3c2d0934587b2501ea14eb3d1d00cdd0dd35a9ec0aee03b068ab8d295"
+  }
+}

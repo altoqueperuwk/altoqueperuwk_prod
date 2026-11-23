@@ -1,0 +1,24 @@
+{
+  "base": "d9ebb71545129aa3dc27baa04d4b84ea77edde54",
+  "commit": "562382dd9c01691c36bfed1fb25be2dba2847ec7",
+  "files": [
+    "backend/backend_implementacion/04.pago_deuda.sql",
+    "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+    "backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql",
+    "backend/documentacion_funcional/75_validacion_estados_dom_desarrollo_20261020.md",
+    "backend/documentacion_funcional/76_mapa_entrega_estados_frontend_20261020.md",
+    "backend/documentacion_funcional/77_match_pago_deuda_concurrencia_desarrollo_20261021.md",
+    "backend/documentacion_funcional/78_release_match_produccion_20261021.md",
+    "src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx",
+    "src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts",
+    "src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts",
+    "src/lib/rpc-lock-retry.test.ts",
+    "src/lib/rpc-lock-retry.ts"
+  ],
+  "verified": true,
+  "at": "2026-10-21T10:22:20.768Z",
+  "branches": [
+    "develop",
+    "main"
+  ]
+}

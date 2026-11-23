@@ -1,0 +1,96 @@
+- complementary:
+  - button "Cerrar menu":
+  - button "Al Toque Peru":
+    - generic: Al Toque Peru
+  - list:
+    - generic "Operaciones":
+      - generic: Operaciones
+    - generic "Atencion al Cliente":
+      - generic: Atencion al Cliente
+    - generic "Vista general":
+      - generic: Vista general
+    - generic "Personal":
+      - generic: Personal
+    - generic "Gestión comercial":
+      - generic: Gestión comercial
+    - list:
+      - link "Mis atenciones" [active]:
+        - /url: /compensaciones/atenciones
+        - generic: Mis atenciones
+      - link "Llamadas":
+        - /url: /compensaciones/llamadas
+        - generic: Llamadas
+      - link "Referidos":
+        - /url: /compensaciones/referidos
+        - generic: Referidos
+      - link "Tarjetas erróneas":
+        - /url: /compensaciones/tarjetas-erroneas
+        - generic: Tarjetas erróneas
+      - link "Meta SafetyPay":
+        - /url: /compensaciones/otros-bonos/meta_sede_safetypay
+        - generic: Meta SafetyPay
+    - generic "Innovación y redes":
+      - generic: Innovación y redes
+    - generic "Control":
+      - generic: Control
+    - generic "Liquidaciones":
+      - generic: Liquidaciones
+  - button "Bandeja":
+    - generic: Bandeja
+  - button "Dark mode":
+    - generic: Dark mode
+  - button "Cerrar sesión":
+    - generic: Cerrar sesión
+  - generic: I
+  - paragraph: Atención al Cliente
+  - paragraph: atc_ivonne
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Atenciones
+- main:
+  - heading "Mis atenciones" [level=1]
+  - paragraph: SafetyPay aparece al registrarse y cuenta al pagarse. El mes corresponde al depósito.
+  - generic: Mes
+  - textbox "Mes": 2026-10
+  - button "Actualizar":
+    - generic: Actualizar
+  - button "Registrar atención":
+    - generic: Registrar atención
+  - article:
+    - paragraph: Atenciones válidas
+    - paragraph: "1"
+  - article:
+    - paragraph: Liberadas
+    - paragraph: "0"
+  - article:
+    - paragraph: Registros del mes
+    - paragraph: "1"
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Operación Cliente Servicio Monto Atención Estado Liberación":
+          - columnheader "Operación"
+          - columnheader "Cliente"
+          - columnheader "Servicio"
+          - columnheader "Monto"
+          - columnheader "Atención"
+          - columnheader "Estado"
+          - columnheader "Liberación"
+      - rowgroup:
+        - row "654564 JHON SMITH EFECTIVIZACION S/ 500.00 18/10/26, 11:27 p. m. Válida —":
+          - cell "654564"
+          - cell "JHON SMITH"
+          - cell "EFECTIVIZACION"
+          - cell "S/ 500.00"
+          - cell "18/10/26, 11:27 p. m."
+          - cell "Válida"
+          - cell "—"
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

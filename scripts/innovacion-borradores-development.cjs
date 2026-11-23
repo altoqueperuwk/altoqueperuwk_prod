@@ -1,0 +1,17 @@
+const path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {connection}=require('../refactorizacion_compensaciones/scripts/db-development.cjs');
+const c=connection(path.join(os.tmpdir(),'codex-compensacion-pg-5b9fbd7dcd6041278643b580fc8ae5c2/node_modules/pg'));
+const val=async(q,p=[])=>(await c.query(q,p)).rows[0]?.v;
+const rpc=async(q,p=[])=>{await c.query('set local role authenticated');try{return await val(q,p);}finally{await c.query('reset role').catch(()=>{});}};
+const claim=async name=>c.query("select set_config('request.jwt.claim.sub',(select auth_user_id::text from tb_usuario where username=$1),true)",[name]);
+const denied=async(q,p)=>{await c.query('savepoint denial');let e;try{await rpc(q,p);}catch(x){e=x;}await c.query('rollback to savepoint denial');assert.ok(e,'Debe denegar la accion');};
+(async()=>{await c.connect();try{await c.query('begin');await claim('atc_ivonne');const date=await val("select (now() at time zone 'America/Lima')::date::text v");
+const draft=async()=>rpc('select f_post_compensacion_atc_innovacion_registrar($1,$2,$3,$4,false) v',[date,'QA BORRADOR','Descripcion QA',crypto.randomUUID()]);
+const first=await draft();assert.equal(first.estado_evento,'BORRADOR');
+const edited=await rpc('select f_patch_tb_compensacion_evento($1,$2,$3) v',[first.id,'QA EDITADO','Descripcion editada']);assert.equal(edited.titulo,'QA EDITADO');assert.equal(edited.descripcion,'Descripcion editada');
+await claim('atc_nicolle');await denied('select f_patch_tb_compensacion_evento($1,$2,$3) v',[first.id,'OTRO','NO']);await denied('select f_post_tb_compensacion_evento_enviar($1) v',[first.id]);await denied('select f_post_tb_compensacion_evento_anular($1,$2) v',[first.id,'No autorizado']);await claim('atc_ivonne');
+const sent=await rpc('select f_post_tb_compensacion_evento_enviar($1) v',[first.id]);assert.equal(sent.estado_evento,'PENDIENTE');await denied('select f_patch_tb_compensacion_evento($1,$2,$3) v',[first.id,'CAMBIO','No permitido tras envio']);
+const second=await draft();const deleted=await rpc('select f_post_tb_compensacion_evento_anular($1,$2) v',[second.id,'Borrador eliminado por su autor']);assert.equal(deleted.estado_evento,'ANULADO');await denied('select f_post_tb_compensacion_evento_enviar($1) v',[second.id]);await denied('select f_patch_tb_compensacion_evento($1,$2,$3) v',[second.id,'CAMBIO','No permitido tras eliminar']);
+assert.equal(Number(await val('select count(*) v from tb_compensacion_evento_revision where id_evento=$1',[second.id])),1);
+await c.query('rollback');console.log(JSON.stringify({passed:true,fixturesRolledBack:true,checks:['editar borrador propio','enviar a pendiente','eliminar con historial','otro usuario denegado','no editar enviados/anulados','no enviar eliminados']}));
+}catch(e){await c.query('rollback').catch(()=>{});throw e;}finally{await c.end();}})().catch(e=>{console.error(e.message,e.where||'');process.exitCode=1});

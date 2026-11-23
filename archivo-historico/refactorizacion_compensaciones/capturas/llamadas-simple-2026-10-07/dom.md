@@ -1,0 +1,61 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Llamadas
+- main:
+  - heading "Llamadas" [level=1]
+  - paragraph: Registra llamadas y revisa su pago.
+  - article:
+    - paragraph: Pendientes
+    - paragraph: "0"
+    - paragraph: Esperando revisión
+  - article:
+    - paragraph: Aprobadas
+    - paragraph: "0"
+    - paragraph: S/ 0.00
+  - article:
+    - paragraph: Rechazadas
+    - paragraph: "0"
+    - paragraph: 0 anulada(s)
+  - heading "Registrar llamada" [level=2]
+  - generic: DNI del cliente
+  - textbox "DNI del cliente" [disabled]
+  - generic: Nombre del cliente
+  - textbox "Nombre del cliente" [disabled]
+  - alert: Tu usuario no tiene un colaborador activo asociado. Solicita que vinculen tu cuenta.
+  - button "Guardar llamada" [disabled]:
+    - generic: Guardar llamada
+  - heading "Llamadas registradas" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: Persona, DNI o detalle
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Mes
+  - textbox "Mes": 2026-10
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Cliente DNI Registrado por Fecha Comisión Estado Acciones":
+          - columnheader "Cliente"
+          - columnheader "DNI"
+          - columnheader "Registrado por"
+          - columnheader "Fecha"
+          - columnheader "Comisión"
+          - columnheader "Estado"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+          - cell "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+            - paragraph: No hay evidencias en el período
+            - paragraph: Cambia los filtros o registra una nueva evidencia.
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

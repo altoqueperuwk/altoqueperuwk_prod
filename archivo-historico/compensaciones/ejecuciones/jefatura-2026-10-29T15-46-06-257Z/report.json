@@ -1,0 +1,24 @@
+{
+  "development": true,
+  "applied": false,
+  "checks": [
+    "permission-migration-idempotent",
+    "atc-permissions-unchanged",
+    "administrator-only-resources-denied",
+    "own-summary-and-store-supervision-separated",
+    "attendance-review-and-foreign-store-denial",
+    "pdf-concepts-and-draft-matrix-visible",
+    "head-own-bonus-summary",
+    "head-new-client-flow",
+    "head-own-qr-eligible",
+    "safetypay-head-store-scope",
+    "incident-catalog-scoped",
+    "presential-published-rate-and-no-double-payment",
+    "head-self-approval-denied",
+    "atc-own-flow-preserved",
+    "administrator-authority-preserved",
+    "no-economic-records-mutated",
+    "authenticated-and-anonymous-boundaries"
+  ],
+  "fixturesReverted": true
+}

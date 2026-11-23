@@ -1,0 +1,637 @@
+[
+  {
+    "archivo": "backend/documentacion_funcional/39_sistema_compensaciones_bonos_penalidades.md",
+    "sha256_antes": "e2645d1302ea374a623b7cdb3425012f91b3cb426f4b11a5902ec6c6e8fa97b3",
+    "sha256_despues": "6ac41e5af22099e591b804801c84209a5d9d7cf3870d4a349bf762062aa2b3fc"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/42_compensaciones_menu_permisos_alineacion.md",
+    "sha256_antes": "766afa7c026d4ae22022fab2a238b0d90c608996ca8ca0e208ee349daee905d0",
+    "sha256_despues": "4e740350c1f3abf280dd41434504969692a5d14eec456d839d68ace6453f7e1b"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/44_levantamiento_legacy_compensaciones.md",
+    "sha256_antes": "ed040cdc3325f47a25fe2d1dc9d3df60c5c001440427d8da5413084670557ac3",
+    "sha256_despues": "9393b1c01cd9506075e702276ed3158ec255ad6bb3eecdfd54bb1fda171c147b"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/64_compensaciones_registro_visible_global.md",
+    "sha256_antes": "dfa0eafec2ccb038ebb04cae0221d3886299bee98cf055ed475d91ef91f4cabd",
+    "sha256_despues": "49a26d255a7cfef2d227fdf359d5e25d139dc34e58a42c03abef37fcd6f9754f"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/65_llamadas_registro_contacto_filtros.md",
+    "sha256_antes": "d78dcae337e51818b840a825348fe0ad2013f28d3a29a89c4b9766717be5bd51",
+    "sha256_despues": "1a4e6cd7999134dc91904d4a74fd377d92e4b711cabf3d58538995319367cd96"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/69_homologacion_hotfix_desarrollo_2026_10_20.md",
+    "sha256_antes": "16329c087dfdb247bc1971ba521b192b2d027d0723a8c4d8d08ffa74abb343bc",
+    "sha256_despues": "70a4525e0b2ed5862372602462770f963e11d8adee0a5df9cec0bb3b8430bf8f"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/70_linea_base_f5_bcp_800_operaciones.md",
+    "sha256_antes": "c45ab9aa9253619907918e2bc8f210c654defb8cbc430b3e308e3918bf4bcb60",
+    "sha256_despues": "23e9f4d3ad20893426d746c3036831ae68a6c153ddc76470e37691ea1c4c88d0"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/71_sql_rendimiento_y_dom_desarrollo.md",
+    "sha256_antes": "a5343f3c6d6078ac36249e7404af845f37df4894072ff9666173c330bd22c19f",
+    "sha256_despues": "1f873f158a1a9baf6c19d62d289a5cc163104be39b7f0cc0e4c38b1050bc9200"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/72_desacoplamiento_pagos_resumen_kpi.md",
+    "sha256_antes": "447be99713574bbd14fb4754ba332a4188ad684a4179f016a1104b07d0ee5bc7",
+    "sha256_despues": "5a22291d6167739a01ce7d6111b96cc7233b5a47d00f25de3e57937afb551b39"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/73_scroll_virtualizado_bcp.md",
+    "sha256_antes": "d8fc951bc27dab88c175b6a23493e3d2ff9fbe1e5b59acdfb2393a8fdec2abf1",
+    "sha256_despues": "9fdfd8b7e4457a5538792a6c08bc516e180aac8ad896c22d97c127ed7341cacd"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/74_release_rendimiento_produccion_20261020.md",
+    "sha256_antes": "7affd5bb031c097bcabef09f99bad83a8f9a8065e4bb96f9ae0cf29239cff157",
+    "sha256_despues": "96e0d2b0e12bd58c05c7b80377eda53824a65e65a295faa49b64be18c3f90730"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/75_validacion_estados_dom_desarrollo_20261020.md",
+    "sha256_antes": "b54563fae9a98b292e0d99cb0525a5163e7a4f6333626491e4adda6c07d0ba33",
+    "sha256_despues": "94642f831e9d51aa64d0ed97958eb7e86bb7245dca06c3fb79eaaf898dba4222"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/76_mapa_entrega_estados_frontend_20261020.md",
+    "sha256_antes": "b18f85434ac8018b89f976a1f884faa699d0a0c381e4678625187fced02cff04",
+    "sha256_despues": "ff9cf1192399bbf547b639d71404be8f0c1c1217b23c509a03075498eb382da9"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/77_match_pago_deuda_concurrencia_desarrollo_20261021.md",
+    "sha256_antes": "ced992fe2e5b29812e011b7c4e69a90ec5afae0a7fce9f7fa59e91271a56e5a7",
+    "sha256_despues": "6a4b6eb704f77321535d9d9af93e423dda64d5fb7775759398886fa53307e6c7"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/78_release_match_produccion_20261021.md",
+    "sha256_antes": "c6f1b9cf349238aaa11ad04c17a3a247716cac9ed3cafcf84624190dbe840610",
+    "sha256_despues": "e93784be86f98ee77e6569adb67092f4cec0cbb744deaab29ae4244c47c28882"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/79_diagnostico_kpi_safetypay_produccion_20261021.md",
+    "sha256_antes": "4831307fe5c16dbfe8a527e0dee2eed014980783c65cf570bb31d5b90b41a536",
+    "sha256_despues": "3c9d81d6e63419cd6c07d9fa6431dfeb999e82effdb09c5551b5bd510ce9a283"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/81_filtro_pendientes_pos_bandeja_bancaria_desarrollo.md",
+    "sha256_antes": "4b8ab079a8409c59166dd60b8ef358d70aa375928b4ce05ad8bc37dc2a2b4df6",
+    "sha256_despues": "e13dea4895877490e0e1be956ee67e2a9da9102ab97bb9d75ddb98a7aac99460"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/82_ganancias_pago_deuda_por_cuenta_receptora_20261023.md",
+    "sha256_antes": "dd7c02b608f14b612f97de2637951fd3cf2b71fdfde9d625e929ed8662279817",
+    "sha256_despues": "620297952f31d0cd09aaadfb8202f9989061c38e3317c0cd41e3e59f7ab34d9b"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/83_match_multiple_pago_deuda_desarrollo_20261028.md",
+    "sha256_antes": "aa7f384981520f25fd08692792ceb27cae10ac597f8ba786ab6fe36169655588",
+    "sha256_despues": "e61b85eea3346cfbffad12e8768fc00b5e72494e261624a340d73a146ac8d2d2"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/bcp_excel_historico_serviprest_desarrollo_20261106.md",
+    "sha256_antes": "6e2be832a8e79e2d230d1847651eb3dd2fa297c0d209d90d21b224f2bbb70250",
+    "sha256_despues": "5446df17b64862af79283829f45a7591d4025b255a745d8e0e9f615027870dc4"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/plan_bcp_txt_documento_ocho_digitos_20261104.md",
+    "sha256_antes": "1938504ef2e70afe9f6a079bcd16240b3ac7c0873056ffc3d528b48db2a51b74",
+    "sha256_despues": "57bf1af81f00e8599f76fca89a407ae9d11ed78d456fca38a3d13ff6c9e7d6d9"
+  },
+  {
+    "archivo": "backend/documentacion_funcional/pos_pagado_eliminacion_desarrollo_20261104.md",
+    "sha256_antes": "393931d86ef543718c182cb786b6e1ffa9b456dc4c80244521e5db0ac943a57a",
+    "sha256_despues": "c9046fff39a8759bcab2959dc7ade97f89bfef2bc6db63371fd34948fc194e93"
+  },
+  {
+    "archivo": "levantamiento_web_legacy/01_general_y_dashboard.md",
+    "sha256_antes": "aa4a41d723a4203b3e971ab0d52656b78de3d69b6936a401da7bb5ce0b9e94ba",
+    "sha256_despues": "e6a7772a23f7f7e91693facb08c29c735ca36f59abfc531c30b10ed2596ce8ef"
+  },
+  {
+    "archivo": "levantamiento_web_legacy/02_personal.md",
+    "sha256_antes": "31598cf6f0d2c71c07573bbd2b6bf8622cd7443347eb3da2c263beffb05ccd66",
+    "sha256_despues": "998d4ca628dca03ef39a30bcb3b70dc20bcdb5edb7b34363ca299403d56056bb"
+  },
+  {
+    "archivo": "levantamiento_web_legacy/03_operaciones.md",
+    "sha256_antes": "17091bab46c85ee86dcb611cacd223bfcda39aa58444bce8e08f3c86e899305d",
+    "sha256_despues": "0a3ac47076bb53aa0d103010eb94939fa3424baf16906bc0df84d1a29f9f1b3e"
+  },
+  {
+    "archivo": "levantamiento_web_legacy/04_control.md",
+    "sha256_antes": "159c3c599f694ea9a56faaa592542aa2b33374132607595a73e69e8c16b5ad38",
+    "sha256_despues": "c87b52ad24ecad77f3d997a4de0f36de056b8af2e03393c1f42e0004ca7bc887"
+  },
+  {
+    "archivo": "levantamiento_web_legacy/05_sistema_y_reportes.md",
+    "sha256_antes": "d675cdadc987f8f2444c2715bf36a0d1561486cfd605fe13b98f27244f7d0180",
+    "sha256_despues": "5b71cb7c7f04c36690f1a8838cf29a834163369acc41aee19d6512fd4df483e6"
+  },
+  {
+    "archivo": "levantamiento_web_legacy/07_inspeccion_dom_scroll_y_modales.md",
+    "sha256_antes": "54470b7b523cd88a92e4723175e97b20ea45a30b930292118f0488cd44bd0c9d",
+    "sha256_despues": "b9706258d94bf17af5e15594d15f146c314037ff45f595c1c6726a5d1296283c"
+  },
+  {
+    "archivo": "levantamiento_web_legacy/08_comparacion_con_esquema_9.md",
+    "sha256_antes": "5365e2a4ea7a90b4e791aa250d881d552a6f087f747ce4c04414c6d3ac2a2b86",
+    "sha256_despues": "ca851657870702ca1043afc7682a57cfaab1bb267be8f5da371f163ca028a711"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/22_configuracion_simple_08.md",
+    "sha256_antes": "6813bed4a3f7e31e63135ff2f0635e474e04d2f8c6c3f41eb597bbaa6974cb21",
+    "sha256_despues": "f4011caeb635527a0a3099e2238d98b6c6cbfa2e44a65c355087bef3d0906aa3"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/23_configuracion_simple_09.md",
+    "sha256_antes": "9a98500a1c4867d125b5cb3780ddefb075060a71e5901d22432f6510790acc5d",
+    "sha256_despues": "0fab337fb8510d4f534c180a5f174ebf55488af2b32bb9bcfb7bff60d6e53c2c"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/24_configuracion_simple_10.md",
+    "sha256_antes": "7d9c2479c5ab239b6b8120fa3c05abd7e1bf1a2186aca8c59b878ddfe1eba3a1",
+    "sha256_despues": "958530a693d53d8a4e28cd8ab0ad00f859cc473ea3aa7ea0fb182ecb4459d6ac"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/27_tablas_detalles_formularios.md",
+    "sha256_antes": "d70a2aa15627419afbbbf5e2635b673901d9834d121a8b8f801ebbfc7f4ea88e",
+    "sha256_despues": "dd025470fc82b97ba11264b2fd474d59054da33438fa6e434d7f4d8cc86e4ea8"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/28_finanzas_tablas_y_detalles.md",
+    "sha256_antes": "9a29e3118741d1b12c25a82f16d3188d9d11fc623bf64fd26688da42de57a360",
+    "sha256_despues": "a25db4c8c36ff9260d06be7f0685f83401f3b9fd52c486855ed2bff6b60f86be"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/29_validacion_integrada_finanzas.md",
+    "sha256_antes": "9a9b8b6ef682c799c682dd72838016cb39fddbfc8190e2d91c657e326f2b7574",
+    "sha256_despues": "bd01ddf53ba502d17c74870fc8c77c5c68215f28d22da06e7d25926ea0309aaf"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/30_carga_meses_y_exportaciones.md",
+    "sha256_antes": "51c1981105e8a565715ecf913219b3258ac71f8d5f30bf174cf64c5987130055",
+    "sha256_despues": "f03541a52f5e54187e54de0ac5ced3f2e366c276365984cd13272bea95007057"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/31_pdf_visual_y_conciliacion.md",
+    "sha256_antes": "119bb36d440eb1c198ce650af88f4d879258a94c96b429fe45dc7fc6013b54ce",
+    "sha256_despues": "979b3dc0699413b94b947ad7a90a17bd036a40ec4f512ede861135041935428e"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/32_movil_y_pdf_multipagina.md",
+    "sha256_antes": "d8dc2c66de21f6fe88a6b4aa6b309db9f5b7f96eadd285a3e194db99945cbd5f",
+    "sha256_despues": "6a245b2fbc1003647c3b09ddfe5e502d6bbc83e3a0e4c1a69f7ea31a5fe803af"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/33_menu_y_formularios_moviles.md",
+    "sha256_antes": "4ff6a6a4c2b899ab8301af718eabf7770de9ebd06a00f9973a7323a8a88983a8",
+    "sha256_despues": "4e2298edc4a2586f85a8d2f1a03e84ce7294c72bd058d5152612a04e1f77e8c7"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/35_operaciones_dom_datos_beta.md",
+    "sha256_antes": "a1fabf697226d80a7dd29ebae1cc800cdf48aefa1f282da32721f24ac14c06f3",
+    "sha256_despues": "fd4fc29dc6835a55efd89886592048787ae56a819b09cd6b81cb49041226fc95"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/36_pago_deuda_ivonne_dom.md",
+    "sha256_antes": "74a82b37ec897e39b457844055b14d6fc09a0b043b2b2f6cf9e8882509a6816b",
+    "sha256_despues": "16d75e1e798c6456e0b984434cf9fce6eb518f098932abb195682e764b700819"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/39_auditoria_dom_legacy_actual.md",
+    "sha256_antes": "39b8a197452931c6c314ad6d2f361dedfc15467c7bbf61b96694a2992d239b81",
+    "sha256_despues": "f2060a6adac242f3337bb2a3131d41f81892d4ac5058310ba90c759c14408c41"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/40_tarjetas_terceros_registro_simple.md",
+    "sha256_antes": "e34fee0fd48742d1e48e607b8963b34755037b0850407a2c6428650911e49d89",
+    "sha256_despues": "312482d2fba7a188a188607b4ad73e732a39aa8436309b87ba70fb19c89ae451"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/41_calificaciones_bandeja_legacy.md",
+    "sha256_antes": "09e566599e96acc6372e3ab4b9bc20f8b3f50d32d4f86280b1f44403340a23f0",
+    "sha256_despues": "48c7193e8746b8bb7dfc2fdac95083d55ac8d36a8ef214e47677d9a34a1c0d8d"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/42_referidos_registro_y_validacion.md",
+    "sha256_antes": "f61a65e8b569022d7b585f3fdabf0e45bf0dcf3ed1a43ddad590845d0c3f1980",
+    "sha256_despues": "385a0d91fa8811adb06571628a65476ead7e7ee84475417ab465b7f7cc1fd5ae"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/43_referidos_efectivizaciones_multiples.md",
+    "sha256_antes": "76d6e98bf2b5baf0ac501896dcfc48018285205fac11cb2ede9facbd605321f5",
+    "sha256_despues": "6763026a4e0f78275794ebcced73714c7064cfc8ed802acea258356755b57d9a"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/44_referidos_conciliacion_y_qa.md",
+    "sha256_antes": "1489e5b1464afb0fca4a392f111f03d57114c8e303af7e2516ca01753d8b6b5f",
+    "sha256_despues": "a49bfbec46eabdc1a0a269e6e139b5bbe0ffd9d5459f8016ebfbce5e2be9da77"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/45_referidos_concurrencia_cierre_dom.md",
+    "sha256_antes": "ef2a8b4f5947d4b814d34bf528aee26934c07f5b5e192959622c389718e0be5a",
+    "sha256_despues": "5892da359989fec4f65547b2526104b25bf017c2e8463968d896fd96505842d5"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/47_colaborador_formulario_simple.md",
+    "sha256_antes": "69dcb9f5e973bb93f626dcf14d51e29c73fc345a457a3131328e5cacfd1b4e3b",
+    "sha256_despues": "662ad3ca87f231a6cc818adf57fb01551814cc261edc7525792d2f401869049e"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/48_colaborador_importes_individuales.md",
+    "sha256_antes": "ecc43f568be24c5962af5b4c7f99fd45b4b2f31b144b1ae8575d9d99e71e3a46",
+    "sha256_despues": "e27a7a0f7b943ffcefb0779e0f7194d0b3164d6f71a078218d121ad5f6922c8b"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/53_asistencia_editor_legacy_y_revision.md",
+    "sha256_antes": "4c3e1f7ce8b733bd5a28af78f49ab9d61de74731efe18ccee5dcdaa1cb6975f4",
+    "sha256_despues": "ddc4a4650142d06678fb8e2f6e3d57aa4c6643fadb4ac899278eb06ecb90be8e"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/54_asistencia_seleccion_masiva_y_textos.md",
+    "sha256_antes": "93e25cb45abad9d7a6e774ffd67ba5181ea88473e7e836252bbf63a5653b1bf0",
+    "sha256_despues": "537a078440b2df002c83563763138c947a15b524d645de6f025fe80513397a39"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/72_plan_cierre_atc_seguridad_bonos_safetypay.md",
+    "sha256_antes": "4037a6286a37415591e5041baa6bd17523a358f55dbc059ae43fde2a4ba108c7",
+    "sha256_despues": "6f3b08e02e18fb3511ed1b72a45309a8f88a93b9ab764e942a8bc7d6d7a42541"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/73_plan_sueldo_comprobante_atc.md",
+    "sha256_antes": "b641bef7f6fc944435c95897c096e7cf91deec826d94d5d81b717c8bd0951250",
+    "sha256_despues": "d95d06da6a8aad635adf5802e311a98601a8682c75d41ae21112916d1351ffe4"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/administracion-orquestacion-1-20261103.md",
+    "sha256_antes": "ccae1338ed73ed8d0fa0ced2a7094321ca9a4536fd87f3efd863ed972e2c6193",
+    "sha256_despues": "9573ee8df6b02de5c5c6c41c24361bfc7ee57f9067994452f0a792d0dfee1c7a"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/atc-cierre-desarrollo-20261101.md",
+    "sha256_antes": "b2da7165cbab90d08d1f47af8a14eaabe4feced7c3a73952d7feda6a87f476e8",
+    "sha256_despues": "d21cba62ca36c782a1afb7aae89044f8521c4265b4d70b6d7567ace627f59292"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/jefatura-orquestacion-1-20261102.md",
+    "sha256_antes": "fdda8179ca3bf33b82572907a0b7692696eb961376d398285e45e9a633676c61",
+    "sha256_despues": "c25e1056cdabf4a7c8621784ccf7c75d61f248116534f5fc62c7fe8d82e910b2"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/marketing-orquestacion-1-20261103.md",
+    "sha256_antes": "8aac9a11171b2b240c8db2c192981c569c1ec674ac217e8941387fa6302bfcc8",
+    "sha256_despues": "f119d03bfae22386c37283381a5b9b1295961a0d2407a3198b6c97bb366c6157"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/marketing-orquestacion-2-20261103.md",
+    "sha256_antes": "68bed27573ecdba666dd6fa40b52f45f440554beebfac7430f7c423dd8e2d652",
+    "sha256_despues": "5a538c4329d06a38f79c72cdff0efb79d0746fd7a7195a71809af6cc1695ce03"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/pagos-orquestacion-2-20261103.md",
+    "sha256_antes": "e594763592b5b227f47f044f010b54e63f7dbf3c504c18cba3edd7fdad9c0857",
+    "sha256_despues": "c3e020511c27f8de39b4117b1289d8d3debb8ea6eee1600021ae5b38dd6f6ef8"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/pagos-orquestacion-3-20261103.md",
+    "sha256_antes": "66b7b5e933af06e3bb2d21badcab4e46422f9f022c86b6714bc4696848be8157",
+    "sha256_despues": "eb3da63b6d48d5372d5cb2375e9e8d86ea6129ccb69d563429c78160dea51a5c"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/ui-siete-rutas-20261106.md",
+    "sha256_antes": "37ca0463d785c099d912d7578ed40e13f3f6ed23779347542a06ea1a915aa3e0",
+    "sha256_despues": "23ad92a6d3fd343b62245477dfb7002b4d38b6959f67b70ad7ec088a916a8ae2"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/captacion-aprobacion-administrativa.md",
+    "sha256_antes": "3598c37959da6d735077f740bd94d3a16d58e29f0cb947c4a4e3463caeac5078",
+    "sha256_despues": "085cd794c72d91aec1de6d633e6380a74552444471de275708ee2e923511b120"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/contexto-actual/02-mapa-tecnico.md",
+    "sha256_antes": "7f57eb27f80f27355aa3efbb34dbf03723f24ab7a611bff40f1746812a6c32cd",
+    "sha256_despues": "66d28507c21572ecb5a6bb00a71f691c3f4ef93f88c338f3eba9bac4fe2e40be"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/contexto-actual/03-estado-y-continuidad.md",
+    "sha256_antes": "26058ce695b57af14bcf5110505797689d8e87d8e0652272c68b3b7e5dbef31e",
+    "sha256_despues": "69fae1383e2461b6f9eb7f15167f3ea7959666688edcd45c6cc2586b6fd107ec"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/plan-implementacion-20261031/00-contrato-transversal.md",
+    "sha256_antes": "c0c491af710fdcb658907c132e47c0b118e69756eef02516115f676b346a471c",
+    "sha256_despues": "fbdd358f560f7900843a6369a346941a31b3704c8dee38cdf150c5d97cfbf133"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/plan-implementacion-20261031/27-matriz-conceptos-y-responsables.md",
+    "sha256_antes": "57e104176129feda1518b6d92606762d69a4ef435de0222245d2689fc9773133",
+    "sha256_despues": "25a679fe189226ec8dcd8f6cfc1e3bc3f3113902f59ca943db51f4ffbfe7fbef"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/plan-implementacion-20261031/28-menu-y-accesos.md",
+    "sha256_antes": "a6c5d8918d256ce63674fafeea5843419ecca18d21f84795235e314226801d22",
+    "sha256_despues": "9896aed458e80e95884444b413e66ee46079362cad245c353bb6ebcc7cfb0ada"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/plan-implementacion-20261031/antecedentes-20261031/00-contrato-transversal.md",
+    "sha256_antes": "b8176f192323ccd9cbac8ebffe7b3819e353e4326bdad1f93b82b009aee55552",
+    "sha256_despues": "237c0298dac380bfbf1196f4272cd44308f072fe94220554919d67344d7e063b"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/plan-implementacion-20261031/antecedentes-20261031/README.md",
+    "sha256_antes": "05bac891e9bbbcd3c6c5ec1042c89b3f72458ae6abdf316ad60ec5fdffcc80b1",
+    "sha256_despues": "b9719e95e6fcdc3a5260557276949c1659c5408c2c59900ff5f060d2633dc78a"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/plan-implementacion-20261031/README.md",
+    "sha256_antes": "69f35177c59d51f8bcb6ef80989203bd6a7629c86dab31cc6ed5b0650c346db5",
+    "sha256_despues": "927e27b58fcc7688d6db90d713f76c557ac7298c739049be12c9d2a7f793b207"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/plan-implementacion-20261031/roles/pagos-tres-bloques.md",
+    "sha256_antes": "7894a2e6254898b133887c2f544bd11a7bbd1767cf06debce0b3eacbc6f2ede8",
+    "sha256_despues": "0a5f056c9baa9c2ffe4add8ffe763c6125b8cf7af4fcb45539ca0004c98a003b"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/scripts/verificar-operaciones-dom.cjs",
+    "sha256_antes": "963a3c9613982a84b563299c34c76d64798ca9442a9b4fd1dc3501f939bb3e06",
+    "sha256_despues": "dcb9e44ce3903d856f9614e473c1ecf93fc25064a9935d15cb7b26e52a56f34b"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/scripts/verificar-pago-deuda-ivonne-dom.cjs",
+    "sha256_antes": "1538c502e3b79d856e5623993ca4b678f9cf686e78e5d9e22524f712d3381ab3",
+    "sha256_despues": "65a297b40ca0a1b939ee79bd22c7ab755ebf3640277d4a07d0b4d0397813f70a"
+  },
+  {
+    "archivo": "scripts/debt-commission-gain-release.cjs",
+    "sha256_antes": "31e3fcdc759a44a0871ba8abad21bb686f58fad3d546f7894b5dd1e14a45fba9",
+    "sha256_despues": "bdbd658d3c61174172a46fd7b59bc0af797baf75fbd4cbe5af1ceef2746e8f89"
+  },
+  {
+    "archivo": "scripts/dev-bcp-lock-observe.cjs",
+    "sha256_antes": "7cdeeabaf032eec1a602de964ef73d44b51747772c46e6a94682b8198b35e202",
+    "sha256_despues": "fc23aace5c3a0fc30482ed981b50ad79b8200f1c5cb122422d21976fdff0d9df"
+  },
+  {
+    "archivo": "scripts/dev-bcp-sql-deploy.cjs",
+    "sha256_antes": "c5e0a0f1b4f963707a2853362db1c8dc039a4ba49930c4b1bd4565bec32bafb4",
+    "sha256_despues": "8839df7c95c34c8b459d390c97d569b7bebfe9a6f820b60201e19e6c43eec4a6"
+  },
+  {
+    "archivo": "scripts/dev-bcp-sql-performance.cjs",
+    "sha256_antes": "f5a89856f08761a1b73c0a0a968ace45a638872e654a6f44e95b254e030a34a9",
+    "sha256_despues": "7ced07d5e9c1bc496ffdba2e36954ffc6a2d6c9d9c7cfa4c343a6fa7a215333d"
+  },
+  {
+    "archivo": "scripts/dev-match-concurrency.cjs",
+    "sha256_antes": "82b3b6bfbbd9ccb4217fab8e6a170ee91dde79edb18c8e3a54b662e59bc40403",
+    "sha256_despues": "991dcda07aa7628641feafa469a472fc34271dffbe1d3aa27ad921dd107fa6df"
+  },
+  {
+    "archivo": "scripts/dev-multiple-debt-match.cjs",
+    "sha256_antes": "de5a07c8588cc8f1ff6989f920258089fb5a3fa3086843c0960f1497d17d7a02",
+    "sha256_despues": "75b36d69b5d1e9e47fb3783840c79109291eb44512fa3b71bf6e7fbcf630144f"
+  },
+  {
+    "archivo": "scripts/dev-payment-concurrency.cjs",
+    "sha256_antes": "0b718fd5db8045f650484df79b0be54846a5f0d5c055a9a790bfe96a5d72e641",
+    "sha256_despues": "0d6d1fd53066f795869f619d6832e0b28fec4930b37f0e9689461dada21c53e7"
+  },
+  {
+    "archivo": "scripts/dev-payment-decouple.cjs",
+    "sha256_antes": "a39121a9431990f2ef6ab6b2fe8ed065fe930cab618de25365f0dc7a4a12377c",
+    "sha256_despues": "8406b3b2530619986d5043748ea9dd242a748d6a4ff6732222947e5a37f121be"
+  },
+  {
+    "archivo": "scripts/dev-payment-readers-verify.cjs",
+    "sha256_antes": "0318457e4d90acb8f8c9493b54debb3756e62f2aa882729e378f088795a65d6c",
+    "sha256_despues": "2dd63c3aa635772617136959ef3dcf7967e60079a24e764acd29e33129bd883b"
+  },
+  {
+    "archivo": "scripts/dev-pos-paid-delete.cjs",
+    "sha256_antes": "50e6555498075d2ac890edb14b65a43fdc9b15e3ca4560b6514495b4e515b81f",
+    "sha256_despues": "1f197bdb7abeb9932323c42d5d45edbf417698d302fc969705ede5a084590a8d"
+  },
+  {
+    "archivo": "scripts/dev-pos-pendiente-filter.cjs",
+    "sha256_antes": "609a997ee10f533d7f263590ba8add1df1a30cb3ebac0342daca6eb9235bff95",
+    "sha256_despues": "46f8a8bfce89076a01adb2683622651db2aa0fd100e7e9180ac64b3693be2743"
+  },
+  {
+    "archivo": "scripts/dev-state-dom-audit.cjs",
+    "sha256_antes": "88877135d70164a3d2eeeadfc0b09a5a61aad12ffcce772c096eaea20eb146ec",
+    "sha256_despues": "cbc1c6f62dffca042a70cbb7a9885967f9b63c0ef536d826dcf8cf2751c6e950"
+  },
+  {
+    "archivo": "scripts/dev-state-id-verify.cjs",
+    "sha256_antes": "6376346c3b70568e1fe734f70ea40ee9a21a3534ce3bb14a84847eefef5211f2",
+    "sha256_despues": "9abce760271e69adf13a44f5085826ec2e11832c448b89bd256f903ab567f93f"
+  },
+  {
+    "archivo": "scripts/git-match-release.cjs",
+    "sha256_antes": "c7f498206dc73fcd6cdd81efe1ca26d23a37e6a98087cdc085e6fd0c97d31227",
+    "sha256_despues": "185bfb5951019a6032be70ec13742dd4e9832cf90ea9b956b643d8451216e353"
+  },
+  {
+    "archivo": "scripts/git-multiple-debt-match-release.cjs",
+    "sha256_antes": "68e274ccc855a2b71ba7441b2accad0fc9cbad1710468ad85387c640db210278",
+    "sha256_despues": "f607ec8f3a595e7c7eb7c3d39a6e3c40f91c709a114180215ee72037828060f4"
+  },
+  {
+    "archivo": "scripts/git-pos-pendiente-release.cjs",
+    "sha256_antes": "48de1c12162f7f2576b63c2cec0f80452906292d57633cb63e0039771cf29376",
+    "sha256_despues": "3cfc95339b3cd77bd0f2982087f0e6af20dde088e4ef3cdd69f5bee901077bbb"
+  },
+  {
+    "archivo": "scripts/git-pos-report-release.cjs",
+    "sha256_antes": "961612ad3a73872c21906ed759ab62b28f889d9aa1fdcc698f3e7712fccc7a5f",
+    "sha256_despues": "b8c63a5418a4e29541b51c835b754a5ef1c8433cf4741ad77288bb42dcd0773a"
+  },
+  {
+    "archivo": "scripts/git-pos-txt-release.cjs",
+    "sha256_antes": "fcf57ab100a81b81d9bfaa8396d0a45ab37810b8aa6ab408492d206cf1cc17b9",
+    "sha256_despues": "da42d66493319259d8c9e4bfcf2776ee5d74dbe34a9b72414c13455c7b069666"
+  },
+  {
+    "archivo": "scripts/git-retencion-frontend-release.cjs",
+    "sha256_antes": "61f5819131b262f3b85592c537a1871cb364a09b633e41486548f0fddb652627",
+    "sha256_despues": "f520625822f72dac15ae2f2750094072fefe38dfff7157e10450292335fc8169"
+  },
+  {
+    "archivo": "scripts/git-safetypay-release.cjs",
+    "sha256_antes": "a998a246ac057fa223a420fed21990278eeefc5e197d8891ac9467ea5d2dc9a6",
+    "sha256_despues": "9604f01ae7c4c6b55c350734c880111a21e96439897603c7b153e1cce4ab231f"
+  },
+  {
+    "archivo": "scripts/git-serviprest-parser-release.cjs",
+    "sha256_antes": "9985d511407e1bcb0df1a233cb635a7f305f620b606584d6d9443193c05ec3ed",
+    "sha256_despues": "611d92830fb1a5ebd4fcd0925963692e87c30a8a27b511ab40c03c2739f6c5ae"
+  },
+  {
+    "archivo": "scripts/prod-habita-bbva-debt-check.cjs",
+    "sha256_antes": "9d150698f1d64932a434368bd2d04583852f9b7ee74d0c20aa2ad75363234330",
+    "sha256_despues": "1c29dd3b92e23e74be220041e0169c305c5ba98411d090665b7fcf7f5b24aa4f"
+  },
+  {
+    "archivo": "scripts/prod-habita-bbva-kpi-audit.cjs",
+    "sha256_antes": "7ae7ffa18ae884db116d51d8127836b3eadfd3a6ebd4b903d1d80c5795e25c7f",
+    "sha256_despues": "3d161904dcf71e54be49f2e3df43538df77cd14d26aa476ba5805d9c22c681fc"
+  },
+  {
+    "archivo": "scripts/prod-habita-bbva-kpi-contributions.cjs",
+    "sha256_antes": "59418883a062cb2a371c71e38aae077ac2bb178a7fc767e22c040e5e636ea9e5",
+    "sha256_despues": "f6876ecb6d51fb98564a0b98782b7a03aeaa5ab900ec528c551ac045de4399d0"
+  },
+  {
+    "archivo": "scripts/prod-habita-debt-commission-destination-audit.cjs",
+    "sha256_antes": "d164566313634259f0e0665e2468fa42d58e47ecd925aa52c438cd050c751b76",
+    "sha256_despues": "1a82c69cd1b35a82396744cb5934e76f8c3db2659ac6f5c2a3824048e1876980"
+  },
+  {
+    "archivo": "scripts/prod-impulsa-retencion-audit.cjs",
+    "sha256_antes": "2e8c6cce76fdd33e73e3659b803905f84620137068c818e6ee04b0a418d069f1",
+    "sha256_despues": "58d427a0406db51dad661b4b43ca71b09816fbc1640ff3e04a4fc2fc54170502"
+  },
+  {
+    "archivo": "scripts/prod-match-release.cjs",
+    "sha256_antes": "81383f7054161dd663d4cdd72f9793c5c7c2d1aee54438140b490c19e8440353",
+    "sha256_despues": "c6e4a564a648c95baaebebc0359f507fcf4e50a40332ca3ee12648ec4f29f4dd"
+  },
+  {
+    "archivo": "scripts/prod-multiple-debt-match-release.cjs",
+    "sha256_antes": "538d86798b4f2d3997f58708c77a1141d7ea6c843ef4cc83c9a371fae121e791",
+    "sha256_despues": "c6bf7f6e4efa08b68f56b7eea5703ab86b76f294d2c07cbfd9080b3f823dcfe6"
+  },
+  {
+    "archivo": "scripts/prod-pos-pendiente-release.cjs",
+    "sha256_antes": "c9dab93ac1f1e1c71a9670675f41681abbea0ee17db934e0c91abc35023bbffe",
+    "sha256_despues": "cdab41b040303e0ab6e8c4871ea8b267e5458c9993e011cf779f27d32bb71389"
+  },
+  {
+    "archivo": "scripts/prod-pos-report-compile.cjs",
+    "sha256_antes": "e6f1789f922093ab292a0d8bafd1eaba122b3bef7461c919d325d69a7e46f4bd",
+    "sha256_despues": "70bee10fda69f163c620a3d46ab7d42ac75f21c43557efa4122c315d1c167e2a"
+  },
+  {
+    "archivo": "scripts/prod-pos-txt-release.cjs",
+    "sha256_antes": "69dfa86fbbe235b1df9ed467747eb3ded24c35d41b97e5ea5f0beb583b780d67",
+    "sha256_despues": "8f726a246277dc88d6dd9a1ba5dc884e2ab02713b203942988e59e91cb09ad1d"
+  },
+  {
+    "archivo": "scripts/prod-safetypay-kpi-audit.cjs",
+    "sha256_antes": "ddbf09be4710519bdc5d89cf04dc8cf1acdf3b0058c0390f78c7a0d05db4bfe4",
+    "sha256_despues": "d88efa6bcdd90b344bf504b3f31b5985f9171b6948fc992b21652987dda992fa"
+  },
+  {
+    "archivo": "scripts/safetypay-kpi-release.cjs",
+    "sha256_antes": "4d051ad487c2b3528e060279384ff13330aa97889233d1a918a77fb3a310a0e0",
+    "sha256_despues": "50e2c716f9feb3036046ba766ac8566ee6c09bdb555a0432ee0bf4363d08016e"
+  },
+  {
+    "archivo": "src/features/compensaciones/reportes/reportes-export.ts",
+    "sha256_antes": "d24e18a87dba491b1fe46f1209e94fcd85dc3b80a4177f11411b125e6edb935e",
+    "sha256_despues": "d486b947a6a27129d096bcea69b8ee15e9334c4e59033cc362da373e8be879dd"
+  },
+  {
+    "archivo": "src/features/compensaciones/shared/admin-auditoria-navigation.test.tsx",
+    "sha256_antes": "f861119fe23c1367c36f62dfe7b25478880da3be6d7f570f8a15d8574f545523",
+    "sha256_despues": "0a5b530deb3e93701a48a04632c7d9fb9ebc04ecc32ffa8f5b941560c428b9be"
+  },
+  {
+    "archivo": "src/features/reportes/metricas-bancarias/metricas-bancarias-demo-data.ts",
+    "sha256_antes": "4bab91969d6e3677e9396b21d18688a70b729ca2ebd074e87dd59a9d03ed804a",
+    "sha256_despues": "6d0ce21ddd766595ee4d357f89586e3aca766a5836c946c02f8adb3d108ee2bd"
+  },
+  {
+    "archivo": "src/features/reportes/metricas-bancarias/metricas-bancarias-demo-page.tsx",
+    "sha256_antes": "2b9090ce7e1c8913e5715877ad41fce84ad998d97f4159754c553e8169d449e4",
+    "sha256_despues": "d76f3934f1f6e15853186cdeeb39a71b4228e414a97bb62595b6bb5f71fbded0"
+  },
+  {
+    "archivo": "src/features/reportes/metricas-bancarias/metricas-bancarias-export.ts",
+    "sha256_antes": "0893ff491af06e6ee08e11e51319917244a27d025dd01d45678ce693b632aaaf",
+    "sha256_despues": "e7a197e32e0ecf5d80d2d329d76482c7e4861ba1152b6e9152902bd1f3277dc6"
+  },
+  {
+    "archivo": "src/features/reportes/services/reporte-cierre-caja-download.tsx",
+    "sha256_antes": "f6b2cd1b305d0854e82d8720b11daf016be73cf64fcf6d8ed89ab2e099a76fa2",
+    "sha256_despues": "51f16e022399123ed32c2f5c5d61664cb9564924ae4315e2d0545bf18e49df06"
+  },
+  {
+    "archivo": "src/features/reportes/services/reporte-pos-export.test.tsx",
+    "sha256_antes": "479524882d6612f752afe8e41a10ed7e143f168e204d7592de06ae43861be89a",
+    "sha256_despues": "3ce7ac7fb2e804f7a98ede106bbee4562d206a428232e1f292627b45bbb6a9a2"
+  },
+  {
+    "archivo": "src/providers/auth-provider.test.tsx",
+    "sha256_antes": "68f988a7ad8042604a48975c3455bbccbf3f7fe78b7293f2f12a41b6ba3d10ab",
+    "sha256_despues": "8c8542dd02c6de3cf91c563babd81d492306bf0ef3e8711fef7a9c99b3457a33"
+  },
+  {
+    "archivo": "src/providers/session-cache-provider.test.tsx",
+    "sha256_antes": "8c64ff546c3a4ff53dca1c8e9626e3308cc6e0fd752f5491f0a84023055e1468",
+    "sha256_despues": "2737db08524b3263f6ad92b41d5623cab2bee0863a5032e6b11bfce5b8192385"
+  },
+  {
+    "archivo": "refactorizacion_compensaciones/avances/marketing-orquestacion-2-20261103.md",
+    "sha256_antes": "5a538c4329d06a38f79c72cdff0efb79d0746fd7a7195a71809af6cc1695ce03",
+    "sha256_despues": "68bed27573ecdba666dd6fa40b52f45f440554beebfac7430f7c423dd8e2d652"
+  },
+  {
+    "archivo": "scripts/actualizar-rutas-archivo-historico.cjs",
+    "sha256_antes": "f945ddd7c8b58a25af1c361eb708950e1d7b7db69e903166db249d1b2edcd9df",
+    "sha256_despues": "e943721e3996cd892ff7fcef0ee6de013da26d33e748d5c5e7035bf4e0cb7281"
+  },
+  {
+    "archivo": "scripts/dev-bcp-sql-deploy.cjs",
+    "sha256_antes": "8839df7c95c34c8b459d390c97d569b7bebfe9a6f820b60201e19e6c43eec4a6",
+    "sha256_despues": "32d18e8311a5623eb44018cce98431e92d12dd291edd8a1f54a2ab1f01db6b83"
+  },
+  {
+    "archivo": "src/features/compensaciones/reportes/reportes-export.ts",
+    "sha256_antes": "d486b947a6a27129d096bcea69b8ee15e9334c4e59033cc362da373e8be879dd",
+    "sha256_despues": "d24e18a87dba491b1fe46f1209e94fcd85dc3b80a4177f11411b125e6edb935e"
+  },
+  {
+    "archivo": "src/features/compensaciones/shared/admin-auditoria-navigation.test.tsx",
+    "sha256_antes": "0a5b530deb3e93701a48a04632c7d9fb9ebc04ecc32ffa8f5b941560c428b9be",
+    "sha256_despues": "f861119fe23c1367c36f62dfe7b25478880da3be6d7f570f8a15d8574f545523"
+  },
+  {
+    "archivo": "src/features/reportes/metricas-bancarias/metricas-bancarias-demo-data.ts",
+    "sha256_antes": "6d0ce21ddd766595ee4d357f89586e3aca766a5836c946c02f8adb3d108ee2bd",
+    "sha256_despues": "4bab91969d6e3677e9396b21d18688a70b729ca2ebd074e87dd59a9d03ed804a"
+  },
+  {
+    "archivo": "src/features/reportes/metricas-bancarias/metricas-bancarias-demo-page.tsx",
+    "sha256_antes": "d76f3934f1f6e15853186cdeeb39a71b4228e414a97bb62595b6bb5f71fbded0",
+    "sha256_despues": "2b9090ce7e1c8913e5715877ad41fce84ad998d97f4159754c553e8169d449e4"
+  },
+  {
+    "archivo": "src/features/reportes/metricas-bancarias/metricas-bancarias-export.ts",
+    "sha256_antes": "e7a197e32e0ecf5d80d2d329d76482c7e4861ba1152b6e9152902bd1f3277dc6",
+    "sha256_despues": "0893ff491af06e6ee08e11e51319917244a27d025dd01d45678ce693b632aaaf"
+  },
+  {
+    "archivo": "src/features/reportes/services/reporte-cierre-caja-download.tsx",
+    "sha256_antes": "51f16e022399123ed32c2f5c5d61664cb9564924ae4315e2d0545bf18e49df06",
+    "sha256_despues": "f6b2cd1b305d0854e82d8720b11daf016be73cf64fcf6d8ed89ab2e099a76fa2"
+  },
+  {
+    "archivo": "src/providers/auth-provider.test.tsx",
+    "sha256_antes": "8c8542dd02c6de3cf91c563babd81d492306bf0ef3e8711fef7a9c99b3457a33",
+    "sha256_despues": "68f988a7ad8042604a48975c3455bbccbf3f7fe78b7293f2f12a41b6ba3d10ab"
+  },
+  {
+    "archivo": "src/providers/session-cache-provider.test.tsx",
+    "sha256_antes": "2737db08524b3263f6ad92b41d5623cab2bee0863a5032e6b11bfce5b8192385",
+    "sha256_despues": "8c64ff546c3a4ff53dca1c8e9626e3308cc6e0fd752f5491f0a84023055e1468"
+  }
+]

@@ -1,0 +1,253 @@
+<meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+.report-container, .report-container * { box-sizing:border-box; }
+.report-container .hidden { display:none; }
+.report-container {
+    width:794px;
+    max-width:794px;
+    margin:0 auto;
+    padding:20px;
+    font-family:'Inter', sans-serif;
+    background:#FFFFFF;
+    color:#1E2A38;
+    line-height:1.35;
+    font-size:11px;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+}
+.report-container .cover {
+    background:linear-gradient(135deg, #1E2A38 0%, #2D3F52 100%);
+    color:white;
+    padding:20px 22px;
+    border-radius:10px;
+    margin-bottom:14px;
+    position:relative;
+    overflow:hidden;
+}
+.report-container .cover::before {
+    content:'';
+    position:absolute;
+    top:0;
+    right:0;
+    width:220px;
+    height:100%;
+    background:rgba(184,146,74,.12);
+    transform:skewX(-15deg);
+}
+.report-container .cover-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    position:relative;
+    z-index:1;
+}
+.report-container .cover-row-top {
+    margin-bottom:11px;
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+.report-container .cover-brand-text {
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#fff;
+}
+.report-container .cover-brand-text .wk { color:#D9BE8C; }
+.report-container .cover-title {
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:#fff;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+.report-container .cover-meta {
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:10px;
+    position:relative;
+    z-index:1;
+}
+.report-container .cover-meta-item { display:flex; flex-direction:column; min-width:0; }
+.report-container .cover-meta-label {
+    color:#64748B;
+    font-size:7.5px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    margin-bottom:2px;
+}
+.report-container .cover-meta-value {
+    color:white;
+    font-weight:600;
+    font-size:9px;
+    white-space:nowrap;
+}
+.report-container .section-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:16px 0 7px;
+    padding-bottom:6px;
+    border-bottom:none;
+}
+.report-container .section-header-left { display:flex; align-items:center; gap:12px; }
+.report-container .section-header h2 {
+    margin:0;
+    font-size:10.5px;
+    font-weight:700;
+    color:#1E2A38;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    line-height:1.2;
+}
+.report-container .section-meta-inline {
+    color:inherit;
+    font-weight:600;
+}
+.report-container .count-badge {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:16px;
+    height:16px;
+    max-width:none;
+    background:#1E2A38;
+    color:#fff;
+    font-size:8.5px;
+    font-weight:700;
+    padding:0 5px;
+    border-radius:5px;
+    line-height:1;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+.report-container .kpi-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    margin-bottom:6px;
+}
+.report-container .kpi-card {
+    background:white;
+    border-radius:7px;
+    padding:8px 9px;
+    border:1px solid #E5E7EB;
+    position:relative;
+}
+.report-container .kpi-label {
+    font-size:8.5px;
+    color:#374151;
+    font-weight:500;
+    margin-bottom:4px;
+}
+.report-container .kpi-value {
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:5px;
+    font-variant-numeric:tabular-nums;
+}
+.report-container .kpi-value.neutral { color:#111827; }
+.report-container .kpi-value.green { color:#10B981; }
+.report-container .kpi-value.coral { color:#F0654B; }
+.report-container .kpi-tags { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+.report-container .safety-derived-list { display:flex; flex-direction:column; gap:3px; margin-top:5px; }
+.report-container .safety-derived-item { display:flex; justify-content:space-between; gap:6px; font-size:7px; line-height:1.25; }
+.report-container .safety-derived-company { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#475569; }
+.report-container .safety-derived-amount { flex-shrink:0; color:#10B981; font-weight:700; font-variant-numeric:tabular-nums; }
+.report-container .kpi-tag {
+    color:#64748B;
+    font-size:6.8px;
+    font-weight:500;
+    padding:0;
+    border:none;
+    background:none;
+}
+.report-container .kpi-tag:not(:last-child)::after {
+    content:'·';
+    margin-left:4px;
+    color:#94A3B8;
+    font-weight:700;
+}
+.report-container .table-container {
+    background:white;
+    border-radius:6px;
+    overflow:visible;
+    border:1px solid #E5E7EB;
+    margin-bottom:5px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+}
+.report-container table { width:100%; border-collapse:collapse; table-layout:fixed; }
+.report-container thead { background:#1E2A38; }
+.report-container th {
+    color:white;
+    font-weight:600;
+    font-size:5.8px;
+    text-transform:uppercase;
+    letter-spacing:.1px;
+    padding:5px 3px;
+    text-align:left;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:clip;
+}
+.report-container td {
+    padding:4px 3px;
+    border-bottom:1px solid #F1F5F9;
+    font-family:'Inter', sans-serif;
+    font-size:6.4px;
+    font-weight:400;
+    color:#334155;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.report-container td.num { text-align:left; font-variant-numeric:tabular-nums; }
+.report-container td .date-time { display:inline-block; white-space:pre-line; line-height:1.25; }
+.report-container td .code-cell { display:inline-block; white-space:pre-line; line-height:1.25; }
+.report-container tbody tr:nth-child(even) { background:#F8FAFC; }
+.report-container tbody tr:last-child td { border-bottom:none; }
+.report-container .status-pill {
+    display:inline;
+    color:inherit;
+    padding:0;
+    font-size:inherit;
+    font-weight:inherit;
+}
+.report-container .total-row { background:#F8FAFC; font-weight:700; }
+.report-container .total-row td {
+    color:#1E2A38;
+    border-top:1px solid #E2E8F0;
+    border-bottom:none;
+    font-weight:700;
+}
+.report-container .empty-state {
+    border:1px dashed #E5E7EB;
+    border-radius:8px;
+    padding:18px;
+    text-align:center;
+    color:#64748B;
+    font-size:8.5px;
+    margin-top:14px;
+    background:white;
+}
+.report-container .footer {
+    margin-top:16px;
+    padding-top:9px;
+    border-top:1px solid #E2E8F0;
+    display:flex;
+    justify-content:space-between;
+    font-size:7px;
+    color:#94A3B8;
+}
+@page { size:A4 portrait; margin:7mm; }
+.report-container .kpi-card, .report-container .cover { break-inside:avoid; page-break-inside:avoid; }
+.report-container .section-header { break-after:avoid; page-break-after:avoid; }
+.report-container table { break-inside:auto; page-break-inside:auto; }
+.report-container tbody { break-inside:auto; page-break-inside:auto; }
+.report-container tr { break-inside:avoid; page-break-inside:avoid; }
+.report-container thead { display:table-header-group; }
+.report-container tfoot { display:table-footer-group; }
+</style><div class="report-container"><div class="cover"><div class="cover-row cover-row-top"><div class="cover-brand-text">Altoque Perú <span class="wk">WK</span></div><div class="cover-title">Reporte de Cierre de Caja</div></div><div class="cover-meta"><div class="cover-meta-item"><span class="cover-meta-label">Fecha de Emisión</span><span class="cover-meta-value">11/11/2026 · 08:08 p.m.</span></div><div class="cover-meta-item"><span class="cover-meta-label">Operaciones Pagadas</span><span class="cover-meta-value">1</span></div><div class="cover-meta-item"><span class="cover-meta-label">Operaciones Pendientes</span><span class="cover-meta-value">0</span></div><div class="cover-meta-item"><span class="cover-meta-label">Pendiente Transferir</span><span class="cover-meta-value">S/ 0.00</span></div></div></div><div class="section-header"><div class="section-header-left"><h2>A Cuenta WK S.A.<span class="section-meta-inline">· BBVA</span></h2></div></div><div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Caja Inicial</div><div class="kpi-value neutral">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Efectivización</span><span class="kpi-tag">Pago Deuda</span><span class="kpi-tag">Movimientos</span></div></div><div class="kpi-card"><div class="kpi-label">Saldo Banco</div><div class="kpi-value neutral">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Saldo conciliado</span></div></div><div class="kpi-card"><div class="kpi-label">Caja Recaudación</div><div class="kpi-value green">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Efectivización</span><span class="kpi-tag">Pago Deuda</span></div></div><div class="kpi-card"><div class="kpi-label">Ingresos</div><div class="kpi-value green">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Movimientos</span></div></div><div class="kpi-card"><div class="kpi-label">Salidas</div><div class="kpi-value coral">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Efectivización</span><span class="kpi-tag">Pago Deuda</span><span class="kpi-tag">Movimientos</span></div></div><div class="kpi-card"><div class="kpi-label">Gastos Operacionales</div><div class="kpi-value coral">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Efectivización</span><span class="kpi-tag">Pago Deuda</span></div></div><div class="kpi-card"><div class="kpi-label">Ganancias</div><div class="kpi-value green">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Efectivización</span><span class="kpi-tag">Pago Deuda</span></div></div><div class="kpi-card"><div class="kpi-label">Pendiente Transferencia</div><div class="kpi-value neutral">S/ 0.00</div><div class="kpi-tags"><span class="kpi-tag">Efectivización</span><span class="kpi-tag">Pago Deuda</span></div></div></div><section><div class="section-header"><div class="section-header-left"><h2>Salidas por Empresas</h2></div></div><div class="table-container"><table><thead><tr><th>Empresa</th><th>Cuenta</th><th>Monto</th></tr></thead><tbody><tr><td>A Cuenta WK S.A.</td><td>BBVA</td><td class="num">S/ 920.00</td></tr></tbody></table></div></section><section><div class="section-header"><div class="section-header-left"><h2>POS<span class="section-meta-inline">· Total: 1</span></h2></div></div><div class="table-container"><table><thead><tr><th>Cod. Op.</th><th>POS</th><th>Empresa POS</th><th>DNI</th><th>Deposito</th><th>% Comision</th><th>S/ Comision</th><th>Empresa</th><th>Cuenta</th><th>Transferencia</th><th>Estado</th><th>Fecha</th></tr></thead><tbody><tr><td>45654654</td><td>CULQI</td><td>Hueso Cash S.A.</td><td>47356534</td><td class="num">S/ 1,000.00</td><td class="num">8%</td><td class="num">S/ 80.00</td><td>A Cuenta WK S.A.</td><td>BBVA</td><td class="num">S/ 920.00</td><td><span class="status-pill">Pagado</span></td><td>11/11/2026</td></tr></tbody><tfoot><tr class="total-row"><td colSpan="9">Totales</td><td colSpan="1" class="num">S/ 920.00</td><td colSpan="2"></td></tr></tfoot></table></div></section><footer class="footer"><span>A Cuenta WK S.A. - Altoque Peru WK</span><span>Reporte de cierre - Confidencial</span></footer></div>

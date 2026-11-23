@@ -1,0 +1,14 @@
+{
+  "development": true,
+  "fixturesRolledBack": true,
+  "applied": false,
+  "sqlHash": "68329ffdd1c74574bdf3e790df4e0d8c245bb91bcc07181524839e0c70b7dee7",
+  "tests": [
+    "Guardar atómico: reintento mismo evento y una revisión, sin aprobación ni importe",
+    "Borrador y envío posterior conservan un evento",
+    "Clave con otro contenido y campos obligatorios vacíos rechazados",
+    "ATC no autoaprueba su propuesta",
+    "Misma clave de otro ATC queda atribuida a su propia ficha",
+    "Administrador no suplanta esta captura personal"
+  ]
+}

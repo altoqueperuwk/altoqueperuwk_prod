@@ -1,0 +1,9 @@
+{
+  "tests": [
+    "GENERAL: pending excluded; ATC denied; stale/missing reason denied; reject/approve audited; cross-view same decision; mutation/reversal excluded; motor no duplicate",
+    "TIKTOK_LIVE: pending excluded; ATC denied; stale/missing reason denied; reject/approve audited; cross-view same decision; mutation/reversal excluded; motor no duplicate"
+  ],
+  "fixturesRolledBack": true,
+  "applied": true,
+  "sqlHash": "d351f8ef3d2d15d457ba357be597d7f11e3315c2efc3e52f0b5887e3abb2ba6c"
+}

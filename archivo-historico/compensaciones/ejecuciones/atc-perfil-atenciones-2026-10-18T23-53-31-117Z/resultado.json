@@ -1,0 +1,28 @@
+{
+  "applied": true,
+  "environment": "development",
+  "checks": [
+    "buscador_pagada_propia",
+    "rechazo_1",
+    "rechazo_2",
+    "idempotencia",
+    "buscador_excluye_reclamada",
+    "derivada_no_duplica",
+    "rechazo_6",
+    "rechazo_7",
+    "aislamiento",
+    "rechazo_9",
+    "rechazo_10",
+    "historial_nueva_vinculacion",
+    "liberacion_no_cuenta",
+    "anulada_no_cuenta",
+    "contador_mensual_fuente_web",
+    "contador_mensual_concilia",
+    "operacion_eliminada_conserva_historial_sin_contar",
+    "rechazo_17",
+    "rechazo_18"
+  ],
+  "sha256": "ade933a26dc24cc8157157e4904f90bbb6cc0c807313b7ab78e3dcb353f0fcf7",
+  "grants": [],
+  "status": "applied_development"
+}

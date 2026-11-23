@@ -1,0 +1,97 @@
+{
+  "environment": "development",
+  "readOnly": true,
+  "checks": [
+    {
+      "name": "periodo_9_cantidad",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_10_componentes",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_10_detalle",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_10_reporte",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_10_saldo",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_11_componentes",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_11_detalle",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_11_reporte",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_11_saldo",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_12_componentes",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_12_detalle",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_12_reporte",
+      "passed": true
+    },
+    {
+      "name": "liquidacion_12_saldo",
+      "passed": true
+    },
+    {
+      "name": "periodo_9_total_pagar_resumen",
+      "passed": true
+    },
+    {
+      "name": "periodo_9_total_pagar_sedes",
+      "passed": true
+    },
+    {
+      "name": "periodo_9_total_pagado_resumen",
+      "passed": true
+    },
+    {
+      "name": "periodo_9_total_pagado_sedes",
+      "passed": true
+    },
+    {
+      "name": "periodo_9_total_pendiente_resumen",
+      "passed": true
+    },
+    {
+      "name": "periodo_9_total_pendiente_sedes",
+      "passed": true
+    }
+  ],
+  "periods": [
+    {
+      "id": "9",
+      "fixture": true,
+      "source": "VIGENTE",
+      "rows": 3,
+      "total": 5250,
+      "paid": 0,
+      "pending": 5250,
+      "status": "reconciled"
+    }
+  ],
+  "realPeriodsAvailable": 0,
+  "realPayrollAcceptance": false,
+  "status": "read_only_ok"
+}

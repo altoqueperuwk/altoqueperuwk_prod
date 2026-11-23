@@ -1,0 +1,57 @@
+'use strict';
+// Desarrollo. Cliente, referido, operación, aprobación y reversa son fixtures revertidos.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
+const {connection,artifactDir}=require('../../refactorizacion_compensaciones/scripts/db-development.cjs');
+const c=connection(path.join(os.tmpdir(),'codex-compensacion-pg-5b9fbd7dcd6041278643b580fc8ae5c2/node_modules/pg'));
+const val=async(s,p=[])=>(await c.query(s,p)).rows[0]?.v;
+const claim=async(user)=>c.query("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[user,JSON.stringify({sub:user,role:'authenticated'})]);
+const rpc=async(s,p=[])=>{await c.query('set local role authenticated');try{return await val(s,p);}finally{await c.query('reset role').catch(()=>{});}};
+const denied=async(s,p=[])=>{await c.query('savepoint denied');let error;try{await rpc(s,p);}catch(e){error=e;}finally{await c.query('rollback to savepoint denied');await c.query('release savepoint denied');}assert.ok(error,'el caso debe denegarse');};
+const tests=[];
+(async()=>{let started=false;await c.connect();try{
+ assert.ok((c.connectionParameters.host+' '+c.connectionParameters.user).includes('ouehhtlrcvcixurgonrb'));
+ await c.query("begin;set local lock_timeout='3s';set local statement_timeout='45s'");started=true;
+ const actors=(await c.query("select u.id,u.auth_user_id from tb_usuario u join tb_estado e on e.id=u.id_estado where u.id_rol=4 and u.auth_user_id is not null and upper(btrim(e.nombre))='ACTIVO' order by u.id")).rows;
+ assert.ok(actors.length>=2);const [actor,other]=actors;
+ const admin=await val('select auth_user_id v from tb_usuario where id_rol=1 and auth_user_id is not null order by id limit 1');assert.ok(admin);
+ const active=await val("select id v from tb_estado where upper(btrim(nombre))='ACTIVO'");
+ const bank=await val('select id v from tb_banco where id_estado=$1 order by id limit 1',[active]);assert.ok(bank);
+ await claim(actor.auth_user_id);
+ const doc=String(80000000+crypto.randomInt(9999999)),client=String(-8910000000000-crypto.randomInt(9999999));
+ const register='select f_post_compensacion_referido_declaracion($1,$2,$3,$4,$5,$6) v';
+ const args=[doc,'SYNTHETIC ROLLBACK',crypto.randomUUID(),'SYNTHETIC CLIENT',1000,bank];
+ await denied(register,args);tests.push('Cliente inexistente no crea referido');
+ await c.query("insert into tb_cliente(id,tipo_documento,numero_documento,nombre,id_estado,id_usuario) overriding system value values($1,1,$2,'SYNTHETIC CLIENT',$3,$4)",[client,doc,active,actor.id]);
+ const first=await rpc(register,args),retry=await rpc(register,args);assert.equal(first.id,retry.id);assert.equal(first.id_evento,retry.id_evento);
+ const changed=[...args];changed[4]=2000;await denied(register,changed);
+ const pending=await rpc('select f_get_tb_compensacion_referido(p_id=>$1) v',[first.id]);
+ assert.equal(pending.items.length,1);assert.equal(pending.items[0].estado_evento,'PENDIENTE');
+ assert.ok(pending.items[0].importe_aprobado==null||Number(pending.items[0].importe_aprobado)===0);
+ tests.push('Declaración y reintento conservan un caso pendiente, sin comisión inventada');
+ const resolve="select f_post_tb_compensacion_referido_resolver($1,'APROBADO',$2,'SYNTHETIC VALIDATION') v";
+ await denied(resolve,[first.id,null]);tests.push('ATC no valida su propio referido');
+ await claim(other.auth_user_id);
+ await denied('select f_get_compensacion_referido_efectivizaciones($1) v',[first.id]);
+ tests.push('Otro ATC no consulta el historial del referido ajeno');
+ await claim(admin);
+ const operation=String(Number(client)-1);
+ await c.query(`insert into tb_operacion_proceso(id,id_cliente,dni_cliente,nombre_cliente,tipo_servicio,nombre_estado,
+   fecha_registro,fecha_pagado,monto_deposito_cliente,comision_servicio,codigo_operacion_deposito_cliente,id_usuario)
+   overriding system value values($1,$2,$3,'SYNTHETIC CLIENT','EFECTIVIZACION','PAGADO',now(),now(),1000,1,'SYNTHETIC-REF',$4)`,[operation,client,doc,actor.id]);
+ await denied(resolve,[first.id,operation]);
+ await rpc("select f_post_compensacion_evento_operacion_vincular($1,$2,'https://example.test/pancake') v",[first.id_evento,operation]);
+ await rpc(resolve,[first.id,operation]);
+ const approved=await rpc('select f_get_tb_compensacion_referido(p_id=>$1) v',[first.id]);
+ assert.equal(approved.items[0].estado_referido,'VALIDADO');assert.ok(Number(approved.items[0].importe_aprobado)>0);
+ await denied(resolve,[first.id,operation]);
+ tests.push('Revisor autorizado valida operación pagada; no permite doble aprobación');
+ await rpc("select f_post_compensacion_referido_revertir($1,$2,'SYNTHETIC REVERSAL') v",[first.id,approved.items[0].version_evento]);
+ const reverted=await rpc('select f_get_tb_compensacion_referido(p_id=>$1) v',[first.id]);
+ assert.equal(reverted.items[0].estado_referido,'PENDIENTE');
+ assert.ok(Number(await val("select count(*) v from tb_compensacion_evento_revision where id_evento=$1",[first.id_evento]))>=2);
+ tests.push('Reversión administrativa devuelve Pendiente y conserva historial');
+ await c.query('rollback');started=false;
+ assert.equal(await val('select exists(select 1 from tb_cliente where id=$1) v',[client]),false);
+ const dir=artifactDir('atc-referidos-integracion');fs.writeFileSync(path.join(dir,'resultado.json'),JSON.stringify({development:true,rollback:true,tests},null,2));
+ tests.forEach(t=>console.log('PASS '+t));console.log(JSON.stringify({passed:tests.length,rollback:true,dir}));
+}finally{if(started)await c.query('rollback').catch(()=>{});await c.end();}})().catch(e=>{console.error(e.code||'ASSERT',e.message);process.exitCode=1;});

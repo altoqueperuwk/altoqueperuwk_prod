@@ -1,0 +1,14 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "d743edbb2c94fa69cdf6806cad16436c92e9acc9eabecaa1652565b5e3e4d900",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Navegacion propia por permiso exacto; sin rutas administrativas ni capturas de bloques posteriores",
+    "Los cuatro cargos consultan contrato propio y catalogo de Pagos; no exponen salarios, conceptos ATC ni helper privado",
+    "Asistencia, agregados y solicitudes propias; sin cargas, correccion ajena, autoaprobacion ni gestion general",
+    "Cargo vencido o permiso revocado deniegan la consulta aunque exista sesion previa",
+    "Contrato ATC conservado y fixtures de jornadas/solicitudes revertidos"
+  ]
+}

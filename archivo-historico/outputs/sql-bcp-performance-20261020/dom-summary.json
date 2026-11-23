@@ -1,0 +1,70 @@
+[
+  {
+    "sample": 1,
+    "calls": 62,
+    "statuses": [
+      200
+    ],
+    "functions": [
+      {
+        "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+        "calls": 4,
+        "max_ms": 767
+      },
+      {
+        "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+        "calls": 4,
+        "max_ms": 648
+      },
+      {
+        "fn": "f_get_tb_operacion_retencion_empresa_badges",
+        "calls": 2,
+        "max_ms": 1099
+      },
+      {
+        "fn": "f_get_tb_operacion_bandeja_unificada",
+        "calls": 4,
+        "max_ms": 1463
+      },
+      {
+        "fn": "f_get_tb_pago_deuda_match_flags_lote",
+        "calls": 1,
+        "max_ms": 912
+      }
+    ]
+  },
+  {
+    "sample": 2,
+    "calls": 62,
+    "statuses": [
+      200
+    ],
+    "functions": [
+      {
+        "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+        "calls": 4,
+        "max_ms": 958
+      },
+      {
+        "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+        "calls": 4,
+        "max_ms": 1140
+      },
+      {
+        "fn": "f_get_tb_operacion_retencion_empresa_badges",
+        "calls": 2,
+        "max_ms": 786
+      },
+      {
+        "fn": "f_get_tb_operacion_bandeja_unificada",
+        "calls": 4,
+        "max_ms": 3644
+      },
+      {
+        "fn": "f_get_tb_pago_deuda_match_flags_lote",
+        "calls": 1,
+        "max_ms": 1199
+      }
+    ]
+  }
+]

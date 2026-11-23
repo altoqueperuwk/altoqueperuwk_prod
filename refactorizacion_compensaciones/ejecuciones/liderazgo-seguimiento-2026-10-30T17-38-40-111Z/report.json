@@ -1,0 +1,32 @@
+{
+  "development": true,
+  "status": "passed",
+  "applied": true,
+  "fixturesReverted": true,
+  "sourceHash": "68a526878ee643e4f481dd01fc689cb9fbc690566e223e44d2e3d54708f0cdd5",
+  "checks": [
+    "compiled_targeted_functions",
+    "two_eligible_members_and_missing_attendance_pending",
+    "team_derived_without_manual_links",
+    "other_roles_excluded",
+    "future_assignments_excluded",
+    "expired_assignments_excluded",
+    "other_branches_excluded",
+    "employment_start_date_respected",
+    "employment_end_date_respected",
+    "incidents_before_joining_branch_not_attributed_to_head",
+    "tardiness_identifies_member_date_and_reduces_only_own_contribution",
+    "corrected_attendance_restores_contribution",
+    "pending_incident_is_review_not_confirmed_loss",
+    "approved_uniform_incident_identifies_cause",
+    "rejected_incident_does_not_cancel_contribution",
+    "confirmed_indiscipline_reduces_own_contribution",
+    "future_attendance_excluded",
+    "incomplete_attendance_requires_review",
+    "daily_incidents_do_not_modify_previous_month_result",
+    "confirmed_payroll_uses_automatic_team_and_per_member_tariff",
+    "head_rpc_returns_own_daily_and_confirmed_views",
+    "private_helper_not_directly_executable",
+    "head_cannot_read_another_team"
+  ]
+}

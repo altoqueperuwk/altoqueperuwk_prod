@@ -150,9 +150,13 @@ BEGIN
       AND (
         (ecb.id_empresa = 5 AND ecb.id = 33 AND ecb.id_banco = 3)
         OR (ecb.id_empresa = 7 AND ecb.id = 16 AND ecb.id_banco = 4)
+        OR (ecb.id_empresa = 5 AND ecb.id = 39 AND ecb.id_banco = 4)
         OR (ecb.id_empresa = 8 AND ecb.id = 7 AND ecb.id_banco = 3)
         OR (ecb.id_empresa = 5 AND ecb.id = 4 AND ecb.id_banco = 2)
         OR (ecb.id_empresa = 6 AND ecb.id = 5 AND ecb.id_banco = 2)
+        OR (ecb.id_empresa = 4 AND ecb.id = 3 AND ecb.id_banco = 2)
+        OR (ecb.id_empresa = 11 AND ecb.id = 12 AND ecb.id_banco = 2)
+        OR (ecb.id_empresa = 12 AND ecb.id = 14 AND ecb.id_banco = 2)
       )
   );
 END;
@@ -346,15 +350,22 @@ BEGIN
   IF NOT (
     (v_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 33 AND v_id_banco = 3)
     OR (v_id_empresa = 7 AND p_id_empresa_cuenta_bancaria = 16 AND v_id_banco = 4)
+    OR (v_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 39 AND v_id_banco = 4)
     OR (v_id_empresa = 8 AND p_id_empresa_cuenta_bancaria = 7 AND v_id_banco = 3)
     OR (v_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 4 AND v_id_banco = 2)
     OR (v_id_empresa = 6 AND p_id_empresa_cuenta_bancaria = 5 AND v_id_banco = 2)
+    OR (v_id_empresa = 4 AND p_id_empresa_cuenta_bancaria = 3 AND v_id_banco = 2)
+    OR (v_id_empresa = 11 AND p_id_empresa_cuenta_bancaria = 12 AND v_id_banco = 2)
+    OR (v_id_empresa = 12 AND p_id_empresa_cuenta_bancaria = 14 AND v_id_banco = 2)
   ) THEN
     RETURN jsonb_build_object('error', 'La cuenta no pertenece a una retencion hardcodeada.');
   END IF;
 
   IF (v_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 4 AND v_id_banco = 2)
-     OR (v_id_empresa = 6 AND p_id_empresa_cuenta_bancaria = 5 AND v_id_banco = 2) THEN
+     OR (v_id_empresa = 6 AND p_id_empresa_cuenta_bancaria = 5 AND v_id_banco = 2)
+     OR (v_id_empresa = 4 AND p_id_empresa_cuenta_bancaria = 3 AND v_id_banco = 2)
+     OR (v_id_empresa = 11 AND p_id_empresa_cuenta_bancaria = 12 AND v_id_banco = 2)
+     OR (v_id_empresa = 12 AND p_id_empresa_cuenta_bancaria = 14 AND v_id_banco = 2) THEN
     v_hora_corte := '00:00:00'::time;
   END IF;
 
@@ -1107,9 +1118,7 @@ FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
   'f_get_tb_recaudacion_cuenta_flag_retenida',
-  'f_get_tb_recaudacion_fecha_liberacion',
-  'f_sync_tb_recaudacion_lotes',
-  'f_job_cerrar_cajas_operativas_2230'
+  'f_get_tb_recaudacion_fecha_liberacion'
 )
 ORDER BY n.nspname, p.proname;
 

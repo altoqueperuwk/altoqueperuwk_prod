@@ -1,0 +1,15 @@
+{
+  "environment": "development",
+  "applied": false,
+  "function": "public.f_get_compensacion_tiktok_operaciones(text,text)",
+  "sourceSha256": "67fdbe9a2dc33d0e0290b10c53799e7e73a04cb55a57b4a6a6f6c288cd378e18",
+  "database": "postgres",
+  "databaseRole": "postgres",
+  "status": "validated_rolled_back",
+  "checks": [
+    "firma_conservada",
+    "security_definer_y_search_path_conservados",
+    "busqueda_opcional_dni_codigo",
+    "storage_preexistente_verificado"
+  ]
+}

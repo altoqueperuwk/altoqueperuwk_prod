@@ -1,0 +1,7 @@
+- generic: 403 error
+- heading "No tienes permisos para acceder a esta pagina" [level=1]
+- paragraph: Lo sentimos, no cuentas con los permisos necesarios para acceder a este recurso.
+- button "Volver":
+  - generic: Volver
+- button "Ir al inicio":
+  - generic: Ir al inicio

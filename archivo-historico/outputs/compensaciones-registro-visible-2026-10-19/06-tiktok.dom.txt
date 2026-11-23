@@ -1,0 +1,89 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Otros bonos
+    - generic: Tiktok live
+- main:
+  - heading "Registro y operacion desde TikTok Live" [level=1]
+  - paragraph: Registra y revisa las evidencias de este bono.
+  - heading "Registrar registro y operacion desde tiktok live" [level=2]
+  - generic: DNI del cliente
+  - textbox "DNI del cliente"
+  - generic: Código de operación
+  - textbox "Código de operación"
+  - button "Buscar operación pagada":
+    - generic: Buscar operación pagada
+  - paragraph: Usa DNI, código o ambos. Si ingresas los dos, deben coincidir en la misma operación. Puedes registrar cualquier operación pagada, sin límite de antigüedad.
+  - button "Registrar esta operación" [disabled]:
+    - generic: Registrar esta operación
+  - article:
+    - paragraph: Borradores
+    - paragraph: "0"
+    - paragraph: Pendientes de envío
+  - article:
+    - paragraph: Pendientes
+    - paragraph: "1"
+    - paragraph: Esperando revisión
+  - article:
+    - paragraph: Aprobadas
+    - paragraph: "0"
+    - paragraph: S/ 0.00
+  - article:
+    - paragraph: Rechazadas
+    - paragraph: "0"
+    - paragraph: 0 anulada(s)
+  - heading "Registro y operacion desde TikTok Live" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: Persona, DNI o detalle
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Desde
+  - textbox "Desde": 2026-10-01
+  - generic: Hasta
+  - textbox "Hasta": 2026-10-31
+  - button "Consultar":
+    - generic: Consultar
+  - button "Limpiar":
+    - generic: Limpiar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Actividad Colaborador Fecha Registrado por Notas Ganancia aprobada Estado Acciones":
+          - columnheader "Actividad"
+          - columnheader "Colaborador"
+          - columnheader "Fecha"
+          - columnheader "Registrado por"
+          - columnheader "Notas"
+          - columnheader "Ganancia aprobada"
+          - columnheader "Estado"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "Registro y operacion desde TikTok Live IM IVONNE MARÍA RUIZ ANGELES 87541254 · Sede Lince 18/10/26, 8:32 p. m. IVONNE MARÍA RUIZ ANGELES — Pendiente Pendiente Ver detalle":
+          - cell "Registro y operacion desde TikTok Live":
+            - paragraph: Registro y operacion desde TikTok Live
+          - cell "IM IVONNE MARÍA RUIZ ANGELES 87541254 · Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: 87541254 · Sede Lince
+          - cell "18/10/26, 8:32 p. m."
+          - cell "IVONNE MARÍA RUIZ ANGELES":
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+          - cell "—":
+            - paragraph: —
+          - cell "Pendiente"
+          - cell "Pendiente":
+            - generic: Pendiente
+          - cell "Ver detalle":
+            - button "Ver detalle":
+              - generic: Ver detalle
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

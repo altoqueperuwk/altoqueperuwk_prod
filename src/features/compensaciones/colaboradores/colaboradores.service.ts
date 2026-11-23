@@ -5,6 +5,8 @@ import type {
     Colaborador,
     ColaboradorAsignacion,
     ColaboradorCuentaPago,
+    ColaboradorCuentaReferencia,
+    ColaboradorFicha,
     ColaboradorFilters,
     ColaboradorFormValues,
     ColaboradoresResult,
@@ -20,9 +22,27 @@ const numberValue = (value: unknown) => {
     const parsed = Number(value ?? 0);
     return Number.isFinite(parsed) ? parsed : 0;
 };
-const nullableNumber = (value: unknown) => (value === null || value === undefined ? null : numberValue(value));
+const nullableNumber = (value: unknown) => {
+    if (value === null || value === undefined || value === "") return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+};
 const nullableString = (value: unknown) => (value === null || value === undefined || value === "" ? null : String(value));
+const individualAmounts = (values: NonNullable<ColaboradorFormValues["importes"]>) => {
+    const amount = (value: string) => {
+        if (!value.trim()) return null;
+        if (!/^\d+(\.\d{1,2})?$/.test(value.trim()) || Number(value) > 99999999)
+            throw new Error("Revisa los montos: usa montos no negativos y hasta dos decimales");
+        return Number(value);
+    };
+    return { sueldo_mensual: amount(values.sueldoMensual), penalidad_minuto: amount(values.penalidadMinuto), bono_puntualidad: amount(values.bonoPuntualidad) };
+};
 const stringValue = (value: unknown) => String(value ?? "");
+const fichaAccounts = (values: ColaboradorFormValues) =>
+    values.cuentas?.map((account) => ({
+        ...account,
+        numeroCuenta: account.id && account.numeroCuenta.includes("*") ? null : account.numeroCuenta.trim(),
+    }));
 
 const rpc = async <T>(name: string, params: JsonRecord): Promise<T> => {
     const { data, error } = await supabase.rpc(name, params);
@@ -73,6 +93,69 @@ const mapColaborador = (value: unknown): Colaborador => {
         idEstado: numberValue(row.id_estado),
         estadoNombre: stringValue(row.estado_nombre),
         asignacion: row.asignacion ? mapAsignacion(row.asignacion) : null,
+        ficha: mapFicha(row),
+    };
+};
+
+const mapCuentaReferencia = (value: unknown): ColaboradorCuentaReferencia => {
+    const row = recordValue(value);
+    return {
+        id: numberValue(row.id),
+        idBanco: numberValue(row.id_banco),
+        bancoNombre: stringValue(row.banco_nombre),
+        tipoCuenta: stringValue(row.tipo_cuenta),
+        moneda: stringValue(row.moneda),
+        numeroCuenta: stringValue(row.numero_cuenta),
+        numeroCci: nullableString(row.numero_cci),
+        esPrincipal: row.es_principal === true,
+        fechaInicio: stringValue(row.fecha_inicio),
+        fechaFin: nullableString(row.fecha_fin),
+    };
+};
+
+const mapFicha = (row: JsonRecord): ColaboradorFicha => {
+    const jornada = recordValue(row.jornada);
+    const money = recordValue(row.compensacion);
+    const accounts = recordValue(row.cuentas_deposito);
+    const permissions = recordValue(row.permisos_accion);
+    return {
+        jornada: row.jornada
+            ? {
+                  codigo: stringValue(jornada.codigo),
+                  cruzaMedianoche: jornada.cruza_medianoche === true,
+                  nombre: stringValue(jornada.nombre),
+                  modalidad: stringValue(jornada.modalidad),
+                  horaEntrada: stringValue(jornada.hora_entrada),
+                  horaSalida: stringValue(jornada.hora_salida),
+                  minutosTolerancia: numberValue(jornada.minutos_tolerancia),
+                  minutosDescanso: numberValue(jornada.minutos_descanso),
+                  diasSemana: Array.isArray(jornada.dias_semana) ? jornada.dias_semana.map(numberValue) : [],
+              }
+            : null,
+        compensacion: {
+            estado: stringValue(money.estado),
+            esImporteLiquidado: false,
+            idPlanVersion: nullableNumber(money.id_plan_version),
+            numeroVersion: nullableNumber(money.numero_version),
+            fechaInicioVersion: nullableString(money.fecha_inicio_version),
+            fechaFinVersion: nullableString(money.fecha_fin_version),
+            sueldoMensualReferencia: nullableNumber(money.sueldo_mensual_referencia),
+            sueldoRegla: money.sueldo_regla ? recordValue(money.sueldo_regla) : null,
+            reglasReferencia: arrayValue(money.reglas_referencia),
+            requiereRevisionExcepcion: money.requiere_revision_excepcion === true,
+        },
+        cuentasDeposito: {
+            total: numberValue(accounts.total),
+            datosEnmascarados: true,
+            items: arrayValue(accounts.items).map(mapCuentaReferencia),
+            principal: accounts.principal ? mapCuentaReferencia(accounts.principal) : null,
+        },
+        permisos: {
+            puedeVerFicha: permissions.puede_ver_ficha === true,
+            puedeVerCompensacion: permissions.puede_ver_compensacion === true,
+            puedeEditarFicha: permissions.puede_editar_ficha === true,
+            puedeVerCuentasCompletas: false,
+        },
     };
 };
 
@@ -111,25 +194,30 @@ export const colaboradoresService = {
             p_busqueda: null,
             p_id_colaborador: idColaborador || null,
         });
-        return arrayValue(data).map((row) => ({
-            id: numberValue(row.id),
-            username: stringValue(row.username),
-            nombre: stringValue(row.nombre),
-            email: stringValue(row.email),
-            idRol: numberValue(row.id_rol),
-            rolNombre: stringValue(row.rol_nombre),
-            idSucursal: nullableNumber(row.id_sucursal),
-            sucursalNombre: stringValue(row.sucursal_nombre),
-            estadoNombre: stringValue(row.estado_nombre),
-            idColaborador: nullableNumber(row.id_colaborador),
-        }));
+        return arrayValue(data)
+            .filter((row) => {
+                const linked = nullableNumber(row.id_colaborador);
+                return idColaborador ? linked === idColaborador : linked === null;
+            })
+            .map((row) => ({
+                id: numberValue(row.id),
+                username: stringValue(row.username),
+                nombre: stringValue(row.nombre),
+                email: stringValue(row.email),
+                idRol: numberValue(row.id_rol),
+                rolNombre: stringValue(row.rol_nombre),
+                idSucursal: nullableNumber(row.id_sucursal),
+                sucursalNombre: stringValue(row.sucursal_nombre),
+                estadoNombre: stringValue(row.estado_nombre),
+                idColaborador: nullableNumber(row.id_colaborador),
+            }));
     },
 
     async getList(filters: ColaboradorFilters): Promise<ColaboradoresResult> {
         const data = recordValue(
-            await rpc<unknown>("f_get_tb_compensacion_colaborador", {
+            await rpc<unknown>("f_get_tb_compensacion_colaborador_ficha", {
                 p_busqueda: filters.search?.trim() || null,
-                p_fecha_referencia: null,
+                p_fecha_referencia: filters.fechaReferencia || null,
                 p_id: null,
                 p_id_cargo: filters.idCargo || null,
                 p_id_estado: filters.idEstado || null,
@@ -139,13 +227,84 @@ export const colaboradoresService = {
             }),
         );
 
+        if (!Array.isArray(data.items) || nullableNumber(data.total) === null || nullableNumber(data.total_paginas) === null)
+            throw new Error("La consulta de fichas está incompleta. Reintenta la carga.");
+        if (data.version_contrato !== "B2_01") throw new Error("La consulta de fichas requiere el contrato B2_01 del backend de compensaciones.");
+
         return {
+            resumen: ["colaboradores", "activos", "inactivos", "sedes"].every((key) => nullableNumber(recordValue(data.resumen)[key]) !== null)
+                ? {
+                      colaboradores: numberValue(recordValue(data.resumen).colaboradores),
+                      activos: numberValue(recordValue(data.resumen).activos),
+                      inactivos: numberValue(recordValue(data.resumen).inactivos),
+                      sedes: numberValue(recordValue(data.resumen).sedes),
+                  }
+                : null,
+            versionContrato: "B2_01",
+            fechaReferencia: stringValue(data.fecha_referencia),
+            puedeCrear: recordValue(data.permisos_accion).puede_crear === true,
             items: arrayValue(data.items).map(mapColaborador),
             total: numberValue(data.total),
             page: numberValue(data.pagina) || filters.page,
             pageSize: numberValue(data.tamano_pagina) || filters.pageSize,
             totalPages: numberValue(data.total_paginas),
         };
+    },
+
+    async getAdminCatalogs() {
+        const data = recordValue(await rpc<unknown>("f_get_compensacion_personal_catalogos", {}));
+        if (!["cargos", "jornadas", "planes", "sedes"].every((key) => Array.isArray(data[key])))
+            throw new Error("No se recibieron los catálogos completos de personal (SQL95).");
+        return {
+            cargos: arrayValue(data.cargos).map(mapCatalog),
+            jornadas: arrayValue(data.jornadas).map(mapCatalog),
+            planes: arrayValue(data.planes).map(mapCatalog),
+            sedes: arrayValue(data.sedes).map(mapCatalog),
+        };
+    },
+
+    async getTeams(filters: { fecha: string; idJefe?: number; idSubordinado?: number; page: number; pageSize: number }) {
+        const data = recordValue(
+            await rpc<unknown>("f_get_compensacion_equipo_administracion", {
+                p_fecha: filters.fecha,
+                p_id_jefe: filters.idJefe || null,
+                p_id_subordinado: filters.idSubordinado || null,
+                p_pagina: filters.page,
+                p_tamano: filters.pageSize,
+            }),
+        );
+        if (
+            !Array.isArray(data.items) ||
+            !Array.isArray(data.jefes) ||
+            !Array.isArray(data.colaboradores) ||
+            nullableNumber(data.total) === null ||
+            nullableNumber(data.total_paginas) === null
+        )
+            throw new Error("No se recibió la consulta completa de equipos (SQL95).");
+        return {
+            items: arrayValue(data.items).map((row) => ({
+                id: numberValue(row.id),
+                idJefe: numberValue(row.id_jefe),
+                jefeNombre: stringValue(row.jefe_nombre),
+                idSubordinado: numberValue(row.id_subordinado),
+                subordinadoNombre: stringValue(row.subordinado_nombre),
+                fechaDesde: stringValue(row.fecha_desde),
+                fechaHasta: nullableString(row.fecha_hasta),
+            })),
+            total: numberValue(data.total),
+            totalPages: numberValue(data.total_paginas),
+            jefes: arrayValue(data.jefes).map(mapCatalog),
+            colaboradores: arrayValue(data.colaboradores).map(mapCatalog),
+        };
+    },
+
+    async saveTeam(values: { idJefe: number; idSubordinado: number; desde: string; hasta: string }) {
+        return rpc<JsonRecord>("f_put_compensacion_equipo_liderazgo", {
+            p_id_jefe: values.idJefe,
+            p_id_subordinado: values.idSubordinado,
+            p_desde: values.desde,
+            p_hasta: values.hasta || null,
+        });
     },
 
     async getCatalogs() {
@@ -162,13 +321,14 @@ export const colaboradoresService = {
     },
 
     async create(values: ColaboradorFormValues) {
-        const nombreCompleto = [values.nombres, values.apellidoPaterno, values.apellidoMaterno].filter(Boolean).join(" ");
-        return rpc<JsonRecord>("f_post_tb_compensacion_colaborador", {
-            p_apellido_materno: values.apellidoMaterno || null,
-            p_apellido_paterno: values.apellidoPaterno || null,
-            p_celular: values.celular || null,
-            p_codigo_huellero: values.codigoHuellero || null,
-            p_email: values.email || null,
+        const nombreCompleto = values.nombreCompleto.trim().replace(/\s+/g, " ");
+        const datos = {
+            ...(values.cuentas ? { cuentas: fichaAccounts(values) } : {}),
+            p_apellido_materno: null,
+            p_apellido_paterno: null,
+            p_celular: null,
+            p_codigo_huellero: values.numeroDocumento.trim(),
+            p_email: null,
             p_fecha_ingreso: values.fechaIngreso,
             p_id_cargo: values.idCargo,
             p_id_estado: values.idEstado || null,
@@ -178,31 +338,69 @@ export const colaboradoresService = {
             p_id_usuario: values.idUsuario,
             p_modalidad: values.modalidad,
             p_nombre_completo: nombreCompleto,
-            p_nombres: values.nombres,
-            p_numero_documento: values.numeroDocumento,
+            p_nombres: nombreCompleto,
+            p_numero_documento: values.numeroDocumento.trim(),
             p_tipo_documento: values.tipoDocumento,
-        });
+        };
+        return values.importes || values.cuentas
+            ? rpc<JsonRecord>("f_post_compensacion_colaborador_ficha", {
+                  p_id: null,
+                  p_datos: datos,
+                  p_importes: values.importes ? individualAmounts(values.importes) : null,
+              })
+            : rpc<JsonRecord>("f_post_tb_compensacion_colaborador", datos);
     },
 
     async update(id: number, values: ColaboradorFormValues) {
-        const nombreCompleto = [values.nombres, values.apellidoPaterno, values.apellidoMaterno].filter(Boolean).join(" ");
-        return rpc<JsonRecord>("f_patch_tb_compensacion_colaborador", {
-            p_apellido_materno: values.apellidoMaterno,
-            p_apellido_paterno: values.apellidoPaterno,
-            p_celular: values.celular,
-            p_codigo_huellero: values.codigoHuellero,
-            p_email: values.email,
+        const nombreCompleto = values.nombreCompleto.trim().replace(/\s+/g, " ");
+        const datos = {
+            ...(values.cuentas ? { cuentas: fichaAccounts(values) } : {}),
+            ...(values.idCargo && values.idSucursal && values.idJornada && values.idPlan
+                ? {
+                      p_id_cargo: values.idCargo,
+                      p_id_sucursal: values.idSucursal,
+                      p_id_jornada: values.idJornada,
+                      p_id_plan: values.idPlan,
+                      p_modalidad: values.modalidad,
+                  }
+                : {}),
+            // NULL conserva información histórica que ya no se edita en este formulario.
+            p_apellido_materno: null,
+            p_apellido_paterno: null,
+            p_celular: null,
+            p_codigo_huellero: values.numeroDocumento.trim(),
+            p_email: null,
             p_fecha_cese: values.fechaCese || null,
             p_fecha_ingreso: values.fechaIngreso,
             p_id: id,
             p_id_estado: values.idEstado,
-            p_id_usuario: values.idUsuario,
+            p_id_usuario: null, // El vínculo con tb_usuario es inmutable al editar.
             p_motivo_cese: values.motivoCese,
             p_nombre_completo: nombreCompleto,
-            p_nombres: values.nombres,
-            p_numero_documento: values.numeroDocumento,
+            p_nombres: null,
+            p_numero_documento: values.numeroDocumento.trim(),
             p_tipo_documento: values.tipoDocumento,
-        });
+        };
+        return values.importes || values.cuentas || values.idCargo
+            ? rpc<JsonRecord>("f_post_compensacion_colaborador_ficha", {
+                  p_id: id,
+                  p_datos: datos,
+                  p_importes: values.importes ? individualAmounts(values.importes) : null,
+              })
+            : rpc<JsonRecord>("f_patch_tb_compensacion_colaborador", datos);
+    },
+
+    async getImportes(idCargo: number, idSucursal: number, idPlan: number, fecha: string, idColaborador?: number) {
+        return rpc<{ puede_personalizar: boolean; sueldo_mensual: number | null; penalidad_minuto: number | null; bono_puntualidad: number | null }>(
+            "f_get_compensacion_colaborador_importes",
+            {
+                p_id_cargo: idCargo,
+                p_id_sucursal: idSucursal,
+                p_id_plan: idPlan,
+                p_fecha: fecha,
+                p_id_colaborador: idColaborador ?? null,
+            },
+        );
     },
 
     async updateStatus(id: number, idEstado: number) {

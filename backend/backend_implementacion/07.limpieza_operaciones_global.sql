@@ -1,339 +1,293 @@
 /*
-LIMPIEZA OPERATIVA DESDE UNA FECHA DE CORTE
+REINICIO GLOBAL DE PRUEBAS — EXCLUSIVAMENTE DESARROLLO
 
-Objetivo:
-  Eliminar unicamente la data de pruebas creada desde la fecha indicada,
-  conservando toda la informacion anterior.
+Elimina TODOS los registros operativos, sin fecha de corte:
+  - Operaciones, Excel, movimientos, cierres de caja, recaudacion, matches
+    y recordatorios.
+  - Compensaciones: asistencia, eventos/incidencias/evidencias, referidos,
+    atenciones, enlaces/respuestas QR, revisiones/notas, seguimiento, campanas,
+    entregas de Pagos, importaciones/conversaciones, premios, periodos,
+    liquidaciones, aprobaciones, pagos, ajustes, cierres y exportaciones.
 
-Fecha de corte actual:
-  23/08/2026 17:51:00 America/Lima
+Conserva TODOS los clientes y su historial previo. En los clientes cuyo usuario
+registrador tiene ficha en Compensaciones, pone tb_cliente.id_usuario en NULL
+para reiniciar su atribucion y vaciar Registro Nuevo. No cambia documentos,
+nombres, fechas de alta ni otros datos; los clientes de usuarios sin ficha
+conservan su atribucion. El trigger habitual agrega el snapshot de desvinculacion
+al historial, sin borrar snapshots anteriores.
+Conserva usuarios, permisos, colaboradores y TODO su historial/configuracion:
+  cargos, jornadas/vigencias, asignaciones, importes, cuentas de pago, equipos,
+  planes/versiones, reglas, conceptos, metas, excepciones y accesos.
+Conserva catalogos, empresas, bancos, cuentas, POS, cajas y asignaciones.
+Las cajas y KPI quedan en cero. Conserva paginas/identidades de Pancake, pero
+retira su certificacion mensual porque las conversaciones se eliminan.
 
-La fecha se interpreta explicitamente en hora de Lima y se convierte a
-timestamp with time zone para comparar correctamente contra las tablas.
+Candado: system_identifier del servidor de desarrollo consultado el 07/11/2026
+en el proyecto ouehhtlrcvcixurgonrb, base postgres. No depende de una variable
+de sesion que declare manualmente que el entorno es desarrollo. Otro servidor,
+restauracion con identificador diferente o falta de permisos: abortar.
+No sustituir el identificador para habilitar produccion.
 
-IMPORTANTE:
-  - Este bloque elimina datos.
-  - Ejecutar un respaldo antes de usarlo en produccion.
-  - Cambiar v_fecha_corte_lima si la prueba corresponde a otra fecha.
-  - La limpieza conserva catalogos, configuraciones, cajas y KPI anteriores.
+Ejecutar el archivo COMPLETO como administrador de base, en mantenimiento.
+La transaccion comprueba configuraciones antes/despues y revierte ante errores.
+TRUNCATE RESTART IDENTITY RESTRICT: sin CASCADE ni deshabilitar triggers/FK.
+Los archivos fisicos de Storage NO se borran; no manipular storage.objects.
+No crea/modifica funciones, tablas persistentes, permisos ni esquemas.
 */
 
 BEGIN;
+SET LOCAL lock_timeout = '10s';
+SET LOCAL statement_timeout = '120s';
 
-DO $$
+DO $reinicio_global$
 DECLARE
-  v_fecha_corte_lima timestamp without time zone := TIMESTAMP '2026-08-23 17:51:00';
-  v_fecha_corte timestamp with time zone;
-  v_mov record;
-  v_ruta record;
-  v_operaciones bigint;
-  v_movimientos bigint;
-  v_cargas bigint;
-  v_cierres bigint;
-  v_lotes bigint;
-  v_relaciones bigint;
-  v_eliminadas bigint;
-  v_cajas bigint;
+  v_servidor text;
+  v_tabla record;
+  v_lista text;
+  v_dependencias text;
+  v_conteo bigint;
+  v_snapshot jsonb;
+  v_desvinculados bigint;
+  v_operativas constant text[] := ARRAY[
+    'tb_operacion_carga_excel', 'tb_operacion_proceso',
+    'tb_operacion_proceso_eliminada', 'tb_operacion_caja',
+    'tb_caja_operativa_cierre', 'tb_pago_deuda_match_distribucion',
+    'tb_recaudacion_lote', 'tb_recaudacion_lote_operacion',
+    'tb_operacion_recordatorio', 'tb_operacion_recordatorio_envio',
+    'tb_alerta_caja_saldo_inicial_envio',
+    'tb_asistencia_carga', 'tb_asistencia_carga_his',
+    'tb_asistencia_marcacion', 'tb_asistencia_marcacion_his',
+    'tb_asistencia_jornada', 'tb_asistencia_jornada_his',
+    'tb_asistencia_solicitud', 'tb_asistencia_solicitud_his',
+    'tb_compensacion_evento', 'tb_compensacion_evento_his',
+    'tb_compensacion_evento_revision', 'tb_compensacion_evento_referencia',
+    'tb_compensacion_referido', 'tb_compensacion_referido_his',
+    'tb_compensacion_referido_operacion', 'tb_compensacion_atencion',
+    'tb_compensacion_calificacion_enlace', 'tb_compensacion_calificacion_envio',
+    'tb_compensacion_captacion_revision', 'tb_compensacion_captacion_nota',
+    'tb_compensacion_seguimiento_invalidacion', 'tb_compensacion_seguimiento_cola',
+    'tb_compensacion_seguimiento_resultado', 'tb_compensacion_seguimiento_historial',
+    'tb_compensacion_marketing_campana', 'tb_compensacion_pagos_entrega',
+    'tb_compensacion_pancake_importacion', 'tb_compensacion_pancake_conversacion',
+    'tb_compensacion_mes_adjudicacion', 'tb_compensacion_mes_premio',
+    'tb_compensacion_periodo', 'tb_compensacion_periodo_his',
+    'tb_compensacion_liquidacion', 'tb_compensacion_liquidacion_his',
+    'tb_compensacion_liquidacion_tramo', 'tb_compensacion_liquidacion_detalle',
+    'tb_compensacion_cierre', 'tb_compensacion_cierre_his',
+    'tb_compensacion_cierre_liquidacion', 'tb_compensacion_aprobacion',
+    'tb_compensacion_pago', 'tb_compensacion_ajuste', 'tb_compensacion_ajuste_his',
+    'tb_compensacion_exportacion',
+    'tb_compensacion_calidad_diaria', 'tb_compensacion_hallazgo_correccion'
+  ];
+  v_configuracion constant text[] := ARRAY[
+    'tb_compensacion_cargo', 'tb_compensacion_cargo_his',
+    'tb_compensacion_jornada', 'tb_compensacion_jornada_his',
+    'tb_compensacion_jornada_vigencia',
+    'tb_compensacion_colaborador', 'tb_compensacion_colaborador_his',
+    'tb_compensacion_colaborador_importe', 'tb_compensacion_colaborador_importe_his',
+    'tb_compensacion_equipo_liderazgo', 'tb_compensacion_equipo_liderazgo_his',
+    'tb_compensacion_plan', 'tb_compensacion_plan_his',
+    'tb_compensacion_plan_version', 'tb_compensacion_plan_version_his',
+    'tb_compensacion_concepto', 'tb_compensacion_concepto_his',
+    'tb_compensacion_regla', 'tb_compensacion_regla_his',
+    'tb_compensacion_meta_sede', 'tb_compensacion_meta_sede_his',
+    'tb_compensacion_asignacion', 'tb_compensacion_asignacion_his',
+    'tb_compensacion_cuenta_pago', 'tb_compensacion_cuenta_pago_his',
+    'tb_compensacion_excepcion', 'tb_compensacion_excepcion_his',
+    'tb_compensacion_acceso', 'tb_compensacion_acceso_his',
+    'tb_compensacion_penalidad_tipo', 'tb_compensacion_penalidad_tipo_his',
+    'tb_compensacion_configuracion_efectiva',
+    'tb_compensacion_evento_tipo', 'tb_compensacion_evento_tipo_his',
+    'tb_compensacion_pancake_mes', 'tb_compensacion_pancake_identidad'
+  ];
 BEGIN
-  v_fecha_corte := v_fecha_corte_lima AT TIME ZONE 'America/Lima';
-
-  /* Evitar escrituras concurrentes durante la limpieza. */
-  LOCK TABLE public.tb_recaudacion_lote_operacion IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_recaudacion_lote IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_operacion_proceso_eliminada IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_operacion_caja IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_operacion_proceso IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_operacion_carga_excel IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_caja_operativa_cierre IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_caja_operativa IN SHARE ROW EXCLUSIVE MODE;
-  LOCK TABLE public.tb_ruta_operacion_kpi IN SHARE ROW EXCLUSIVE MODE;
-
-  /* Universo de datos creado o actualizado desde la fecha de corte. */
-  CREATE TEMP TABLE tmp_limpieza_operaciones ON COMMIT DROP AS
-  SELECT id
-  FROM public.tb_operacion_proceso
-  WHERE fecha_registro >= v_fecha_corte;
-
-  CREATE UNIQUE INDEX tmp_limpieza_operaciones_pk
-    ON tmp_limpieza_operaciones (id);
-
-  CREATE TEMP TABLE tmp_limpieza_cierres ON COMMIT DROP AS
-  SELECT id
-  FROM public.tb_caja_operativa_cierre
-  WHERE fecha_cierre >= v_fecha_corte
-     OR fecha_registro >= v_fecha_corte;
-
-  CREATE UNIQUE INDEX tmp_limpieza_cierres_pk
-    ON tmp_limpieza_cierres (id);
-
-  CREATE TEMP TABLE tmp_limpieza_cargas ON COMMIT DROP AS
-  SELECT id
-  FROM public.tb_operacion_carga_excel
-  WHERE fecha_carga >= v_fecha_corte
-     OR id IN (
-       SELECT op.id_carga_excel
-       FROM public.tb_operacion_proceso op
-       JOIN tmp_limpieza_operaciones x ON x.id = op.id
-       WHERE op.id_carga_excel IS NOT NULL
-     );
-
-  CREATE UNIQUE INDEX tmp_limpieza_cargas_pk
-    ON tmp_limpieza_cargas (id);
-
-  CREATE TEMP TABLE tmp_limpieza_lotes ON COMMIT DROP AS
-  SELECT id
-  FROM public.tb_recaudacion_lote
-  WHERE fecha_registro >= v_fecha_corte
-     OR fecha_actualizacion >= v_fecha_corte;
-
-  CREATE UNIQUE INDEX tmp_limpieza_lotes_pk
-    ON tmp_limpieza_lotes (id);
-
-  /* Movimientos creados desde el corte o relacionados con la data de prueba. */
-  CREATE TEMP TABLE tmp_limpieza_movimientos ON COMMIT DROP AS
-  SELECT oc.id
-  FROM public.tb_operacion_caja oc
-  WHERE oc.fecha_registro >= v_fecha_corte
-     OR oc.id_operacion_proceso IN (
-       SELECT id FROM tmp_limpieza_operaciones
-     );
-
-  CREATE UNIQUE INDEX tmp_limpieza_movimientos_pk
-    ON tmp_limpieza_movimientos (id);
-
-  CREATE TEMP TABLE tmp_limpieza_cajas ON COMMIT DROP AS
-  SELECT DISTINCT oc.id_caja
-  FROM public.tb_operacion_caja oc
-  JOIN tmp_limpieza_movimientos x ON x.id = oc.id
-  UNION
-  SELECT DISTINCT c.id
-  FROM public.tb_caja_operativa c
-  WHERE c.fecha_apertura >= v_fecha_corte;
-
-  CREATE UNIQUE INDEX tmp_limpieza_cajas_pk
-    ON tmp_limpieza_cajas (id_caja);
-
-  /* Rutas que deberan sincronizar sus KPI despues de la limpieza. */
-  CREATE TEMP TABLE tmp_limpieza_rutas ON COMMIT DROP AS
-  SELECT DISTINCT LOWER(BTRIM(COALESCE(op.ruta_destino, op.ruta_origen))) AS ruta
-  FROM public.tb_operacion_proceso op
-  JOIN tmp_limpieza_operaciones x ON x.id = op.id
-  WHERE COALESCE(op.ruta_destino, op.ruta_origen, '') <> ''
-  UNION
-  SELECT DISTINCT LOWER(BTRIM(rc.ruta)) AS ruta
-  FROM public.tb_ruta_operacion_caja rc
-  JOIN public.tb_caja_operativa c
-    ON c.id_empresa = rc.id_empresa
-   AND c.id_empresa_cuenta_bancaria = rc.id_empresa_cuenta_bancaria
-  JOIN tmp_limpieza_cajas x ON x.id_caja = c.id
-  WHERE COALESCE(rc.ruta, '') <> '';
-
-  SELECT COUNT(*) INTO v_operaciones FROM tmp_limpieza_operaciones;
-  SELECT COUNT(*) INTO v_movimientos FROM tmp_limpieza_movimientos;
-  SELECT COUNT(*) INTO v_cargas FROM tmp_limpieza_cargas;
-  SELECT COUNT(*) INTO v_cierres FROM tmp_limpieza_cierres;
-  SELECT COUNT(*) INTO v_lotes FROM tmp_limpieza_lotes;
-  SELECT COUNT(*)
-  INTO v_relaciones
-  FROM public.tb_recaudacion_lote_operacion rlo
-  WHERE rlo.fecha_registro >= v_fecha_corte
-     OR rlo.id_operacion_proceso IN (SELECT id FROM tmp_limpieza_operaciones)
-     OR rlo.id_operacion_caja IN (SELECT id FROM tmp_limpieza_movimientos)
-     OR rlo.id_lote IN (SELECT id FROM tmp_limpieza_lotes);
-  SELECT COUNT(*)
-  INTO v_eliminadas
-  FROM public.tb_operacion_proceso_eliminada ope
-  WHERE ope.fecha_eliminacion >= v_fecha_corte
-     OR ope.id_operacion_proceso IN (SELECT id FROM tmp_limpieza_operaciones);
-  SELECT COUNT(*) INTO v_cajas FROM tmp_limpieza_cajas;
-
-  RAISE NOTICE 'Fecha de corte Lima: %', v_fecha_corte;
-  RAISE NOTICE 'Operaciones a eliminar: %', v_operaciones;
-  RAISE NOTICE 'Movimientos a eliminar: %', v_movimientos;
-  RAISE NOTICE 'Cargas Excel candidatas: %', v_cargas;
-  RAISE NOTICE 'Cierres candidatos: %', v_cierres;
-  RAISE NOTICE 'Lotes candidatos: %', v_lotes;
-  RAISE NOTICE 'Relaciones a eliminar: %', v_relaciones;
-  RAISE NOTICE 'Historiales eliminados a eliminar: %', v_eliminadas;
-  RAISE NOTICE 'Cajas afectadas: %', v_cajas;
-
-  /*
-    Revertir solo movimientos abiertos. Los movimientos cerrados ya forman
-    parte de un snapshot historico y no deben alterar la caja viva al borrar
-    la data de prueba.
-  */
-  PERFORM set_config('app.defer_kpi_sync', 'on', true);
-
-  FOR v_mov IN
-    SELECT oc.*
-    FROM public.tb_operacion_caja oc
-    JOIN tmp_limpieza_movimientos x ON x.id = oc.id
-    WHERE oc.id_caja_cierre IS NULL
-    ORDER BY oc.id DESC
-    FOR UPDATE
-  LOOP
-    PERFORM public.f_apply_tb_operacion_caja_delta(
-      p_id_caja := v_mov.id_caja,
-      p_tipo_movimiento := v_mov.tipo_movimiento,
-      p_nombre_estado := v_mov.nombre_estado,
-      p_monto_ingreso := v_mov.monto_ingreso,
-      p_monto_gasto := v_mov.monto_gasto,
-      p_monto_ganancia := v_mov.monto_ganancia,
-      p_monto_salida := v_mov.monto_salida,
-      p_flag_contabiliza_operacion := v_mov.flag_contabiliza_operacion,
-      p_factor := -1,
-      p_id_usuario := NULL
-    );
-  END LOOP;
-
-  PERFORM set_config('app.defer_kpi_sync', 'off', true);
-
-  /* Relaciones de recaudacion antes de eliminar operaciones y movimientos. */
-  DELETE FROM public.tb_recaudacion_lote_operacion rlo
-  WHERE rlo.fecha_registro >= v_fecha_corte
-     OR rlo.id_operacion_proceso IN (SELECT id FROM tmp_limpieza_operaciones)
-     OR rlo.id_operacion_caja IN (SELECT id FROM tmp_limpieza_movimientos)
-     OR rlo.id_lote IN (SELECT id FROM tmp_limpieza_lotes);
-
-  /* Historial de operaciones eliminadas asociado al alcance de la limpieza. */
-  DELETE FROM public.tb_operacion_proceso_eliminada ope
-  WHERE ope.fecha_eliminacion >= v_fecha_corte
-     OR ope.id_operacion_proceso IN (SELECT id FROM tmp_limpieza_operaciones);
-
-  /* Romper referencias entre movimientos antes de eliminarlos. */
-  UPDATE public.tb_operacion_caja oc
-  SET id_operacion_caja_relacionada = NULL
-  WHERE oc.id_operacion_caja_relacionada IN (
-    SELECT id FROM tmp_limpieza_movimientos
-  );
-
-  DELETE FROM public.tb_operacion_caja oc
-  WHERE oc.id IN (SELECT id FROM tmp_limpieza_movimientos);
-
-  /* Eliminar las operaciones creadas desde la fecha de corte. */
-  DELETE FROM public.tb_operacion_proceso op
-  WHERE op.id IN (SELECT id FROM tmp_limpieza_operaciones);
-
-  /* Las cargas y lotes con referencias antiguas se conservan por seguridad. */
-  DELETE FROM public.tb_operacion_carga_excel ce
-  WHERE ce.id IN (SELECT id FROM tmp_limpieza_cargas)
-    AND NOT EXISTS (
-      SELECT 1
-      FROM public.tb_operacion_proceso op
-      WHERE op.id_carga_excel = ce.id
-    );
-
-  DELETE FROM public.tb_recaudacion_lote l
-  WHERE l.id IN (SELECT id FROM tmp_limpieza_lotes)
-    AND NOT EXISTS (
-      SELECT 1
-      FROM public.tb_recaudacion_lote_operacion rlo
-      WHERE rlo.id_lote = l.id
-    );
-
-  /*
-    Un cierre solo se elimina si no quedan operaciones o movimientos antiguos
-    asociados. Asi nunca se rompe la trazabilidad historica previa al corte.
-  */
-  DELETE FROM public.tb_caja_operativa_cierre ch
-  WHERE ch.id IN (SELECT id FROM tmp_limpieza_cierres)
-    AND NOT EXISTS (
-      SELECT 1
-      FROM public.tb_operacion_proceso op
-      WHERE op.id_caja_cierre = ch.id
-    )
-    AND NOT EXISTS (
-      SELECT 1
-      FROM public.tb_operacion_caja oc
-      WHERE oc.id_caja_cierre = ch.id
-    );
-
-  /* Las cajas abiertas durante la prueba vuelven a cero sin tocar las demas. */
-  UPDATE public.tb_caja_operativa c
-  SET saldo_inicial = 0,
-      saldo_total = 0,
-      saldo_actual = 0,
-      total_recaudado = 0,
-      ingresos = 0,
-      ingresos_retenido = 0,
-      gastos = 0,
-      ganancia = 0,
-      ganancia_retenido = 0,
-      salida = 0,
-      operaciones = 0,
-      fuera_horario = 0,
-      fecha_apertura = now()
-  WHERE c.id IN (SELECT id_caja FROM tmp_limpieza_cajas)
-    AND c.fecha_apertura >= v_fecha_corte;
-
-  /* Recalcular KPI solamente para las rutas afectadas. */
-  FOR v_ruta IN
-    SELECT ruta
-    FROM tmp_limpieza_rutas
-    WHERE ruta IS NOT NULL
-      AND ruta <> ''
-  LOOP
-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(v_ruta.ruta, NULL);
-    PERFORM public.f_sync_tb_ruta_operacion_kpi_operacion(v_ruta.ruta, NULL);
-  END LOOP;
-
-  IF EXISTS (
-    SELECT 1
-    FROM public.tb_operacion_proceso
-    WHERE fecha_registro >= v_fecha_corte
-  ) OR EXISTS (
-    SELECT 1
-    FROM public.tb_operacion_caja
-    WHERE fecha_registro >= v_fecha_corte
-  ) THEN
-    RAISE EXCEPTION 'La limpieza no quedo completa; se revierte toda la transaccion.';
+  /* Primera accion: comprobar identidad real ANTES de locks o mutaciones. */
+  SELECT system_identifier::text INTO v_servidor FROM pg_control_system();
+  IF v_servidor IS DISTINCT FROM '7666007964130682852'
+     OR current_database() <> 'postgres' THEN
+    RAISE EXCEPTION 'Reinicio bloqueado: el servidor/base no es el desarrollo autorizado.';
   END IF;
 
-  RAISE NOTICE 'Limpieza desde la fecha de corte finalizada correctamente.';
-END;
-$$;
+  /* No incorporar automaticamente tablas futuras solo por su prefijo. */
+  SELECT string_agg(c.relname, ', ' ORDER BY c.relname) INTO v_dependencias
+  FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+  WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p')
+    AND (starts_with(c.relname, 'tb_compensacion_') OR starts_with(c.relname, 'tb_asistencia_'))
+    AND NOT (c.relname = ANY(v_operativas || v_configuracion));
+  IF v_dependencias IS NOT NULL THEN
+    RAISE EXCEPTION 'Revisar tablas nuevas antes del reinicio: %', v_dependencias;
+  END IF;
+  IF to_regclass('public.tb_operacion_proceso') IS NULL
+     OR to_regclass('public.tb_compensacion_colaborador') IS NULL THEN
+    RAISE EXCEPTION 'Faltan tablas base; no se ejecuta una limpieza parcial.';
+  END IF;
 
+  CREATE TEMP TABLE tmp_reinicio_global_tablas ON COMMIT DROP AS
+  SELECT c.oid, c.relname::text AS nombre, c.relname = ANY(v_operativas) AS eliminar,
+    CASE c.relname
+      WHEN 'tb_caja_operativa' THEN ARRAY['saldo_inicial','saldo_total','saldo_actual',
+        'total_recaudado','ingresos','ingresos_retenido','gastos','ganancia',
+        'ganancia_retenido','salida','operaciones','fuera_horario','fecha_apertura']
+      WHEN 'tb_ruta_operacion_kpi' THEN ARRAY['caja_inicial','caja_actual','total_recaudado',
+        'ingresos','salidas','gastos_operacionales','ganancias','ingresos_retenidos',
+        'fuera_horario','pendiente_depositar','total_efectivizacion','total_pago_deuda']
+      WHEN 'tb_compensacion_pancake_mes' THEN ARRAY['certificacion','revision']
+      ELSE ARRAY[]::text[] END AS columnas_reiniciadas
+  FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+  WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p');
+
+  /* No seguir referencias hacia datos no autorizados para borrar. */
+  SELECT string_agg(format('%s -> %s', fk.conrelid::regclass, fk.confrelid::regclass), ', ')
+  INTO v_dependencias
+  FROM pg_constraint fk
+  JOIN tmp_reinicio_global_tablas padre ON padre.oid = fk.confrelid AND padre.eliminar
+  WHERE fk.contype = 'f' AND NOT EXISTS (
+    SELECT 1 FROM tmp_reinicio_global_tablas hijo WHERE hijo.oid = fk.conrelid AND hijo.eliminar
+  );
+  IF v_dependencias IS NOT NULL THEN
+    RAISE EXCEPTION 'Dependencias fuera del alcance; no se borrara por cascada: %', v_dependencias;
+  END IF;
+
+  /* Bloquear escrituras mientras se comprueba y ejecuta el reinicio. */
+  FOR v_tabla IN SELECT * FROM tmp_reinicio_global_tablas ORDER BY nombre LOOP
+    EXECUTE format('LOCK TABLE public.%I IN %s MODE', v_tabla.nombre,
+      CASE WHEN v_tabla.eliminar THEN 'ACCESS EXCLUSIVE' ELSE 'SHARE ROW EXCLUSIVE' END);
+  END LOOP;
+
+  /* Capturar el alcance antes de desvincular clientes y vaciar operaciones. */
+  CREATE TEMP TABLE tmp_reinicio_global_clientes ON COMMIT DROP AS
+  SELECT c.id, c.id_usuario
+  FROM public.tb_cliente c
+  WHERE EXISTS (
+    SELECT 1 FROM public.tb_compensacion_colaborador col
+    WHERE col.id_usuario = c.id_usuario
+  );
+
+  CREATE TEMP TABLE tmp_reinicio_global_resumen (
+    tabla text PRIMARY KEY, antes bigint NOT NULL, despues bigint
+  ) ON COMMIT DROP;
+  CREATE TEMP TABLE tmp_reinicio_global_protegidas (
+    tabla text PRIMARY KEY, contenido jsonb NOT NULL
+  ) ON COMMIT DROP;
+  FOR v_tabla IN SELECT * FROM tmp_reinicio_global_tablas ORDER BY nombre LOOP
+    EXECUTE format('SELECT count(*) FROM public.%I', v_tabla.nombre) INTO v_conteo;
+    INSERT INTO tmp_reinicio_global_resumen VALUES (v_tabla.nombre, v_conteo, NULL);
+    IF NOT v_tabla.eliminar THEN
+      IF v_tabla.nombre = 'tb_cliente' THEN
+        /* Resultado esperado: solo cambia el usuario de los clientes capturados. */
+        SELECT coalesce(jsonb_agg(j ORDER BY j::text), '[]'::jsonb)
+        INTO v_snapshot
+        FROM (
+          SELECT to_jsonb(c) || CASE WHEN alcance.id IS NOT NULL
+            THEN jsonb_build_object('id_usuario', NULL) ELSE '{}'::jsonb END AS j
+          FROM public.tb_cliente c
+          LEFT JOIN tmp_reinicio_global_clientes alcance ON alcance.id = c.id
+        ) s;
+      ELSIF v_tabla.nombre = 'tb_cliente_his' THEN
+        /* Historial anterior intacto, mas un snapshot por desvinculacion. */
+        SELECT coalesce(jsonb_agg(j ORDER BY j::text), '[]'::jsonb)
+        INTO v_snapshot
+        FROM (
+          SELECT to_jsonb(h) AS j FROM public.tb_cliente_his h
+          UNION ALL
+          SELECT to_jsonb(c) || jsonb_build_object('id_usuario', NULL)
+          FROM public.tb_cliente c
+          JOIN tmp_reinicio_global_clientes alcance ON alcance.id = c.id
+        ) s;
+      ELSE
+        EXECUTE format($sql$
+          SELECT coalesce(jsonb_agg(j ORDER BY j::text), '[]'::jsonb)
+          FROM (SELECT to_jsonb(t) - %L::text[] AS j FROM public.%I t) s
+        $sql$, v_tabla.columnas_reiniciadas, v_tabla.nombre) INTO v_snapshot;
+      END IF;
+      INSERT INTO tmp_reinicio_global_protegidas VALUES (v_tabla.nombre, v_snapshot);
+    END IF;
+  END LOOP;
+
+  /* Mantener el catalogo; retirar exclusivamente la atribucion a Compensaciones. */
+  UPDATE public.tb_cliente c
+  SET id_usuario = NULL
+  FROM tmp_reinicio_global_clientes alcance
+  WHERE c.id = alcance.id AND c.id_usuario = alcance.id_usuario;
+  GET DIAGNOSTICS v_desvinculados = ROW_COUNT;
+  IF v_desvinculados <> (SELECT count(*) FROM tmp_reinicio_global_clientes)
+     OR EXISTS (
+       SELECT 1 FROM public.tb_cliente c
+       JOIN public.tb_compensacion_colaborador col ON col.id_usuario = c.id_usuario
+     ) THEN
+    RAISE EXCEPTION 'Registro Nuevo conserva atribuciones; se revierte el reinicio.';
+  END IF;
+  RAISE NOTICE 'Clientes conservados y desvinculados de su registrador: %', v_desvinculados;
+
+  /* El UPDATE de clientes dispara seguimiento. Vaciar DESPUES para incluir
+     esas invalidaciones y reiniciar sus identidades sin deshabilitar triggers. */
+  SELECT string_agg(format('public.%I', nombre), ', ' ORDER BY nombre)
+  INTO v_lista FROM tmp_reinicio_global_tablas WHERE eliminar;
+  EXECUTE 'TRUNCATE TABLE ' || v_lista || ' RESTART IDENTITY RESTRICT';
+
+  /* Mantener cajas/identificadores, vaciar solo saldos y acumulados. */
+  UPDATE public.tb_caja_operativa
+  SET saldo_inicial = 0, saldo_total = 0, saldo_actual = 0, total_recaudado = 0,
+      ingresos = 0, ingresos_retenido = 0, gastos = 0, ganancia = 0,
+      ganancia_retenido = 0, salida = 0, operaciones = 0, fuera_horario = 0,
+      fecha_apertura = now();
+  UPDATE public.tb_ruta_operacion_kpi
+  SET caja_inicial = 0, caja_actual = 0, total_recaudado = 0, ingresos = 0,
+      salidas = 0, gastos_operacionales = 0, ganancias = 0, ingresos_retenidos = 0,
+      fuera_horario = 0, pendiente_depositar = 0, total_efectivizacion = 0, total_pago_deuda = 0;
+  IF to_regclass('public.tb_compensacion_pancake_mes') IS NOT NULL THEN
+    UPDATE public.tb_compensacion_pancake_mes
+    SET certificacion = NULL, revision = revision + 1 WHERE certificacion IS NOT NULL;
+    IF EXISTS (SELECT 1 FROM public.tb_compensacion_pancake_mes WHERE certificacion IS NOT NULL) THEN
+      RAISE EXCEPTION 'Pancake conserva certificaciones sin datos; se revierte.';
+    END IF;
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM public.tb_caja_operativa
+    WHERE ARRAY[saldo_inicial,saldo_total,saldo_actual,total_recaudado,ingresos,
+      ingresos_retenido,gastos,ganancia,ganancia_retenido,salida,operaciones,fuera_horario]
+      IS DISTINCT FROM array_fill(0::numeric, ARRAY[12])
+  ) OR EXISTS (
+    SELECT 1 FROM public.tb_ruta_operacion_kpi
+    WHERE ARRAY[caja_inicial,caja_actual,total_recaudado,ingresos,salidas,
+      gastos_operacionales,ganancias,ingresos_retenidos,fuera_horario,
+      pendiente_depositar,total_efectivizacion,total_pago_deuda]
+      IS DISTINCT FROM array_fill(0::numeric, ARRAY[12])
+  ) THEN
+    RAISE EXCEPTION 'Cajas o KPI no quedaron en cero; se revierte.';
+  END IF;
+
+  /* Comprobar tambien los UPDATE: ningun trigger debe recrear datos operativos. */
+  FOR v_tabla IN SELECT * FROM tmp_reinicio_global_tablas ORDER BY nombre LOOP
+    EXECUTE format('SELECT count(*) FROM public.%I', v_tabla.nombre) INTO v_conteo;
+    UPDATE tmp_reinicio_global_resumen SET despues = v_conteo WHERE tabla = v_tabla.nombre;
+    IF v_tabla.eliminar AND v_conteo <> 0 THEN
+      RAISE EXCEPTION 'La tabla % no quedo vacia; se revierte el reinicio.', v_tabla.nombre;
+    END IF;
+    IF NOT v_tabla.eliminar THEN
+      EXECUTE format($sql$
+        SELECT coalesce(jsonb_agg(j ORDER BY j::text), '[]'::jsonb)
+        FROM (SELECT to_jsonb(t) - %L::text[] AS j FROM public.%I t) s
+      $sql$, v_tabla.columnas_reiniciadas, v_tabla.nombre) INTO v_snapshot;
+      IF v_snapshot IS DISTINCT FROM (
+        SELECT contenido FROM tmp_reinicio_global_protegidas WHERE tabla = v_tabla.nombre
+      ) THEN
+        RAISE EXCEPTION 'Cambio inesperado en tabla protegida %; se revierte.', v_tabla.nombre;
+      END IF;
+    END IF;
+    RAISE NOTICE '%: % -> % (%)', v_tabla.nombre,
+      (SELECT antes FROM tmp_reinicio_global_resumen WHERE tabla = v_tabla.nombre),
+      v_conteo, CASE WHEN v_tabla.eliminar THEN 'vaciada'
+        WHEN v_tabla.nombre = 'tb_cliente' THEN 'clientes conservados, atribucion reiniciada'
+        WHEN v_tabla.nombre = 'tb_cliente_his' THEN 'historial conservado con desvinculaciones'
+        ELSE 'conservada' END;
+  END LOOP;
+  RAISE NOTICE 'Reinicio global de desarrollo verificado. Configuracion y colaboradores conservados.';
+END;
+$reinicio_global$;
+
+/* Resultado revisable antes de COMMIT, incluye tablas preservadas. */
+SELECT tabla, antes, despues FROM tmp_reinicio_global_resumen ORDER BY tabla;
 COMMIT;
 
-/* Verificacion de operaciones creadas desde el corte. */
-SELECT 'tb_operacion_proceso' AS tabla, COUNT(*) AS registros
-FROM public.tb_operacion_proceso
-WHERE fecha_registro >= (TIMESTAMP '2026-08-23 17:51:00' AT TIME ZONE 'America/Lima')
-UNION ALL
-SELECT 'tb_operacion_caja', COUNT(*)
-FROM public.tb_operacion_caja
-WHERE fecha_registro >= (TIMESTAMP '2026-08-23 17:51:00' AT TIME ZONE 'America/Lima')
-UNION ALL
-SELECT 'tb_operacion_proceso_eliminada', COUNT(*)
-FROM public.tb_operacion_proceso_eliminada
-WHERE fecha_eliminacion >= (TIMESTAMP '2026-08-23 17:51:00' AT TIME ZONE 'America/Lima')
-UNION ALL
-SELECT 'tb_operacion_carga_excel', COUNT(*)
-FROM public.tb_operacion_carga_excel
-WHERE fecha_carga >= (TIMESTAMP '2026-08-23 17:51:00' AT TIME ZONE 'America/Lima')
-UNION ALL
-SELECT 'tb_recaudacion_lote', COUNT(*)
-FROM public.tb_recaudacion_lote
-WHERE fecha_registro >= (TIMESTAMP '2026-08-23 17:51:00' AT TIME ZONE 'America/Lima')
-UNION ALL
-SELECT 'tb_recaudacion_lote_operacion', COUNT(*)
-FROM public.tb_recaudacion_lote_operacion
-WHERE fecha_registro >= (TIMESTAMP '2026-08-23 17:51:00' AT TIME ZONE 'America/Lima')
-UNION ALL
-SELECT 'tb_caja_operativa_cierre', COUNT(*)
-FROM public.tb_caja_operativa_cierre
-WHERE fecha_registro >= (TIMESTAMP '2026-08-23 17:51:00' AT TIME ZONE 'America/Lima')
-ORDER BY tabla;
-
-/* Verificacion: configuraciones que deben permanecer intactas. */
-SELECT 'tb_empresa' AS tabla, COUNT(*) AS registros FROM public.tb_empresa
-UNION ALL SELECT 'tb_banco', COUNT(*) FROM public.tb_banco
-UNION ALL SELECT 'tb_empresa_cuenta_bancaria', COUNT(*) FROM public.tb_empresa_cuenta_bancaria
-UNION ALL SELECT 'tb_ruta_operacion_caja', COUNT(*) FROM public.tb_ruta_operacion_caja
-UNION ALL SELECT 'tb_reglas_efectivizacion', COUNT(*) FROM public.tb_reglas_efectivizacion
-UNION ALL SELECT 'tb_recaudacion_regla_abono', COUNT(*) FROM public.tb_recaudacion_regla_abono
-UNION ALL SELECT 'tb_pago_deuda_empresa_comision', COUNT(*) FROM public.tb_pago_deuda_empresa_comision
-UNION ALL SELECT 'tb_asignacion_caja_operativa', COUNT(*) FROM public.tb_asignacion_caja_operativa
-UNION ALL SELECT 'tb_calendario_habil', COUNT(*) FROM public.tb_calendario_habil
-UNION ALL SELECT 'tb_categoria_operacion_caja', COUNT(*) FROM public.tb_categoria_operacion_caja
-ORDER BY tabla;
+-- Sin generador DROP FUNCTION: este archivo contiene un bloque DO, no funciones.

@@ -1,0 +1,9 @@
+{
+  "environment": "development",
+  "applied": false,
+  "sha256": "fe3d793262aefe4c90fdc570bc3b5de96407a2f59fb0282ebc8aed79f717cbab",
+  "metaFunctionSha256": "69eca706d3ec3fd9f3f0d513e74939627e690e2044eeef92904e8c5babd56c2d",
+  "fixtures_reverted": true,
+  "existing_functions_unchanged": true,
+  "acceptance": "RPC registro y pago, pendiente/valida, bono, mes, aislamiento, liberacion, idempotencia y atribucion de meta a sede del creador aprobados"
+}

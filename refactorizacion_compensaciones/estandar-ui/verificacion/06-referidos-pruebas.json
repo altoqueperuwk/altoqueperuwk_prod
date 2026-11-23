@@ -1,0 +1,45 @@
+{
+    "date": "2026-11-17",
+    "route": "/compensaciones/referidos",
+    "brandApproval": "only-this-route",
+    "folderAttempt": {
+        "passed": 543,
+        "failed": 1,
+        "skipped": 7
+    },
+    "correctedSuites": {
+        "passed": 83,
+        "failed": 0,
+        "skipped": 0
+    },
+    "sql128": {
+        "mode": "verify",
+        "predicateCases": 9,
+        "queryAnalyzed": true,
+        "contractPreserved": true,
+        "rollbackVerified": true,
+        "persistentFunctionChange": false,
+        "businessRowsWritten": false
+    },
+    "browser": {
+        "profile": "Jefe de Sede",
+        "darkWidth": 1280,
+        "lightWidth": 1024,
+        "noPageOverflow": true,
+        "documentWidth": 144,
+        "bankWidth": 176,
+        "buttonHeight": 36,
+        "consoleErrors": 0,
+        "scopeExitCheckedOn": "/compensaciones/llamadas"
+    },
+    "remaining": ["No real data rows in current month; row states/history covered by unit tests", "Other routes and profiles remain pending"],
+    "installation": {
+        "userApproved": true,
+        "environment": "development",
+        "mode": "apply",
+        "predicateCases": 9,
+        "contractPreserved": true,
+        "persistentFunctionChange": true,
+        "independentReadOnlyConnectionConfirmed": true
+    }
+}

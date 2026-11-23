@@ -1,0 +1,39 @@
+{
+  "environment": "development",
+  "postCommitDefinitionsChecked": 8,
+  "privateHelperNotExecutable": true,
+  "hashes": [
+    {
+      "name": "f_post_compensacion_caza_errores",
+      "bodySha256": "c79cfe60ebb83dd4209d8085e64211472128c17005a4277ff4060b71d73ed275"
+    },
+    {
+      "name": "f_post_compensacion_caza_errores_enviar",
+      "bodySha256": "7527f7b09cfc8d9598ccaebf0ba017e7f59afd075a499b0c9fd33905f0612118"
+    },
+    {
+      "name": "f_post_tb_compensacion_incidencia_enviar",
+      "bodySha256": "64222c4a6f37252ce5f4346f6c0c1a0a3c466195aa54d73e6a169cfc380bc89d"
+    },
+    {
+      "name": "f_post_tb_compensacion_incidencia_resolver",
+      "bodySha256": "b18bef036e2a3fe9d3dea0789447db77ab6f87ad57105d94154e8013d8c8650f"
+    },
+    {
+      "name": "f_private_compensacion_caza_errores_sin_evidencia",
+      "bodySha256": "2ebe3a234ac07ea66dd6c557781ce5f95c74494d625c320c0c0c7136e9216ba4"
+    },
+    {
+      "name": "f_private_compensacion_contexto",
+      "bodySha256": "446241e44905fc9c98f432f82ef3a01bd6efa6a39b06fc7ba3b54ef4bc19b32e"
+    },
+    {
+      "name": "f_private_compensacion_incidencia_revision_admin",
+      "bodySha256": "180d6ee0aceb3e5a1bc4bb2e928b6175002b56185f03886966608084b7fa0952"
+    },
+    {
+      "name": "f_private_compensacion_jefatura_ruta_permitida",
+      "bodySha256": "53d67808677c121cbc0bd088ce20eb829987edce32a3f481f8ed50c218edadfc"
+    }
+  ]
+}

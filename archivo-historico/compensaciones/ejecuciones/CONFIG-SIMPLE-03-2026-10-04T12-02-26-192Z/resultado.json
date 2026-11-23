@@ -1,0 +1,72 @@
+{
+  "environment": "development",
+  "applied": false,
+  "changes": [
+    {
+      "table": "tb_compensacion_configuracion_efectiva",
+      "sha256": "85380e3fde7387f8c40045b0e95579118a3ddb53ffa25cf69333b2b6960b5593"
+    },
+    {
+      "file": 22,
+      "name": "f_private_compensacion_configuracion_tramos",
+      "sha256": "b8f0cb59595bc2b75b1720be70f0f15bc690ac5dbb41cb10d578d2f3fac45087"
+    },
+    {
+      "file": 22,
+      "name": "f_private_compensacion_reglas_fecha",
+      "sha256": "d5f2c2a88d937481ec45cbcc65183fdd124ae055e11b11629a409c065ac6d39c"
+    },
+    {
+      "file": 22,
+      "name": "f_private_compensacion_calendario_asignacion",
+      "sha256": "bf72176b00f341bdb79a10ed3b17539a3555533ded2d69474360d9757abbe657"
+    },
+    {
+      "file": 22,
+      "name": "f_post_compensacion_configuracion_guardar",
+      "sha256": "7665290bdf5fdf9e360a8858137696d999d023219a9131267b32648a79d8eb14"
+    },
+    {
+      "file": 27,
+      "name": "f_private_compensacion_evento_tarifa_registro",
+      "sha256": "7c64bfe7dc99cf8ad68e7aecf081df357f8aaea734173086e855697fa713f986"
+    },
+    {
+      "file": 30,
+      "name": "f_private_compensacion_liquidacion_simular",
+      "sha256": "a1d902e2ba016d043e653f5caa8a63316e20f0ff2d0ce6279ed1af59cf42c435"
+    }
+  ],
+  "checks": [
+    "contrato_f_private_compensacion_calendario_asignacion",
+    "contrato_f_private_compensacion_evento_tarifa_registro",
+    "contrato_f_private_compensacion_liquidacion_simular",
+    "guardado_sin_publicacion_y_fecha_lima",
+    "matriz_no_publicada",
+    "tarifa_efectiva_manana",
+    "ultimo_guardado_del_dia",
+    "snapshot_anterior_inmutable",
+    "referencia_anterior_obsoleta",
+    "guardado_repetido_sin_snapshot_nuevo",
+    "sin_acceso_tabla_anon",
+    "helper_privado_anon",
+    "sin_acceso_tabla_authenticated",
+    "helper_privado_authenticated",
+    "rpc_authenticated",
+    "sin_autenticacion",
+    "motor_tramos_sin_version_publicada",
+    "motor_sueldo_con_parametros_efectivos",
+    "calendario_efectivo_sin_publicacion",
+    "recalculo_no_lee_monto_mutado_del_origen",
+    "captura_al_registrar",
+    "nuevo_registro_nueva_tarifa",
+    "no_autoaprobacion",
+    "tarifa_anterior_conservada",
+    "tarifa_nueva_conservada",
+    "snapshot_no_se_pierde",
+    "sin_tarifa_no_registra",
+    "fecha_lima_independiente_sesion"
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-03-2026-10-04T12-02-26-192Z",
+  "status": "validated_rolled_back"
+}

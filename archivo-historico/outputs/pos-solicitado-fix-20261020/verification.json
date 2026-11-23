@@ -1,0 +1,64 @@
+{
+  "committed": true,
+  "checks": [
+    {
+      "route": "pos",
+      "filter": "Todos",
+      "rows": 8,
+      "operation68670Returned": true
+    },
+    {
+      "route": "pos",
+      "filter": "Solicitado",
+      "rows": 7,
+      "operation68670Returned": true
+    },
+    {
+      "route": "pos",
+      "filter": "Pagado",
+      "rows": 1,
+      "operation68670Returned": false
+    },
+    {
+      "route": "pos",
+      "filter": "Eliminado",
+      "rows": 0,
+      "operation68670Returned": false
+    },
+    {
+      "route": "linkpago",
+      "filter": "Todos",
+      "rows": 1,
+      "operation68670Returned": false
+    },
+    {
+      "route": "linkpago",
+      "filter": "Solicitado",
+      "rows": 0,
+      "operation68670Returned": false
+    },
+    {
+      "route": "linkpago",
+      "filter": "Pagado",
+      "rows": 1,
+      "operation68670Returned": false
+    },
+    {
+      "route": "linkpago",
+      "filter": "Eliminado",
+      "rows": 0,
+      "operation68670Returned": false
+    }
+  ],
+  "record": {
+    "id": "68670",
+    "id_estado": "7",
+    "nombre_estado": "Solicitado"
+  },
+  "post": [
+    {
+      "id": "68670",
+      "state": "7"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "environment": "development",
+  "sourceRows": 24,
+  "acceptedRows": 19,
+  "excludedRows": 5,
+  "total": 110465,
+  "allColumnsVerified": true,
+  "bankAndStateNull": true,
+  "operationCodesPreserved": true,
+  "databaseOperationsCreated": 0
+}

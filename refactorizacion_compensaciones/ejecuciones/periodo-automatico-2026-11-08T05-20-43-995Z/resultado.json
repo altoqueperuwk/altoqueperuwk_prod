@@ -1,0 +1,16 @@
+{
+  "environment": "development",
+  "periodo": {
+    "periodo": "2026-11-01",
+    "estado_periodo": "ABIERTO",
+    "numero_calculo": 0,
+    "apertura_automatica": true,
+    "sin_actor_humano": true
+  },
+  "job": {
+    "schedule": "0 * * * *",
+    "active": true,
+    "command": "SELECT public.f_private_compensacion_periodo_actual_asegurar();"
+  },
+  "financialActionsExecuted": false
+}

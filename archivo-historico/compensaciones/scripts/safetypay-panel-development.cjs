@@ -1,0 +1,107 @@
+// Desarrollo exclusivamente. Fixtures y permisos de prueba siempre se revierten.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { connection, root, hash } = require('./db-development.cjs');
+const c = connection(path.join(root, 'tmp/liderazgo-runtime/node_modules/pg'));
+const sql = fs.readFileSync(path.join(root, 'backend/backend_implementacion/53.compensaciones_safetypay_panel_sede.sql'), 'utf8');
+const editSql = fs.readFileSync(path.join(root, 'backend/backend_implementacion/54.compensaciones_safetypay_edicion_pendiente.sql'), 'utf8');
+const registerSql=fs.readFileSync(path.join(root,'backend/backend_implementacion/48.compensaciones_safetypay_registro_atc.sql'),'utf8').match(/CREATE OR REPLACE FUNCTION public\.f_post_compensacion_safetypay_operacion\([\s\S]*?\n\$\$;/)?.[0];
+const apply = process.argv.includes('--apply-development');
+const protectedNames = ['f_post_tb_operacion_proceso','f_patch_tb_operacion_proceso_pagado','f_patch_tb_operacion_proceso_base','f_patch_tb_operacion_proceso_eliminar','f_private_compensacion_meta_evaluar'];
+const claims = async (actor) => c.query("SELECT set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)", [actor.auth_user_id,JSON.stringify({sub:actor.auth_user_id,role:'authenticated'})]);
+const panel = async (search='',duplicates=false,size=20) => (await c.query('SELECT public.f_get_compensacion_atc_safetypay_panel($1,$2,$3,$4,$5,1,$6) v',['2026-10-01',search,'','',duplicates,size])).rows[0].v;
+const reject = async (callback,pattern) => {
+    await c.query('SAVEPOINT denied'); let cause;
+    try { await callback(); } catch(error) { cause=error; }
+    await c.query('ROLLBACK TO SAVEPOINT denied');
+    assert.ok(cause,'Se esperaba una denegacion'); assert.match(cause.message,pattern);
+};
+(async () => {
+    await c.connect();
+    try {
+        await c.query('BEGIN');
+        const original = (await c.query("SELECT proname,pg_get_functiondef(oid) def FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname=ANY($1::text[]) ORDER BY oid",[protectedNames])).rows;
+        assert.ok(registerSql,'Falta la RPC de registro ATC');
+        await c.query(registerSql); await c.query(sql); await c.query(editSql); await c.query(registerSql); await c.query(sql); await c.query(editSql);
+        await c.query('SAVEPOINT acceptance');
+        const actors = (await c.query("SELECT DISTINCT ON(u.id) u.id,u.auth_user_id,a.id_sucursal FROM tb_usuario u JOIN tb_compensacion_colaborador col ON col.id_usuario=u.id JOIN tb_compensacion_asignacion a ON a.id_colaborador=col.id JOIN tb_estado e ON e.id=a.id_estado WHERE u.id_rol=4 AND u.auth_user_id IS NOT NULL AND upper(e.nombre)='ACTIVO' AND a.fecha_inicio<='2026-10-31' AND (a.fecha_fin IS NULL OR a.fecha_fin>='2026-10-31') ORDER BY u.id,a.fecha_inicio DESC,a.id DESC")).rows;
+        assert.ok(actors.length>=2,'Se necesitan dos ATC de desarrollo');
+        const actor=actors[0],other=actors.find(a=>a.id_sucursal!==actor.id_sucursal);
+        assert.ok(other,'Se necesitan ATC de sedes diferentes para verificar aislamiento');
+        const active=(await c.query("SELECT id FROM tb_estado WHERE upper(nombre)='ACTIVO' LIMIT 1")).rows[0].id;
+        const menu=(await c.query("SELECT id FROM tb_permiso_menu WHERE ruta='/compensaciones/otros-bonos/meta_sede_safetypay'")).rows[0].id;
+        for(const a of [actor,other]) await c.query('INSERT INTO tb_permiso_usuario(id_usuario,id_permiso_menu,id_estado) VALUES($1,$2,$3) ON CONFLICT(id_usuario,id_permiso_menu) DO UPDATE SET id_estado=excluded.id_estado',[a.id,menu,active]);
+        await claims(actor);
+        await c.query('SET LOCAL ROLE authenticated');
+        await panel();
+        await c.query('RESET ROLE');
+        const acl=(await c.query("SELECT has_function_privilege('anon','public.f_get_compensacion_atc_safetypay_panel(date,text,text,text,boolean,integer,integer,date,date)','EXECUTE') anon,has_function_privilege('authenticated','public.f_private_compensacion_atc_safetypay_filas(date)','EXECUTE') helper")).rows[0];
+        assert.equal(acl.anon,false); assert.equal(acl.helper,false);
+        const context=(await c.query('SELECT public.f_get_compensacion_safetypay_registro_contexto() v')).rows[0].v;
+        const community=context.comunidades[0].id;
+        const prefix=`QA-SP-PANEL-${Date.now()}`;
+        for(const suffix of ['A','B']) {
+            const result=(await c.query('SELECT public.f_post_compensacion_atc_safetypay_codigo($1,$2,1,100,$3,$4,$5,$6,$7) v',[`${prefix}-${suffix}`,'99995301',community,'2026-10-25','991234','1234','CMR'])).rows[0].v;
+            const op=(await c.query('SELECT ruta_origen,nombre_estado,numero_tarjeta FROM tb_operacion_proceso WHERE id=$1',[result.id])).rows[0];
+            assert.equal(op.ruta_origen,'safetypay'); assert.equal(op.nombre_estado.toUpperCase(),'PENDIENTE'); assert.equal(op.numero_tarjeta,'1234');
+        }
+        let result=await panel(prefix);
+        assert.equal(result.total,2); assert.equal(result.items.length,2);
+        assert.ok(result.items.every(row=>row.codigo_cliente==='991234' && row.banco==='CMR' && row.duplicado));
+        assert.ok(result.items.every(row=>row.estado.toUpperCase()==='PENDIENTE'));
+        const duplicated=await panel(prefix,true); assert.equal(duplicated.total,2);
+        const first=result.items[0].id,second=result.items[1].id;
+        assert.ok(result.items.every(row=>row.puede_modificar===true));
+        const editValues=[first,`${prefix}-EDIT`,'99995302',1,150,community,'2026-10-26','991235','0001','IO'];
+        await c.query('SELECT public.f_patch_compensacion_atc_safetypay_codigo($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',editValues);
+        result=await panel(prefix);
+        const edited=result.items.find(row=>row.id===first);
+        assert.equal(edited.documento,'99995302'); assert.equal(edited.operacion,`${prefix}-EDIT`);
+        assert.equal(Number(edited.monto),150);assert.equal(edited.codigo_cliente,'991235');assert.equal(edited.tarjeta,'0001');assert.equal(edited.banco,'IO');
+        assert.equal(edited.fecha.slice(0,10),'2026-10-26');
+        const range=async (from,to)=>(await c.query('SELECT public.f_get_compensacion_atc_safetypay_panel($1,$2,$3,$4,false,1,20,$5,$6) v',['2026-10-01',prefix,'','',from,to])).rows[0].v;
+        assert.deepEqual((await range('2026-10-26','2026-10-26')).items.map(row=>row.id),[first]);
+        assert.deepEqual((await range(null,'2026-10-25')).items.map(row=>row.id),[second]);
+        assert.equal((await range('2026-10-27',null)).total,0);
+        assert.equal((await range('2026-10-25','2026-10-26')).total,2);
+        assert.equal((await range('2026-11-01','2026-11-02')).total,0);
+        await reject(()=>range('2026-10-27','2026-10-25'),/Desde/);
+        await c.query('SAVEPOINT timezone_check');
+        await c.query("UPDATE tb_operacion_proceso SET fecha_deposito_cliente='2026-10-26T04:59:59Z' WHERE id=$1",[second]);
+        assert.deepEqual((await range('2026-10-25','2026-10-25')).items.map(row=>row.id),[second]);
+        await c.query('ROLLBACK TO SAVEPOINT timezone_check');
+        const trace=(await c.query("SELECT fecha_atencion,operacion_snapshot FROM tb_compensacion_atencion WHERE id_operacion_raiz=$1 AND estado='VIGENTE'",[first])).rows[0];
+        assert.equal(trace.operacion_snapshot.dni,'99995302');assert.equal(trace.operacion_snapshot.historial_safetypay.length,1);
+        await reject(()=>c.query('SELECT public.f_patch_compensacion_atc_safetypay_codigo($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',editValues.map((v,i)=>i===4?100000:v)),/100,000/);
+        await reject(()=>c.query("SELECT public.f_post_compensacion_atc_safetypay_codigo('INVALIDO','99995301',1,100000,$1,'2026-10-25','991234','1234','CMR')",[community]),/100,000/);
+        await reject(()=>c.query("SELECT public.f_post_compensacion_safetypay_operacion('INVALIDO','99995301',1,100000,$1,'2026-10-25')",[community]),/100,000/);
+        await claims(other);
+        await reject(()=>c.query('SELECT public.f_patch_compensacion_atc_safetypay_codigo($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',editValues),/tus operaciones/);
+        await reject(()=>c.query('SELECT public.f_delete_compensacion_atc_safetypay_codigo($1)',[first]),/tus operaciones/);
+        await claims(actor);
+        await c.query("UPDATE tb_operacion_proceso SET nombre_estado='Pagado' WHERE id=$1",[second]);
+        await reject(()=>c.query('SELECT public.f_delete_compensacion_atc_safetypay_codigo($1)',[second]),/PENDIENTE/);
+        await reject(()=>c.query('SELECT public.f_patch_compensacion_atc_safetypay_codigo($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',editValues.map((v,i)=>i===0?second:v)),/PENDIENTE/);
+        await c.query('SELECT public.f_delete_compensacion_atc_safetypay_codigo($1)',[first]);
+        assert.equal((await c.query('SELECT count(*)::int n FROM tb_operacion_proceso_eliminada WHERE id_operacion_proceso=$1',[first])).rows[0].n,1);
+        assert.equal((await panel(prefix)).total,1);
+        await c.query('SELECT public.f_patch_tb_operacion_proceso_restaurar($1,$2)',[first,actor.id]);
+        assert.equal((await panel(prefix)).total,2);
+        assert.equal((await c.query("SELECT count(*)::int n FROM tb_compensacion_atencion WHERE id_operacion_raiz=$1 AND estado='VIGENTE'",[first])).rows[0].n,1);
+        await reject(()=>panel('',false,200),/paginacion/);
+        await reject(()=>c.query("SELECT public.f_post_compensacion_atc_safetypay_codigo('INVALIDO','99995301',1,100,$1,'2026-10-25','123','1234','CMR')",[community]),/6 digitos/);
+        await claims(other);
+        result=await panel(prefix); assert.equal(result.total,0); assert.equal(result.items.length,0);
+        await c.query('DELETE FROM tb_permiso_usuario WHERE id_usuario=$1 AND id_permiso_menu=$2',[other.id,menu]);
+        await reject(()=>panel(),/Sin acceso|permiso/);
+        await c.query("SELECT set_config('request.jwt.claim.sub','',true),set_config('request.jwt.claims','{}',true)");
+        await reject(()=>panel(),/Sin acceso|Sesion|sesion/);
+        await c.query('ROLLBACK TO SAVEPOINT acceptance');
+        const current=(await c.query("SELECT proname,pg_get_functiondef(oid) def FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname=ANY($1::text[]) ORDER BY oid",[protectedNames])).rows;
+        assert.deepEqual(current,original,'No deben cambiar funciones operativas ni economicas');
+        await c.query(apply?'COMMIT':'ROLLBACK');
+        console.log(JSON.stringify({environment:'development',applied:apply,fixturesReverted:true,protectedFunctionsUnchanged:true,sha256:hash(sql),editSha256:hash(editSql),checks:['same-operational-row','metadata','risk','server-pagination','cross-branch-denial','permission-denial','session-denial','all-fields-edit','paid-denial','other-owner-denial','recoverable-delete','amount-limit']}));
+    } catch(cause) { await c.query('ROLLBACK').catch(()=>{}); console.error(cause.message, cause.position ?? '', cause.where ?? ''); process.exitCode=1; }
+    finally { await c.end(); }
+})().catch(cause=>{console.error(cause.message);process.exitCode=1;});

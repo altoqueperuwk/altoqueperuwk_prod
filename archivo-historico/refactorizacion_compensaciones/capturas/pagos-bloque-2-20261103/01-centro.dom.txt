@@ -1,0 +1,62 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Centro de Trabajo"
+- main:
+  - heading "Centro de Trabajo" [level=1]
+  - paragraph: Accede a las mismas opciones de tu menú desde un solo lugar.
+  - heading "Buscar Opción" [level=2]
+  - generic: 9 opciones disponibles
+  - textbox "Buscar opción":
+    - /placeholder: Nombre o tarea que necesitas realizar
+  - heading "Registrar Actividad" [level=2]
+  - navigation "Registrar Actividad":
+    - link "Registro de Clientes Registra un cliente nuevo y consulta el seguimiento autorizado de su primera operación.":
+      - /url: /compensaciones/atenciones
+      - heading "Registro de Clientes" [level=3]
+      - paragraph: Registra un cliente nuevo y consulta el seguimiento autorizado de su primera operación.
+      - generic: Abrir
+    - link "TikTok Live Registra al cliente y la evidencia de tu atención durante el live.":
+      - /url: /compensaciones/otros-bonos/tiktok_live
+      - heading "TikTok Live" [level=3]
+      - paragraph: Registra al cliente y la evidencia de tu atención durante el live.
+      - generic: Abrir
+    - link "Calificaciones Comparte tu QR y vincula las operaciones de la atención calificada.":
+      - /url: /compensaciones/calificaciones
+      - heading "Calificaciones" [level=3]
+      - paragraph: Comparte tu QR y vincula las operaciones de la atención calificada.
+      - generic: Abrir
+    - link "Referidos Registra al cliente referido y consulta sus operaciones vinculadas.":
+      - /url: /compensaciones/referidos
+      - heading "Referidos" [level=3]
+      - paragraph: Registra al cliente referido y consulta sus operaciones vinculadas.
+      - generic: Abrir
+    - link "Propuesta de Innovación Prepara tu propuesta y consulta la decisión de Administración.":
+      - /url: /compensaciones/otros-bonos/propuesta_innovacion
+      - heading "Propuesta de Innovación" [level=3]
+      - paragraph: Prepara tu propuesta y consulta la decisión de Administración.
+      - generic: Abrir
+    - link "Auditoría de Pagos Reporta hallazgos operativos y consulta su revisión y las operaciones vinculadas.":
+      - /url: /compensaciones/auditoria-activa
+      - heading "Auditoría de Pagos" [level=3]
+      - paragraph: Reporta hallazgos operativos y consulta su revisión y las operaciones vinculadas.
+      - generic: Abrir
+    - link "Abandono Comercial Sustenta la atención asumida y consulta la revisión del reporte.":
+      - /url: /compensaciones/otros-bonos/reporte_abandono
+      - heading "Abandono Comercial" [level=3]
+      - paragraph: Sustenta la atención asumida y consulta la revisión del reporte.
+      - generic: Abrir
+  - heading "Consultar Resultados" [level=2]
+  - navigation "Consultar Resultados":
+    - link "Dashboard Consulta tus bonos, comisiones, descuentos y sus estados.":
+      - /url: /compensaciones/resumen
+      - heading "Dashboard" [level=3]
+      - paragraph: Consulta tus bonos, comisiones, descuentos y sus estados.
+      - generic: Abrir
+    - link "Asistencia Consulta marcaciones, solicita correcciones y revisa sus resultados.":
+      - /url: /compensaciones/asistencia
+      - heading "Asistencia" [level=3]
+      - paragraph: Consulta marcaciones, solicita correcciones y revisa sus resultados.
+      - generic: Abrir

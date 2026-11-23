@@ -1,0 +1,24 @@
+{
+  "engine": "PostgreSQL 17 local",
+  "independentConnections": 2,
+  "remoteUsed": false,
+  "model": "SQL75+helper57 reales; motor limitado de fixtures (NO wholemotor)",
+  "tests": [
+    {
+      "name": "writer no espera al consumidor que retiene locks de cola",
+      "ok": true
+    },
+    {
+      "name": "dos consumidores: advisory lock evita doble consumo del mismo par",
+      "ok": true
+    },
+    {
+      "name": "commit tardio de evento con id menor no se pierde por watermark",
+      "ok": true
+    },
+    {
+      "name": "cierre independiente espera lock de periodo retenido por worker",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "checks": 6,
+  "results": [
+    "minutos e importe del detalle concilian con el resumen",
+    "fecha y marcaciones reales por jornada, propias y en proyección limitada",
+    "filtro diario idéntico en resumen y detalle, antes de paginar",
+    "paginación remota conserva total",
+    "liquidado respeta snapshot; horarios ausentes permanecen nulos",
+    "un ID de jornada ajena no revela sus marcaciones"
+  ],
+  "days": 3,
+  "minutes": 44,
+  "amount": 22,
+  "fixturesRolledBack": true,
+  "installed": "development"
+}

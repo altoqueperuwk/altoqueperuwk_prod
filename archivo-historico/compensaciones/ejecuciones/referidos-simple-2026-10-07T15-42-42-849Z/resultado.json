@@ -1,0 +1,112 @@
+{
+  "environment": "development",
+  "checks": [
+    {
+      "name": "envio_atomico",
+      "ok": true
+    },
+    {
+      "name": "beneficiario_sesion",
+      "ok": true
+    },
+    {
+      "name": "nombre_canonico",
+      "ok": true
+    },
+    {
+      "name": "reintento_misma_id",
+      "ok": true
+    },
+    {
+      "name": "declaracion_no_adjunta",
+      "ok": true
+    },
+    {
+      "name": "payload_distinto",
+      "ok": true
+    },
+    {
+      "name": "cliente_no_existe",
+      "ok": true
+    },
+    {
+      "name": "dni_invalido",
+      "ok": true
+    },
+    {
+      "name": "notas_excesivas",
+      "ok": true
+    },
+    {
+      "name": "cliente_duplicado",
+      "ok": true
+    },
+    {
+      "name": "sin_operacion",
+      "ok": true
+    },
+    {
+      "name": "primera_elegible",
+      "ok": true
+    },
+    {
+      "name": "autoaprobacion",
+      "ok": true
+    },
+    {
+      "name": "segunda_operacion_denegada",
+      "ok": true
+    },
+    {
+      "name": "operacion_anterior",
+      "ok": true
+    },
+    {
+      "name": "otra_tasa",
+      "ok": true
+    },
+    {
+      "name": "comision_0_4_por_ciento",
+      "ok": true
+    },
+    {
+      "name": "validado_sin_candidato",
+      "ok": true
+    },
+    {
+      "name": "no_doble_aprobacion",
+      "ok": true
+    },
+    {
+      "name": "rechazo_sin_motivo",
+      "ok": true
+    },
+    {
+      "name": "snapshot_monto",
+      "ok": true
+    },
+    {
+      "name": "resumen_completo",
+      "ok": true
+    },
+    {
+      "name": "registrador_visible",
+      "ok": true
+    },
+    {
+      "name": "candidato_ajeno_denegado",
+      "ok": true
+    },
+    {
+      "name": "lista_ajena_vacia",
+      "ok": true
+    },
+    {
+      "name": "anon_denegado",
+      "ok": true
+    }
+  ],
+  "fixtureChecks": 25,
+  "fixturesRolledBack": true,
+  "applied": true
+}

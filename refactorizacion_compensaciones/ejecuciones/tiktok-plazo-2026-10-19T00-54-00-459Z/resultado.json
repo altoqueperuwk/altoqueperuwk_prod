@@ -1,0 +1,20 @@
+{
+  "environment": "development",
+  "applied": true,
+  "functions": [
+    "f_private_compensacion_tiktok_validar",
+    "f_get_compensacion_tiktok_operaciones",
+    "f_post_tb_compensacion_evento_enviar",
+    "f_post_tb_compensacion_evento_resolver",
+    "f_private_compensacion_tiktok_storage"
+  ],
+  "sourceSha256": "8eefb441e1963a2908282bc605388bda88db45884e0e83981045e152174c86f1",
+  "database": "postgres",
+  "databaseRole": "postgres",
+  "checks": [
+    "firmas_existentes",
+    "firmas_conservadas",
+    "security_definer_y_search_path_conservados"
+  ],
+  "status": "applied_development"
+}

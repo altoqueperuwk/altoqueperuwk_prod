@@ -1,0 +1,32 @@
+[
+  {
+    "route": "bcp",
+    "day": "2026-10-27",
+    "rows": 6,
+    "unchanged": true
+  },
+  {
+    "route": "interbank",
+    "day": "2026-10-27",
+    "rows": 8,
+    "unchanged": true
+  },
+  {
+    "route": "scotiabank",
+    "day": "2026-10-27",
+    "rows": 5,
+    "unchanged": true
+  },
+  {
+    "route": "bbva",
+    "day": "2026-10-27",
+    "rows": 8,
+    "unchanged": true
+  },
+  {
+    "route": "banbif",
+    "day": "2026-10-27",
+    "rows": 0,
+    "unchanged": true
+  }
+]

@@ -1,0 +1,411 @@
+{
+  "date": "2026-10-31",
+  "source": "https://registros-atk.vercel.app/",
+  "menuLegacyReviewed": 20,
+  "legacyRetained": 20,
+  "proposedExtensions": 3,
+  "globalCatalog": 23,
+  "pdfRows": 124,
+  "pdfConceptManagementOptions": [
+    "SafetyPay",
+    "Sueldos",
+    "Asistencia",
+    "Reportes de Penalidad",
+    "Estadísticas",
+    "Propuesta de Innovación",
+    "Todos los Registros",
+    "Calificaciones",
+    "Referidos",
+    "Llamadas",
+    "Tarjetas Erróneas",
+    "Auditoría de Pagos",
+    "Cierre Diario de Pagos",
+    "Marketing"
+  ],
+  "directive": "Conservar funciones y nombres legacy. Sueldos gestiona; Dashboard resume. No confundir beneficiario PDF con permiso de menú.",
+  "catalog": [
+    {
+      "group": "General",
+      "accessProposed": "Administrador / cada usuario",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Dashboard",
+      "system": "Dashboard",
+      "description": "Día/Semana, sedes, pendientes y comisiones; el detalle del colaborador abre sus registros, asistencia, calificaciones, reportes y llamadas. No reemplaza Sueldos."
+    },
+    {
+      "group": "General",
+      "accessProposed": "Administrador / Jefatura",
+      "type": "Conservada",
+      "scope": "Equipo",
+      "legacy": "Estadisticas",
+      "system": "Estadísticas",
+      "description": "General, Por Sede y Por Colaborador; tendencias, comparación y ranking. «Parámetros» son distribuciones; no se comprobó adjudicación automática del premio."
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "Todos: consulta propia; responsables: gestión",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Asistencia",
+      "system": "Asistencia",
+      "description": "Resumen, historial, señales para revisión, filtros y correcciones. La pantalla declara Zlink y refresco cada 15 s; las señales no equivalen a infracción."
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "legacy": "Sueldos",
+      "system": "Sueldos",
+      "description": "Pagos separados, desgloses, asistencia, ajustes manuales y gratificación estimada. CTS solo figura en el título; su cálculo específico no se comprobó."
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "Administrador / Jefatura: su equipo",
+      "type": "Conservada",
+      "scope": "Equipo",
+      "legacy": "Colaboradores",
+      "system": "Colaboradores",
+      "description": "Ficha, usuario vinculado, historial salarial y cuentas; usuarios sin ficha. El alta abre «Crear usuario»; no se avanzó ni se modificaron accesos."
+    },
+    {
+      "group": "Personal",
+      "accessProposed": "ATC / Jefatura / Pagos; Admin: revisión",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Calificaciones",
+      "system": "Calificaciones",
+      "description": "Cinco vistas de estado, ranking y estrellas; editor de asesor, DNI y comentario. Las acciones Aprobar/Rechazar se observaron sin ejecutarlas."
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC / Jefatura; Admin: todas las sedes",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Safetypay",
+      "system": "SafetyPay",
+      "description": "Captura, metas, reparto, auditoría Excel, duplicados y distribuciones. «Registrado» es el estado visible del código; no demuestra pago bancario."
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "Todos: registro propio; Admin: aprobación",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Referidos",
+      "system": "Referidos",
+      "description": "Captura, banco, monto, estados y efectivizaciones adicionales. El menú observado ofrece «Agregar efect.» y Eliminar; no se ejecutaron."
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC / Jefatura; Admin: control",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Llamadas",
+      "system": "Llamadas",
+      "description": "Captura DNI/nombre y filtro por estado; las aprobadas están bloqueadas. No había pendientes ni rechazadas en el periodo consultado."
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC: captura; Jefatura/Admin: revisión",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Tarjetas erroneas",
+      "system": "Tarjetas Erróneas",
+      "description": "Captura DNI, nombre, fecha y notas; revisión pendiente y bono. Las aprobadas consultadas están bloqueadas; no se modificó su estado."
+    },
+    {
+      "group": "Operaciones",
+      "accessProposed": "ATC / Jefatura / Pagos / Marketing; Admin: global",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Todos los Registros",
+      "system": "Todos los Registros",
+      "description": "Registro/Operación, validación y edición de modalidad, plataforma y notas. El canal TikTok y el enlace a operación pagada no quedaron comprobados."
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Administrador / responsables autorizados",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Reportes de penalidad",
+      "system": "Reportes de Penalidad",
+      "description": "Recibidos, Enviados, Nuevo Reporte e Historial; seis tipos ATC. No figura indisciplina recurrente en el catálogo visible."
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Pagos / Jefatura / Facturación / Admin",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Auditoría de pagos",
+      "system": "Auditoría de Pagos",
+      "description": "Solicitudes Pagos→jefatura; el texto muestra S/1 al reportante y S/2 de descuento. Sin solicitudes para comprobar sus tipos o decisiones."
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Administrador / cierre autorizado",
+      "type": "Conservada",
+      "scope": "Admin",
+      "legacy": "Cierre mensual",
+      "system": "Cierre Mensual",
+      "description": "Pendientes, detalle congelable e historial. Se consultó mes abierto y cerrado; se observó Reabrir Mes, sin cerrar, reabrir ni pagar."
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "legacy": "Archivo mensual",
+      "system": "Archivo Mensual",
+      "description": "Visor que exige JSON archivado; sin archivo no se comprobó su contenido ni la generación del archivo. Se mantiene como opción propia."
+    },
+    {
+      "group": "Control",
+      "accessProposed": "Cada usuario según alcance; responsables: control",
+      "type": "Conservada",
+      "scope": "Según Rol",
+      "legacy": "Alertas",
+      "system": "Alertas",
+      "description": "Día 6, Expirados, Duplicados y accesos a pendientes. Se recorrieron los expirados; las otras categorías estaban vacías."
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "legacy": "Administracion",
+      "system": "Administración",
+      "description": "Pagos/Parámetros y Calendario Laboral; reglas, metas, tarifas y excepciones. Se leyeron ambos paneles sin cambiar configuración ni credenciales."
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador",
+      "type": "Conservada",
+      "scope": "Admin",
+      "legacy": "Grupos por DNI",
+      "system": "Grupos por DNI",
+      "description": "Grupo, DNI del jefe e integrantes; el texto dice que no cambia roles, sueldo ni historial. Su relación exacta con bonos requiere validación."
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador / auditor autorizado",
+      "type": "Conservada",
+      "scope": "Admin",
+      "legacy": "Historial de cambios",
+      "system": "Historial de Cambios",
+      "description": "Ocho categorías y comparación Antes/Después; incluye eventos automáticos. La pantalla declara excluir acciones de Admin General."
+    },
+    {
+      "group": "Sistema",
+      "accessProposed": "Administrador / responsables según alcance",
+      "type": "Conservada",
+      "scope": "Equipo",
+      "legacy": "Reportes",
+      "system": "Reportes",
+      "description": "Finanzas, productividad y detalle por colaborador; PDF. Se recorrieron ambas vistas y un filtro individual; no sustituye Sueldos."
+    },
+    {
+      "group": "Ampliación",
+      "accessProposed": "Todos: proponer; Admin: evaluar",
+      "type": "Nueva",
+      "scope": "Según Rol",
+      "legacy": "Sueldos > Ajustes de bonos (parcial)",
+      "system": "Propuesta de Innovación",
+      "description": "Ampliación de captura/evaluación: el legacy solo ajusta el bono de ATC y Jefatura en Sueldos. Conservar Sueldos para remuneración y pago."
+    },
+    {
+      "group": "Ampliación",
+      "accessProposed": "Pagos: cuatro niveles; responsables: revisión",
+      "type": "Nueva",
+      "scope": "Equipo",
+      "legacy": "Sin opción específica confirmada",
+      "system": "Cierre Diario de Pagos",
+      "description": "Ampliación para cuadre, cierre diario y vouchers. Los bonos manuales de cuadre no equivalen a un cierre diario; convive con Cierre Mensual."
+    },
+    {
+      "group": "Ampliación",
+      "accessProposed": "Diseño y Marketing / Admin: validación",
+      "type": "Nueva",
+      "scope": "Según Rol",
+      "legacy": "Sin opción específica confirmada",
+      "system": "Marketing",
+      "description": "Ampliación para evidencia de video viral y recuperación por campaña. El cargo Marketing en Colaboradores no acredita estos flujos; resultado a Sueldos."
+    }
+  ],
+  "review": "Lectura detallada DOM y scroll, sin modificaciones",
+  "notes": 149,
+  "changedObservations": [
+    {
+      "row": 9,
+      "concept": "Meta de Área",
+      "legacyChanged": false
+    },
+    {
+      "row": 10,
+      "concept": "Bono por Meta de Sede (SafetyPay)",
+      "legacyChanged": false
+    },
+    {
+      "row": 34,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 35,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 36,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 37,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 38,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 39,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 40,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 41,
+      "concept": "Indisciplina Recurrente Activa",
+      "legacyChanged": false
+    },
+    {
+      "row": 42,
+      "concept": "Bono Colaborador del mes",
+      "legacyChanged": false
+    },
+    {
+      "row": 43,
+      "concept": "Bono Colaborador del mes",
+      "legacyChanged": true
+    },
+    {
+      "row": 44,
+      "concept": "Bono por Propuesta de Innovación. (Toda Área)",
+      "legacyChanged": true
+    },
+    {
+      "row": 45,
+      "concept": "Bono por Aporte e Innovación Operativa (Extra)",
+      "legacyChanged": true
+    },
+    {
+      "row": 46,
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "legacyChanged": false
+    },
+    {
+      "row": 47,
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "legacyChanged": false
+    },
+    {
+      "row": 48,
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "legacyChanged": false
+    },
+    {
+      "row": 49,
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "legacyChanged": false
+    },
+    {
+      "row": 50,
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "legacyChanged": false
+    },
+    {
+      "row": 51,
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "legacyChanged": false
+    },
+    {
+      "row": 52,
+      "concept": "Registro Nuevo y efectivización",
+      "legacyChanged": false
+    },
+    {
+      "row": 53,
+      "concept": "Registro Nuevo y efectivización",
+      "legacyChanged": false
+    },
+    {
+      "row": 54,
+      "concept": "Auditar los nuevos registros y efectivización.",
+      "legacyChanged": false
+    },
+    {
+      "row": 55,
+      "concept": "Registro Nuevo y efectivización",
+      "legacyChanged": false
+    },
+    {
+      "row": 56,
+      "concept": "Registro Nuevo y efectivización",
+      "legacyChanged": false
+    },
+    {
+      "row": 57,
+      "concept": "Registro Nuevo y efectivización",
+      "legacyChanged": false
+    },
+    {
+      "row": 75,
+      "concept": "TIKTOK LIVE",
+      "legacyChanged": true
+    },
+    {
+      "row": 76,
+      "concept": "TIKTOK LIVE",
+      "legacyChanged": true
+    },
+    {
+      "row": 77,
+      "concept": "TIKTOK LIVE",
+      "legacyChanged": true
+    },
+    {
+      "row": 78,
+      "concept": "TIKTOK LIVE",
+      "legacyChanged": true
+    },
+    {
+      "row": 79,
+      "concept": "TIKTOK LIVE",
+      "legacyChanged": true
+    },
+    {
+      "row": 80,
+      "concept": "TIKTOK LIVE",
+      "legacyChanged": true
+    },
+    {
+      "row": 81,
+      "concept": "TIKTOK LIVE",
+      "legacyChanged": true
+    },
+    {
+      "row": 83,
+      "concept": "Bono Liderazgo",
+      "legacyChanged": false
+    }
+  ],
+  "readonly": true,
+  "coverage": "20 opciones; no todos los registros ni todos los roles. Las acciones que modifican datos solo se identificaron. Los casos vacíos limitan la comprobación del flujo."
+}

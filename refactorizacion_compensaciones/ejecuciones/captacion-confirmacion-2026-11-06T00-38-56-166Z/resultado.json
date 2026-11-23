@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "decisionsRolledBack": true,
+  "checks": [
+    "aprobar sin nota",
+    "rechazar sin nota",
+    "auditoria automatica",
+    "notas independientes"
+  ],
+  "applied": true
+}

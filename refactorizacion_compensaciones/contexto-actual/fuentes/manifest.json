@@ -1,0 +1,42 @@
+{
+  "cutoff": "2026-11-12 America/Lima",
+  "note": "Copias documentales para continuidad. El PDF12 y decisiones posteriores prevalecen. Skill: snapshot, no instalación nueva. No se copian capturas ni datos de sesiones.",
+  "files": [
+    {
+      "source": "C:/Users/Lenovo/Downloads/ESQUEMA 12.pdf",
+      "destination": "ESQUEMA 12.pdf",
+      "bytes": 28224642,
+      "sha256": "42cd08f2af9b22eac5d72ae2b35a9084d67b4152541936d488d994822cc8c376"
+    },
+    {
+      "source": "C:/Users/Lenovo/Downloads/ESQUEMA 9.pdf",
+      "destination": "ESQUEMA 9.pdf",
+      "bytes": 28005039,
+      "sha256": "c090c348701f3a73e25f73f087b8f11158a98918aa591fb892b0ed44b67fd108"
+    },
+    {
+      "source": "C:/Users/Lenovo/Downloads/ESQUEMA_12.md",
+      "destination": "ESQUEMA_12.md",
+      "bytes": 19455,
+      "sha256": "636b371bfc19b23ffaaed67f0f29161505172e25867942a83673486c5f4afd24"
+    },
+    {
+      "source": "C:/Users/Lenovo/Downloads/ESQUEMA_9.md",
+      "destination": "ESQUEMA_9.md",
+      "bytes": 17302,
+      "sha256": "169244f0f1ed5ba8810435364855bb32bc66b5dfe4502d67a5455b8f0aa07ad3"
+    },
+    {
+      "source": "C:/Users/Lenovo/.codex/skills/compensaciones-ui/SKILL.md",
+      "destination": "compensaciones-ui/SKILL.md",
+      "bytes": 10568,
+      "sha256": "86abea2486989241305c8cfd4bf4bd6e6658bf2b8a1121ef4bb13bccd6bdb799"
+    },
+    {
+      "source": "C:/Users/Lenovo/.codex/skills/compensaciones-ui/references/patrones-ui.md",
+      "destination": "compensaciones-ui/references/patrones-ui.md",
+      "bytes": 31137,
+      "sha256": "03991670bbf0b9777597026753ee817806e3b833424d7dace4b1cd7b33a2c95e"
+    }
+  ]
+}

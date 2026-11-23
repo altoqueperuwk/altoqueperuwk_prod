@@ -1,0 +1,47 @@
+{
+  "fecha": "2026-10-06",
+  "llamadas": {
+    "ruta": "/compensaciones/llamadas",
+    "formulario": "Registrar llamada",
+    "menuSeisAccesos": true
+  },
+  "pantallas": [
+    {
+      "ruta": "/compensaciones/calificaciones",
+      "titulo": "Calificaciones",
+      "formulario": "Registrar calificación",
+      "sinTarjetasNavegacion": true,
+      "referidoSinAltaManual": null
+    },
+    {
+      "ruta": "/compensaciones/tarjetas-erroneas",
+      "titulo": "Tarjetas erróneas",
+      "formulario": "Subir tarjeta de terceros",
+      "sinTarjetasNavegacion": true,
+      "referidoSinAltaManual": null
+    },
+    {
+      "ruta": "/compensaciones/referidos",
+      "titulo": "Referidos",
+      "formulario": null,
+      "sinTarjetasNavegacion": true,
+      "referidoSinAltaManual": true
+    },
+    {
+      "ruta": "/compensaciones/otros-bonos",
+      "titulo": "Otros bonos",
+      "formulario": "Registrar evidencia",
+      "sinTarjetasNavegacion": true,
+      "referidoSinAltaManual": null
+    },
+    {
+      "ruta": "/compensaciones/evidencias",
+      "titulo": "Todos los registros",
+      "formulario": null,
+      "sinTarjetasNavegacion": true,
+      "referidoSinAltaManual": null
+    }
+  ],
+  "escriturasDeDatos": false,
+  "safetyPayModificado": false
+}

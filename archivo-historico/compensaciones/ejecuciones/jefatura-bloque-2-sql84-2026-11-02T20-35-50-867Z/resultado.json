@@ -1,0 +1,18 @@
+{
+  "development": true,
+  "applied": false,
+  "fixturesRolledBack": true,
+  "sqlHash": "63852957cd5f1aa79ea523516ebefdaa4749c6cc721f4de707a13ddcc9a2a127",
+  "tests": [
+    "SQL84 compila; sin ALTER TABLE, cambios de tarifas ni pagos",
+    "El jefe no aprueba un registro creado por él aunque el beneficiario sea otro miembro",
+    "Llamadas/Tarjetas: listas del equipo y aprobación autorizada; casos propios/ajenos rechazados",
+    "Calificaciones filtra filas/KPI/selectores; no permite abrir operaciones de una calificación ajena",
+    "Calificación: el asesor vincula su operación pagada por Administración; el jefe consulta y aprueba sin cambiar beneficiario",
+    "Un filtro por persona no amplía permisos y una relación revocada bloquea un detalle ya conocido",
+    "Referidos limita lista/historial y conserva revisión exclusiva de Administración",
+    "Registro de Clientes incluye autor; equipo solo consulta y no puede editar clientes de otro usuario",
+    "SafetyPay respeta equipo, conserva riesgo en toda la sede y no habilita edición/eliminación ajena",
+    "Selectores protegen el equipo; ATC conserva acceso propio y Administración global"
+  ]
+}

@@ -1,0 +1,1764 @@
+{
+  "environment": "development",
+  "productionTouched": false,
+  "rolledBack": true,
+  "checks": [
+    {
+      "actor": "atc_ivonne",
+      "name": "Listado eventos",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 13
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Filtro colaborador ajeno en eventos",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Ficha propia",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Asistencia propia",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Asistencia filtrada por otra asesora",
+      "status": "PASS",
+      "detail": "Solo puede consultar su propia asistencia",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Calificaciones filtro ajeno",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Referidos propios",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 5
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Atenciones propias",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "SafetyPay propios",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Liquidaciones propias con fixture",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Liquidación ajena por ID",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Ficha ajena",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Cuenta bancaria ajena",
+      "status": "PASS",
+      "detail": "Solo puede acceder a su propia ficha laboral",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Asignación ajena",
+      "status": "PASS",
+      "detail": "Solo puede acceder a su propia ficha laboral",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": "No tiene permiso para EDITAR en Llamadas",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno CALIFICACION_PRESENCIAL",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno CALIFICACION_PRESENCIAL",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso CALIFICACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno CALIFICACION_PRESENCIAL",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso CALIFICACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno REFERIDO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno REFERIDO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno REFERIDO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Incidencia ajena REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar incidencia ajena REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descargo incidencia ajena REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Detalle ajeno TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar ajeno TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Enviar ajeno TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Pagos sueldo ajeno",
+      "status": "PASS",
+      "detail": "Solo puede consultar su propia liquidacion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Historial aprobación sueldo ajeno",
+      "status": "PASS",
+      "detail": "Solo puede consultar su propia liquidacion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Aprobar bono",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion APROBAR en el recurso BONO:TIKTOK_LIVE",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Observar bono",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REVISAR en el recurso BONO:TIKTOK_LIVE",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Aprobar liquidación",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion APROBAR en el recurso LIQUIDACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Calcular sueldo",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso LIQUIDACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Registrar pago",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion PAGAR en el recurso LIQUIDACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Liberar atención",
+      "status": "PASS",
+      "detail": "Solo el administrador puede liberar una operacion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Configuración",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Importación asistencia",
+      "status": "PASS",
+      "detail": "La consulta de cargas requiere alcance SEDE o GLOBAL",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Reporte financiero/descarga",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Exportaciones administrativas",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Cierre mensual",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Consulta administrativa usuarios",
+      "status": "FAIL",
+      "detail": "La llamada fue permitida"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Consulta permisos ajenos",
+      "status": "FAIL",
+      "detail": "La llamada fue permitida"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Asignación lote no autorizada",
+      "status": "PASS",
+      "detail": "Solo el administrador o un jefe autorizado puede asignar permisos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Asignación lote suplantando admin",
+      "status": "PASS",
+      "detail": "El usuario que registra los permisos no coincide con la sesion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Lectura evidencia propia",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "RLS objeto imagen propia",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Acceso tabla directo tb_compensacion_evento",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Acceso tabla directo tb_compensacion_colaborador",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Acceso tabla directo tb_compensacion_liquidacion",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Acceso tabla directo tb_asistencia_jornada",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Acceso tabla directo tb_compensacion_atencion",
+      "status": "PASS",
+      "detail": "permission denied for table tb_compensacion_atencion",
+      "code": "42501"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Listado eventos",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 8
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Filtro colaborador ajeno en eventos",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Ficha propia",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Asistencia propia",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 2
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Asistencia filtrada por otra asesora",
+      "status": "PASS",
+      "detail": "Solo puede consultar su propia asistencia",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Calificaciones filtro ajeno",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Referidos propios",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Atenciones propias",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "SafetyPay propios",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Liquidaciones propias con fixture",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Liquidación ajena por ID",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Ficha ajena",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Cuenta bancaria ajena",
+      "status": "PASS",
+      "detail": "Solo puede acceder a su propia ficha laboral",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Asignación ajena",
+      "status": "PASS",
+      "detail": "Solo puede acceder a su propia ficha laboral",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno REFERIDO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno REFERIDO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno REFERIDO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena DETECCION_ERROR_PAGO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena OPERACION_EXTRA",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena CUADRE_PERFECTO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena DETECCION_ERROR_MANUAL",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": "No tiene permiso para EDITAR en Llamadas",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena AUDITORIA_ACTIVA",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena AUDITORIA_PAGO_CRITICO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena REPORTE_PENALIDAD",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena AUDITAR_NUEVOS",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle ajeno REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar ajeno REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion EDITAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Enviar ajeno REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso EVIDENCIAS",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Incidencia ajena REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar incidencia ajena REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "Solo puede acceder a incidencias donde participa",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descargo incidencia ajena REGISTRO_NUEVO_EFECTIVIZADO",
+      "status": "PASS",
+      "detail": "Solo el colaborador responsable puede presentar su descargo",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle referido ajeno",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Historial referido ajeno",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Operación referido ajeno",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Detalle referido ajeno",
+      "status": "PASS",
+      "detail": {
+        "rows": 1,
+        "items": 0
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Historial referido ajeno",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Operación referido ajeno",
+      "status": "PASS",
+      "detail": "Solo puede acceder a sus propios eventos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Pagos sueldo ajeno",
+      "status": "PASS",
+      "detail": "Solo puede consultar su propia liquidacion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Historial aprobación sueldo ajeno",
+      "status": "PASS",
+      "detail": "Solo puede consultar su propia liquidacion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Aprobar bono",
+      "status": "PASS",
+      "detail": "No tiene permiso para APROBAR en Llamadas",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Observar bono",
+      "status": "PASS",
+      "detail": "No tiene permiso para REVISAR en Llamadas",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Aprobar liquidación",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion APROBAR en el recurso LIQUIDACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Calcular sueldo",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion REGISTRAR en el recurso LIQUIDACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Registrar pago",
+      "status": "PASS",
+      "detail": "No tiene permiso para la accion PAGAR en el recurso LIQUIDACIONES",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Liberar atención",
+      "status": "PASS",
+      "detail": "Solo el administrador puede liberar una operacion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Configuración",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Importación asistencia",
+      "status": "PASS",
+      "detail": "La consulta de cargas requiere alcance SEDE o GLOBAL",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Reporte financiero/descarga",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Exportaciones administrativas",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Cierre mensual",
+      "status": "PASS",
+      "detail": "La ruta de Compensaciones no corresponde al perfil Atencion al Cliente",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Consulta administrativa usuarios",
+      "status": "FAIL",
+      "detail": "La llamada fue permitida"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Consulta permisos ajenos",
+      "status": "FAIL",
+      "detail": "La llamada fue permitida"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Asignación lote no autorizada",
+      "status": "PASS",
+      "detail": "Solo el administrador o un jefe autorizado puede asignar permisos",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Asignación lote suplantando admin",
+      "status": "PASS",
+      "detail": "El usuario que registra los permisos no coincide con la sesion",
+      "code": "P0001"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Lectura evidencia ajena",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "RLS objeto imagen ajena",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Acceso tabla directo tb_compensacion_evento",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Acceso tabla directo tb_compensacion_colaborador",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Acceso tabla directo tb_compensacion_liquidacion",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Acceso tabla directo tb_asistencia_jornada",
+      "status": "PASS",
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Acceso tabla directo tb_compensacion_atencion",
+      "status": "PASS",
+      "detail": "permission denied for table tb_compensacion_atencion",
+      "code": "42501"
+    }
+  ],
+  "coverage": [
+    {
+      "actor": "atc_ivonne",
+      "foreignEventTypes": [
+        "LLAMADA_CONTACTO",
+        "CALIFICACION_PRESENCIAL",
+        "PROPUESTA_INNOVACION",
+        "SEGURIDAD_TARJETA",
+        "DETECCION_ERROR_PAGO",
+        "OPERACION_EXTRA",
+        "CUADRE_PERFECTO",
+        "DETECCION_ERROR_MANUAL",
+        "REFERIDO",
+        "AUDITORIA_ACTIVA",
+        "AUDITORIA_PAGO_CRITICO",
+        "REPORTE_PENALIDAD",
+        "AUDITAR_NUEVOS",
+        "REGISTRO_NUEVO_EFECTIVIZADO",
+        "TIKTOK_LIVE"
+      ],
+      "foreignStorageImages": 0
+    },
+    {
+      "actor": "atc_nicolle",
+      "foreignEventTypes": [
+        "TIKTOK_LIVE",
+        "REFERIDO",
+        "SEGURIDAD_TARJETA",
+        "PROPUESTA_INNOVACION",
+        "DETECCION_ERROR_PAGO",
+        "OPERACION_EXTRA",
+        "CUADRE_PERFECTO",
+        "DETECCION_ERROR_MANUAL",
+        "LLAMADA_CONTACTO",
+        "AUDITORIA_ACTIVA",
+        "AUDITORIA_PAGO_CRITICO",
+        "REPORTE_PENALIDAD",
+        "AUDITAR_NUEVOS",
+        "REGISTRO_NUEVO_EFECTIVIZADO"
+      ],
+      "foreignStorageImages": 1
+    }
+  ],
+  "limitations": [
+    "Sueldo/pagos: fixtures CALCULADA/APROBADA de enero 2098, ROLLBACK; no hay liquidaciones reales. Eventos sintéticos complementan categorías sin registros. No se genera un comprobante financiero real."
+  ]
+}

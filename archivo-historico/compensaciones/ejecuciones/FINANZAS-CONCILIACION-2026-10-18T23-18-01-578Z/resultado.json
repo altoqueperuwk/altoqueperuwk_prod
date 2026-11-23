@@ -1,0 +1,9 @@
+{
+  "environment": "development",
+  "readOnly": true,
+  "checks": [],
+  "periods": [],
+  "realPeriodsAvailable": 0,
+  "realPayrollAcceptance": false,
+  "status": "read_only_ok"
+}

@@ -1,0 +1,4052 @@
+{
+  "environment": "development",
+  "scripts": [
+    {
+      "file": "17.validar_modelo_compensaciones.sql",
+      "sha256": "495f986d0932d962f93dbaf7c4f183cc8565d501e83ca6300648bcb2392432f8",
+      "queries": [
+        {
+          "index": 1,
+          "columns": [
+            "nombre",
+            "estado"
+          ],
+          "row_count": 33,
+          "errors": 0,
+          "summary": [
+            {
+              "nombre": "tb_asistencia_carga",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_asistencia_jornada",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_asistencia_marcacion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_asistencia_solicitud",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_acceso",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_ajuste",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_aprobacion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_asignacion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_cargo",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_cierre",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_cierre_liquidacion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_colaborador",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_concepto",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_cuenta_pago",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_evento",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_evento_referencia",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_evento_revision",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_evento_tipo",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_excepcion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_exportacion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_jornada",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_liquidacion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_liquidacion_detalle",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_liquidacion_tramo",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_meta_sede",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_pago",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_penalidad_tipo",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_periodo",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_plan",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_plan_version",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_referido",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_referido_operacion",
+              "estado": "OK"
+            },
+            {
+              "nombre": "tb_compensacion_regla",
+              "estado": "OK"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "columns": [
+            "nombre",
+            "estado",
+            "security_definer"
+          ],
+          "row_count": 128,
+          "errors": 0,
+          "summary": [
+            {
+              "nombre": "f_get_tb_asistencia_carga",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_asistencia_jornada",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_asistencia_marcacion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_asistencia_solicitud",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_acceso",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_ajuste",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_asignacion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_cargo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_cierre",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_cierre_prevalidar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_cierre_validar_integridad",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_colaborador",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_concepto",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_conciliacion_periodo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_cuenta_pago",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_evento",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_evento_tipo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_excepcion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_exportacion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_incidencia",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_jornada",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_liquidacion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_liquidacion_aprobacion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_liquidacion_simular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_meta_sede",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_pago",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_pago_pendiente",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_penalidad_tipo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_periodo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_plan",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_plan_version",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_referido",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_regla",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_reporte_asistencia",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_reporte_conceptos",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_reporte_financiero",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_reporte_pagos",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_reporte_productividad",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_reporte_sedes",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_get_tb_compensacion_validacion_integral",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_cargo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_colaborador",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_concepto",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_cuenta_pago",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_evento",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_evento_tipo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_excepcion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_exportacion_anular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_incidencia",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_jornada",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_liquidacion_aprobar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_liquidacion_observar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_liquidacion_rechazar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_meta_sede",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_penalidad_tipo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_periodo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_plan",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_plan_version",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_patch_tb_compensacion_regla",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_asistencia_carga",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_asistencia_carga_confirmar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_asistencia_carga_validar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_asistencia_solicitud",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_asistencia_solicitud_anular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_asistencia_solicitud_resolver",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_asistencia_solicitud_resolver_lote",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_ajuste",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_ajuste_anular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_ajuste_decidir",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_asignacion_cambio",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_cargo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_cierre",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_cierre_reabrir",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_colaborador",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_concepto",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_cuenta_pago",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_evento",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_evento_anular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_evento_enviar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_evento_observar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_evento_referencia",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_evento_resolver",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_evento_tipo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_excepcion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_excepcion_decidir",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_exportacion",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_incidencia",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_incidencia_anular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_incidencia_descargo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_incidencia_enviar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_incidencia_observar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_incidencia_referencia",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_incidencia_resolver",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_jornada",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_liquidacion_calcular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_liquidacion_calcular_lote",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_meta_sede",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_pago",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_pago_reversar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_penalidad_tipo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_periodo_abrir",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_plan",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_plan_version",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_plan_version_publicar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_referido",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_referido_anular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_referido_resolver",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_post_tb_compensacion_regla",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_asistencia_consolidar_carga",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_asistencia_validar_colaborador",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_cierre_prevalidar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_contexto",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_evento_validar_alcance",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_incidencia_validar_alcance",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_liquidacion_decidir",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_liquidacion_simular",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_liquidacion_snapshot",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_liquidacion_validar_alcance",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_pago_resumen",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_pago_sincronizar",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_reporte_contexto",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_reporte_detalles",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_reporte_liquidaciones",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_validacion_hallazgos",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_validar_colaborador",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_private_compensacion_validar_periodo",
+              "estado": "OK",
+              "security_definer": true
+            },
+            {
+              "nombre": "f_put_tb_compensacion_acceso",
+              "estado": "OK",
+              "security_definer": true
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "columns": [
+            "tabla",
+            "restriccion",
+            "tipo",
+            "validada"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 4,
+          "columns": [
+            "tabla_origen",
+            "clave_foranea",
+            "tabla_destino"
+          ],
+          "row_count": 128,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 5,
+          "columns": [
+            "id_evento",
+            "tipo_evento",
+            "estado_evento",
+            "requiere_cliente",
+            "requiere_operacion"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 6,
+          "columns": [
+            "id_evento",
+            "estado_evento",
+            "id_regla_aplicada",
+            "importe_aprobado",
+            "criterios_validacion_snapshot"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 7,
+          "columns": [
+            "id_tipo_evento",
+            "id_operacion",
+            "eventos_valorizados"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 8,
+          "columns": [
+            "id_referido",
+            "id_evento",
+            "operaciones",
+            "importe_operacion",
+            "importe_evento"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 9,
+          "columns": [
+            "id_evento",
+            "categoria",
+            "importe_aprobado",
+            "criterios_validacion_snapshot"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 10,
+          "columns": [
+            "id_evento",
+            "criterios_validacion_snapshot"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 11,
+          "columns": [
+            "id_evento",
+            "id_usuario_registra",
+            "id_usuario_revisor"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 12,
+          "columns": [
+            "id_evento",
+            "penalidad"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 13,
+          "columns": [
+            "id_liquidacion",
+            "total_sueldo",
+            "total_bonos",
+            "total_comisiones",
+            "total_descuentos",
+            "total_pagar"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 14,
+          "columns": [
+            "id_periodo",
+            "id_colaborador",
+            "versiones_vigentes"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 15,
+          "columns": [
+            "id_liquidacion",
+            "id_usuario_calcula",
+            "id_usuario_aprueba"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 16,
+          "columns": [
+            "id_liquidacion",
+            "estado_liquidacion",
+            "total_pagar",
+            "total_pagado",
+            "pagado_movimientos"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 17,
+          "columns": [
+            "id_reversa",
+            "id_pago_origen"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 18,
+          "columns": [
+            "id_liquidacion"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 19,
+          "columns": [
+            "id_liquidacion",
+            "pagado_sueldo",
+            "pagado_comisiones"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 20,
+          "columns": [
+            "id_reversa",
+            "id_pago_origen",
+            "fecha_reversa",
+            "fecha_pago_original"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 21,
+          "columns": [
+            "id_periodo",
+            "estado_periodo",
+            "cierres_vigentes"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 22,
+          "columns": [
+            "id_cierre",
+            "total_colaboradores",
+            "total_pagar",
+            "total_pagado",
+            "total_pendiente"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 23,
+          "columns": [
+            "alcance",
+            "id"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 24,
+          "columns": [
+            "id_evento"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 25,
+          "columns": [
+            "id_ajuste"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 26,
+          "columns": [
+            "id_pago",
+            "id_cierre"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 27,
+          "columns": [
+            "id_reversa",
+            "id_pago_origen",
+            "id_cierre"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 28,
+          "columns": [
+            "id_cierre"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 29,
+          "columns": [
+            "id_cierre",
+            "id_colaborador"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 30,
+          "columns": [
+            "id_exportacion"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 31,
+          "columns": [
+            "id_usuario",
+            "id_periodo",
+            "tipo_reporte",
+            "formato",
+            "clave_idempotencia",
+            "repeticiones"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 32,
+          "columns": [
+            "funcion",
+            "security_definer",
+            "anon_puede_ejecutar",
+            "authenticated_puede_ejecutar"
+          ],
+          "row_count": 126,
+          "errors": 0,
+          "summary": [
+            {
+              "funcion": "f_get_tb_compensacion_acceso",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_ajuste",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_ajuste_catalogo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_asignacion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cargo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cierre",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cierre_prevalidar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cierre_validar_integridad",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_colaborador",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_colaborador_ficha",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_concepto",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_conciliacion_periodo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cuenta_pago",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_evento",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_evento_tipo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_excepcion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_exportacion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_incidencia",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_incidencia_catalogo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_jornada",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_liquidacion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_liquidacion_aprobacion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_liquidacion_simular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_meta_sede",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_pago",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_pago_pendiente",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_penalidad_tipo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_periodo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_plan",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_plan_version",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_referido",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_regla",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_asistencia",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_conceptos",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_financiero",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_pagos",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_productividad",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_sedes",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_usuario_acceso",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_usuario_elegible",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_validacion_integral",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_cargo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_colaborador",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_concepto",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_cuenta_pago",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_evento",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_evento_tipo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_excepcion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_exportacion_anular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_incidencia",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_jornada",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_aprobar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_observar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_rechazar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_meta_sede",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_penalidad_tipo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_periodo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_plan",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_plan_version",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_regla",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_ajuste",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_ajuste_anular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_ajuste_decidir",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_asignacion_cambio",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cargo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cierre",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cierre_reabrir",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_colaborador",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_concepto",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cuenta_pago",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_anular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_enviar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_observar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_referencia",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_resolver",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_tipo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_excepcion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_excepcion_decidir",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_exportacion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_anular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_descargo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_enviar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_observar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_referencia",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_resolver",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_jornada",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_liquidacion_calcular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_liquidacion_calcular_lote",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_meta_sede",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_pago",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_pago_reversar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_penalidad_tipo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_periodo_abrir",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_plan",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_plan_version",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_plan_version_publicar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_referido",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_referido_anular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_referido_resolver",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_regla",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_private_compensacion_calendario_asignacion",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_cierre_prevalidar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_contexto",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_dias_laborables",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_dias_programados",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_evento_validar_alcance",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_fechas_no_laborables",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_importe_extra",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_incidencia_validar_alcance",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_decidir",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_simular",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_snapshot",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_validar_alcance",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_pago_resumen",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_pago_sincronizar",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_reporte_contexto",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_reporte_detalles",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_reporte_liquidaciones",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_validacion_hallazgos",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_validar_colaborador",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_validar_configuracion_asistencia",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_private_compensacion_validar_periodo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            },
+            {
+              "funcion": "f_put_tb_compensacion_acceso",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "18.validar_integral_compensaciones.sql",
+      "sha256": "fedf6556e281a6fff54757b77a49350582d9bf949a482b70cbc406122cef53b1",
+      "queries": [
+        {
+          "index": 1,
+          "columns": [
+            "existe_helper",
+            "existe_validacion",
+            "existe_conciliacion"
+          ],
+          "row_count": 1,
+          "errors": 0,
+          "summary": [
+            {
+              "existe_helper": true,
+              "existe_validacion": true,
+              "existe_conciliacion": true
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "columns": [
+            "errores",
+            "advertencias",
+            "total_hallazgos"
+          ],
+          "row_count": 1,
+          "errors": 0,
+          "summary": [
+            {
+              "errores": "0",
+              "advertencias": "0",
+              "total_hallazgos": "0"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "columns": [
+            "nivel",
+            "codigo",
+            "entidad",
+            "id_referencia",
+            "detalle"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 4,
+          "columns": [
+            "nivel",
+            "codigo",
+            "entidad",
+            "id_referencia",
+            "detalle"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 5,
+          "columns": [
+            "id_periodo",
+            "periodo",
+            "estado_periodo",
+            "errores",
+            "advertencias"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 6,
+          "columns": [
+            "funcion",
+            "security_definer",
+            "anon_puede_ejecutar",
+            "authenticated_puede_ejecutar"
+          ],
+          "row_count": 3,
+          "errors": 0,
+          "summary": [
+            {
+              "funcion": "f_get_tb_compensacion_conciliacion_periodo",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_validacion_integral",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": true
+            },
+            {
+              "funcion": "f_private_compensacion_validacion_hallazgos",
+              "security_definer": true,
+              "anon_puede_ejecutar": false,
+              "authenticated_puede_ejecutar": false
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "columns": [
+            "id_regla",
+            "id_plan_version",
+            "fuente_operacion",
+            "tipo_calculo",
+            "concepto_codigo",
+            "categoria",
+            "naturaleza"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 8,
+          "columns": [
+            "plan",
+            "numero_version",
+            "estado_version",
+            "concepto",
+            "fuente_operacion",
+            "tipo_calculo",
+            "monto",
+            "porcentaje",
+            "valor_minimo",
+            "valor_maximo",
+            "tope_importe",
+            "prioridad"
+          ],
+          "row_count": 2,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 9,
+          "columns": [
+            "id_liquidacion",
+            "id_operacion",
+            "id_regla",
+            "repeticiones"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 10,
+          "columns": [
+            "nivel",
+            "codigo",
+            "entidad",
+            "id_referencia",
+            "detalle"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        }
+      ]
+    },
+    {
+      "file": "19.preflight_frontend_compensaciones.sql",
+      "sha256": "ea9287cfa315fdaa5cb52b4b1d3794c4362c51279708584599a33d0a380bacee",
+      "queries": [
+        {
+          "index": 1,
+          "columns": [
+            "contrato_faltante"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        },
+        {
+          "index": 2,
+          "columns": [
+            "colaboradores_vinculados",
+            "usuarios_sin_ficha_duplicada"
+          ],
+          "row_count": 1,
+          "errors": 0,
+          "summary": [
+            {
+              "colaboradores_vinculados": true,
+              "usuarios_sin_ficha_duplicada": true
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "columns": [
+            "funcion",
+            "seguridad_correcta",
+            "ejecucion_correcta"
+          ],
+          "row_count": 126,
+          "errors": 0,
+          "summary": [
+            {
+              "funcion": "f_get_tb_compensacion_acceso",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_ajuste",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_ajuste_catalogo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_asignacion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cargo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cierre",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cierre_prevalidar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cierre_validar_integridad",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_colaborador",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_colaborador_ficha",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_concepto",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_conciliacion_periodo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_cuenta_pago",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_evento",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_evento_tipo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_excepcion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_exportacion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_incidencia",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_incidencia_catalogo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_jornada",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_liquidacion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_liquidacion_aprobacion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_liquidacion_simular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_meta_sede",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_pago",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_pago_pendiente",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_penalidad_tipo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_periodo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_plan",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_plan_version",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_referido",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_regla",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_asistencia",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_conceptos",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_financiero",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_pagos",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_productividad",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_reporte_sedes",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_usuario_acceso",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_usuario_elegible",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_get_tb_compensacion_validacion_integral",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_cargo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_colaborador",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_concepto",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_cuenta_pago",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_evento",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_evento_tipo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_excepcion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_exportacion_anular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_incidencia",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_jornada",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_aprobar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_observar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_liquidacion_rechazar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_meta_sede",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_penalidad_tipo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_periodo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_plan",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_plan_version",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_patch_tb_compensacion_regla",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_ajuste",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_ajuste_anular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_ajuste_decidir",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_asignacion_cambio",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cargo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cierre",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cierre_reabrir",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_colaborador",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_concepto",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_cuenta_pago",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_anular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_enviar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_observar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_referencia",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_resolver",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_evento_tipo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_excepcion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_excepcion_decidir",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_exportacion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_anular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_descargo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_enviar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_observar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_referencia",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_incidencia_resolver",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_jornada",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_liquidacion_calcular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_liquidacion_calcular_lote",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_meta_sede",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_pago",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_pago_reversar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_penalidad_tipo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_periodo_abrir",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_plan",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_plan_version",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_plan_version_publicar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_referido",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_referido_anular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_referido_resolver",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_post_tb_compensacion_regla",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_calendario_asignacion",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_cierre_prevalidar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_contexto",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_dias_laborables",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_dias_programados",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_evento_validar_alcance",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_fechas_no_laborables",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_importe_extra",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_incidencia_validar_alcance",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_decidir",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_simular",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_snapshot",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_liquidacion_validar_alcance",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_pago_resumen",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_pago_sincronizar",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_reporte_contexto",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_reporte_detalles",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_reporte_liquidaciones",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_validacion_hallazgos",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_validar_colaborador",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_validar_configuracion_asistencia",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_private_compensacion_validar_periodo",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            },
+            {
+              "funcion": "f_put_tb_compensacion_acceso",
+              "seguridad_correcta": true,
+              "ejecucion_correcta": true
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "columns": [
+            "hay_usuarios_activos",
+            "hay_cargos",
+            "hay_jornadas",
+            "hay_planes",
+            "hay_conceptos",
+            "hay_tipos_evidencia",
+            "hay_matriz_publicada",
+            "hay_periodo_disponible"
+          ],
+          "row_count": 1,
+          "errors": 0,
+          "summary": [
+            {
+              "hay_usuarios_activos": true,
+              "hay_cargos": true,
+              "hay_jornadas": true,
+              "hay_planes": true,
+              "hay_conceptos": true,
+              "hay_tipos_evidencia": true,
+              "hay_matriz_publicada": false,
+              "hay_periodo_disponible": false
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "columns": [
+            "nivel",
+            "codigo",
+            "entidad",
+            "id_referencia",
+            "detalle"
+          ],
+          "row_count": 0,
+          "errors": 0,
+          "summary": []
+        }
+      ]
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "contracts": [
+    {
+      "proname": "f_get_tb_asistencia_carga",
+      "signature": "p_id bigint, p_estado_carga character varying, p_fecha_desde date, p_fecha_hasta date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_asistencia_jornada",
+      "signature": "p_fecha_desde date, p_fecha_hasta date, p_id_colaborador bigint, p_id_sucursal bigint, p_estado_dia character varying, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_asistencia_marcacion",
+      "signature": "p_id_carga bigint, p_estado_validacion character varying, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_asistencia_solicitud",
+      "signature": "p_id bigint, p_id_colaborador bigint, p_estado_solicitud character varying, p_fecha_desde date, p_fecha_hasta date, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_acceso",
+      "signature": "p_id_usuario bigint, p_recurso character varying, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_ajuste",
+      "signature": "p_id bigint, p_id_periodo_destino bigint, p_id_colaborador bigint, p_estado_ajuste character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_ajuste_catalogo",
+      "signature": "p_id_periodo_destino bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_asignacion",
+      "signature": "p_id_colaborador bigint, p_id bigint, p_fecha_referencia date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_cargo",
+      "signature": "p_id bigint, p_busqueda character varying, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_cierre",
+      "signature": "p_id bigint, p_id_periodo bigint, p_incluir_detalle boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_cierre_prevalidar",
+      "signature": "p_id_periodo bigint, p_exigir_pago_total boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_cierre_validar_integridad",
+      "signature": "p_id_cierre bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_colaborador",
+      "signature": "p_id bigint, p_busqueda character varying, p_id_estado bigint, p_id_sucursal bigint, p_id_cargo bigint, p_fecha_referencia date, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_colaborador_ficha",
+      "signature": "p_id bigint, p_busqueda character varying, p_id_estado bigint, p_id_sucursal bigint, p_id_cargo bigint, p_fecha_referencia date, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_concepto",
+      "signature": "p_id bigint, p_busqueda character varying, p_categoria character varying, p_naturaleza character varying, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_conciliacion_periodo",
+      "signature": "p_id_periodo bigint, p_id_sucursal bigint, p_id_colaborador bigint, p_solo_diferencias boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_cuenta_pago",
+      "signature": "p_id_colaborador bigint, p_id bigint, p_solo_vigentes boolean, p_incluir_datos_completos boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_evento",
+      "signature": "p_id bigint, p_categoria character varying, p_estado_evento character varying, p_id_tipo_evento bigint, p_id_colaborador bigint, p_id_sucursal bigint, p_fecha_desde date, p_fecha_hasta date, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_evento_tipo",
+      "signature": "p_id bigint, p_categoria character varying, p_busqueda character varying, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_excepcion",
+      "signature": "p_id bigint, p_id_colaborador bigint, p_id_concepto bigint, p_estado_aprobacion character varying, p_fecha_referencia date, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_exportacion",
+      "signature": "p_id_periodo bigint, p_tipo_reporte character varying, p_formato character varying, p_estado_exportacion character varying, p_pagina integer, p_limite integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_incidencia",
+      "signature": "p_id bigint, p_bandeja character varying, p_categoria character varying, p_estado_evento character varying, p_id_penalidad_tipo bigint, p_id_colaborador bigint, p_id_sucursal bigint, p_fecha_desde date, p_fecha_hasta date, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_incidencia_catalogo",
+      "signature": "p_id_colaborador_responsable bigint, p_fecha_evento date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_jornada",
+      "signature": "p_id bigint, p_busqueda character varying, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_liquidacion",
+      "signature": "p_id bigint, p_id_periodo bigint, p_id_colaborador bigint, p_estado_liquidacion character varying, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_liquidacion_aprobacion",
+      "signature": "p_id_liquidacion bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_liquidacion_simular",
+      "signature": "p_id_periodo bigint, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_meta_sede",
+      "signature": "p_id bigint, p_id_plan_version bigint, p_id_sucursal bigint, p_codigo_indicador character varying, p_periodo date, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_pago",
+      "signature": "p_id_liquidacion bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_pago_pendiente",
+      "signature": "p_id_periodo bigint, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_penalidad_tipo",
+      "signature": "p_id bigint, p_id_plan_version bigint, p_busqueda character varying, p_id_cargo bigint, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_periodo",
+      "signature": "p_id bigint, p_periodo_desde date, p_periodo_hasta date, p_estado_periodo character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_plan",
+      "signature": "p_id bigint, p_busqueda character varying, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_plan_version",
+      "signature": "p_id bigint, p_id_plan bigint, p_estado_version character varying, p_fecha_referencia date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_referido",
+      "signature": "p_id bigint, p_id_colaborador_referente bigint, p_id_sucursal bigint, p_estado_referido character varying, p_fecha_desde date, p_fecha_hasta date, p_busqueda character varying, p_pagina integer, p_tamano_pagina integer",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_regla",
+      "signature": "p_id bigint, p_id_plan_version bigint, p_id_concepto bigint, p_id_cargo bigint, p_id_sucursal bigint, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_reporte_asistencia",
+      "signature": "p_id_periodo bigint, p_id_sucursal bigint, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_reporte_conceptos",
+      "signature": "p_id_periodo bigint, p_id_sucursal bigint, p_id_colaborador bigint, p_categoria character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_reporte_financiero",
+      "signature": "p_id_periodo bigint, p_id_sucursal bigint, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_reporte_pagos",
+      "signature": "p_id_periodo bigint, p_id_sucursal bigint, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_reporte_productividad",
+      "signature": "p_id_periodo bigint, p_id_sucursal bigint, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_reporte_sedes",
+      "signature": "p_id_periodo bigint, p_id_sucursal bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_usuario_acceso",
+      "signature": "p_busqueda character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_usuario_elegible",
+      "signature": "p_busqueda character varying, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_get_tb_compensacion_validacion_integral",
+      "signature": "p_id_periodo bigint, p_incluir_advertencias boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_cargo",
+      "signature": "p_id bigint, p_codigo character varying, p_nombre character varying, p_descripcion text, p_orden integer, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_colaborador",
+      "signature": "p_id bigint, p_id_usuario bigint, p_tipo_documento character varying, p_numero_documento character varying, p_nombres character varying, p_apellido_paterno character varying, p_apellido_materno character varying, p_nombre_completo character varying, p_email character varying, p_celular character varying, p_codigo_huellero character varying, p_fecha_ingreso date, p_fecha_cese date, p_motivo_cese text, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_concepto",
+      "signature": "p_id bigint, p_codigo character varying, p_nombre character varying, p_categoria character varying, p_naturaleza character varying, p_unidad character varying, p_requiere_evidencia boolean, p_requiere_aprobacion boolean, p_permite_excepcion boolean, p_orden integer, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_cuenta_pago",
+      "signature": "p_id bigint, p_id_banco bigint, p_tipo_cuenta character varying, p_numero_cuenta character varying, p_numero_cci character varying, p_titular character varying, p_moneda character varying, p_es_principal boolean, p_fecha_inicio date, p_fecha_fin date, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_evento",
+      "signature": "p_id bigint, p_titulo character varying, p_descripcion text, p_datos jsonb, p_evidencia jsonb, p_periodo_imputacion date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_evento_tipo",
+      "signature": "p_id bigint, p_codigo character varying, p_nombre character varying, p_categoria character varying, p_id_concepto bigint, p_limpiar_concepto boolean, p_requiere_beneficiario boolean, p_requiere_responsable boolean, p_requiere_cliente boolean, p_requiere_operacion boolean, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_excepcion",
+      "signature": "p_id bigint, p_id_concepto bigint, p_tipo_calculo character varying, p_monto numeric, p_porcentaje numeric, p_configuracion jsonb, p_fecha_inicio date, p_fecha_fin date, p_limpiar_fecha_fin boolean, p_motivo text, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_exportacion_anular",
+      "signature": "p_id_exportacion bigint, p_motivo text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_incidencia",
+      "signature": "p_id bigint, p_titulo character varying, p_motivo text, p_evidencia jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_jornada",
+      "signature": "p_id bigint, p_codigo character varying, p_nombre character varying, p_modalidad character varying, p_hora_entrada time without time zone, p_hora_salida time without time zone, p_minutos_tolerancia integer, p_minutos_descanso integer, p_dias_semana smallint[], p_cruza_medianoche boolean, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_liquidacion_aprobar",
+      "signature": "p_id_liquidacion bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_liquidacion_observar",
+      "signature": "p_id_liquidacion bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+      "signature": "p_id_liquidacion bigint, p_motivo text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_liquidacion_rechazar",
+      "signature": "p_id_liquidacion bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_meta_sede",
+      "signature": "p_id bigint, p_id_sucursal bigint, p_codigo_indicador character varying, p_periodo date, p_valor_meta numeric, p_unidad character varying, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_penalidad_tipo",
+      "signature": "p_id bigint, p_codigo character varying, p_nombre character varying, p_descripcion text, p_id_cargo bigint, p_limpiar_cargo boolean, p_id_concepto_descuento bigint, p_id_concepto_bono_reportante bigint, p_limpiar_bono_reportante boolean, p_monto_referencia numeric, p_monto_bono_reportante numeric, p_requiere_respuesta boolean, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_periodo",
+      "signature": "p_id bigint, p_nombre character varying, p_zona_horaria character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_plan",
+      "signature": "p_id bigint, p_codigo character varying, p_nombre character varying, p_descripcion text, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_plan_version",
+      "signature": "p_id bigint, p_nombre character varying, p_fecha_inicio date, p_fecha_fin date, p_limpiar_fecha_fin boolean, p_observacion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_patch_tb_compensacion_regla",
+      "signature": "p_id bigint, p_id_concepto bigint, p_id_cargo bigint, p_limpiar_cargo boolean, p_id_sucursal bigint, p_limpiar_sucursal boolean, p_tipo_calculo character varying, p_monto numeric, p_porcentaje numeric, p_valor_minimo numeric, p_valor_maximo numeric, p_tope_importe numeric, p_prioridad integer, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_asistencia_carga",
+      "signature": "p_nombre_archivo character varying, p_ruta_archivo character varying, p_hash_archivo character varying, p_formato character varying, p_mime_type character varying, p_tamano_bytes bigint, p_version_plantilla character varying, p_nombre_hoja character varying, p_zona_horaria character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_asistencia_carga_confirmar",
+      "signature": "p_id_carga bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_asistencia_carga_validar",
+      "signature": "p_id_carga bigint, p_filas jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_asistencia_solicitud",
+      "signature": "p_id_jornada bigint, p_valores_solicitados jsonb, p_motivo text, p_evidencia jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_asistencia_solicitud_anular",
+      "signature": "p_id bigint, p_motivo_anulacion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_asistencia_solicitud_resolver",
+      "signature": "p_id bigint, p_decision character varying, p_motivo_resolucion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_asistencia_solicitud_resolver_lote",
+      "signature": "p_ids bigint[], p_decision character varying, p_motivo_resolucion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_ajuste",
+      "signature": "p_id_periodo_destino bigint, p_id_colaborador bigint, p_id_concepto bigint, p_naturaleza character varying, p_monto numeric, p_motivo text, p_id_detalle_origen bigint, p_evidencia jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_ajuste_anular",
+      "signature": "p_id_ajuste bigint, p_motivo text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_ajuste_decidir",
+      "signature": "p_id_ajuste bigint, p_decision character varying, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_asignacion_cambio",
+      "signature": "p_id_colaborador bigint, p_id_cargo bigint, p_id_sucursal bigint, p_id_jornada bigint, p_id_plan bigint, p_fecha_inicio date, p_modalidad character varying, p_observacion text, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_cargo",
+      "signature": "p_codigo character varying, p_nombre character varying, p_descripcion text, p_orden integer, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_cierre",
+      "signature": "p_id_periodo bigint, p_exigir_pago_total boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_cierre_reabrir",
+      "signature": "p_id_periodo bigint, p_motivo text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_colaborador",
+      "signature": "p_tipo_documento character varying, p_numero_documento character varying, p_nombres character varying, p_apellido_paterno character varying, p_apellido_materno character varying, p_nombre_completo character varying, p_fecha_ingreso date, p_id_cargo bigint, p_id_sucursal bigint, p_id_jornada bigint, p_id_plan bigint, p_id_usuario bigint, p_email character varying, p_celular character varying, p_codigo_huellero character varying, p_modalidad character varying, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_concepto",
+      "signature": "p_codigo character varying, p_nombre character varying, p_categoria character varying, p_naturaleza character varying, p_unidad character varying, p_requiere_evidencia boolean, p_requiere_aprobacion boolean, p_permite_excepcion boolean, p_orden integer, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_cuenta_pago",
+      "signature": "p_id_colaborador bigint, p_id_banco bigint, p_tipo_cuenta character varying, p_numero_cuenta character varying, p_titular character varying, p_fecha_inicio date, p_numero_cci character varying, p_moneda character varying, p_es_principal boolean, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_evento",
+      "signature": "p_id_tipo_evento bigint, p_fecha_evento timestamp with time zone, p_id_colaborador_beneficiario bigint, p_id_colaborador_responsable bigint, p_id_sucursal_origen bigint, p_id_sucursal_responsable bigint, p_periodo_imputacion date, p_fuente character varying, p_clave_origen character varying, p_titulo character varying, p_descripcion text, p_datos jsonb, p_evidencia jsonb, p_referencias jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_evento_anular",
+      "signature": "p_id bigint, p_motivo text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_evento_enviar",
+      "signature": "p_id bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_evento_observar",
+      "signature": "p_id bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_evento_referencia",
+      "signature": "p_id_evento bigint, p_tipo_referencia character varying, p_id_cliente bigint, p_id_operacion bigint, p_identificador_externo character varying, p_datos_snapshot jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_evento_resolver",
+      "signature": "p_id bigint, p_decision character varying, p_comentario text, p_base_calculo numeric, p_cantidad numeric",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_evento_tipo",
+      "signature": "p_codigo character varying, p_nombre character varying, p_categoria character varying, p_id_concepto bigint, p_requiere_beneficiario boolean, p_requiere_responsable boolean, p_requiere_cliente boolean, p_requiere_operacion boolean, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_excepcion",
+      "signature": "p_id_colaborador bigint, p_id_concepto bigint, p_tipo_calculo character varying, p_fecha_inicio date, p_motivo text, p_fecha_fin date, p_monto numeric, p_porcentaje numeric, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_excepcion_decidir",
+      "signature": "p_id bigint, p_decision character varying, p_motivo_decision text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_exportacion",
+      "signature": "p_id_periodo bigint, p_tipo_reporte character varying, p_formato character varying, p_nombre_archivo character varying, p_filtros jsonb, p_hash_archivo character varying, p_total_registros integer, p_total_reportado numeric, p_estado_exportacion character varying, p_mensaje_error text, p_clave_idempotencia character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_incidencia",
+      "signature": "p_id_tipo_evento bigint, p_id_penalidad_tipo bigint, p_id_colaborador_responsable bigint, p_fecha_evento timestamp with time zone, p_motivo text, p_id_colaborador_reportante bigint, p_titulo character varying, p_evidencia jsonb, p_referencias jsonb, p_clave_origen character varying, p_fuente character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_incidencia_anular",
+      "signature": "p_id bigint, p_motivo text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_incidencia_descargo",
+      "signature": "p_id bigint, p_comentario text, p_evidencia jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_incidencia_enviar",
+      "signature": "p_id bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_incidencia_observar",
+      "signature": "p_id bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_incidencia_referencia",
+      "signature": "p_id_evento bigint, p_tipo_referencia character varying, p_id_cliente bigint, p_id_operacion bigint, p_identificador_externo character varying, p_datos_snapshot jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_incidencia_resolver",
+      "signature": "p_id bigint, p_decision character varying, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_jornada",
+      "signature": "p_codigo character varying, p_nombre character varying, p_modalidad character varying, p_hora_entrada time without time zone, p_hora_salida time without time zone, p_minutos_tolerancia integer, p_minutos_descanso integer, p_dias_semana smallint[], p_cruza_medianoche boolean, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_liquidacion_calcular",
+      "signature": "p_id_periodo bigint, p_id_colaborador bigint, p_observacion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_liquidacion_calcular_lote",
+      "signature": "p_id_periodo bigint, p_ids_colaborador bigint[], p_detener_si_error boolean, p_observacion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_meta_sede",
+      "signature": "p_id_plan_version bigint, p_id_sucursal bigint, p_codigo_indicador character varying, p_periodo date, p_valor_meta numeric, p_unidad character varying, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_pago",
+      "signature": "p_id_liquidacion bigint, p_componente character varying, p_monto numeric, p_fecha_pago timestamp with time zone, p_referencia character varying, p_medio_pago character varying, p_id_cuenta_pago bigint, p_observacion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_pago_reversar",
+      "signature": "p_id_pago bigint, p_referencia character varying, p_motivo text, p_fecha_reversa timestamp with time zone",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_penalidad_tipo",
+      "signature": "p_id_plan_version bigint, p_codigo character varying, p_nombre character varying, p_id_concepto_descuento bigint, p_monto_referencia numeric, p_descripcion text, p_id_cargo bigint, p_id_concepto_bono_reportante bigint, p_monto_bono_reportante numeric, p_requiere_respuesta boolean, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_periodo_abrir",
+      "signature": "p_periodo date, p_nombre character varying, p_zona_horaria character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_plan",
+      "signature": "p_codigo character varying, p_nombre character varying, p_descripcion text, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_plan_version",
+      "signature": "p_id_plan bigint, p_fecha_inicio date, p_fecha_fin date, p_nombre character varying, p_observacion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_plan_version_publicar",
+      "signature": "p_id bigint, p_observacion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_referido",
+      "signature": "p_id_tipo_evento bigint, p_id_cliente bigint, p_id_colaborador_referente bigint, p_fecha_referencia timestamp with time zone, p_observacion text, p_evidencia jsonb, p_clave_origen character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_referido_anular",
+      "signature": "p_id bigint, p_motivo text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_referido_resolver",
+      "signature": "p_id bigint, p_decision character varying, p_id_operacion bigint, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_post_tb_compensacion_regla",
+      "signature": "p_id_plan_version bigint, p_id_concepto bigint, p_tipo_calculo character varying, p_id_cargo bigint, p_id_sucursal bigint, p_monto numeric, p_porcentaje numeric, p_valor_minimo numeric, p_valor_maximo numeric, p_tope_importe numeric, p_prioridad integer, p_configuracion jsonb, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_asistencia_consolidar_carga",
+      "signature": "p_id_carga bigint, p_id_usuario bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_asistencia_minutos_extra",
+      "signature": "p_salida_programada timestamp with time zone, p_entrada_real timestamp with time zone, p_salida_real timestamp with time zone, p_estado_dia character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_asistencia_minutos_tardanza",
+      "signature": "p_entrada_programada timestamp with time zone, p_entrada_real timestamp with time zone, p_minutos_tolerancia integer",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_asistencia_validar_colaborador",
+      "signature": "p_id_colaborador bigint, p_accion character varying, p_fecha_referencia date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_calendario_asignacion",
+      "signature": "p_id_asignacion bigint, p_fecha date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_cierre_prevalidar",
+      "signature": "p_id_periodo bigint, p_exigir_pago_total boolean, p_accion character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_contexto",
+      "signature": "p_recurso character varying, p_accion character varying",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_dias_laborables",
+      "signature": "p_fecha_inicio date, p_fecha_fin date, p_dias_semana smallint[]",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_dias_programados",
+      "signature": "p_inicio date, p_fin date, p_dias smallint[], p_excluidos date[]",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_evento_validar_alcance",
+      "signature": "p_id_evento bigint, p_accion character varying, p_bloquear boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_fechas_no_laborables",
+      "signature": "p_configuracion jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_importe_extra",
+      "signature": "p_minutos integer, p_valor_minuto numeric, p_configuracion jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_incidencia_validar_alcance",
+      "signature": "p_id_evento bigint, p_accion character varying, p_bloquear boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_liquidacion_decidir",
+      "signature": "p_id_liquidacion bigint, p_decision character varying, p_comentario text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_liquidacion_simular",
+      "signature": "p_id_periodo bigint, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_liquidacion_snapshot",
+      "signature": "p_id_liquidacion bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_liquidacion_validar_alcance",
+      "signature": "p_id_colaborador bigint, p_accion character varying, p_fecha_referencia date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_pago_resumen",
+      "signature": "p_id_liquidacion bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_pago_sincronizar",
+      "signature": "p_id_liquidacion bigint, p_id_usuario bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_reporte_contexto",
+      "signature": "p_id_periodo bigint, p_accion character varying, p_id_sucursal bigint, p_id_colaborador bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_reporte_detalles",
+      "signature": "p_id_periodo bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_reporte_liquidaciones",
+      "signature": "p_id_periodo bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_validacion_hallazgos",
+      "signature": "p_id_periodo bigint, p_incluir_advertencias boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_validar_colaborador",
+      "signature": "p_id_colaborador bigint, p_accion character varying, p_fecha_referencia date",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_validar_configuracion_asistencia",
+      "signature": "p_configuracion jsonb",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_private_compensacion_validar_periodo",
+      "signature": "p_id_periodo bigint, p_recurso character varying, p_accion character varying, p_estados_permitidos character varying[], p_bloquear boolean, p_requiere_global boolean",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "f_put_tb_compensacion_acceso",
+      "signature": "p_id_usuario bigint, p_recurso character varying, p_alcance character varying, p_id_sucursal bigint, p_puede_consultar boolean, p_puede_registrar boolean, p_puede_editar boolean, p_puede_revisar boolean, p_puede_aprobar boolean, p_puede_pagar boolean, p_puede_cerrar boolean, p_puede_configurar boolean, p_id_estado bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    }
+  ]
+}

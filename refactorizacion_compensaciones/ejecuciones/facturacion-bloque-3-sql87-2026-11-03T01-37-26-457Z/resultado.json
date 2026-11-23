@@ -1,0 +1,14 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "9212b98169bd0280d79f5f3665abe73da09a89769bf352314ccabeae4edbf3cd",
+  "fixturesRolledBack": true,
+  "tests": [
+    "Innovacion de Facturacion atomica, propia, sin autoaprobacion y sin ingreso hasta implementacion",
+    "Auditoria aprobada suma una sola vez; fuente anulada retiene el bono y bloquea consolidacion sin ocultar el caso",
+    "Referido de Facturacion vincula efectivizacion pagada, requiere revisor independiente y aparece una sola vez en su comision",
+    "Primer hecho sin multa, posteriores con tarifa registrada, uniforme sin duplicado diario, tardanza previa del mismo dia y pendientes sin valor de antecedente",
+    "Calculo y aprobacion reales de liquidacion sintetica: sin duplicados y snapshots inmutables ante cambios posteriores de fuente",
+    "Aprobacion por revisor distinto, bloqueo de calculo obsoleto, pago parcial/total y reversa autorizada con estado correcto e importe consolidado intacto; todo ROLLBACK"
+  ]
+}

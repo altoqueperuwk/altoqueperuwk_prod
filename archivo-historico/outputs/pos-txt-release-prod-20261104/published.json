@@ -1,0 +1,23 @@
+{
+  "base": "d296f5d20593387fc03757acc04c111224d92e78",
+  "commit": "459321f678d599ea5915f045befb7289c1568d2d",
+  "files": [
+    "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+    "backend/documentacion_funcional/plan_bcp_txt_documento_ocho_digitos_20261104.md",
+    "backend/documentacion_funcional/pos_pagado_eliminacion_desarrollo_20261104.md",
+    "src/features/operaciones/efectivizacion/asistida/components/asistida-operational-board.tsx",
+    "src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.test.tsx",
+    "src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.tsx",
+    "src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.test.ts",
+    "src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.ts",
+    "src/features/operaciones/efectivizacion/shared/components/operacion-confirm-modal.tsx",
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts",
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts"
+  ],
+  "verified": true,
+  "branches": [
+    "develop",
+    "main"
+  ],
+  "at": "2026-11-04T13:05:08.373Z"
+}

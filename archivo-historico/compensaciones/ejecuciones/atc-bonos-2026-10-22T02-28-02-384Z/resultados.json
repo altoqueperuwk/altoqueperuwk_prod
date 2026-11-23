@@ -1,0 +1,145 @@
+{
+  "environment": "development",
+  "rolledBack": true,
+  "checks": [
+    {
+      "name": "Contrato de reintento devuelve el importe persistido antes de recalcular elegibilidad",
+      "passed": true,
+      "details": {
+        "incluyeImporte": true,
+        "idempotenciaAntesDeEvaluar": true
+      }
+    },
+    {
+      "name": "SQL 22 ejecutado realmente: reparto exacto 300/3, 300/7, 100.01/3 y población vacía",
+      "passed": true
+    },
+    {
+      "name": "COLABORADOR_MES_ATENCIONES: consulta administrativa funciona sin escribir eventos",
+      "passed": true,
+      "details": {
+        "code": "COLABORADOR_MES_ATENCIONES",
+        "state": "ASISTENCIA_PENDIENTE",
+        "candidateCount": 2,
+        "eligibleCount": 1,
+        "pendingAttendanceCount": 1,
+        "requiresTieBreak": false,
+        "candidateAmounts": [
+          100
+        ],
+        "configuredAmount": null
+      }
+    },
+    {
+      "name": "COLABORADOR_MES_CALIFICACIONES: consulta administrativa funciona sin escribir eventos",
+      "passed": true,
+      "details": {
+        "code": "COLABORADOR_MES_CALIFICACIONES",
+        "state": "ASISTENCIA_PENDIENTE",
+        "candidateCount": 2,
+        "eligibleCount": 1,
+        "pendingAttendanceCount": 1,
+        "requiresTieBreak": false,
+        "candidateAmounts": [
+          100
+        ],
+        "configuredAmount": 100
+      }
+    },
+    {
+      "name": "SafetyPay: fuente de metas y operaciones por sede consultada sin efectos laterales",
+      "passed": true,
+      "details": {
+        "deployed": true,
+        "usesOriginalCreator": true,
+        "incorrectlyUsesPaymentManager": false,
+        "paidOperations": 0,
+        "sites": 2
+      }
+    }
+  ],
+  "outputDir": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\atc-bonos-2026-10-22T02-28-02-384Z",
+  "target": {
+    "host": "aws-0-us-east-2.pooler.supabase.com",
+    "database": "postgres",
+    "projectRefConfirmed": true
+  },
+  "availablePayrollPeriods": [],
+  "metaSourceAttribution": {
+    "deployed": true,
+    "usesOriginalCreator": true,
+    "incorrectlyUsesPaymentManager": false
+  },
+  "safetypayPaidAttribution": {
+    "operations": 0,
+    "createdbyatc": 0,
+    "managedbypayments": 0,
+    "totalamount": "0.00"
+  },
+  "monthlySelection": [
+    {
+      "code": "COLABORADOR_MES_ATENCIONES",
+      "state": "ASISTENCIA_PENDIENTE",
+      "candidateCount": 2,
+      "eligibleCount": 1,
+      "pendingAttendanceCount": 1,
+      "requiresTieBreak": false,
+      "candidateAmounts": [
+        100
+      ],
+      "configuredAmount": null
+    },
+    {
+      "code": "COLABORADOR_MES_CALIFICACIONES",
+      "state": "ASISTENCIA_PENDIENTE",
+      "candidateCount": 2,
+      "eligibleCount": 1,
+      "pendingAttendanceCount": 1,
+      "requiresTieBreak": false,
+      "candidateAmounts": [
+        100
+      ],
+      "configuredAmount": 100
+    }
+  ],
+  "pdfAmountComparison": [
+    {
+      "code": "COLABORADOR_MES_ATENCIONES",
+      "expectedFromPdf": 100,
+      "candidateTariffs": [
+        100
+      ],
+      "hasExpectedTariff": true
+    },
+    {
+      "code": "COLABORADOR_MES_CALIFICACIONES",
+      "expectedFromPdf": 100,
+      "candidateTariffs": [
+        100
+      ],
+      "hasExpectedTariff": true
+    }
+  ],
+  "metaArea": {
+    "periodFound": false,
+    "reason": "No existe período 2026-10; no se crea ni aprueba uno para este test."
+  },
+  "metaSede": [
+    {
+      "siteId": 1,
+      "target": 500000,
+      "accumulated": 500,
+      "operations": 1,
+      "percent": 0.1
+    },
+    {
+      "siteId": 3,
+      "target": 900000,
+      "accumulated": 0,
+      "operations": 0,
+      "percent": 0
+    }
+  ],
+  "applied": true,
+  "error": "exercise is not defined"
+}

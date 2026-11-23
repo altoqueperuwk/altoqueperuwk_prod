@@ -1,0 +1,17 @@
+{
+  "environment": "development",
+  "productionTouched": false,
+  "applied": true,
+  "checks": [
+    "ATC 24: Incidencias denegada incluso con permiso antiguo; Mi sueldo y periodos accesibles",
+    "ATC 30: Incidencias denegada incluso con permiso antiguo; Mi sueldo y periodos accesibles",
+    "Perfil 20: consulta de Incidencias conservada",
+    "Perfil 15: consulta de Incidencias conservada",
+    "Migración idempotente, IDs conservados, solo ATC/Incidencias; no reasignable; incidencias y descuentos intactos"
+  ],
+  "deactivated": 2,
+  "hashes": {
+    "policy": "a46477b6049d1d18a89351a30b6cd5a3c21acaa9573091c4596ade299ead777e",
+    "migration": "b8ca8d47a87721557800a56bfe29858440543fbc86d8a4bf70afa742a9265e6c"
+  }
+}

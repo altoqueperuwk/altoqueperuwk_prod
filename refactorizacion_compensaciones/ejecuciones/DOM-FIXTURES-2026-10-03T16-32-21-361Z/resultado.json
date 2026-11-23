@@ -1,0 +1,349 @@
+{
+  "environment": "development",
+  "prefix": "DOM_BETA_FICTICIO",
+  "mode": "--validate-permissions",
+  "status": "validated_rolled_back",
+  "checks": [
+    {
+      "name": "administrador_ve_cinco_fichas",
+      "passed": true
+    },
+    {
+      "name": "administrador_crea",
+      "passed": true
+    },
+    {
+      "name": "administrador_edita",
+      "passed": true
+    },
+    {
+      "name": "referencias_no_liquidaciones",
+      "passed": true
+    },
+    {
+      "name": "cuentas_enmascaradas",
+      "passed": true
+    },
+    {
+      "name": "administrador_ve_diez_jornadas",
+      "passed": true
+    },
+    {
+      "name": "archivos_multiples",
+      "passed": true
+    },
+    {
+      "name": "horarios_mixtos",
+      "passed": true
+    },
+    {
+      "name": "estado_entrada_TARDE",
+      "passed": true
+    },
+    {
+      "name": "estado_entrada_A_TIEMPO",
+      "passed": true
+    },
+    {
+      "name": "estado_entrada_SIN_MARCACION",
+      "passed": true
+    },
+    {
+      "name": "estado_entrada_NO_APLICA",
+      "passed": true
+    },
+    {
+      "name": "salida_anticipada",
+      "passed": true
+    },
+    {
+      "name": "cuenta_completa_no_exportada",
+      "passed": true
+    },
+    {
+      "name": "acl_f_get_tb_compensacion_colaborador_ficha",
+      "passed": true
+    },
+    {
+      "name": "acl_f_get_tb_asistencia_panel",
+      "passed": true
+    },
+    {
+      "name": "global_no_administrador_cinco_fichas",
+      "passed": true
+    },
+    {
+      "name": "global_no_administrador_diez_jornadas",
+      "passed": true
+    },
+    {
+      "name": "global_finanzas_solo_propias",
+      "passed": true
+    },
+    {
+      "name": "helpers_privados_cerrados",
+      "passed": true
+    },
+    {
+      "name": "sede_ve_dos_fichas",
+      "passed": true
+    },
+    {
+      "name": "sede_ve_cuatro_jornadas",
+      "passed": true
+    },
+    {
+      "name": "sede_aisla_fichas",
+      "passed": true
+    },
+    {
+      "name": "sede_sin_archivo_ajeno",
+      "passed": true
+    },
+    {
+      "name": "finanzas_alcance_independiente",
+      "passed": true
+    },
+    {
+      "name": "filtro_no_amplia_sede_fichas",
+      "passed": true
+    },
+    {
+      "name": "filtro_no_amplia_sede_jornadas",
+      "passed": true
+    },
+    {
+      "name": "edicion_ajena_denegada",
+      "passed": true
+    },
+    {
+      "name": "consulta_no_autoriza_editar",
+      "passed": true
+    },
+    {
+      "name": "propio_una_ficha",
+      "passed": true
+    },
+    {
+      "name": "propio_identidad",
+      "passed": true
+    },
+    {
+      "name": "propio_no_crea",
+      "passed": true
+    },
+    {
+      "name": "propio_no_edita",
+      "passed": true
+    },
+    {
+      "name": "propio_dos_jornadas",
+      "passed": true
+    },
+    {
+      "name": "propio_archivo_restringido",
+      "passed": true
+    },
+    {
+      "name": "propio_no_lista_cargas",
+      "passed": true
+    },
+    {
+      "name": "propio_motivo_archivo",
+      "passed": true
+    },
+    {
+      "name": "propio_filtro_ajeno_ficha",
+      "passed": true
+    },
+    {
+      "name": "propio_filtro_ajeno_jornada_denegado",
+      "passed": true
+    },
+    {
+      "name": "propio_compensacion_autorizada",
+      "passed": true
+    },
+    {
+      "name": "propio_no_modifica_ficha",
+      "passed": true
+    },
+    {
+      "name": "sin_consulta_ficha",
+      "passed": true
+    },
+    {
+      "name": "sin_consulta_panel",
+      "passed": true
+    },
+    {
+      "name": "sin_sesion",
+      "passed": true
+    },
+    {
+      "name": "anon_sin_execute",
+      "passed": true
+    },
+    {
+      "name": "permisos_y_usuarios_restaurados",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_compensacion_colaborador",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_compensacion_asignacion",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_compensacion_plan",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_compensacion_plan_version",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_compensacion_regla",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_compensacion_cuenta_pago",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_asistencia_carga",
+      "passed": true
+    },
+    {
+      "name": "limpieza_exacta_tb_asistencia_jornada",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_compensacion_colaborador",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_compensacion_asignacion",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_compensacion_plan",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_compensacion_plan_version",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_compensacion_regla",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_compensacion_cuenta_pago",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_asistencia_carga",
+      "passed": true
+    },
+    {
+      "name": "fixtures_no_mutados_tb_asistencia_jornada",
+      "passed": true
+    }
+  ],
+  "targetFingerprint": "dbb7d4a27e1f4043dd812d61c32a02e5c0aa3170298cd9f7ff0f4572985bf591",
+  "frontendTarget": {
+    "envFiles": [
+      ".env"
+    ],
+    "projectMatches": true,
+    "note": "Comparación de archivos locales, no verificación del servidor Vite ya iniciado"
+  },
+  "manifest": {
+    "range": {
+      "from": "2026-10-01",
+      "to": "2026-10-31"
+    },
+    "ids": {
+      "tb_compensacion_colaborador": [
+        -96010,
+        -96011,
+        -96012,
+        -96013,
+        -96014
+      ],
+      "tb_compensacion_asignacion": [
+        -96020,
+        -96021,
+        -96022,
+        -96023,
+        -96024
+      ],
+      "tb_compensacion_plan": [
+        -96001
+      ],
+      "tb_compensacion_plan_version": [
+        -96002
+      ],
+      "tb_compensacion_regla": [
+        -96100,
+        -96101,
+        -96102,
+        -96103,
+        -96104,
+        -96105,
+        -96106,
+        -96107,
+        -96108,
+        -96109,
+        -96110,
+        -96111,
+        -96112
+      ],
+      "tb_compensacion_cuenta_pago": [
+        -96030,
+        -96031,
+        -96032,
+        -96033,
+        -96034
+      ],
+      "tb_asistencia_carga": [
+        -96200,
+        -96201
+      ],
+      "tb_asistencia_jornada": [
+        -96300,
+        -96301,
+        -96302,
+        -96303,
+        -96304,
+        -96305,
+        -96306,
+        -96307,
+        -96308,
+        -96309
+      ]
+    },
+    "rowHashes": {
+      "tb_compensacion_colaborador": "12830ed001d266c19a52c89c8b175a49a658acfb8a954c5519aadd8caf5c5399",
+      "tb_compensacion_asignacion": "80dcf4b701dfcb17142fbb07577f4b4151621e61a17e20718d056f6f526affe9",
+      "tb_compensacion_plan": "089ee525f9fdf3a622811a585ccdd661ab79146749466cd65a6f595666f9cf5c",
+      "tb_compensacion_plan_version": "07256913fe801026df82c611b45b23099dbb2c53c24407533b93df0e12e546c0",
+      "tb_compensacion_regla": "5bdda5000b4ce6553bc137d73d96ba02a2b6f752141277cecf5d0f6278800fc7",
+      "tb_compensacion_cuenta_pago": "c608d234347cd43ec2b0ff6f6f2ec7efc1742c268f56d7477fcf664d0d6826fc",
+      "tb_asistencia_carga": "dbffc4a5e6a95675bcab1ae18f8242469ec4c7a7d150fa62cd62fdbc565948d7",
+      "tb_asistencia_jornada": "f38de152e8f2cb42f9910ee024e2c3f6f1b882e6f062b59c7c6ed8c67101683f"
+    },
+    "adminId": "1",
+    "viewerId": "8",
+    "ownId": -96010,
+    "sites": [
+      "1",
+      "2"
+    ],
+    "prefix": "DOM_BETA_FICTICIO"
+  },
+  "protectedTablesUnchanged": true
+}

@@ -1,0 +1,238 @@
+[
+  {
+    "signature": "f_get_tb_compensacion_incidencia(bigint,character varying,character varying,character varying,bigint,bigint,bigint,date,date,character varying,integer,integer)",
+    "proname": "f_get_tb_compensacion_incidencia",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_get_tb_compensacion_incidencia_catalogo(bigint,date)",
+    "proname": "f_get_tb_compensacion_incidencia_catalogo",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_post_tb_compensacion_incidencia(bigint,bigint,bigint,timestamp with time zone,text,bigint,character varying,jsonb,jsonb,character varying,character varying)",
+    "proname": "f_post_tb_compensacion_incidencia",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_post_tb_compensacion_incidencia_resolver(bigint,character varying,text)",
+    "proname": "f_post_tb_compensacion_incidencia_resolver",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_contexto(character varying,character varying)",
+    "proname": "f_private_compensacion_contexto",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_evento_contexto(bigint,character varying)",
+    "proname": "f_private_compensacion_evento_contexto",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_incidencia_penalidad_registrada(bigint)",
+    "proname": "f_private_compensacion_incidencia_penalidad_registrada",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_incidencia_validar_alcance(bigint,character varying,boolean)",
+    "proname": "f_private_compensacion_incidencia_validar_alcance",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_liquidacion_simular(bigint,bigint)",
+    "proname": "f_private_compensacion_liquidacion_simular",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_mis_bonos_catalogo()",
+    "proname": "f_private_compensacion_mis_bonos_catalogo",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_mis_bonos_catalogo(bigint)",
+    "proname": "f_private_compensacion_mis_bonos_catalogo",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  },
+  {
+    "signature": "f_private_compensacion_mis_bonos_datos(date,text)",
+    "proname": "f_private_compensacion_mis_bonos_datos",
+    "owner": "postgres",
+    "raw_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "acl": [
+      {
+        "grantee": "postgres",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "grantable": false,
+        "privilege": "EXECUTE"
+      }
+    ]
+  }
+]

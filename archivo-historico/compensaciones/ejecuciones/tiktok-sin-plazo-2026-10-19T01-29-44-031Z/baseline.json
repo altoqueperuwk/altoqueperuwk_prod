@@ -1,0 +1,83 @@
+{
+  "functions": [
+    {
+      "proname": "f_get_compensacion_tiktok_operaciones",
+      "signature": "text, text",
+      "definition": "CREATE OR REPLACE FUNCTION public.f_get_compensacion_tiktok_operaciones(p_codigo text, p_dni text)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'auth'\nAS $function$\r\nDECLARE\r\n  v_contexto jsonb;\r\n  v_items jsonb;\r\n  v_dias integer;\r\n  v_codigo text:=nullif(btrim(p_codigo),'');\r\n  v_dni text:=nullif(btrim(p_dni),'');\r\nBEGIN\r\n  v_contexto:=public.f_private_compensacion_contexto('BONO:TIKTOK_LIVE','CONSULTAR');\r\n  IF v_codigo IS NULL AND v_dni IS NULL THEN RAISE EXCEPTION 'Ingresa DNI o código de operación'; END IF;\r\n  IF v_codigo IS NOT NULL AND (length(v_codigo)<3 OR length(v_codigo)>100) THEN\r\n    RAISE EXCEPTION 'El código debe tener entre 3 y 100 caracteres';\r\n  END IF;\r\n  IF v_dni IS NOT NULL AND v_dni !~ '^[0-9]{8}$' THEN RAISE EXCEPTION 'Ingresa un DNI de 8 dígitos'; END IF;\r\n  SELECT COALESCE(NULLIF(configuracion->>'dias_maximos_operacion','')::integer,7)\r\n  INTO v_dias FROM public.tb_compensacion_evento_tipo WHERE codigo='TIKTOK_LIVE';\r\n  IF v_dias IS NULL OR v_dias<0 THEN RAISE EXCEPTION 'La configuración del plazo de TikTok Live no es válida'; END IF;\r\n\r\n  SELECT COALESCE(jsonb_agg(q.item ORDER BY q.fecha_deposito DESC,q.id DESC),'[]'::jsonb)\r\n  INTO v_items\r\n  FROM (\r\n    SELECT op.id,op.fecha_deposito_cliente AS fecha_deposito,\r\n      jsonb_build_object(\r\n        'id',op.id,'codigo',op.codigo_operacion_deposito_cliente,'id_cliente',c.id,\r\n        'dni',c.numero_documento,'cliente',c.nombre,\r\n        'servicio',op.tipo_servicio,'monto',op.monto_deposito_cliente,\r\n        'fecha_cliente',c.fecha_registro,'fecha_deposito',op.fecha_deposito_cliente,\r\n        'estado',op.nombre_estado,\r\n        'elegible',upper(btrim(coalesce(op.nombre_estado,'')))='PAGADO'\r\n          AND op.fecha_deposito_cliente IS NOT NULL\r\n          AND op.fecha_deposito_cliente>=c.fecha_registro\r\n          AND op.fecha_deposito_cliente<=c.fecha_registro+make_interval(days=>v_dias)\r\n          AND NOT EXISTS(SELECT 1 FROM public.tb_operacion_proceso_eliminada x WHERE x.id_operacion_proceso=op.id)\r\n          AND NOT EXISTS(\r\n            SELECT 1 FROM public.tb_compensacion_evento_referencia er\r\n            JOIN public.tb_compensacion_evento ev ON ev.id=er.id_evento\r\n            JOIN public.tb_compensacion_evento_tipo et ON et.id=ev.id_tipo_evento\r\n            WHERE er.id_operacion=op.id AND et.codigo='TIKTOK_LIVE'\r\n              AND ev.estado_evento NOT IN ('RECHAZADO','ANULADO')\r\n          ),\r\n        'dias_maximos',v_dias,\r\n        'motivo',CASE\r\n          WHEN upper(btrim(coalesce(op.nombre_estado,'')))<>'PAGADO' THEN 'La operación todavía no está pagada'\r\n          WHEN op.fecha_deposito_cliente IS NULL THEN 'La operación no tiene fecha de depósito'\r\n          WHEN op.fecha_deposito_cliente<c.fecha_registro OR op.fecha_deposito_cliente>c.fecha_registro+make_interval(days=>v_dias) THEN format('La operación está fuera del plazo de %s días',v_dias)\r\n          WHEN EXISTS(SELECT 1 FROM public.tb_operacion_proceso_eliminada x WHERE x.id_operacion_proceso=op.id) THEN 'La operación fue eliminada'\r\n          WHEN EXISTS(SELECT 1 FROM public.tb_compensacion_evento_referencia er JOIN public.tb_compensacion_evento ev ON ev.id=er.id_evento JOIN public.tb_compensacion_evento_tipo et ON et.id=ev.id_tipo_evento WHERE er.id_operacion=op.id AND et.codigo='TIKTOK_LIVE' AND ev.estado_evento NOT IN ('RECHAZADO','ANULADO')) THEN 'La operación ya está vinculada a otro registro TikTok'\r\n          ELSE NULL END\r\n      ) AS item\r\n    FROM public.tb_operacion_proceso op\r\n    JOIN public.tb_cliente c ON c.id=op.id_cliente\r\n    WHERE (v_dni IS NULL OR c.numero_documento=v_dni)\r\n      AND (v_codigo IS NULL OR strpos(lower(coalesce(op.codigo_operacion_deposito_cliente,'')),lower(v_codigo))>0)\r\n      AND (v_dni IS NULL OR op.dni_cliente IS NULL OR op.dni_cliente=v_dni)\r\n      AND upper(btrim(coalesce(op.nombre_estado,'')))='PAGADO'\r\n      AND op.fecha_deposito_cliente IS NOT NULL\r\n    ORDER BY op.fecha_deposito_cliente DESC NULLS LAST,op.id DESC\r\n    LIMIT 10\r\n  ) q;\r\n  RETURN jsonb_build_object('items',v_items);\r\nEND;\r\n$function$\n",
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "prosecdef": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ]
+    },
+    {
+      "proname": "f_private_compensacion_tiktok_validar",
+      "signature": "bigint",
+      "definition": "CREATE OR REPLACE FUNCTION public.f_private_compensacion_tiktok_validar(p_id_evento bigint)\n RETURNS void\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public', 'auth'\nAS $function$\r\nDECLARE\r\n  v_evento public.tb_compensacion_evento%ROWTYPE;\r\n  v_tipo public.tb_compensacion_evento_tipo%ROWTYPE;\r\n  v_cliente public.tb_cliente%ROWTYPE;\r\n  v_operacion public.tb_operacion_proceso%ROWTYPE;\r\n  v_dias integer;\r\nBEGIN\r\n  SELECT * INTO v_evento FROM public.tb_compensacion_evento WHERE id=p_id_evento;\r\n  SELECT * INTO v_tipo FROM public.tb_compensacion_evento_tipo WHERE id=v_evento.id_tipo_evento;\r\n  IF v_evento.id IS NULL OR v_tipo.codigo<>'TIKTOK_LIVE' THEN RETURN; END IF;\r\n\r\n  IF (SELECT count(*) FROM public.tb_compensacion_evento_referencia\r\n      WHERE id_evento=p_id_evento AND tipo_referencia='CLIENTE' AND id_cliente IS NOT NULL)<>1\r\n     OR (SELECT count(*) FROM public.tb_compensacion_evento_referencia\r\n      WHERE id_evento=p_id_evento AND tipo_referencia='OPERACION' AND id_operacion IS NOT NULL)<>1 THEN\r\n    RAISE EXCEPTION 'TikTok Live requiere vincular exactamente un cliente y una operación';\r\n  END IF;\r\n\r\n  SELECT c.* INTO v_cliente\r\n  FROM public.tb_cliente c\r\n  JOIN public.tb_compensacion_evento_referencia r ON r.id_cliente=c.id\r\n  WHERE r.id_evento=p_id_evento AND r.tipo_referencia='CLIENTE';\r\n  SELECT op.* INTO v_operacion\r\n  FROM public.tb_operacion_proceso op\r\n  JOIN public.tb_compensacion_evento_referencia r ON r.id_operacion=op.id\r\n  WHERE r.id_evento=p_id_evento AND r.tipo_referencia='OPERACION';\r\n  IF v_cliente.id IS NULL OR v_operacion.id IS NULL OR v_operacion.id_cliente IS DISTINCT FROM v_cliente.id THEN\r\n    RAISE EXCEPTION 'La operación debe pertenecer al cliente vinculado';\r\n  END IF;\r\n  IF upper(btrim(coalesce(v_operacion.nombre_estado,'')))<>'PAGADO' THEN\r\n    RAISE EXCEPTION 'La operación de TikTok Live debe estar pagada';\r\n  END IF;\r\n  IF v_operacion.fecha_deposito_cliente IS NULL THEN\r\n    RAISE EXCEPTION 'La operación no tiene fecha de depósito para comprobar el plazo';\r\n  END IF;\r\n  IF EXISTS (SELECT 1 FROM public.tb_operacion_proceso_eliminada x WHERE x.id_operacion_proceso=v_operacion.id) THEN\r\n    RAISE EXCEPTION 'La operación de TikTok Live fue eliminada';\r\n  END IF;\r\n\r\n  IF NOT EXISTS (\r\n    SELECT 1\r\n    FROM jsonb_array_elements(v_evento.evidencia) AS evidencia(item)\r\n    JOIN storage.objects objeto\r\n      ON objeto.bucket_id=evidencia.item->>'bucket'\r\n     AND objeto.name=evidencia.item->>'path'\r\n    WHERE evidencia.item->>'tipo'='IMAGEN_TIKTOK'\r\n      AND objeto.bucket_id='compensaciones-tiktok-live'\r\n  ) THEN\r\n    RAISE EXCEPTION 'Adjunta una imagen de evidencia de TikTok Live antes de enviar';\r\n  END IF;\r\n\r\n  v_dias:=COALESCE(NULLIF(v_tipo.configuracion->>'dias_maximos_operacion','')::integer,7);\r\n  IF v_dias<0 THEN RAISE EXCEPTION 'La configuración del plazo de TikTok Live no es válida'; END IF;\r\n  IF v_cliente.fecha_registro IS NULL\r\n     OR v_operacion.fecha_deposito_cliente<v_cliente.fecha_registro\r\n     OR v_operacion.fecha_deposito_cliente>v_cliente.fecha_registro+make_interval(days=>v_dias) THEN\r\n    RAISE EXCEPTION 'La operación debe pagarse dentro de los % días posteriores al registro del cliente',v_dias;\r\n  END IF;\r\nEND;\r\n$function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "prosecdef": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ]
+    }
+  ],
+  "eventConfigs": [
+    {
+      "id": "21",
+      "configuracion": {
+        "dias_maximos_operacion": 7
+      }
+    }
+  ],
+  "ruleConfigs": [
+    {
+      "id": "1",
+      "configuracion": {
+        "fuente": "EVIDENCIA",
+        "dias_maximos_operacion": 7
+      }
+    },
+    {
+      "id": "14",
+      "configuracion": {
+        "fuente": "EVIDENCIA",
+        "dias_maximos_operacion": 7
+      }
+    },
+    {
+      "id": "49",
+      "configuracion": {
+        "fuente": "EVIDENCIA",
+        "dias_maximos_operacion": 7
+      }
+    },
+    {
+      "id": "77",
+      "configuracion": {
+        "fuente": "EVIDENCIA",
+        "dias_maximos_operacion": 7
+      }
+    },
+    {
+      "id": "78",
+      "configuracion": {
+        "fuente": "EVIDENCIA",
+        "dias_maximos_operacion": 7
+      }
+    },
+    {
+      "id": "79",
+      "configuracion": {
+        "fuente": "EVIDENCIA",
+        "dias_maximos_operacion": 7
+      }
+    },
+    {
+      "id": "80",
+      "configuracion": {
+        "fuente": "EVIDENCIA",
+        "dias_maximos_operacion": 7
+      }
+    }
+  ]
+}

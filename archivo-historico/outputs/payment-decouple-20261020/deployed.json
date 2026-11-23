@@ -1,0 +1,1 @@
+{"environment":"development","functions":["f_get_tb_ruta_operacion_kpi","f_sync_tb_ruta_operacion_kpi_operacion","f_get_tb_ruta_operacion_kpi_operaciones_v2","f_post_tb_operacion_caja","f_apply_tb_operacion_caja_delta","f_post_tb_operacion_caja_desde_proceso","f_patch_tb_operacion_proceso_pagado_lote","f_sync_tb_caja_operativa_despues_movimiento"],"committed":true}

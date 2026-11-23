@@ -1,0 +1,152 @@
+[
+  {
+    "dni": "99864001",
+    "bank": "BBVA",
+    "amount": 100,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864002",
+    "bank": "BBVA",
+    "amount": 200,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864003",
+    "bank": "BBVA",
+    "amount": 300,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864004",
+    "bank": "BBVA",
+    "amount": 400,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864005",
+    "bank": "BBVA",
+    "amount": 500,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864006",
+    "bank": "BCP",
+    "amount": 100,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864007",
+    "bank": "BCP",
+    "amount": 200,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864008",
+    "bank": "BCP",
+    "amount": 300,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864009",
+    "bank": "BCP",
+    "amount": 400,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864010",
+    "bank": "BCP",
+    "amount": 500,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864011",
+    "bank": "Scotiabank",
+    "amount": 100,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864012",
+    "bank": "Scotiabank",
+    "amount": 200,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864013",
+    "bank": "Scotiabank",
+    "amount": 300,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864014",
+    "bank": "Scotiabank",
+    "amount": 400,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864015",
+    "bank": "Scotiabank",
+    "amount": 500,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864016",
+    "bank": "Banbif",
+    "amount": 100,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864017",
+    "bank": "Banbif",
+    "amount": 200,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864018",
+    "bank": "Banbif",
+    "amount": 300,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864019",
+    "bank": "Banbif",
+    "amount": 400,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864020",
+    "bank": "Banbif",
+    "amount": 500,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864021",
+    "bank": "Interbank",
+    "amount": 100,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864022",
+    "bank": "Interbank",
+    "amount": 200,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864023",
+    "bank": "Interbank",
+    "amount": 300,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864024",
+    "bank": "Interbank",
+    "amount": 400,
+    "username": "atc_ivonne"
+  },
+  {
+    "dni": "99864025",
+    "bank": "Interbank",
+    "amount": 500,
+    "username": "atc_ivonne"
+  }
+]

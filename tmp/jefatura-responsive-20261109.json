@@ -1,0 +1,282 @@
+{
+  "tablet": [
+    {
+      "route": "/compensaciones/resumen",
+      "alerts": [
+        "Datos IncompletosNo hay ATC asignados a la sede del jefe al cierre del mes evaluado"
+      ],
+      "overflowingControls": [],
+      "titles": [
+        "Dashboard",
+        "En Seguimiento",
+        "Bonos",
+        "Comisiones",
+        "Descuentos Confirmados",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/asistencia",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Asistencia",
+        "Integrantes Detectados",
+        "Tardanzas",
+        "Faltas de Salida",
+        "Faltas de Entrada",
+        "Días Completos",
+        "Solicitudes de Asistencia",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/colaboradores",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Colaboradores",
+        "Colaboradores",
+        "Activos",
+        "Inactivos",
+        "Sedes",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/incidencias?concepto=uniforme",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Falta de Uniforme Completo",
+        "Pendientes",
+        "Aprobadas",
+        "Descuentos Aprobados",
+        "Bonos a Reportantes",
+        "Registrar Falta de Uniforme Completo",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/incidencias?concepto=indisciplina",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Indisciplina Recurrente Activa",
+        "Pendientes",
+        "Aprobadas",
+        "Descuentos Aprobados",
+        "Bonos a Reportantes",
+        "Registrar Indisciplina Recurrente Activa",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/atenciones",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Registro Nuevo",
+        "En Seguimiento",
+        "Bono Habilitado",
+        "No Cumple",
+        "Comisión",
+        "Registrar Cliente Nuevo",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/otros-bonos/tiktok_live",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Otros bonos"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/calificaciones",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Atención Calificada",
+        "Calificaciones Visibles",
+        "Pendientes",
+        "Aprobadas",
+        "Comisión Aprobada",
+        "Distribución de Estrellas",
+        "Mi Enlace y QR",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "SafetyPay",
+        "Meta Sede Lince",
+        "Códigos de la Sede",
+        "Duplicados de Riesgo",
+        "Sede en Detalle",
+        "Bono Jefe 100%",
+        "Bancos por Monto",
+        "Códigos por Monto",
+        "Ranking por Cantidad",
+        "Subir Código SafetyPay",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/referidos",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Referidos",
+        "Pendientes",
+        "Aprobados",
+        "Rechazados",
+        "Comisión Validada",
+        "Registrar Referido",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/llamadas",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Llamadas",
+        "Pendientes",
+        "Aprobadas",
+        "Rechazadas",
+        "Registrar Llamada",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/tarjetas-erroneas",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Tarjetas Erróneas",
+        "Pendientes",
+        "Aprobadas",
+        "Rechazadas",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Propuesta de Innovación",
+        "Borradores",
+        "Pendientes",
+        "Aprobadas",
+        "Rechazadas",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    },
+    {
+      "route": "/compensaciones/auditoria-activa",
+      "alerts": [],
+      "overflowingControls": [],
+      "titles": [
+        "Auditoría de Pagos",
+        "Pendientes",
+        "Aprobadas",
+        "Descuentos Aprobados",
+        "Comisión Aprobada",
+        "Registrar Reporte",
+        "Filtros de Búsqueda"
+      ],
+      "width": 768
+    }
+  ],
+  "mobile": [
+    {
+      "route": "/compensaciones/resumen",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/asistencia",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/colaboradores",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/incidencias?concepto=uniforme",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/incidencias?concepto=indisciplina",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/atenciones",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/otros-bonos/tiktok_live",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/calificaciones",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/referidos",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/llamadas",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/tarjetas-erroneas",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+      "overflowingControls": [],
+      "width": 390
+    },
+    {
+      "route": "/compensaciones/auditoria-activa",
+      "overflowingControls": [],
+      "width": 390
+    }
+  ]
+}

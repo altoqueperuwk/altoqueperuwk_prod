@@ -1,0 +1,186 @@
+{
+  "date": "2026-10-31",
+  "sheets": 1,
+  "tables": 4,
+  "pdfRows": 124,
+  "notes": 149,
+  "legacyOptions": 20,
+  "extensions": 3,
+  "decisions": 20,
+  "roles": [
+    {
+      "role": "Atención al Cliente",
+      "menus": 9,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Calificaciones",
+        "SafetyPay",
+        "Referidos",
+        "Llamadas",
+        "Tarjetas Erróneas",
+        "Todos los Registros",
+        "Propuesta de Innovación"
+      ]
+    },
+    {
+      "role": "Jefe de Tienda",
+      "menus": 14,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Calificaciones",
+        "SafetyPay",
+        "Referidos",
+        "Llamadas",
+        "Tarjetas Erróneas",
+        "Todos los Registros",
+        "Propuesta de Innovación",
+        "Colaboradores",
+        "Estadísticas",
+        "Reportes de Penalidad",
+        "Auditoría de Pagos",
+        "Alertas"
+      ]
+    },
+    {
+      "role": "Facturación",
+      "menus": 8,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Referidos",
+        "Todos los Registros",
+        "Propuesta de Innovación",
+        "Auditoría de Pagos",
+        "Cierre Diario de Pagos",
+        "Reportes"
+      ]
+    },
+    {
+      "role": "Jefe Superior de Pagos",
+      "menus": 10,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Calificaciones",
+        "Referidos",
+        "Todos los Registros",
+        "Propuesta de Innovación",
+        "Auditoría de Pagos",
+        "Cierre Diario de Pagos",
+        "Colaboradores",
+        "Reportes"
+      ]
+    },
+    {
+      "role": "Operador de Alta Demanda",
+      "menus": 8,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Calificaciones",
+        "Referidos",
+        "Todos los Registros",
+        "Propuesta de Innovación",
+        "Auditoría de Pagos",
+        "Cierre Diario de Pagos"
+      ]
+    },
+    {
+      "role": "Encargada de Cartera Media",
+      "menus": 8,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Calificaciones",
+        "Referidos",
+        "Todos los Registros",
+        "Propuesta de Innovación",
+        "Auditoría de Pagos",
+        "Cierre Diario de Pagos"
+      ]
+    },
+    {
+      "role": "Asistente Virtual de Pagos",
+      "menus": 8,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Calificaciones",
+        "Referidos",
+        "Todos los Registros",
+        "Propuesta de Innovación",
+        "Auditoría de Pagos",
+        "Cierre Diario de Pagos"
+      ]
+    },
+    {
+      "role": "Diseño y Marketing",
+      "menus": 7,
+      "options": [
+        "Dashboard",
+        "Asistencia",
+        "Referidos",
+        "Todos los Registros",
+        "Propuesta de Innovación",
+        "Marketing",
+        "Reportes de Penalidad"
+      ]
+    },
+    {
+      "role": "Administrador",
+      "menus": 23,
+      "options": [
+        "Dashboard",
+        "Estadísticas",
+        "Asistencia",
+        "Sueldos",
+        "Colaboradores",
+        "Calificaciones",
+        "SafetyPay",
+        "Referidos",
+        "Llamadas",
+        "Tarjetas Erróneas",
+        "Todos los Registros",
+        "Reportes de Penalidad",
+        "Auditoría de Pagos",
+        "Cierre Mensual",
+        "Archivo Mensual",
+        "Alertas",
+        "Administración",
+        "Grupos por DNI",
+        "Historial de Cambios",
+        "Reportes",
+        "Propuesta de Innovación",
+        "Cierre Diario de Pagos",
+        "Marketing"
+      ]
+    }
+  ],
+  "errors": {
+    "recordCount": 1,
+    "truncated": false,
+    "metadata": {
+      "revision": "k3tcn1",
+      "target": {
+        "id": "wb/veltdj",
+        "beforeLines": 0,
+        "afterLines": 0
+      },
+      "kind": {
+        "requested": "match",
+        "tokens": [
+          "match"
+        ]
+      },
+      "include": {
+        "tokens": []
+      },
+      "exclude": {
+        "tokens": []
+      },
+      "notices": []
+    }
+  }
+}

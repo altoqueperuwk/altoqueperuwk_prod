@@ -1,0 +1,2322 @@
+{
+  "environment": "development",
+  "at": "2026-10-23T23:23:15.113Z",
+  "tests": [
+    {
+      "route": "bcp",
+      "label": "paid receipt",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "processed, not received",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "deleted receipt",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "closed receipt",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "before opening",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "opening boundary",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "other box",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "principal return is not commission",
+      "passed": true
+    },
+    {
+      "route": "bcp",
+      "label": "outgoing is not received commission",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "paid receipt",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "processed, not received",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "deleted receipt",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "closed receipt",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "before opening",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "opening boundary",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "other box",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "principal return is not commission",
+      "passed": true
+    },
+    {
+      "route": "bbva",
+      "label": "outgoing is not received commission",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "paid receipt",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "processed, not received",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "deleted receipt",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "closed receipt",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "before opening",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "opening boundary",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "other box",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "principal return is not commission",
+      "passed": true
+    },
+    {
+      "route": "interbank",
+      "label": "outgoing is not received commission",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "paid receipt",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "processed, not received",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "deleted receipt",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "closed receipt",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "before opening",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "opening boundary",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "other box",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "principal return is not commission",
+      "passed": true
+    },
+    {
+      "route": "scotiabank",
+      "label": "outgoing is not received commission",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "paid receipt",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "processed, not received",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "deleted receipt",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "closed receipt",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "before opening",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "opening boundary",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "other box",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "principal return is not commission",
+      "passed": true
+    },
+    {
+      "route": "banbif",
+      "label": "outgoing is not received commission",
+      "passed": true
+    }
+  ],
+  "routeReports": [
+    {
+      "args": [
+        "bcp",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "54000",
+          "caja_actual": "238916.00",
+          "total_recaudado": "238825.00",
+          "ingresos": "1045.00",
+          "salidas": "454",
+          "gastos_operacionales": "4806.00",
+          "ganancias": "4806.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "242000.00",
+          "total_efectivizacion": 802,
+          "total_pago_deuda": 50,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "238825.00",
+          "pendiente_transferencia": "242000.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "54000",
+          "caja_actual": "238916.00",
+          "total_recaudado": "238825.00",
+          "ingresos": "1045.00",
+          "salidas": "454",
+          "gastos_operacionales": "4806.00",
+          "ganancias": "4806.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "242000.00",
+          "total_efectivizacion": 802,
+          "total_pago_deuda": 50,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "238825.00",
+          "pendiente_transferencia": "242000.00"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 4806
+    },
+    {
+      "args": [
+        "bbva",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "3420.00",
+          "total_recaudado": "62400.00",
+          "ingresos": "1000",
+          "salidas": "59980.00",
+          "gastos_operacionales": "83.80",
+          "ganancias": "33.45",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "18042.00",
+          "total_efectivizacion": 4,
+          "total_pago_deuda": 28,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "62400.00",
+          "pendiente_transferencia": "18042.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "3420.00",
+          "total_recaudado": "62400.00",
+          "ingresos": "1000",
+          "salidas": "59980.00",
+          "gastos_operacionales": "83.80",
+          "ganancias": "93.65",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "18042.00",
+          "total_efectivizacion": 4,
+          "total_pago_deuda": 28,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "62400.00",
+          "pendiente_transferencia": "18042.00"
+        }
+      ],
+      "oldDebt": "-0.20",
+      "received": "60.00",
+      "expected": 93.65
+    },
+    {
+      "args": [
+        "interbank",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 0
+    },
+    {
+      "args": [
+        "scotiabank",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "987433.90",
+          "total_recaudado": "987433.90",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "668.10",
+          "ganancias": "8509.74",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "978211.76",
+          "total_efectivizacion": 124,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "987433.90",
+          "pendiente_transferencia": "978211.76"
+        }
+      ],
+      "next": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "987433.90",
+          "total_recaudado": "987433.90",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "668.10",
+          "ganancias": "8509.74",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "978211.76",
+          "total_efectivizacion": 124,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "987433.90",
+          "pendiente_transferencia": "978211.76"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 8509.74
+    },
+    {
+      "args": [
+        "banbif",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 0
+    }
+  ],
+  "companyChecks": [
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10"
+      ],
+      "old": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "3",
+        "company": "7",
+        "account": "6"
+      },
+      "args": [
+        "bbva",
+        "7",
+        "6",
+        "3"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "-580.00",
+          "total_recaudado": "33400.00",
+          "ingresos": "1000",
+          "salidas": "34980.00",
+          "gastos_operacionales": "51.30",
+          "ganancias": "33.65",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "17604.00",
+          "total_efectivizacion": 3,
+          "total_pago_deuda": 17,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "33400.00",
+          "pendiente_transferencia": "17604.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "-580.00",
+          "total_recaudado": "33400.00",
+          "ingresos": "1000",
+          "salidas": "34980.00",
+          "gastos_operacionales": "51.30",
+          "ganancias": "33.65",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "17604.00",
+          "total_efectivizacion": 3,
+          "total_pago_deuda": 17,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "33400.00",
+          "pendiente_transferencia": "17604.00"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "9",
+        "company": "3",
+        "account": "15"
+      },
+      "args": [
+        "bbva",
+        "3",
+        "15",
+        "9"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "30",
+        "company": "4",
+        "account": "32"
+      },
+      "args": [
+        "bbva",
+        "4",
+        "32",
+        "30"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "31",
+        "company": "5",
+        "account": "31"
+      },
+      "args": [
+        "bbva",
+        "5",
+        "31",
+        "31"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "438.00",
+          "total_efectivizacion": 1,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "438.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "438.00",
+          "total_efectivizacion": 1,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "438.00"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "34",
+        "company": "6",
+        "account": "35"
+      },
+      "args": [
+        "bbva",
+        "6",
+        "35",
+        "34"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "35",
+        "company": "12",
+        "account": "36"
+      },
+      "args": [
+        "bbva",
+        "12",
+        "36",
+        "35"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0.00",
+          "total_recaudado": "25000.00",
+          "ingresos": "0",
+          "salidas": "25000.00",
+          "gastos_operacionales": "32.50",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 10,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "25000.00",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0.00",
+          "total_recaudado": "25000.00",
+          "ingresos": "0",
+          "salidas": "25000.00",
+          "gastos_operacionales": "32.50",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 10,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "25000.00",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "36",
+        "company": "11",
+        "account": "37"
+      },
+      "args": [
+        "bbva",
+        "11",
+        "37",
+        "36"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "4000.00",
+          "total_recaudado": "4000.00",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "-0.20",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 1,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "4000.00",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "4000.00",
+          "total_recaudado": "4000.00",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "60.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 1,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "4000.00",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "1",
+        "company": "2",
+        "account": "1"
+      },
+      "args": [
+        "bcp",
+        "2",
+        "1",
+        "1"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "238325.00",
+          "total_recaudado": "238325.00",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "4800.00",
+          "ganancias": "4800.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "235162.00",
+          "total_efectivizacion": 800,
+          "total_pago_deuda": 26,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "238325.00",
+          "pendiente_transferencia": "235162.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "238325.00",
+          "total_recaudado": "238325.00",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "4800.00",
+          "ganancias": "4800.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "235162.00",
+          "total_efectivizacion": 800,
+          "total_pago_deuda": 26,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "238325.00",
+          "pendiente_transferencia": "235162.00"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "2",
+        "company": "4",
+        "account": "3"
+      },
+      "args": [
+        "bcp",
+        "4",
+        "3",
+        "2"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "50000",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "50000",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "5",
+        "company": "6",
+        "account": "5"
+      },
+      "args": [
+        "bcp",
+        "6",
+        "5",
+        "5"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "6",
+        "company": "5",
+        "account": "4"
+      },
+      "args": [
+        "bcp",
+        "5",
+        "4",
+        "6"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "4000",
+          "caja_actual": "591.00",
+          "total_recaudado": "500.00",
+          "ingresos": "1045.00",
+          "salidas": "454",
+          "gastos_operacionales": "6.00",
+          "ganancias": "6.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "6838.00",
+          "total_efectivizacion": 2,
+          "total_pago_deuda": 24,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "500.00",
+          "pendiente_transferencia": "6838.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "4000",
+          "caja_actual": "591.00",
+          "total_recaudado": "500.00",
+          "ingresos": "1045.00",
+          "salidas": "454",
+          "gastos_operacionales": "6.00",
+          "ganancias": "6.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "6838.00",
+          "total_efectivizacion": 2,
+          "total_pago_deuda": 24,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "500.00",
+          "pendiente_transferencia": "6838.00"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "13",
+        "company": "11",
+        "account": "12"
+      },
+      "args": [
+        "bcp",
+        "11",
+        "12",
+        "13"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "15",
+        "company": "12",
+        "account": "14"
+      },
+      "args": [
+        "bcp",
+        "12",
+        "14",
+        "15"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "29",
+        "company": "3",
+        "account": "30"
+      },
+      "args": [
+        "bcp",
+        "3",
+        "30",
+        "29"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "7",
+        "company": "10",
+        "account": "10"
+      },
+      "args": [
+        "interbank",
+        "10",
+        "10",
+        "7"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "8",
+        "company": "7",
+        "account": "9"
+      },
+      "args": [
+        "interbank",
+        "7",
+        "9",
+        "8"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "14",
+        "company": "11",
+        "account": "11"
+      },
+      "args": [
+        "interbank",
+        "11",
+        "11",
+        "14"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "16",
+        "company": "12",
+        "account": "13"
+      },
+      "args": [
+        "interbank",
+        "12",
+        "13",
+        "16"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "18",
+        "company": "13",
+        "account": "19"
+      },
+      "args": [
+        "interbank",
+        "13",
+        "19",
+        "18"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "19",
+        "company": "3",
+        "account": "20"
+      },
+      "args": [
+        "interbank",
+        "3",
+        "20",
+        "19"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "20",
+        "company": "4",
+        "account": "22"
+      },
+      "args": [
+        "interbank",
+        "4",
+        "22",
+        "20"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "21",
+        "company": "5",
+        "account": "21"
+      },
+      "args": [
+        "interbank",
+        "5",
+        "21",
+        "21"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4"
+      ],
+      "old": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "987433.90",
+          "total_recaudado": "987433.90",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "668.10",
+          "ganancias": "8509.74",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "978211.76",
+          "total_efectivizacion": 124,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "987433.90",
+          "pendiente_transferencia": "978211.76"
+        }
+      ],
+      "next": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "987433.90",
+          "total_recaudado": "987433.90",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "668.10",
+          "ganancias": "8509.74",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "978211.76",
+          "total_efectivizacion": 124,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "987433.90",
+          "pendiente_transferencia": "978211.76"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32"
+      ],
+      "old": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    }
+  ],
+  "specialChecks": [
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    }
+  ]
+}

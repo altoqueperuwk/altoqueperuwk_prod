@@ -1,0 +1,487 @@
+{
+  "block": "B2-02",
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    {
+      "name": "acl_f_private_asistencia_estados_visualizacion_anon",
+      "actual": false
+    },
+    {
+      "name": "acl_f_private_asistencia_estados_visualizacion_authenticated",
+      "actual": false
+    },
+    {
+      "name": "acl_f_get_tb_asistencia_panel_anon",
+      "actual": false
+    },
+    {
+      "name": "acl_f_get_tb_asistencia_panel_authenticated",
+      "actual": true
+    },
+    {
+      "name": "febrero_completo",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "medio_mes",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "name": "solo_domingo",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_dias",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "rango_inverso",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "inicio_null",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_calendario",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "independiente_timezone",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "sin_huellero_bloquea_presencial",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "mes_completo_importe",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "mes_completo_sin_bloqueos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ausencia_descuenta_dia",
+      "actual": 1150,
+      "expected": 1150
+    },
+    {
+      "name": "justificado_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_infla_sueldo",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_oculta_dia_faltante",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "alta_medio_mes",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "cese_tramo",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "name": "part_am_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "part_pm_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "virtual_sin_huellero_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "virtual_sin_bloqueo_asistencia",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "virtual_no_recibe_penalidad_minutos",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_genera_ausencias_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_actualiza_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "compatibilidad_calendario_virtual",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "estados_a_tiempo",
+      "actual": {
+        "estado_salida": "A_TIEMPO",
+        "estado_entrada": "A_TIEMPO"
+      },
+      "expected": {
+        "estado_entrada": "A_TIEMPO",
+        "estado_salida": "A_TIEMPO"
+      }
+    },
+    {
+      "name": "estados_tarde_anticipada",
+      "actual": {
+        "estado_salida": "ANTICIPADA",
+        "estado_entrada": "TARDE"
+      },
+      "expected": {
+        "estado_entrada": "TARDE",
+        "estado_salida": "ANTICIPADA"
+      }
+    },
+    {
+      "name": "falta_entrada",
+      "actual": {
+        "estado_salida": "A_TIEMPO",
+        "estado_entrada": "SIN_MARCACION"
+      },
+      "expected": {
+        "estado_entrada": "SIN_MARCACION",
+        "estado_salida": "A_TIEMPO"
+      }
+    },
+    {
+      "name": "falta_salida",
+      "actual": {
+        "estado_salida": "SIN_MARCACION",
+        "estado_entrada": "A_TIEMPO"
+      },
+      "expected": {
+        "estado_entrada": "A_TIEMPO",
+        "estado_salida": "SIN_MARCACION"
+      }
+    },
+    {
+      "name": "sin_programacion",
+      "actual": {
+        "estado_salida": "SIN_HORARIO",
+        "estado_entrada": "SIN_HORARIO"
+      },
+      "expected": {
+        "estado_entrada": "SIN_HORARIO",
+        "estado_salida": "SIN_HORARIO"
+      }
+    },
+    {
+      "name": "sin_marcaciones",
+      "actual": {
+        "estado_salida": "SIN_MARCACION",
+        "estado_entrada": "SIN_MARCACION"
+      },
+      "expected": {
+        "estado_entrada": "SIN_MARCACION",
+        "estado_salida": "SIN_MARCACION"
+      }
+    },
+    {
+      "name": "JUSTIFICADO",
+      "actual": {
+        "estado_salida": "JUSTIFICADO",
+        "estado_entrada": "JUSTIFICADO"
+      },
+      "expected": {
+        "estado_entrada": "JUSTIFICADO",
+        "estado_salida": "JUSTIFICADO"
+      }
+    },
+    {
+      "name": "VACACIONES",
+      "actual": {
+        "estado_salida": "VACACIONES",
+        "estado_entrada": "VACACIONES"
+      },
+      "expected": {
+        "estado_entrada": "VACACIONES",
+        "estado_salida": "VACACIONES"
+      }
+    },
+    {
+      "name": "LICENCIA",
+      "actual": {
+        "estado_salida": "LICENCIA",
+        "estado_entrada": "LICENCIA"
+      },
+      "expected": {
+        "estado_entrada": "LICENCIA",
+        "estado_salida": "LICENCIA"
+      }
+    },
+    {
+      "name": "DESCANSO",
+      "actual": {
+        "estado_salida": "DESCANSO",
+        "estado_entrada": "DESCANSO"
+      },
+      "expected": {
+        "estado_entrada": "DESCANSO",
+        "estado_salida": "DESCANSO"
+      }
+    },
+    {
+      "name": "AUSENTE",
+      "actual": {
+        "estado_salida": "AUSENTE",
+        "estado_entrada": "AUSENTE"
+      },
+      "expected": {
+        "estado_entrada": "AUSENTE",
+        "estado_salida": "AUSENTE"
+      }
+    },
+    {
+      "name": "PENDIENTE",
+      "actual": {
+        "estado_salida": "PENDIENTE",
+        "estado_entrada": "PENDIENTE"
+      },
+      "expected": {
+        "estado_entrada": "PENDIENTE",
+        "estado_salida": "PENDIENTE"
+      }
+    },
+    {
+      "name": "virtual_no_marca",
+      "actual": {
+        "estado_salida": "NO_APLICA",
+        "estado_entrada": "NO_APLICA"
+      },
+      "expected": {
+        "estado_entrada": "NO_APLICA",
+        "estado_salida": "NO_APLICA"
+      }
+    },
+    {
+      "name": "timestamps_invertidos",
+      "actual": {
+        "estado_salida": "DATOS_INCONSISTENTES",
+        "estado_entrada": "DATOS_INCONSISTENTES"
+      },
+      "expected": {
+        "estado_entrada": "DATOS_INCONSISTENTES",
+        "estado_salida": "DATOS_INCONSISTENTES"
+      }
+    },
+    {
+      "name": "salida_posterior_no_penaliza",
+      "actual": {
+        "estado_salida": "A_TIEMPO",
+        "estado_entrada": "A_TIEMPO"
+      },
+      "expected": {
+        "estado_entrada": "A_TIEMPO",
+        "estado_salida": "A_TIEMPO"
+      }
+    },
+    {
+      "name": "cruce_medianoche",
+      "actual": {
+        "estado_salida": "ANTICIPADA",
+        "estado_entrada": "A_TIEMPO"
+      },
+      "expected": {
+        "estado_entrada": "A_TIEMPO",
+        "estado_salida": "ANTICIPADA"
+      }
+    },
+    {
+      "name": "panel_conserva_kpi",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "panel_estado_entrada",
+      "actual": "TARDE",
+      "expected": "TARDE"
+    },
+    {
+      "name": "panel_estado_salida",
+      "actual": "ANTICIPADA",
+      "expected": "ANTICIPADA"
+    },
+    {
+      "name": "panel_archivo_vinculado",
+      "actual": "-92007",
+      "expected": "-92007"
+    },
+    {
+      "name": "panel_no_ruta",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "panel_no_totales_globales",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "panel_horario_unico",
+      "actual": "GENERAL_LUN_SAB_09_18",
+      "expected": "GENERAL_LUN_SAB_09_18"
+    },
+    {
+      "name": "panel_tolerancia",
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "panel_refrigerio",
+      "actual": 60,
+      "expected": 60
+    },
+    {
+      "name": "panel_pagina_fuera",
+      "actual": "TEST_B02.xlsx",
+      "expected": "TEST_B02.xlsx"
+    },
+    {
+      "name": "panel_sin_items_fuera",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "panel_horarios_mixtos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "panel_no_horario_falso",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "panel_multiples_archivos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "panel_archivo_mas_reciente",
+      "actual": "TEST_ARCHIVO_OTRA_SEDE.xlsx",
+      "expected": "TEST_ARCHIVO_OTRA_SEDE.xlsx"
+    },
+    {
+      "name": "panel_filtro_archivo",
+      "actual": "TEST_B02.xlsx",
+      "expected": "TEST_B02.xlsx"
+    },
+    {
+      "name": "panel_filtro_vacio",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "panel_sede_solo_una",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "panel_sede_archivo_seguro",
+      "actual": "TEST_B02.xlsx",
+      "expected": "TEST_B02.xlsx"
+    },
+    {
+      "name": "panel_sede_no_mixto",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "panel_sede_filtro_no_amplia",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "panel_propio_id",
+      "actual": "-94001",
+      "expected": "-94001"
+    },
+    {
+      "name": "panel_propio_sin_archivo",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "panel_propio_sin_cargas",
+      "actual": "RESTRINGIDO_POR_ALCANCE",
+      "expected": "RESTRINGIDO_POR_ALCANCE"
+    },
+    {
+      "name": "panel_no_archivo_sin_confirmar",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "panel_virtual_no_aplica",
+      "actual": "NO_APLICA",
+      "expected": "NO_APLICA"
+    },
+    {
+      "name": "panel_virtual_sin_horario_exigible",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "panel_rango_inverso",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "panel_sin_sesion",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "integridad",
+      "actual": 0
+    }
+  ],
+  "changes": [
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_private_asistencia_estados_visualizacion",
+      "sha256": "bc493d6ff0cae675910060e50aa683ca6ad2a9938157ae721ba81fb03d0f47cf"
+    },
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_get_tb_asistencia_panel",
+      "sha256": "cf2d26391f3551a8a6e0e777da2108962d91c08eb5d6256cf447770d214b58ee"
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\B2-02-2026-10-03T15-06-38-881Z",
+  "status": "validated_rolled_back"
+}

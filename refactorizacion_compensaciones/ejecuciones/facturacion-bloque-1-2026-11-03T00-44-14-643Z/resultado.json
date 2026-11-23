@@ -1,0 +1,15 @@
+{
+  "development": true,
+  "sqlChanged": false,
+  "permissionsChanged": false,
+  "fixturesRolledBack": true,
+  "tests": [
+    "Menu personal asignado; sin Sueldos, configuracion, cierres ni Liderazgo; no consulta navegacion de otro usuario",
+    "Dashboard propio distingue seguimiento/liquidado y rechaza conceptos ajenos; responsabilidades corresponden al actor",
+    "Las RPC administrativas de Sueldos bloquean tanto consulta global como intento de salario ajeno",
+    "Colaboradores muestra exclusivamente ficha propia, no personal de la sede",
+    "Asistencia y agregados no exponen jornadas ajenas; filtro manipulado por colaborador rechazado",
+    "Puede solicitar su correccion, no resolverla, editar al companero ni consultar cargas administrativas",
+    "La inactivacion del usuario bloquea RPC aunque conserve una sesion previa"
+  ]
+}

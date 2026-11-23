@@ -1,0 +1,211 @@
+-- Campana es el antecedente de atribucion; sus resultados usan el evento existente.
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_marketing_campana (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ id_colaborador bigint NOT NULL REFERENCES public.tb_compensacion_colaborador(id),
+ id_usuario bigint NOT NULL REFERENCES public.tb_usuario(id),
+ clave uuid NOT NULL UNIQUE,
+ nombre varchar(200) NOT NULL CHECK(length(btrim(nombre))>=3),
+ descripcion text NOT NULL CHECK(length(btrim(descripcion)) BETWEEN 3 AND 2000),
+ canal varchar(30) NOT NULL CHECK(canal IN('TIKTOK','INSTAGRAM','FACEBOOK','YOUTUBE','WHATSAPP','OTRO')),
+ fecha_inicio date NOT NULL,
+ evidencia text CHECK(evidencia IS NULL OR (length(evidencia)<=2000 AND evidencia ~ '^https://[^[:space:]]+$')),
+ fecha_registro timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+ALTER TABLE public.tb_compensacion_marketing_campana ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.tb_compensacion_marketing_campana FROM PUBLIC,anon,authenticated;
+DO $$ BEGIN EXECUTE format('REVOKE ALL ON SEQUENCE %s FROM PUBLIC,anon,authenticated',pg_get_serial_sequence('public.tb_compensacion_marketing_campana','id')); END $$;
+
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_marketing_operacion(p_id bigint,p_dni text)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ SELECT jsonb_build_object('id',o.id,'dni',o.dni_cliente,'cliente',c.nombre,'id_cliente',c.id,'codigo',o.codigo_operacion_deposito_cliente,
+  'servicio',o.tipo_servicio,'monto',o.monto_deposito_cliente,'estado',d->>'estado','pagada',d->>'pagada','fecha_pago',d->>'fecha_pago')
+ FROM public.tb_operacion_proceso o JOIN public.tb_cliente c ON c.id=o.id_cliente
+ CROSS JOIN LATERAL public.f_private_compensacion_cliente_nuevo_operacion_estado(o.id) d
+ WHERE o.id=p_id AND c.numero_documento=p_dni AND o.dni_cliente=p_dni AND d->>'es_final'='true'
+ AND NOT EXISTS(SELECT 1 FROM public.tb_operacion_proceso_eliminada x WHERE x.id_operacion_proceso=o.id);
+$$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_marketing_operacion(bigint,text) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_get_compensacion_marketing_operaciones(p_dni text)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+BEGIN
+ PERFORM public.f_private_compensacion_contexto('BONO:RECUPERACION_CLIENTE','CONSULTAR');
+ IF p_dni IS NULL OR p_dni !~ '^[0-9]{8}$' THEN RAISE EXCEPTION 'Ingresa un DNI de ocho digitos'; END IF;
+ RETURN jsonb_build_object('items',coalesce((SELECT jsonb_agg(d ORDER BY (d->>'fecha_pago')::timestamptz DESC,(d->>'id')::bigint DESC)
+ FROM (SELECT d FROM public.tb_operacion_proceso o JOIN public.tb_cliente c ON c.id=o.id_cliente AND c.numero_documento=p_dni
+ CROSS JOIN LATERAL public.f_private_compensacion_marketing_operacion(o.id,p_dni) d WHERE d->>'pagada'='true'
+ ORDER BY (d->>'fecha_pago')::timestamptz DESC,o.id DESC LIMIT 50) s),'[]'));
+END; $$;
+REVOKE ALL ON FUNCTION public.f_get_compensacion_marketing_operaciones(text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_get_compensacion_marketing_operaciones(text) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_post_compensacion_marketing_campana(p_valores jsonb,p_clave uuid)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; r public.tb_compensacion_marketing_campana%ROWTYPE; datos jsonb;
+BEGIN
+ BEGIN ctx:=public.f_private_compensacion_contexto('BONO:VIDEO_VIRAL','REGISTRAR');
+ EXCEPTION WHEN raise_exception THEN ctx:=public.f_private_compensacion_contexto('BONO:RECUPERACION_CLIENTE','REGISTRAR'); END;
+ IF coalesce((ctx->>'es_super_admin')::boolean,false) OR (ctx->>'id_colaborador') IS NULL THEN RAISE EXCEPTION 'Registra desde tu perfil de Marketing'; END IF;
+ IF p_clave IS NULL OR jsonb_typeof(p_valores) IS DISTINCT FROM 'object' OR length(p_valores::text)>8000
+ OR coalesce(length(btrim(p_valores->>'nombre')),0) NOT BETWEEN 3 AND 200
+ OR coalesce(length(btrim(p_valores->>'descripcion')),0) NOT BETWEEN 3 AND 2000
+ OR coalesce(p_valores->>'canal','') NOT IN('TIKTOK','INSTAGRAM','FACEBOOK','YOUTUBE','WHATSAPP','OTRO')
+ OR coalesce(p_valores->>'fecha_inicio','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN RAISE EXCEPTION 'Completa nombre, descripcion, canal y fecha de inicio'; END IF;
+ IF nullif(btrim(p_valores->>'evidencia'),'') IS NOT NULL AND (length(p_valores->>'evidencia')>2000 OR p_valores->>'evidencia' !~ '^https://[^[:space:]]+$') THEN RAISE EXCEPTION 'Evidencia HTTPS invalida'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended('MKT_CAMPANA:'||p_clave,0));
+ SELECT * INTO r FROM public.tb_compensacion_marketing_campana WHERE clave=p_clave;
+ datos:=jsonb_build_object('nombre',btrim(p_valores->>'nombre'),'descripcion',btrim(p_valores->>'descripcion'),'canal',p_valores->>'canal',
+ 'fecha_inicio',(p_valores->>'fecha_inicio')::date,'evidencia',nullif(btrim(p_valores->>'evidencia'),''));
+ IF r.id IS NOT NULL THEN
+  IF r.id_usuario<>(ctx->>'id_usuario')::bigint OR (to_jsonb(r)-ARRAY['id','id_usuario','id_colaborador','clave','fecha_registro']) IS DISTINCT FROM datos THEN RAISE EXCEPTION 'La clave pertenece a otra campana'; END IF;
+ ELSE
+  INSERT INTO public.tb_compensacion_marketing_campana(id_colaborador,id_usuario,clave,nombre,descripcion,canal,fecha_inicio,evidencia)
+  VALUES((ctx->>'id_colaborador')::bigint,(ctx->>'id_usuario')::bigint,p_clave,datos->>'nombre',datos->>'descripcion',datos->>'canal',(datos->>'fecha_inicio')::date,datos->>'evidencia') RETURNING * INTO r;
+ END IF;
+ RETURN jsonb_build_object('id',r.id,'nombre',r.nombre,'fecha_inicio',r.fecha_inicio,'fecha_registro',r.fecha_registro);
+END; $$;
+REVOKE ALL ON FUNCTION public.f_post_compensacion_marketing_campana(jsonb,uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_post_compensacion_marketing_campana(jsonb,uuid) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_marketing_validar(p_evento bigint)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+DECLARE e public.tb_compensacion_evento%ROWTYPE; t text; camp public.tb_compensacion_marketing_campana%ROWTYPE; cfg jsonb; op jsonb; anterior timestamptz; pago timestamptz;
+BEGIN
+ SELECT * INTO e FROM public.tb_compensacion_evento WHERE id=p_evento;
+ SELECT codigo INTO t FROM public.tb_compensacion_evento_tipo WHERE id=e.id_tipo_evento;
+ IF e.id IS NULL OR e.datos->>'flujo' IS DISTINCT FROM 'MARKETING_CAPTURA_V1' THEN RAISE EXCEPTION 'El caso requiere captura de Marketing trazable'; END IF;
+ IF coalesce(jsonb_array_length(e.evidencia),0)=0 THEN RAISE EXCEPTION 'Adjunta evidencia antes de revisar'; END IF;
+ IF t IN('VIDEO_VIRAL','RECUPERACION_CLIENTE') THEN
+  SELECT * INTO camp FROM public.tb_compensacion_marketing_campana WHERE id=(e.datos#>>'{captura,campana_id}')::bigint AND id_colaborador=e.id_colaborador_beneficiario;
+  IF camp.id IS NULL THEN RAISE EXCEPTION 'Campana no disponible'; END IF;
+ END IF;
+ IF t='VIDEO_VIRAL' THEN
+  cfg:=e.criterios_validacion_snapshot#>'{regla_registro,configuracion}';
+  IF cfg->>'vistas_minimas' IS NULL OR cfg->>'reacciones_minimas' IS NULL OR cfg->>'comentarios_minimos' IS NULL THEN RAISE EXCEPTION 'Falta la configuracion de metricas'; END IF;
+  IF date_trunc('month',e.fecha_evento AT TIME ZONE 'America/Lima') IS DISTINCT FROM date_trunc('month',(e.datos->>'fecha_medicion')::timestamptz AT TIME ZONE 'America/Lima') THEN RAISE EXCEPTION 'La medicion debe corresponder al mes de publicacion'; END IF;
+  IF (e.datos#>>'{captura,vistas}')::bigint<(cfg->>'vistas_minimas')::bigint OR (e.datos#>>'{captura,likes}')::bigint<(cfg->>'reacciones_minimas')::bigint
+   OR (e.datos#>>'{captura,comentarios}')::bigint<(cfg->>'comentarios_minimos')::bigint THEN RAISE EXCEPTION 'El video aun no cumple los tres minimos'; END IF;
+  RETURN jsonb_build_object('tipo',t,'campana',camp.id,'metricas',cfg);
+ ELSIF t='RECUPERACION_CLIENTE' THEN
+  op:=public.f_private_compensacion_marketing_operacion((e.datos#>>'{captura,operacion_id}')::bigint,e.datos#>>'{captura,dni}');
+  IF op IS NULL OR op->>'pagada'<>'true' THEN RAISE EXCEPTION 'La operacion final debe estar pagada'; END IF;
+  pago:=(op->>'fecha_pago')::timestamptz;
+  IF camp.fecha_registro>pago OR camp.fecha_inicio>(pago AT TIME ZONE 'America/Lima')::date THEN RAISE EXCEPTION 'La campana debe estar registrada antes del retorno'; END IF;
+  SELECT max((d->>'fecha_pago')::timestamptz) INTO anterior FROM public.tb_operacion_proceso o
+  CROSS JOIN LATERAL public.f_private_compensacion_cliente_nuevo_operacion_estado(o.id) d
+  WHERE o.id_cliente=(op->>'id_cliente')::bigint AND o.id<>(op->>'id')::bigint AND d->>'pagada'='true' AND (d->>'fecha_pago')::timestamptz<pago;
+  IF anterior IS NULL OR pago-anterior<=interval '60 days' THEN RAISE EXCEPTION 'Requiere historial previo y mas de 60 dias sin operar'; END IF;
+  RETURN jsonb_build_object('tipo',t,'operacion',op,'pago_anterior',anterior,'dias_inactivo',extract(epoch from pago-anterior)/86400);
+ ELSIF t='ALERTA_TEMPRANA' THEN
+  IF e.datos#>>'{captura,motivo_tipo}'='CHAT_SIN_RESPUESTA' AND e.fecha_registro-(e.datos#>>'{captura,desde}')::timestamptz<=interval '20 minutes' THEN RAISE EXCEPTION 'El chat debe superar veinte minutos sin respuesta al reportar'; END IF;
+  RETURN jsonb_build_object('tipo',t,'responsable',e.id_colaborador_responsable,'requiere_confirmacion_humana',true);
+ ELSE RAISE EXCEPTION 'Concepto de Marketing invalido'; END IF;
+END; $$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_marketing_validar(bigint) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_post_compensacion_marketing_captura(p_tipo text,p_valores jsonb,p_clave uuid,p_enviar boolean DEFAULT true,p_id bigint DEFAULT NULL)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; actor bigint; col bigint; camp public.tb_compensacion_marketing_campana%ROWTYPE; r public.tb_compensacion_evento%ROWTYPE;
+ tipo bigint; sede bigint; responsable bigint; cliente bigint; fecha timestamptz; clave text; hecho text; url text; snapshot jsonb; op jsonb; payload jsonb;
+BEGIN
+ IF p_tipo IS NULL OR p_tipo NOT IN('VIDEO_VIRAL','RECUPERACION_CLIENTE','ALERTA_TEMPRANA') OR p_enviar IS NULL OR p_clave IS NULL
+ OR jsonb_typeof(p_valores) IS DISTINCT FROM 'object' OR length(p_valores::text)>16000 THEN RAISE EXCEPTION 'Captura o clave invalida'; END IF;
+ ctx:=public.f_private_compensacion_contexto('BONO:'||p_tipo,CASE WHEN p_id IS NULL THEN 'REGISTRAR' ELSE 'EDITAR' END);
+ actor:=(ctx->>'id_usuario')::bigint;col:=(ctx->>'id_colaborador')::bigint;
+ IF coalesce((ctx->>'es_super_admin')::boolean,false) OR col IS NULL THEN RAISE EXCEPTION 'Registra desde tu propio perfil de Marketing'; END IF;
+ IF coalesce(length(btrim(p_valores->>'titulo')),0) NOT BETWEEN 3 AND 250 OR coalesce(length(btrim(p_valores->>'descripcion')),0) NOT BETWEEN 3 AND 2000
+  OR coalesce(p_valores->>'fecha','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN RAISE EXCEPTION 'Completa titulo, descripcion y fecha'; END IF;
+ fecha:=((p_valores->>'fecha')::date+(clock_timestamp() AT TIME ZONE 'America/Lima')::time) AT TIME ZONE 'America/Lima';
+ IF (p_valores->>'fecha')::date>(now() AT TIME ZONE 'America/Lima')::date OR NOT EXISTS(SELECT 1 FROM public.tb_compensacion_asignacion a
+ JOIN public.tb_compensacion_cargo ca ON ca.id=a.id_cargo AND ca.codigo='DISENO_MARKETING' JOIN public.tb_estado es ON es.id=a.id_estado AND upper(btrim(es.nombre))='ACTIVO'
+ WHERE a.id_colaborador=col AND (p_valores->>'fecha')::date BETWEEN a.fecha_inicio AND coalesce(a.fecha_fin,'infinity'::date)) THEN RAISE EXCEPTION 'Requiere asignacion de Marketing para la fecha indicada'; END IF;
+ url:=nullif(btrim(p_valores->>'evidencia'),'');
+ IF (p_enviar AND url IS NULL) OR (url IS NOT NULL AND (length(url)>2000 OR url !~ '^https://[^[:space:]]+$')) THEN RAISE EXCEPTION 'Adjunta evidencia HTTPS valida'; END IF;
+ SELECT t.id INTO STRICT tipo FROM public.tb_compensacion_evento_tipo t JOIN public.tb_estado es ON es.id=t.id_estado AND upper(btrim(es.nombre))='ACTIVO' WHERE t.codigo=p_tipo;
+ SELECT id_sucursal INTO sede FROM public.tb_compensacion_asignacion WHERE id_colaborador=col AND (p_valores->>'fecha')::date BETWEEN fecha_inicio AND coalesce(fecha_fin,'infinity'::date) ORDER BY fecha_inicio DESC,id DESC LIMIT 1;
+ IF p_tipo IN('VIDEO_VIRAL','RECUPERACION_CLIENTE') THEN
+  SELECT * INTO camp FROM public.tb_compensacion_marketing_campana WHERE id=(p_valores->>'campana_id')::bigint AND id_colaborador=col AND id_usuario=actor;
+  IF camp.id IS NULL OR camp.fecha_inicio>(p_valores->>'fecha')::date THEN RAISE EXCEPTION 'Selecciona tu campana y una fecha posterior a su inicio'; END IF;
+ END IF;
+ IF p_tipo='VIDEO_VIRAL' THEN
+  IF coalesce(p_valores->>'publicacion','') !~ '^https://[^[:space:]]+$' OR length(p_valores->>'publicacion')>2000 THEN RAISE EXCEPTION 'Enlace de publicacion HTTPS obligatorio'; END IF;
+  IF coalesce(p_valores->>'vistas','') !~ '^[0-9]{1,12}$' OR coalesce(p_valores->>'likes','') !~ '^[0-9]{1,12}$' OR coalesce(p_valores->>'comentarios','') !~ '^[0-9]{1,12}$' THEN RAISE EXCEPTION 'Ingresa metricas enteras no negativas'; END IF;
+  hecho:='VIDEO:'||regexp_replace(split_part(p_valores->>'publicacion','#',1),'([?&])(utm_[^=]+|fbclid)=[^&]*','','g');
+ ELSIF p_tipo='RECUPERACION_CLIENTE' THEN
+  IF coalesce(p_valores->>'dni','') !~ '^[0-9]{8}$' THEN RAISE EXCEPTION 'Ingresa el DNI de ocho digitos'; END IF;
+  op:=public.f_private_compensacion_marketing_operacion((p_valores->>'operacion_id')::bigint,p_valores->>'dni');
+  IF op IS NULL OR op->>'pagada'<>'true' THEN RAISE EXCEPTION 'Selecciona la operacion final pagada del DNI'; END IF;
+  cliente:=(op->>'id_cliente')::bigint;hecho:='RECUPERACION:'||(op->>'id');
+ ELSE
+  responsable:=(p_valores->>'responsable_id')::bigint;
+  SELECT a.id_sucursal INTO sede FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario AND u.id_rol=4
+   JOIN public.tb_compensacion_asignacion a ON a.id_colaborador=c.id JOIN public.tb_estado es ON es.id=a.id_estado AND upper(btrim(es.nombre))='ACTIVO'
+   WHERE c.id=responsable AND c.id<>col AND (p_valores->>'fecha')::date BETWEEN a.fecha_inicio AND coalesce(a.fecha_fin,'infinity'::date) ORDER BY a.fecha_inicio DESC,a.id DESC LIMIT 1;
+  IF sede IS NULL OR coalesce(p_valores->>'motivo_tipo','') NOT IN('ERROR_DATOS','CHAT_SIN_RESPUESTA') OR coalesce(length(btrim(p_valores->>'conversacion')),0) NOT BETWEEN 3 AND 250 THEN RAISE EXCEPTION 'Selecciona asesor, motivo y referencia de conversacion'; END IF;
+  IF p_tipo='ALERTA_TEMPRANA' AND (p_valores->>'fecha')::date<>(now() AT TIME ZONE 'America/Lima')::date THEN RAISE EXCEPTION 'La alerta debe registrarse al detectar el hecho'; END IF;
+  IF p_valores->>'motivo_tipo'='CHAT_SIN_RESPUESTA' AND ((p_valores->>'desde')::timestamptz IS NULL OR (p_valores->>'desde')::timestamptz>now()) THEN RAISE EXCEPTION 'Indica desde cuando no tiene respuesta'; END IF;
+  hecho:='ALERTA:'||responsable||':'||(p_valores->>'motivo_tipo')||':'||lower(btrim(p_valores->>'conversacion'))||':'||(p_valores->>'fecha');
+ END IF;
+ clave:='MKT_CAPTURA:'||actor||':'||p_clave;
+ PERFORM public.f_private_compensacion_pagos_periodo_editable(col,(p_valores->>'fecha')::date);
+ PERFORM pg_advisory_xact_lock(hashtextextended('MKT_HECHO:'||hecho,0));
+ SELECT * INTO r FROM public.tb_compensacion_evento WHERE clave_origen=clave;
+ IF r.id IS NOT NULL THEN
+  IF r.id_usuario_registra<>actor OR r.datos->'captura' IS DISTINCT FROM p_valores OR r.id_tipo_evento<>tipo THEN RAISE EXCEPTION 'La clave corresponde a otra captura'; END IF;
+ ELSE
+  IF p_id IS NOT NULL THEN
+   SELECT * INTO r FROM public.tb_compensacion_evento WHERE id=p_id FOR UPDATE;
+   IF r.id IS NULL OR r.id_usuario_registra<>actor OR r.estado_evento<>'BORRADOR' OR r.datos->>'flujo' IS DISTINCT FROM 'MARKETING_CAPTURA_V1' OR r.id_tipo_evento<>tipo THEN RAISE EXCEPTION 'Solo puedes editar tu borrador de este tipo'; END IF;
+   IF r.periodo_imputacion<>date_trunc('month',(p_valores->>'fecha')::date)::date THEN RAISE EXCEPTION 'Conserva el mes del borrador; registra otro expediente para un periodo distinto'; END IF;
+  END IF;
+  IF EXISTS(SELECT 1 FROM public.tb_compensacion_evento e WHERE e.datos->>'hecho_clave'=hecho AND e.id IS DISTINCT FROM r.id AND e.estado_evento NOT IN('RECHAZADO','ANULADO')) THEN RAISE EXCEPTION 'Este hecho ya tiene un expediente; no dupliques el reporte'; END IF;
+  snapshot:=public.f_private_compensacion_evento_tarifa_registro(tipo,col,fecha);
+  payload:=jsonb_build_object('flujo','MARKETING_CAPTURA_V1','captura',p_valores,'hecho_clave',hecho,'fecha_medicion',clock_timestamp(),'fuente_operacion',op);
+  IF r.id IS NULL THEN
+   INSERT INTO public.tb_compensacion_evento(id_tipo_evento,id_colaborador_beneficiario,id_colaborador_responsable,id_sucursal_origen,fecha_evento,periodo_imputacion,fuente,clave_origen,titulo,descripcion,datos,evidencia,criterios_validacion_snapshot,estado_evento,id_usuario_registra)
+   VALUES(tipo,col,responsable,sede,fecha,date_trunc('month',fecha AT TIME ZONE 'America/Lima')::date,'MANUAL',clave,btrim(p_valores->>'titulo'),btrim(p_valores->>'descripcion'),payload,CASE WHEN url IS NULL THEN '[]'::jsonb ELSE jsonb_build_array(jsonb_build_object('url',url)) END,snapshot,'BORRADOR',actor) RETURNING * INTO r;
+  ELSE
+   payload:=payload||jsonb_build_object('historial',coalesce(r.datos->'historial','[]')||jsonb_build_array(jsonb_build_object('captura',r.datos->'captura','fecha',r.fecha_actualizacion)));
+   UPDATE public.tb_compensacion_evento SET fecha_evento=fecha,periodo_imputacion=date_trunc('month',fecha AT TIME ZONE 'America/Lima')::date,id_colaborador_responsable=responsable,id_sucursal_origen=sede,titulo=btrim(p_valores->>'titulo'),descripcion=btrim(p_valores->>'descripcion'),datos=payload,evidencia=CASE WHEN url IS NULL THEN '[]'::jsonb ELSE jsonb_build_array(jsonb_build_object('url',url)) END,criterios_validacion_snapshot=snapshot,clave_origen=clave,fecha_actualizacion=clock_timestamp() WHERE id=r.id RETURNING * INTO r;
+   DELETE FROM public.tb_compensacion_evento_referencia WHERE id_evento=r.id;
+  END IF;
+  IF cliente IS NOT NULL THEN INSERT INTO public.tb_compensacion_evento_referencia(id_evento,tipo_referencia,id_cliente,id_usuario) VALUES(r.id,'CLIENTE',cliente,actor);
+   INSERT INTO public.tb_compensacion_evento_referencia(id_evento,tipo_referencia,id_operacion,id_usuario) VALUES(r.id,'OPERACION',(op->>'id')::bigint,actor); END IF;
+ END IF;
+ IF p_enviar AND r.estado_evento='BORRADOR' THEN
+  UPDATE public.tb_compensacion_evento SET estado_evento='PENDIENTE',fecha_actualizacion=clock_timestamp() WHERE id=r.id;
+  INSERT INTO public.tb_compensacion_evento_revision(id_evento,numero_paso,etapa,decision,comentario,id_usuario_revisor,datos_decision)
+   SELECT r.id,coalesce(max(numero_paso),0)+1,'REGISTRO','ENVIADO','Captura Marketing para revision',actor,'{}' FROM public.tb_compensacion_evento_revision WHERE id_evento=r.id;
+ END IF;
+ RETURN jsonb_build_object('id',r.id,'estado',CASE WHEN p_enviar AND r.estado_evento='BORRADOR' THEN 'PENDIENTE' ELSE r.estado_evento END);
+END; $$;
+REVOKE ALL ON FUNCTION public.f_post_compensacion_marketing_captura(text,jsonb,uuid,boolean,bigint) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_post_compensacion_marketing_captura(text,jsonb,uuid,boolean,bigint) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_get_compensacion_marketing(p_tipo text,p_mes date,p_buscar text DEFAULT '',p_estado text DEFAULT '',p_pagina integer DEFAULT 1,p_tamano integer DEFAULT 20)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; admin boolean; actor bigint; col bigint; resultado jsonb;
+BEGIN
+ IF p_tipo IS NULL OR p_tipo NOT IN('VIDEO_VIRAL','RECUPERACION_CLIENTE','ALERTA_TEMPRANA') OR p_mes IS NULL OR p_pagina IS NULL OR p_pagina<1 OR p_tamano IS NULL OR p_tamano NOT IN(20,50,100)
+ OR coalesce(p_estado,'') NOT IN('','BORRADOR','PENDIENTE','APROBADO','RECHAZADO','ANULADO','LIQUIDADO') THEN RAISE EXCEPTION 'Consulta invalida'; END IF;
+ ctx:=public.f_private_compensacion_contexto('BONO:'||p_tipo,'CONSULTAR');admin:=coalesce((ctx->>'es_super_admin')::boolean,false);actor:=(ctx->>'id_usuario')::bigint;col:=(ctx->>'id_colaborador')::bigint;
+ WITH casos AS MATERIALIZED(SELECT e.* FROM public.tb_compensacion_evento e JOIN public.tb_compensacion_evento_tipo t ON t.id=e.id_tipo_evento AND t.codigo=p_tipo
+ WHERE (admin OR e.id_colaborador_beneficiario=col) AND e.datos->>'flujo'='MARKETING_CAPTURA_V1' AND e.periodo_imputacion=date_trunc('month',p_mes)::date),
+ filtrados AS(SELECT e.* FROM casos e WHERE (coalesce(p_estado,'')='' OR e.estado_evento=p_estado) AND (coalesce(btrim(p_buscar),'')='' OR strpos(lower(e.titulo||' '||coalesce(e.descripcion,'')||' '||coalesce(e.datos#>>'{captura,dni}','')),lower(btrim(p_buscar)))>0)),
+ pagina AS(SELECT * FROM filtrados ORDER BY fecha_evento DESC,id DESC LIMIT p_tamano OFFSET (p_pagina::bigint-1)*p_tamano)
+ SELECT jsonb_build_object('es_admin',admin,'id_colaborador',col,'total',(SELECT count(*) FROM filtrados),'total_paginas',(SELECT greatest(1,ceil(count(*)::numeric/p_tamano)) FROM filtrados),
+ 'items',coalesce((SELECT jsonb_agg(jsonb_build_object('id',e.id,'fecha',e.fecha_evento,'titulo',e.titulo,'descripcion',e.descripcion,'estado',e.estado_evento,'importe',e.importe_aprobado,
+ 'captura',e.datos->'captura','evidencia',e.evidencia->0->>'url','usuario',c.nombre_completo,'responsable',r.nombre_completo,
+ 'puede_editar',NOT admin AND e.id_usuario_registra=actor AND e.estado_evento='BORRADOR','puede_revisar',admin AND e.id_usuario_registra<>actor AND e.estado_evento='PENDIENTE',
+ 'resultado',(SELECT comentario FROM public.tb_compensacion_evento_revision WHERE id_evento=e.id AND decision IN('APROBADO','RECHAZADO') ORDER BY numero_paso DESC LIMIT 1)) ORDER BY e.fecha_evento DESC,e.id DESC)
+ FROM pagina e LEFT JOIN public.tb_compensacion_colaborador c ON c.id=e.id_colaborador_beneficiario LEFT JOIN public.tb_compensacion_colaborador r ON r.id=e.id_colaborador_responsable),'[]'),
+ 'campanas',coalesce((SELECT jsonb_agg(jsonb_build_object('id',id,'nombre',nombre,'fecha_inicio',fecha_inicio,'fecha_registro',fecha_registro) ORDER BY id DESC) FROM public.tb_compensacion_marketing_campana WHERE admin OR id_colaborador=col),'[]'),
+ 'responsables',CASE WHEN p_tipo='ALERTA_TEMPRANA' THEN coalesce((SELECT jsonb_agg(jsonb_build_object('id',c.id,'nombre',c.nombre_completo,'sede',s.nombre) ORDER BY c.nombre_completo)
+ FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario AND u.id_rol=4 JOIN public.tb_estado ec ON ec.id=c.id_estado AND upper(btrim(ec.nombre))='ACTIVO'
+ JOIN public.tb_sucursal s ON s.id=u.id_sucursal WHERE c.id<>col),'[]') ELSE '[]'::jsonb END,
+ 'kpis',jsonb_build_object('pendientes',(SELECT count(*) FROM casos WHERE estado_evento='PENDIENTE'),'aprobados',(SELECT count(*) FROM casos WHERE estado_evento IN('APROBADO','LIQUIDADO')),'rechazados',(SELECT count(*) FROM casos WHERE estado_evento='RECHAZADO')))
+ INTO resultado;
+ RETURN resultado;
+END; $$;
+REVOKE ALL ON FUNCTION public.f_get_compensacion_marketing(text,date,text,text,integer,integer) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_get_compensacion_marketing(text,date,text,text,integer,integer) TO authenticated;

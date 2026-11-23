@@ -1,0 +1,18 @@
+{
+  "environment": "development",
+  "applied": true,
+  "checks": [
+    "ATC 24: rutas excluidas y altas automaticas denegadas; alcance propio y solicitudes permitidos; importacion/configuracion denegadas",
+    "ATC 30: rutas excluidas y altas automaticas denegadas; alcance propio y solicitudes permitidos; importacion/configuracion denegadas",
+    "Migracion idempotente; IDs e historial conservados; otros perfiles intactos; no concede rutas",
+    "Alta, lote y reactivacion no permiten asignar rutas excluidas a ATC",
+    "Administrador y jefe mantienen capacidades y alcance previos"
+  ],
+  "hashes": {
+    "01.core_catalogos_permisos.sql": "affa1228d4e37dc10a2f276fd0e30ac214dbb9075d31ccbfaa9bfe000ea4eafc",
+    "20.compensaciones_seguridad_personal_funciones.sql": "b4faa0e93e4117dd1bc3f931cee3accf220d01f60f0c630b481dc2802fc856a3",
+    "27.compensaciones_evidencias_funciones.sql": "c698e841ae5a5f64351e861e255a0041ca215f2bc77db794c9f02eb828dad3d9",
+    "42.compensaciones_atc_perfil_permisos.sql": "0351e06d7116ddce4ab2790b4c770b8a7ddda2fcbcd46378b692f02a9dba57d6"
+  },
+  "permissionsDeactivated": 0
+}

@@ -1,0 +1,16 @@
+{
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    "compilado_f_private_compensacion_meta_evaluar",
+    "compilado_f_private_compensacion_meta_area_calcular",
+    "compilado_f_private_compensacion_liquidacion_simular"
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-07-2026-10-04T13-17-37-378Z",
+  "stage": "pruebas-configuracion-simple-07",
+  "status": "failed_rolled_back",
+  "error": {
+    "message": "new row for relation \"tb_compensacion_asignacion\" violates check constraint \"tb_compensacion_asignacion_modalidad_ck\"",
+    "code": "23514"
+  }
+}

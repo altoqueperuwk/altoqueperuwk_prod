@@ -1,0 +1,10 @@
+{
+  "base": "54f1b070d4c214809acb174a9213eb0fe0c80d75",
+  "commit": "e6a3d867a7d898798640730c36099213978763cb",
+  "files": [
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts",
+    "src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts",
+    "backend/backend_implementacion/03.operacion_proceso_y_excel.sql"
+  ],
+  "verified": true
+}

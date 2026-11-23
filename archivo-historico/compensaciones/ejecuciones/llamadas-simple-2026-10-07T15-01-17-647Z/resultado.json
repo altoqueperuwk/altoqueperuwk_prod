@@ -1,0 +1,146 @@
+{
+  "environment": "development",
+  "applied": false,
+  "functions": [
+    "f_get_tb_compensacion_evento",
+    "f_post_tb_compensacion_evento_enviar",
+    "f_get_compensacion_llamada_contexto",
+    "f_post_compensacion_llamada"
+  ],
+  "checks": [
+    {
+      "name": "beneficiario_desde_sesion",
+      "ok": true
+    },
+    {
+      "name": "permiso_registrar",
+      "ok": true
+    },
+    {
+      "name": "guardado_pendiente",
+      "ok": true
+    },
+    {
+      "name": "actor_sin_suplantacion",
+      "ok": true
+    },
+    {
+      "name": "beneficiario_automatico",
+      "ok": true
+    },
+    {
+      "name": "dni_snapshot",
+      "ok": true
+    },
+    {
+      "name": "nombre_snapshot",
+      "ok": true
+    },
+    {
+      "name": "busqueda_dni",
+      "ok": true
+    },
+    {
+      "name": "busqueda_nombre",
+      "ok": true
+    },
+    {
+      "name": "reintento_mismo_id",
+      "ok": true
+    },
+    {
+      "name": "reintento_una_revision",
+      "ok": true
+    },
+    {
+      "name": "sin_cliente_artificial",
+      "ok": true
+    },
+    {
+      "name": "dni_invalido",
+      "ok": true
+    },
+    {
+      "name": "nombre_obligatorio",
+      "ok": true
+    },
+    {
+      "name": "reintento_distinto_payload",
+      "ok": true
+    },
+    {
+      "name": "fallo_envio",
+      "ok": true
+    },
+    {
+      "name": "fallo_envio_sin_borrador",
+      "ok": true
+    },
+    {
+      "name": "referencia_externa_no_habilita_otros_tipos",
+      "ok": true
+    },
+    {
+      "name": "sin_colaborador_bloqueado",
+      "ok": true
+    },
+    {
+      "name": "no_autoaprobacion",
+      "ok": true
+    },
+    {
+      "name": "contexto_sin_permiso_registro",
+      "ok": true
+    },
+    {
+      "name": "revision_independiente_aprobacion",
+      "ok": true
+    },
+    {
+      "name": "rpc_denegada_sin_permiso",
+      "ok": true
+    },
+    {
+      "name": "rol_authenticated_registra",
+      "ok": true
+    },
+    {
+      "name": "rol_anon_denegado",
+      "ok": true
+    },
+    {
+      "name": "jefe_aprueba",
+      "ok": true
+    },
+    {
+      "name": "tarifa_capturada_020",
+      "ok": true
+    },
+    {
+      "name": "rechazo_exige_motivo",
+      "ok": true
+    },
+    {
+      "name": "jefe_rechaza",
+      "ok": true
+    },
+    {
+      "name": "anon_denegado_f_post_compensacion_llamada(character varying,character varying,uuid)",
+      "ok": true
+    },
+    {
+      "name": "authenticated_f_post_compensacion_llamada(character varying,character varying,uuid)",
+      "ok": true
+    },
+    {
+      "name": "anon_denegado_f_get_compensacion_llamada_contexto()",
+      "ok": true
+    },
+    {
+      "name": "authenticated_f_get_compensacion_llamada_contexto()",
+      "ok": true
+    }
+  ],
+  "fixtureChecks": 25,
+  "fixturesRolledBack": true
+}

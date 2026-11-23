@@ -1,0 +1,29 @@
+{
+  "environment": "development",
+  "committed": true,
+  "period": {
+    "resultado": {
+      "id": 51,
+      "creado": true,
+      "nombre": "November 2026",
+      "mensaje": "Periodo abierto correctamente",
+      "periodo": "2026-11-01",
+      "fecha_fin": "2026-11-30",
+      "fecha_inicio": "2026-11-01",
+      "zona_horaria": "America/Lima",
+      "estado_periodo": "ABIERTO",
+      "numero_calculo": 0
+    }
+  },
+  "cycle": {
+    "resultado": {
+      "errores": 0,
+      "procesados": 4
+    }
+  },
+  "jobId": "7",
+  "stats": {
+    "snapshots": 4,
+    "revision": 0
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "functions": [
+    {
+      "proname": "f_get_tb_permiso_usuario",
+      "firma": "p_id bigint, p_id_usuario bigint, p_id_permiso_menu bigint, p_id_estado bigint, p_id_usuario_registra bigint, p_fecha_registro_desde timestamp with time zone, p_fecha_registro_hasta timestamp with time zone",
+      "authenticated_execute": true,
+      "security_definer": true,
+      "checksAuth": false,
+      "legacyMutableRole": false,
+      "legacyMutableSuperAdmin": false
+    },
+    {
+      "proname": "f_get_tb_usuario",
+      "firma": "p_id bigint, p_username character varying, p_password character varying, p_email character varying, p_nombre character varying, p_flag_super_admin boolean, p_id_rol bigint, p_id_estado bigint, p_fecha_registro_desde timestamp with time zone, p_fecha_registro_hasta timestamp with time zone, p_id_sucursal bigint",
+      "authenticated_execute": true,
+      "security_definer": true,
+      "checksAuth": false,
+      "legacyMutableRole": false,
+      "legacyMutableSuperAdmin": false
+    },
+    {
+      "proname": "f_patch_tb_usuario",
+      "firma": "p_id bigint, p_username character varying, p_password character varying, p_email character varying, p_nombre character varying, p_flag_super_admin boolean, p_id_rol bigint, p_id_estado bigint, p_id_sucursal bigint",
+      "authenticated_execute": true,
+      "security_definer": true,
+      "checksAuth": false,
+      "legacyMutableRole": true,
+      "legacyMutableSuperAdmin": true
+    },
+    {
+      "proname": "f_put_tb_permiso_usuario_lote",
+      "firma": "p_id_usuario bigint, p_ids_permiso_menu bigint[], p_id_usuario_registra bigint",
+      "authenticated_execute": true,
+      "security_definer": true,
+      "checksAuth": true,
+      "legacyMutableRole": false,
+      "legacyMutableSuperAdmin": false
+    }
+  ],
+  "temporaryRows": {
+    "eventos": 0,
+    "liquidaciones": 0,
+    "periodos": 0
+  }
+}

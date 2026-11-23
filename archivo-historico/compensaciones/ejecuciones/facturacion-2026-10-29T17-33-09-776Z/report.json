@@ -1,0 +1,60 @@
+{
+  "development": true,
+  "status": "failed",
+  "applied": false,
+  "fixturesReverted": true,
+  "sourceHashes": {
+    "66.compensaciones_facturacion.sql": "a2dc372a48e86603b5c8b696950609e1a25554cd559986a79fb16de0c9a65db8",
+    "69.compensaciones_facturacion_descuentos.sql": "d31d0328c62a001c300c5b8f1476d1b0538498f1e5acb7384c66e30bd57f9eb1",
+    "20.compensaciones_seguridad_personal_funciones.sql": "8d93ddb635611fb385fcab170d5dabae65fbedbd7c94ffb2a535614e683725eb",
+    "29.compensaciones_incidencias_funciones.sql": "71405a92ed4118407948c9538e440ab19239a58f8a5d2c81ca713c402bf4ee98",
+    "59.compensaciones_mis_bonos_descuentos.sql": "0c893aacb5efde539686accf69093cb509ac7bbc8722a32ba5ac89ec39e2ea2b",
+    "67.compensaciones_facturacion_auditoria.sql": "740b665b4a428f85b4afa7517821450b49b407bb5728cc62cb47ace53605c6fa",
+    "30.compensaciones_preliquidacion_funciones.sql": "1fd864cca4be854457b06625e866b5c45fc5e27bbae77c1085a3b86b22218081",
+    "68.compensaciones_facturacion_permisos.sql": "176b64163c30c8df57f48f785ee0fd3c40b7fbdf2522bb2e068f4edbcb524839"
+  },
+  "installationOrder": [
+    "66.compensaciones_facturacion.sql",
+    "69.compensaciones_facturacion_descuentos.sql",
+    "20.compensaciones_seguridad_personal_funciones.sql",
+    "29.compensaciones_incidencias_funciones.sql",
+    "59.compensaciones_mis_bonos_descuentos.sql",
+    "67.compensaciones_facturacion_auditoria.sql",
+    "30.compensaciones_preliquidacion_funciones.sql",
+    "68.compensaciones_facturacion_permisos.sql"
+  ],
+  "checks": [
+    "installation-order-66-69-20-29-59-67-30-68-with-admin-jwt",
+    "permission-migration-idempotent-atc-head-and-operational-permissions-unchanged",
+    "all-installed-private-and-public-function-acls",
+    "facturacion-own-scope-and-no-payroll-or-administrative-capabilities",
+    "dashboard-and-own-summary-ten-pdf-concepts-and-configured-rates",
+    "actual-authenticated-and-anonymous-role-boundaries",
+    "error-monto-before-payment-and-cuenta-after-payment-admin-only-20",
+    "extra-before-operation-code-match-existing-voucher-denied-and-admin-020",
+    "own-list-scope-and-independent-administrator-review",
+    "preliquidation-approved-audit-lines-once-without-double-payment"
+  ],
+  "limitations": [
+    "Rollback does not rewind PostgreSQL sequences.",
+    "Single-session verification; concurrency is not stress-tested."
+  ],
+  "targetFingerprint": "6fd97451d8e5819d5c2a374a0208debe",
+  "failedStage": "incident-api-fixtures",
+  "errorCode": "P0001",
+  "scriptLocations": [
+    {
+      "line": 69,
+      "column": 46
+    },
+    {
+      "line": 343,
+      "column": 22
+    },
+    {
+      "line": 275,
+      "column": 5
+    }
+  ],
+  "completedAt": "2026-10-29T17:33:38.542Z"
+}

@@ -1,0 +1,282 @@
+{
+  "status": "verified",
+  "banks": [
+    {
+      "bank": "BBVA",
+      "count": 5,
+      "total": 1500
+    },
+    {
+      "bank": "BCP",
+      "count": 5,
+      "total": 1500
+    },
+    {
+      "bank": "Scotiabank",
+      "count": 5,
+      "total": 1500
+    },
+    {
+      "bank": "Banbif",
+      "count": 5,
+      "total": 1500
+    },
+    {
+      "bank": "Interbank",
+      "count": 5,
+      "total": 1500
+    }
+  ],
+  "rows": [
+    {
+      "id": "21944",
+      "dni_cliente": "99864001",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BBVA 1",
+      "monto_deposito_cliente": "100.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BBVA",
+      "hijas": "1"
+    },
+    {
+      "id": "21946",
+      "dni_cliente": "99864002",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BBVA 2",
+      "monto_deposito_cliente": "200.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BBVA",
+      "hijas": "1"
+    },
+    {
+      "id": "21948",
+      "dni_cliente": "99864003",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BBVA 3",
+      "monto_deposito_cliente": "300.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BBVA",
+      "hijas": "1"
+    },
+    {
+      "id": "21950",
+      "dni_cliente": "99864004",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BBVA 4",
+      "monto_deposito_cliente": "400.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BBVA",
+      "hijas": "1"
+    },
+    {
+      "id": "21952",
+      "dni_cliente": "99864005",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BBVA 5",
+      "monto_deposito_cliente": "500.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BBVA",
+      "hijas": "1"
+    },
+    {
+      "id": "21954",
+      "dni_cliente": "99864006",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BCP 1",
+      "monto_deposito_cliente": "100.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BCP",
+      "hijas": "1"
+    },
+    {
+      "id": "21956",
+      "dni_cliente": "99864007",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BCP 2",
+      "monto_deposito_cliente": "200.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BCP",
+      "hijas": "1"
+    },
+    {
+      "id": "21958",
+      "dni_cliente": "99864008",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BCP 3",
+      "monto_deposito_cliente": "300.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BCP",
+      "hijas": "1"
+    },
+    {
+      "id": "21960",
+      "dni_cliente": "99864009",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BCP 4",
+      "monto_deposito_cliente": "400.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BCP",
+      "hijas": "1"
+    },
+    {
+      "id": "21962",
+      "dni_cliente": "99864010",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE BCP 5",
+      "monto_deposito_cliente": "500.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "BCP",
+      "hijas": "1"
+    },
+    {
+      "id": "21964",
+      "dni_cliente": "99864011",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Scotiabank 1",
+      "monto_deposito_cliente": "100.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Scotiabank",
+      "hijas": "1"
+    },
+    {
+      "id": "21966",
+      "dni_cliente": "99864012",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Scotiabank 2",
+      "monto_deposito_cliente": "200.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Scotiabank",
+      "hijas": "1"
+    },
+    {
+      "id": "21968",
+      "dni_cliente": "99864013",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Scotiabank 3",
+      "monto_deposito_cliente": "300.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Scotiabank",
+      "hijas": "1"
+    },
+    {
+      "id": "21970",
+      "dni_cliente": "99864014",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Scotiabank 4",
+      "monto_deposito_cliente": "400.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Scotiabank",
+      "hijas": "1"
+    },
+    {
+      "id": "21972",
+      "dni_cliente": "99864015",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Scotiabank 5",
+      "monto_deposito_cliente": "500.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Scotiabank",
+      "hijas": "1"
+    },
+    {
+      "id": "21974",
+      "dni_cliente": "99864016",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Banbif 1",
+      "monto_deposito_cliente": "100.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Banbif",
+      "hijas": "1"
+    },
+    {
+      "id": "21976",
+      "dni_cliente": "99864017",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Banbif 2",
+      "monto_deposito_cliente": "200.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Banbif",
+      "hijas": "1"
+    },
+    {
+      "id": "21978",
+      "dni_cliente": "99864018",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Banbif 3",
+      "monto_deposito_cliente": "300.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Banbif",
+      "hijas": "1"
+    },
+    {
+      "id": "21980",
+      "dni_cliente": "99864019",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Banbif 4",
+      "monto_deposito_cliente": "400.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Banbif",
+      "hijas": "1"
+    },
+    {
+      "id": "21982",
+      "dni_cliente": "99864020",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Banbif 5",
+      "monto_deposito_cliente": "500.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Banbif",
+      "hijas": "1"
+    },
+    {
+      "id": "21984",
+      "dni_cliente": "99864021",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Interbank 1",
+      "monto_deposito_cliente": "100.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Interbank",
+      "hijas": "1"
+    },
+    {
+      "id": "21986",
+      "dni_cliente": "99864022",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Interbank 2",
+      "monto_deposito_cliente": "200.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Interbank",
+      "hijas": "1"
+    },
+    {
+      "id": "21988",
+      "dni_cliente": "99864023",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Interbank 3",
+      "monto_deposito_cliente": "300.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Interbank",
+      "hijas": "1"
+    },
+    {
+      "id": "21990",
+      "dni_cliente": "99864024",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Interbank 4",
+      "monto_deposito_cliente": "400.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Interbank",
+      "hijas": "1"
+    },
+    {
+      "id": "21992",
+      "dni_cliente": "99864025",
+      "nombre_cliente": "[PRUEBA DOM] IVONNE Interbank 5",
+      "monto_deposito_cliente": "500.00",
+      "nombre_estado": "Pendiente",
+      "username": "atc_ivonne",
+      "banco": "Interbank",
+      "hijas": "1"
+    }
+  ]
+}

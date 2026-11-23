@@ -1,0 +1,156 @@
+{
+  "environment": "development",
+  "persisted": false,
+  "target": "atc_ivonne",
+  "fixturePrefix": "QA_IVONNE_HALLAZGOS_20261112:",
+  "clientFixtureId": "13024",
+  "month": "2026-11-01",
+  "reports": [
+    {
+      "id": 73,
+      "label": "Mal Flujo SafetyPay",
+      "code": "ATC_MAL_FLUJO",
+      "route": "/compensaciones/mal-flujo-safetypay",
+      "status": "PENDIENTE"
+    },
+    {
+      "id": 75,
+      "label": "Abandono de chat",
+      "code": "ATC_ABANDONO_CHAT",
+      "route": "/compensaciones/conversacion-al-aire",
+      "status": "PENDIENTE"
+    },
+    {
+      "id": 77,
+      "label": "Proceso al aire",
+      "code": "ATC_PROCESO_AIRE",
+      "route": "/compensaciones/conversacion-al-aire",
+      "status": "PENDIENTE"
+    },
+    {
+      "id": 79,
+      "label": "Error de datos",
+      "code": "ATC_ERROR_DATOS",
+      "route": "/compensaciones/error-registro-codigo",
+      "status": "PENDIENTE"
+    },
+    {
+      "id": 81,
+      "label": "Error Registro Manual",
+      "code": "ATC_ERROR_REGISTRO",
+      "route": "/compensaciones/error-registro-codigo",
+      "status": "PENDIENTE"
+    },
+    {
+      "id": 83,
+      "label": "Error de Códigos",
+      "code": "ATC_ERROR_REGISTRO",
+      "route": "/compensaciones/error-registro-codigo",
+      "status": "PENDIENTE"
+    }
+  ],
+  "personalReadCheck": [
+    {
+      "code": "ATC_MAL_FLUJO",
+      "total": 1,
+      "testRowsVisible": 1
+    },
+    {
+      "code": "ATC_ABANDONO_CHAT",
+      "total": 1,
+      "testRowsVisible": 1
+    },
+    {
+      "code": "ATC_PROCESO_AIRE",
+      "total": 1,
+      "testRowsVisible": 1
+    },
+    {
+      "code": "ATC_ERROR_DATOS",
+      "total": 1,
+      "testRowsVisible": 1
+    },
+    {
+      "code": "ATC_ERROR_REGISTRO",
+      "total": 2,
+      "testRowsVisible": 2
+    }
+  ],
+  "summaryAvailable": true,
+  "summaryConcepts": [
+    {
+      "code": "BONO_COLABORADOR_MES",
+      "pending": 0
+    },
+    {
+      "code": "BONO_INNOVACION",
+      "pending": 0
+    },
+    {
+      "code": "BONO_META_AREA",
+      "pending": 0
+    },
+    {
+      "code": "BONO_PUNTUALIDAD",
+      "pending": 0
+    },
+    {
+      "code": "BONO_SEGURIDAD_TARJETA",
+      "pending": 0
+    },
+    {
+      "code": "COMISION_CALIFICACION_PRESENCIAL",
+      "pending": 0
+    },
+    {
+      "code": "COMISION_LLAMADA",
+      "pending": 0
+    },
+    {
+      "code": "COMISION_REFERIDO",
+      "pending": 0
+    },
+    {
+      "code": "COMISION_REGISTRO_EFECTIVIZACION",
+      "pending": 0
+    },
+    {
+      "code": "COMISION_TIKTOK_LIVE",
+      "pending": 0
+    },
+    {
+      "code": "ATC_ABANDONO_CHAT",
+      "pending": 1
+    },
+    {
+      "code": "ATC_ERROR_DATOS",
+      "pending": 1
+    },
+    {
+      "code": "ATC_ERROR_REGISTRO",
+      "pending": 2
+    },
+    {
+      "code": "ATC_INDISCIPLINA",
+      "pending": 0
+    },
+    {
+      "code": "ATC_MAL_FLUJO",
+      "pending": 1
+    },
+    {
+      "code": "ATC_PROCESO_AIRE",
+      "pending": 1
+    },
+    {
+      "code": "ATC_UNIFORME",
+      "pending": 0
+    },
+    {
+      "code": "PENALIDAD_TARDANZA",
+      "pending": 0
+    }
+  ],
+  "noApprovedDiscounts": true,
+  "artifact": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\hallazgos-ivonne-visibles-2026-11-12T13-24-38-500Z"
+}

@@ -1,0 +1,93 @@
+diff --git a/src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css b/src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css
+index 9888b54..6a85487 100644
+--- a/src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css
++++ b/src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css
+@@ -33,7 +33,9 @@
+     color: var(--operation-checkbox-mark);
+ }
+ 
+-.operation-data-row:is(:hover, :focus-within, [data-operation-selected="true"]) {
++/* Focus can remain in an unchecked checkbox or editor. It must not mimic
++   selection; keyboard focus is indicated by each control's own focus ring. */
++.operation-data-row:is(:hover, [data-operation-selected="true"]) {
+     /* Disabled actions stay disabled; the row itself remains easy to follow. */
+     opacity: 1;
+     filter: none;
+@@ -41,7 +43,7 @@
+     box-shadow: 0 0 9px var(--operation-row-glow), 0 0 16px var(--operation-row-glow);
+ }
+ 
+-.operation-data-row:is(:hover, :focus-within, [data-operation-selected="true"]) > td {
++.operation-data-row:is(:hover, [data-operation-selected="true"]) > td {
+     background-color: var(--operation-row-hover);
+     box-shadow: inset 0 2px var(--operation-row-edge), inset 0 -2px var(--operation-row-edge);
+ }
+@@ -50,17 +52,17 @@
+     background-color: var(--operation-row-selected);
+ }
+ 
+-.operation-data-row:is(:hover, :focus-within, [data-operation-selected="true"]) > td:first-child {
++.operation-data-row:is(:hover, [data-operation-selected="true"]) > td:first-child {
+     border-radius: 10px 0 0 10px;
+     box-shadow: inset 2px 0 var(--operation-row-edge), inset 0 2px var(--operation-row-edge), inset 0 -2px var(--operation-row-edge);
+ }
+ 
+-.operation-data-row:is(:hover, :focus-within, [data-operation-selected="true"]) > td:last-child {
++.operation-data-row:is(:hover, [data-operation-selected="true"]) > td:last-child {
+     border-radius: 0 10px 10px 0;
+     box-shadow: inset -2px 0 var(--operation-row-edge), inset 0 2px var(--operation-row-edge), inset 0 -2px var(--operation-row-edge);
+ }
+ 
+-.operation-data-row:is(:hover, :focus-within, [data-operation-selected="true"]) > td:only-child {
++.operation-data-row:is(:hover, [data-operation-selected="true"]) > td:only-child {
+     border-radius: 10px;
+     box-shadow: inset 0 0 0 2px var(--operation-row-edge);
+ }
+diff --git a/src/features/operaciones/efectivizacion/shared/components/operation-table-selection.test.tsx b/src/features/operaciones/efectivizacion/shared/components/operation-table-selection.test.tsx
+new file mode 100644
+index 0000000..526553c
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/shared/components/operation-table-selection.test.tsx
+@@ -0,0 +1,42 @@
++import { useState } from "react";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
++import { OperationTable } from "./operation-table";
++
++const rows = [{id:1,name:"Operación A"},{id:2,name:"Operación B"}];
++function SelectionTable() {
++    const [selectedIds,setSelectedIds]=useState<number[]>([]);
++    return <OperationTable columns={[{key:"name",label:"Operación"}]} data={rows} emptyText="Sin filas" hidePagination virtualizeRows
++        selectedIds={selectedIds}
++        onToggleRow={id=>setSelectedIds(current=>current.includes(id)?current.filter(value=>value!==id):[...current,id])}
++        onToggleRows={(ids,selected)=>setSelectedIds(current=>selected?[...new Set([...current,...ids])]:current.filter(id=>!ids.includes(id)))}
++        renderActions={()=> <button type="button">Ver detalle</button>} />;
++}
++afterEach(()=>{cleanup();document.documentElement.classList.remove("dark-mode");});
++const row=(id:number)=>screen.getByRole("checkbox",{name:`Seleccionar ${id}`}).closest("tr")!;
++const isRowSelected=(element:Element)=>element.getAttribute("data-operation-selected")==="true";
++
++describe.each([false,true])("selección y neón (oscuro=%s)",dark=>{
++    beforeEach(()=>{document.documentElement.classList.toggle("dark-mode",dark);});
++    it("desmarca la fila aunque el checkbox conserve el foco",()=>{
++        render(<SelectionTable/>);const checkbox=screen.getByRole("checkbox",{name:"Seleccionar 1"});
++        act(()=>checkbox.focus());fireEvent.click(checkbox);expect(checkbox).toBeChecked();expect(isRowSelected(row(1))).toBe(true);
++        fireEvent.click(checkbox);expect(checkbox).not.toBeChecked();expect(checkbox).toHaveFocus();
++        expect(row(1)).not.toHaveAttribute("data-operation-selected");expect(isRowSelected(row(1))).toBe(false);
++    });
++    it("selecciona y deselecciona al pulsar la fila sin alterar otra selección",()=>{
++        render(<SelectionTable/>);fireEvent.click(screen.getByText("Operación B"));
++        fireEvent.click(screen.getByText("Operación A"));fireEvent.click(screen.getByText("Operación A"));
++        expect(row(1)).not.toHaveAttribute("data-operation-selected");expect(isRowSelected(row(1))).toBe(false);
++        expect(row(2)).toHaveAttribute("data-operation-selected","true");expect(isRowSelected(row(2))).toBe(true);
++    });
++    it("selecciona y desmarca todas sin dejar filas seleccionadas",()=>{
++        render(<SelectionTable/>);const all=screen.getByRole("checkbox",{name:"Seleccionar pagina"});
++        fireEvent.click(all);expect(isRowSelected(row(1))).toBe(true);expect(isRowSelected(row(2))).toBe(true);
++        fireEvent.click(all);expect(isRowSelected(row(1))).toBe(false);expect(isRowSelected(row(2))).toBe(false);
++    });
++    it("enfocar una acción no selecciona la fila",()=>{
++        render(<SelectionTable/>);screen.getAllByRole("button",{name:"Ver detalle"})[0].focus();
++        expect(row(1)).not.toHaveAttribute("data-operation-selected");expect(isRowSelected(row(1))).toBe(false);
++    });
++});

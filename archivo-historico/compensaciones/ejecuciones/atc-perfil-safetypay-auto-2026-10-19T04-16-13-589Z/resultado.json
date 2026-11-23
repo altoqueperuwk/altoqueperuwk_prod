@@ -1,0 +1,8 @@
+{
+  "environment": "development",
+  "applied": true,
+  "sha256": "d90749233c03a46aba0a2ab3da7e4dbb6dac25bba7bbdcabd55948bf92efb69b",
+  "fixtures_reverted": true,
+  "existing_functions_unchanged": true,
+  "acceptance": "Registro desde Meta con permiso propio, operacion pendiente vinculada, aislamiento, rechazo sin permiso y duplicados aprobados"
+}

@@ -1,0 +1,50 @@
+{
+  "environment": "development",
+  "checks": [
+    {
+      "actor": "atc_ivonne",
+      "name": "Firma evidencia propia",
+      "passed": true,
+      "detail": "URL emitida (no se registra)"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descarga HTTP propia",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Descarga autenticada propia",
+      "passed": true,
+      "detail": "Imagen recibida sin guardar bytes"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "API usuarios administrativos",
+      "passed": false,
+      "detail": "30 usuarios expuestos; valores omitidos"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Firma evidencia ajena",
+      "passed": true,
+      "detail": "Object not found"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Descarga autenticada ajena",
+      "passed": true,
+      "detail": "Object not found"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "API usuarios administrativos",
+      "passed": false,
+      "detail": "30 usuarios expuestos; valores omitidos"
+    }
+  ],
+  "limitations": [
+    "Las URLs firmadas son enlaces portadores válidos 15 minutos; no se prueba la reutilización de un enlace voluntariamente compartido. No se suben ni borran objetos."
+  ]
+}

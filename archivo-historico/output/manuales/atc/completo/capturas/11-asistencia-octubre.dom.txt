@@ -1,0 +1,135 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Asistencia"
+- main:
+  - heading "Mi Asistencia" [level=1]
+  - paragraph: Consulta tus marcaciones y solicita una corrección cuando corresponda.
+  - article:
+    - heading "Integrantes Detectados" [level=2]
+    - paragraph: "1"
+    - paragraph: 2 jornadas
+  - article:
+    - heading "Tardanzas" [level=2]
+    - paragraph: "0"
+    - paragraph: Luego de la tolerancia
+  - article:
+    - heading "Faltas de Salida" [level=2]
+    - paragraph: "0"
+    - paragraph: Solo entrada detectada
+  - article:
+    - heading "Faltas de Entrada" [level=2]
+    - paragraph: "0"
+    - paragraph: Solo salida detectada
+  - article:
+    - heading "Días Completos" [level=2]
+    - paragraph: "2"
+    - paragraph: Entrada y salida detectadas
+  - heading "Mis Solicitudes" [level=2]
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Fecha Persona Solicitado por Actual Cambio pedido Motivo Estado Resultado de Revisión":
+          - columnheader "Fecha"
+          - columnheader "Persona"
+          - columnheader "Solicitado por"
+          - columnheader "Actual"
+          - columnheader "Cambio pedido"
+          - columnheader "Motivo"
+          - columnheader "Estado"
+          - columnheader "Resultado de Revisión"
+      - rowgroup:
+        - row "No tienes solicitudes en este período Consulta tus solicitudes y el resultado de su revisión en el período seleccionado.":
+          - cell "No tienes solicitudes en este período Consulta tus solicitudes y el resultado de su revisión en el período seleccionado.":
+            - paragraph: No tienes solicitudes en este período
+            - paragraph: Consulta tus solicitudes y el resultado de su revisión en el período seleccionado.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Desde
+  - group "Desde":
+    - button "Calendario Desde":
+      - generic: 1 oct. 2026
+  - textbox: 2026-10-01
+  - generic: Hasta
+  - group "Hasta":
+    - button "Calendario Hasta":
+      - generic: 31 oct. 2026
+  - textbox: 2026-10-31
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Periodo
+  - 'button "Periodo: octubre de 2026"':
+    - generic: octubre de 2026
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar" [active]:
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Fecha Persona Sede Entrada Estado entrada Salida Estado salida Tardanza Min. extra Estado del día Acciones":
+          - columnheader "Fecha"
+          - columnheader "Persona"
+          - columnheader "Sede"
+          - columnheader "Entrada"
+          - columnheader "Estado entrada"
+          - columnheader "Salida"
+          - columnheader "Estado salida"
+          - columnheader "Tardanza"
+          - columnheader "Min. extra"
+          - columnheader "Estado del día"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "21/10/2026 IVONNE MARÍA RUIZ ANGELES 87541254 Sede Lince 08:55 A tiempo 18:19 A tiempo 0 min 19 min Completo Solicitud de corrección":
+          - cell "21/10/2026"
+          - cell "IVONNE MARÍA RUIZ ANGELES 87541254":
+            - generic: IVONNE MARÍA RUIZ ANGELES
+            - generic: "87541254"
+          - cell "Sede Lince"
+          - cell "08:55"
+          - cell "A tiempo":
+            - generic: A tiempo
+          - cell "18:19"
+          - cell "A tiempo":
+            - generic: A tiempo
+          - cell "0 min":
+            - generic: 0 min
+          - cell "19 min"
+          - cell "Completo":
+            - generic: Completo
+          - cell "Solicitud de corrección":
+            - button "Solicitud de corrección":
+        - row "20/10/2026 IVONNE MARÍA RUIZ ANGELES 87541254 Sede Lince 08:54 A tiempo 18:06 A tiempo 0 min 6 min Completo Solicitud de corrección":
+          - cell "20/10/2026"
+          - cell "IVONNE MARÍA RUIZ ANGELES 87541254":
+            - generic: IVONNE MARÍA RUIZ ANGELES
+            - generic: "87541254"
+          - cell "Sede Lince"
+          - cell "08:54"
+          - cell "A tiempo":
+            - generic: A tiempo
+          - cell "18:06"
+          - cell "A tiempo":
+            - generic: A tiempo
+          - cell "0 min":
+            - generic: 0 min
+          - cell "6 min"
+          - cell "Completo":
+            - generic: Completo
+          - cell "Solicitud de corrección":
+            - button "Solicitud de corrección":
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

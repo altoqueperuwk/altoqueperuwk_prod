@@ -1,0 +1,122 @@
+[
+  {
+    "arrows": 8,
+    "outside": [],
+    "page": "01 · Centro de Trabajo",
+    "texts": 35
+  },
+  {
+    "arrows": 12,
+    "outside": [],
+    "page": "02 · Dashboard",
+    "texts": 54
+  },
+  {
+    "arrows": 11,
+    "outside": [],
+    "page": "03 · Colaboradores",
+    "texts": 49
+  },
+  {
+    "arrows": 12,
+    "outside": [],
+    "page": "04 · Asistencia",
+    "texts": 46
+  },
+  {
+    "arrows": 10,
+    "outside": [],
+    "page": "05 · Puntualidad y Disciplina",
+    "texts": 46
+  },
+  {
+    "arrows": 11,
+    "outside": [],
+    "page": "06 · Registro de Clientes",
+    "texts": 49
+  },
+  {
+    "arrows": 10,
+    "outside": [],
+    "page": "07 · TikTok Live",
+    "texts": 46
+  },
+  {
+    "arrows": 12,
+    "outside": [],
+    "page": "08 · Calificaciones",
+    "texts": 54
+  },
+  {
+    "arrows": 11,
+    "outside": [],
+    "page": "09 · SafetyPay",
+    "texts": 51
+  },
+  {
+    "arrows": 9,
+    "outside": [],
+    "page": "10 · Referidos",
+    "texts": 42
+  },
+  {
+    "arrows": 10,
+    "outside": [],
+    "page": "11 · Llamadas",
+    "texts": 42
+  },
+  {
+    "arrows": 9,
+    "outside": [],
+    "page": "12 · Tarjetas Erróneas",
+    "texts": 41
+  },
+  {
+    "arrows": 10,
+    "outside": [],
+    "page": "13 · Bono Liderazgo",
+    "texts": 49
+  },
+  {
+    "arrows": 12,
+    "outside": [],
+    "page": "14 · Propuesta de Innovación",
+    "texts": 50
+  },
+  {
+    "arrows": 11,
+    "outside": [],
+    "page": "15 · Reportes de Penalidad",
+    "texts": 49
+  },
+  {
+    "arrows": 16,
+    "outside": [],
+    "page": "16 · Falta de Uniforme Completo",
+    "texts": 60
+  },
+  {
+    "arrows": 16,
+    "outside": [],
+    "page": "17 · Indisciplina Recurrente Activa",
+    "texts": 60
+  },
+  {
+    "arrows": 13,
+    "outside": [],
+    "page": "18 · Auditoría de Pagos · Equipo",
+    "texts": 55
+  },
+  {
+    "arrows": 10,
+    "outside": [],
+    "page": "19 · Evidencias",
+    "texts": 44
+  },
+  {
+    "arrows": 9,
+    "outside": [],
+    "page": "20 · Mis Bonos y Descuentos",
+    "texts": 47
+  }
+]

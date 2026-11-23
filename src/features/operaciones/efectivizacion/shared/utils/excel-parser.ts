@@ -8,8 +8,8 @@ export type ExcelRow = {
     codigo_operacion: string;
     fecha_pago: string;
     hora_proceso: string;
-    nombre_cliente_banco_ingreso: string;
-    estado: string;
+    nombre_cliente_banco_ingreso: string | null;
+    estado: string | null;
 };
 
 export type HeaderAliasConfig = {
@@ -49,8 +49,9 @@ const excelHeaderConfig: Record<`/operaciones/${OperacionRutaBancaria}`, HeaderA
     "/operaciones/bcp": {
         dni: ["Descripcion operacion", "Descripcion operación"],
         monto: ["Monto"],
-        codigo_operacion: ["Nº operacion", "Nº operación", "Nro operacion", "Nro operación", "Nro. operacion"],
+        codigo_operacion: ["Nº operacion", "Nº operación", "Nro operacion", "Nro operación", "Nro. operacion", "Operación - Número"],
         fecha_pago: ["Fecha"],
+        hora_proceso: ["Operación - Hora"],
     },
     "/operaciones/bbva": {
         dni: ["Codigo", "Código"],
@@ -78,10 +79,10 @@ const excelHeaderConfig: Record<`/operaciones/${OperacionRutaBancaria}`, HeaderA
         fecha_pago: ["Fecha de pago"],
     },
     "/operaciones/safetypay": {
-        dni: ["Nro. Documento", "Nro Documento"],
-        monto: ["Importe","Importe de la venta"],
-        codigo_operacion: ["Orden de pago","Id. de transacción"],
-        fecha_pago: ["Fecha"],
+        dni: ["Nro. Documento", "Nro Documento", "DNI"],
+        monto: ["Importe", "Importe de la venta", "Monto"],
+        codigo_operacion: ["Referencia"],
+        fecha_pago: ["Fecha", "Pagado"],
         estado: ["Estado"],
     },
 };
@@ -201,6 +202,18 @@ const parseHtmlMatrix = (content: string, config: HeaderAliasConfig): unknown[][
     for (const table of tables) {
         const sheet = XLSX.utils.table_to_sheet(table);
         const matrix = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "", raw: true });
+        // Solo SafetyPay: table_to_sheet convierte identificadores numéricos a Number,
+        // incluso si el HTML declara formato de texto. Recuperar el texto original.
+        if (config === excelHeaderConfig["/operaciones/safetypay"]) {
+            const match = findHeaderMatch(matrix, config);
+            if (match) {
+                const sourceRows = Array.from(table.rows);
+                for (let row = match.headerRowIndex + 1; row < matrix.length; row += 1) {
+                    const cell = sourceRows[row]?.cells[match.idxCodigoOperacion];
+                    if (cell) matrix[row][match.idxCodigoOperacion] = cell.textContent?.trim() ?? "";
+                }
+            }
+        }
         const nonEmptyCells = matrix.reduce(
             (acc, row) => acc + row.filter((cell) => String(cell ?? "").trim() !== "").length,
             0,
@@ -227,7 +240,8 @@ export const readMatrix = (buffer: ArrayBuffer, config: HeaderAliasConfig, fileN
         sampleText.includes("<table");
 
     if (looksHtml) {
-        const fullText = new TextDecoder("latin1").decode(buffer);
+        const encoding = /charset\s*=\s*["']?utf-?8/i.test(sampleText) ? "utf-8" : "latin1";
+        const fullText = new TextDecoder(encoding).decode(buffer);
         const htmlMatrix = parseHtmlMatrix(fullText, config);
         if (htmlMatrix && htmlMatrix.length > 1) return htmlMatrix;
         if (hasExternalSheetReference(fullText)) return null;
@@ -241,7 +255,8 @@ export const readMatrix = (buffer: ArrayBuffer, config: HeaderAliasConfig, fileN
 
     for (const options of readOptions) {
         try {
-            let workbook = XLSX.read(buffer, options);
+            const isSafetyPay = config === excelHeaderConfig["/operaciones/safetypay"];
+            let workbook = XLSX.read(buffer, { ...options, ...(isSafetyPay ? { cellNF: true } : {}) });
             const xData = XLSX.write(workbook, { type: "array", bookType: "xlsx" });
             workbook = XLSX.read(xData, { type: "array" });
 
@@ -250,6 +265,18 @@ export const readMatrix = (buffer: ArrayBuffer, config: HeaderAliasConfig, fileN
             if (!sheet) continue;
 
             const matrix = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "", raw: true });
+            if (config === excelHeaderConfig["/operaciones/safetypay"]) {
+                const match = findHeaderMatch(matrix, config);
+                if (match) {
+                    const range = XLSX.utils.decode_range(sheet["!ref"] ?? "A1");
+                    for (let row = match.headerRowIndex + 1; row < matrix.length; row += 1) {
+                        const cell = sheet[XLSX.utils.encode_cell({ r: row + range.s.r, c: match.idxCodigoOperacion + range.s.c })];
+                        if (cell) matrix[row][match.idxCodigoOperacion] = String(
+                            cell.t === "n" && !/^\d+$/.test(cell.w ?? "") ? cell.v : cell.w ?? cell.v ?? "",
+                        ).trim();
+                    }
+                }
+            }
             if (matrix.length > 1) return matrix;
         } catch {
             continue;
@@ -312,7 +339,7 @@ const normalizeDateToIso = (value: unknown): string => {
     return formatDateTime(new Date());
 };
 
-const normalizeDateToIsoSafetyPay = (value: unknown): string => {
+const normalizeDateToIsoSafetyPay = (value: unknown, isPaidColumn = false): string => {
     if (value == null || String(value).trim() === "") return formatDateTime(new Date());
 
     if (typeof value === "number" && Number.isFinite(value)) {
@@ -321,6 +348,16 @@ const normalizeDateToIsoSafetyPay = (value: unknown): string => {
     }
 
     const str = String(value).trim();
+    // El nuevo reporte usa día/mes/año y hora de 12 horas en la columna Pagado.
+    // Fecha conserva la interpretación histórica mes/día/año.
+    if (isPaidColumn) {
+        const paidDate = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4}),?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?$/i);
+        if (paidDate) {
+            const [, day, month, year, hour, minute, second = "00", period] = paidDate;
+            const hours = Number(hour) % 12 + (period.toLowerCase() === "p" ? 12 : 0);
+            return `${year.length === 2 ? "20" : ""}${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")} ${String(hours).padStart(2, "0")}:${minute}:${second}`;
+        }
+    }
     if (/^\d+(?:\.\d+)?$/.test(str)) {
         const serialDate = excelSerialToIso(Number(str));
         if (serialDate) return serialDate;
@@ -381,13 +418,25 @@ export const parseBcpTxtRows = (content: string): ExcelRow[] => {
             BCP_TXT_POSITIONS.referenceStart,
             BCP_TXT_POSITIONS.referenceStart + BCP_TXT_POSITIONS.referenceLength,
         );
-        const dni = dniField.replace(/\D/g, "").replace(/^0+/, "").padStart(8, "0");
+        const numericHeader = /^DD\d{25}$/.test(trimmed.slice(0, 27));
+        const documentWithSuffix = /^ {5}(\d{8})I$/.exec(dniField);
+        const suffixHeader = documentWithSuffix !== null
+            && /^DD\d{11}$/.test(trimmed.slice(0, 13))
+            && trimmed.slice(13, 27) === dniField;
+        // Solo TXT BCP: nueve dígitos significativos conservan los últimos ocho.
+        // El sufijo literal I se admite únicamente en ambos campos coincidentes.
+        const numericDocument = /^\d{14}$/.test(dniField)
+            ? dniField.replace(/^0+/, "").padStart(8, "0")
+            : "";
+        const dni = suffixHeader
+            ? documentWithSuffix![1]
+            : numericDocument.length === 9 ? numericDocument.slice(-8) : numericDocument;
         const codigoOperacion = referencia.replace(/\D/g, "").slice(-8);
         const horaProceso = formatBcpTxtTime(horaRaw);
         const monto = Number(montoRaw) / 100;
 
         if (
-            !/^DD\d{25}$/.test(trimmed.slice(0, 27)) ||
+            !(numericHeader || suffixHeader) ||
             !/^\d{8}$/.test(fechaRaw) ||
             !horaProceso ||
             !/^\d{15}$/.test(montoRaw) ||
@@ -417,6 +466,11 @@ export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch
 
     const rows: ExcelRow[] = [];
     const path = routeToPath(route);
+    const headers = matrix[match.headerRowIndex] ?? [];
+    const isBcpDescription = isBcpRoute(route)
+        && normalizeExcelHeader(headers[match.idxDni]) === "descripcion operacion";
+    const isBcpHistorical = isBcpDescription
+        && normalizeExcelHeader(headers[match.idxCodigoOperacion]) === "operacion numero";
     const valueIndexes = [match.idxDni, match.idxMonto, match.idxCodigoOperacion, match.idxFechaPago].filter((idx) => idx >= 0);
 
     for (let index = match.headerRowIndex + 1; index < matrix.length; index += 1) {
@@ -426,27 +480,32 @@ export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch
         const getValue = (idx: number, offset = 0) =>
             idx >= 0 && row[idx + offset] !== undefined && row[idx + offset] !== null ? String(row[idx + offset]).trim() : "";
 
-        const offset = [0, -1, 1]
+        const offset = isBcpHistorical || (path === "/operaciones/safetypay" && normalizeExcelHeader(headers[match.idxFechaPago]) === "pagado") ? 0 : [0, -1, 1]
             .map((candidate) => ({
                 candidate,
                 score: valueIndexes.reduce((acc, idx) => acc + (getValue(idx, candidate) ? 1 : 0), 0),
             }))
             .sort((a, b) => b.score - a.score || Math.abs(a.candidate) - Math.abs(b.candidate))[0]?.candidate ?? 0;
 
-        const estado = getValue(match.idxEstado, offset);
+        const dni = getValue(match.idxDni, offset);
+        if (isBcpDescription && !dni.toUpperCase().includes("EFECTIVO")) continue;
+
+        const estado = isBcpHistorical ? null : getValue(match.idxEstado, offset);
         const searchableText = row.map((cell) => String(cell ?? "").toLowerCase()).join(" ");
         if (searchableText.includes("total de registros") || searchableText.includes("total registros")) continue;
 
         const fechaPagoRaw = getValue(match.idxFechaPago, offset);
-        const fechaPago = path === "/operaciones/safetypay" ? normalizeDateToIsoSafetyPay(fechaPagoRaw) : normalizeDateToIso(fechaPagoRaw);
+        const fechaPago = path === "/operaciones/safetypay"
+            ? normalizeDateToIsoSafetyPay(fechaPagoRaw, normalizeExcelHeader(headers[match.idxFechaPago]) === "pagado")
+            : normalizeDateToIso(fechaPagoRaw);
 
         rows.push({
-            dni: getValue(match.idxDni, offset),
+            dni,
             monto: getValue(match.idxMonto, offset),
             codigo_operacion: getValue(match.idxCodigoOperacion, offset),
             fecha_pago: fechaPago,
             hora_proceso: getValue(match.idxHoraProceso, offset),
-            nombre_cliente_banco_ingreso: path === "/operaciones/safetypay" ? "CMR Falabella" : getValue(match.idxBancoIngreso, offset),
+            nombre_cliente_banco_ingreso: isBcpHistorical ? null : path === "/operaciones/safetypay" ? "CMR Falabella" : getValue(match.idxBancoIngreso, offset),
             estado,
         });
     }

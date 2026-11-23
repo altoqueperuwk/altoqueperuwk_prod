@@ -1,0 +1,54 @@
+- complementary:
+  - button "Cerrar menu":
+  - button "Al Toque Peru":
+    - generic: Al Toque Peru
+  - list:
+    - generic "General":
+      - generic: General
+    - list:
+      - link "Centro de Trabajo":
+        - /url: /compensaciones/resumen?vista=centro
+        - generic: Centro de Trabajo
+      - link "Dashboard":
+        - /url: /compensaciones/resumen
+        - generic: Dashboard
+    - generic "Personal" [active]:
+      - generic: Personal
+    - list:
+      - link "Asistencia":
+        - /url: /compensaciones/asistencia
+        - generic: Asistencia
+  - button "Bandeja":
+    - generic: Bandeja
+  - button "Light mode":
+    - generic: Light mode
+  - button "Cerrar sesión":
+    - generic: Cerrar sesión
+  - generic: m
+  - paragraph: Marketing
+  - paragraph: marketing
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Centro de Trabajo"
+- main:
+  - heading "Centro de Trabajo" [level=1]
+  - paragraph: Accede a las mismas opciones de tu menú desde un solo lugar.
+  - heading "Buscar Opción" [level=2]
+  - generic: 2 opciones disponibles
+  - textbox "Buscar opción":
+    - /placeholder: Nombre o tarea que necesitas realizar
+  - heading "Consultar Resultados" [level=2]
+  - navigation "Consultar Resultados":
+    - link "Dashboard Consulta tus bonos, comisiones, descuentos y sus estados.":
+      - /url: /compensaciones/resumen
+      - heading "Dashboard" [level=3]
+      - paragraph: Consulta tus bonos, comisiones, descuentos y sus estados.
+      - generic: Abrir
+    - link "Asistencia Consulta marcaciones, solicita correcciones y revisa sus resultados.":
+      - /url: /compensaciones/asistencia
+      - heading "Asistencia" [level=3]
+      - paragraph: Consulta marcaciones, solicita correcciones y revisa sus resultados.
+      - generic: Abrir

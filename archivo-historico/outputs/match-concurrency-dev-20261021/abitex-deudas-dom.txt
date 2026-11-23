@@ -1,0 +1,390 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Operaciones
+    - generic: BBVA
+- main:
+  - button "Cierre":
+    - generic: Cierre
+  - button "Sin Cierre de Caja Historial de cierres":
+    - paragraph: Sin Cierre de Caja
+  - combobox
+  - button "Descargar":
+    - generic: Descargar
+  - button "Configuracion":
+    - generic: Configuracion
+  - tablist "Empresas de ruta":
+    - tab "A Cuenta WK S.A.":
+      - generic: A Cuenta WK S.A.
+    - tab "Abitex S.A." [selected]:
+      - generic: Abitex S.A.
+    - tab "Capital Nova S.A.":
+      - generic: Capital Nova S.A.
+    - tab "Fluxopay S.A.":
+      - generic: Fluxopay S.A.
+    - tab "Habita Express S.A.":
+      - generic: Habita Express S.A.
+    - tab "Impulsa Capital Corp S.A.":
+      - generic: Impulsa Capital Corp S.A.
+    - tab "TwoService (1) S.A.":
+      - generic: TwoService (1) S.A.
+  - paragraph: Caja Inicial
+  - paragraph: S/ 0.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - generic: Otros
+  - paragraph: Saldo Banco
+  - paragraph: S/ 0.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - generic: Otros
+  - paragraph: Caja Recaudación
+  - paragraph: S/ 25,000.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - paragraph: Ingresos
+  - paragraph: S/ 0.00
+  - generic: Otros
+  - paragraph: Ganancias
+  - paragraph: S/ 0.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - paragraph: Salidas
+  - paragraph: S/ 25,000.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - generic: Otros
+  - paragraph: Gastos Operacionales
+  - paragraph: S/ 32.50
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - paragraph: Pendiente Transferencia
+  - paragraph: S/ 0.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - heading "Ingreso y Salidas" [level=2]
+  - generic: Abitex S.A.
+  - generic: BBVA
+  - generic: Movimiento
+  - radiogroup:
+    - radio "Movimiento Salida" [checked]: Ingreso
+    - radio "Salida"
+  - generic: Empresa
+  - combobox "Otra Empresa A Cuenta WK S.A. Abitex S.A. Academia WK S.A. Capital Nova S.A. Fluxopay S.A. Habita Express S.A. Hueso Cash S.A. Impulsa Capital Corp S.A. TwoService (1) S.A. TwoService (2) S.A.":
+    - option "Otra Empresa" [selected]
+    - option "A Cuenta WK S.A."
+    - option "Abitex S.A."
+    - option "Academia WK S.A."
+    - option "Capital Nova S.A."
+    - option "Fluxopay S.A."
+    - option "Habita Express S.A."
+    - option "Hueso Cash S.A."
+    - option "Impulsa Capital Corp S.A."
+    - option "TwoService (1) S.A."
+    - option "TwoService (2) S.A."
+  - generic: Cuenta
+  - combobox "Otra Cuenta" [disabled]:
+    - option "Otra Cuenta" [selected]
+  - generic: Monto
+  - textbox "S/ 0.00"
+  - generic: Concepto
+  - textbox "Concepto"
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - heading "Operacion Efectivizacion" [level=2]
+  - generic: Abitex S.A.
+  - generic: BBVA
+  - generic: Codigo Operacion
+  - textbox "Codigo Operacion"
+  - generic: Documento
+  - combobox "Tipo documento":
+    - option "DNI" [selected]
+    - option "CE"
+  - textbox "DNI 8 dígitos"
+  - generic: Monto
+  - textbox "S/ 0.00"
+  - generic: Comunidad
+  - combobox "ATK1 ATK50 ATK30 FK BETO30 LUIS30 MARTIN30 CCFVIP REMY JACK30":
+    - option "ATK1" [selected]
+    - option "ATK50"
+    - option "ATK30"
+    - option "FK"
+    - option "BETO30"
+    - option "LUIS30"
+    - option "MARTIN30"
+    - option "CCFVIP"
+    - option "REMY"
+    - option "JACK30"
+  - generic: Fecha depósito
+  - textbox "Fecha depósito": 2026-10-21
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - region "Carga de archivo Abitex S.A.":
+    - generic: Selecciona o arrastra un archivo
+    - generic: .zip, .xlsx, .xls, .html, .htm, .txt
+    - button "Selecciona o arrastra un archivo .zip, .xlsx, .xls, .html, .htm, .txt"
+    - paragraph: Sin archivo seleccionado
+    - generic: 0 KB
+    - text: Pendiente
+    - generic: 0 filas detectadas
+    - button "Limpiar archivo" [disabled]:
+    - generic: 0%
+    - paragraph: "Procesados: 0"
+    - paragraph: "Omitidos: 0"
+    - paragraph: "Errores: 0"
+    - button "Procesar" [disabled]:
+      - generic: Procesar
+    - button "Cancelar" [disabled]:
+      - generic: Cancelar
+  - tablist "Empresas de ruta":
+    - tab "A Cuenta WK S.A. 1":
+      - text: A Cuenta WK S.A.
+      - generic: "1"
+    - tab "Abitex S.A." [active] [selected]:
+      - generic: Abitex S.A.
+    - tab "Capital Nova S.A.":
+      - generic: Capital Nova S.A.
+    - tab "Fluxopay S.A.":
+      - generic: Fluxopay S.A.
+    - tab "Habita Express S.A.":
+      - generic: Habita Express S.A.
+    - tab "Impulsa Capital Corp S.A.":
+      - generic: Impulsa Capital Corp S.A.
+    - tab "TwoService (1) S.A.":
+      - generic: TwoService (1) S.A.
+  - tablist "Bandejas operativas":
+    - tab "Efectivización TC":
+      - generic: Efectivización TC
+    - tab "Pago Deuda TC" [selected]:
+      - generic: Pago Deuda TC
+    - tab "Movimientos":
+      - generic: Movimientos
+    - tab "Eliminados":
+      - generic: Eliminados
+  - textbox "Codigo operacion":
+    - /placeholder: Cod. Operacion
+  - textbox "DNI"
+  - button "Todos":
+    - generic: Todos
+  - button "Solicitado":
+    - generic: Solicitado
+  - button "Transferido":
+    - generic: Transferido
+  - button "Devuelto":
+    - generic: Devuelto
+  - button "Pagado":
+    - generic: Pagado
+  - button "Transferir" [disabled]:
+    - generic: Transferir
+  - button "Derivar" [disabled]:
+    - generic: Derivar
+  - button "Reiniciar" [disabled]:
+    - generic: Reiniciar
+  - table:
+    - rowgroup:
+      - row "Seleccionar pagina Pasos Atencion Cliente DNI Empresa Cuenta Cuenta Cliente Monto Transferencia Cod. Op. Devolucion Empresa Cuenta Monto Devolucion Estado Hora Acciones":
+        - columnheader "Seleccionar pagina":
+          - checkbox "Seleccionar pagina"
+        - columnheader "Pasos"
+        - columnheader "Atencion Cliente"
+        - columnheader "DNI"
+        - columnheader "Empresa Cuenta"
+        - columnheader "Cuenta Cliente"
+        - columnheader "Monto Transferencia"
+        - columnheader "Cod. Op. Devolucion"
+        - columnheader "Empresa Cuenta"
+        - columnheader "Monto Devolucion"
+        - columnheader "Estado"
+        - columnheader "Hora"
+        - columnheader "Acciones"
+    - rowgroup:
+      - row "Seleccionar 23330 4 johnsmendoza Sede Lince Copiar DNI 10059323 Editar DNI Abitex S.A. BBVA BBVA S/ 5,000.00 641654654 Abitex S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23330":
+          - checkbox "Seleccionar 23330"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10059323 Editar DNI":
+          - button "Copiar DNI 10059323": "10059323"
+          - button "Editar DNI" [disabled]:
+        - cell "Abitex S.A. BBVA":
+          - generic: Abitex S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "641654654":
+          - generic: "641654654"
+        - cell "Abitex S.A. BBVA S/ 5,000.00":
+          - generic: Abitex S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23332 4 johnsmendoza Sede Lince Copiar DNI 10062403 Editar DNI Abitex S.A. BBVA BBVA S/ 5,000.00 15645644 Abitex S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23332":
+          - checkbox "Seleccionar 23332"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10062403 Editar DNI":
+          - button "Copiar DNI 10062403": "10062403"
+          - button "Editar DNI" [disabled]:
+        - cell "Abitex S.A. BBVA":
+          - generic: Abitex S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "15645644":
+          - generic: "15645644"
+        - cell "Abitex S.A. BBVA S/ 5,000.00":
+          - generic: Abitex S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23334 4 johnsmendoza Sede Lince Copiar DNI 10067341 Editar DNI Abitex S.A. BBVA BBVA S/ 5,000.00 545645 Abitex S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23334":
+          - checkbox "Seleccionar 23334"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10067341 Editar DNI":
+          - button "Copiar DNI 10067341": "10067341"
+          - button "Editar DNI" [disabled]:
+        - cell "Abitex S.A. BBVA":
+          - generic: Abitex S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "545645":
+          - generic: "545645"
+        - cell "Abitex S.A. BBVA S/ 5,000.00":
+          - generic: Abitex S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23336 4 johnsmendoza Sede Lince Copiar DNI 10067621 Editar DNI Abitex S.A. BBVA BBVA S/ 5,000.00 456564 Abitex S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23336":
+          - checkbox "Seleccionar 23336"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10067621 Editar DNI":
+          - button "Copiar DNI 10067621": "10067621"
+          - button "Editar DNI" [disabled]:
+        - cell "Abitex S.A. BBVA":
+          - generic: Abitex S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "456564":
+          - generic: "456564"
+        - cell "Abitex S.A. BBVA S/ 5,000.00":
+          - generic: Abitex S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23338 4 johnsmendoza Sede Lince Copiar DNI 10067947 Editar DNI Abitex S.A. BBVA BBVA S/ 5,000.00 4445656 Abitex S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23338":
+          - checkbox "Seleccionar 23338"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10067947 Editar DNI":
+          - button "Copiar DNI 10067947": "10067947"
+          - button "Editar DNI" [disabled]:
+        - cell "Abitex S.A. BBVA":
+          - generic: Abitex S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "4445656":
+          - generic: "4445656"
+        - cell "Abitex S.A. BBVA S/ 5,000.00":
+          - generic: Abitex S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:

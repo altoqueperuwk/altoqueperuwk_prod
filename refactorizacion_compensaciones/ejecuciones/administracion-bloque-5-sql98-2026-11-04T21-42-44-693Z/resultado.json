@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "development": true,
+  "projectRef": "ouehhtlrcvcixurgonrb",
+  "sqlHash": "ca61e95937ba2826fd384f13fe48b0e1c3e8ae758f6499ebddf70a9c6441218b",
+  "runnerHash": "f478f62ddb7dd37202b3f690ab6e54ae7e41ba5d7a807fb733e02b3cf9539b95",
+  "startedAt": "2026-11-04T21:42:44.697Z",
+  "applyRequested": true,
+  "applied": true,
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "sequencesMayAdvance": true,
+  "tests": [
+    {
+      "name": "Contrato/ACL: legacy privados, wrappers públicos y fecha implícita NULL",
+      "passed": true,
+      "durationMs": 4778
+    },
+    {
+      "name": "Review: fuente vigente, versión estable y aprobación positiva independiente",
+      "passed": true,
+      "durationMs": 5482
+    },
+    {
+      "name": "Review: cambios concurrentes de ficha y fuente invalidan la decisión",
+      "passed": true,
+      "durationMs": 5302
+    },
+    {
+      "name": "Review: calculador no decide; motivo mínimo y rechazo versionado",
+      "passed": true,
+      "durationMs": 4450
+    },
+    {
+      "name": "Review/pago: ficha propia bloqueada incluso con flag_super_admin",
+      "passed": true,
+      "durationMs": 3060
+    },
+    {
+      "name": "Review: reabrir sin pagos conserva trazabilidad y con movimientos se deniega",
+      "passed": true,
+      "durationMs": 4720
+    },
+    {
+      "name": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "passed": true,
+      "durationMs": 9396
+    },
+    {
+      "name": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "passed": true,
+      "durationMs": 6470
+    },
+    {
+      "name": "Pagos TOTAL: retry tras pago completo, no mezclar y exactitud monetaria",
+      "passed": true,
+      "durationMs": 4548
+    },
+    {
+      "name": "Reversa: default NULL, retry implícito y fecha explícita diferente rechazada",
+      "passed": true,
+      "durationMs": 3518
+    },
+    {
+      "name": "Reversa: motivo y cronología; referencias de pago no se reciclan",
+      "passed": true,
+      "durationMs": 3782
+    },
+    {
+      "name": "Cierres: permiso propio sin Sueldos y catálogo mínimo",
+      "passed": true,
+      "durationMs": 1250
+    },
+    {
+      "name": "Cierre: saldos bloquean total; versión, política e integridad",
+      "passed": true,
+      "durationMs": 8407
+    },
+    {
+      "name": "Cierre: pago completo, reapertura motivada e historial conservado",
+      "passed": true,
+      "durationMs": 3440
+    },
+    {
+      "name": "Ajustes: solicitud idempotente, contenido, independencia y cálculo posterior",
+      "passed": true,
+      "durationMs": 11234
+    }
+  ],
+  "deniedCalls": [
+    {
+      "test": "Contrato/ACL: legacy privados, wrappers públicos y fecha implícita NULL",
+      "rpc": "f_patch_tb_compensacion_liquidacion_aprobar",
+      "code": "42501",
+      "message": "permission denied for function f_patch_tb_compensacion_liquidacion_aprobar"
+    },
+    {
+      "test": "Contrato/ACL: legacy privados, wrappers públicos y fecha implícita NULL",
+      "rpc": "f_patch_tb_compensacion_liquidacion_observar",
+      "code": "42501",
+      "message": "permission denied for function f_patch_tb_compensacion_liquidacion_observar"
+    },
+    {
+      "test": "Contrato/ACL: legacy privados, wrappers públicos y fecha implícita NULL",
+      "rpc": "f_patch_tb_compensacion_liquidacion_rechazar",
+      "code": "42501",
+      "message": "permission denied for function f_patch_tb_compensacion_liquidacion_rechazar"
+    },
+    {
+      "test": "Contrato/ACL: legacy privados, wrappers públicos y fecha implícita NULL",
+      "rpc": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+      "code": "42501",
+      "message": "permission denied for function f_patch_tb_compensacion_liquidacion_reabrir_revision"
+    },
+    {
+      "test": "Contrato/ACL: legacy privados, wrappers públicos y fecha implícita NULL",
+      "rpc": "f_post_tb_compensacion_cierre",
+      "code": "42501",
+      "message": "permission denied for function f_post_tb_compensacion_cierre"
+    },
+    {
+      "test": "Contrato/ACL: legacy privados, wrappers públicos y fecha implícita NULL",
+      "rpc": "f_private_compensacion_sueldo_version",
+      "code": "42501",
+      "message": "permission denied for function f_private_compensacion_sueldo_version"
+    },
+    {
+      "test": "Review: fuente vigente, versión estable y aprobación positiva independiente",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "La ficha cambio; actualice la revision"
+    },
+    {
+      "test": "Review: cambios concurrentes de ficha y fuente invalidan la decisión",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "La ficha cambio; actualice la revision"
+    },
+    {
+      "test": "Review: cambios concurrentes de ficha y fuente invalidan la decisión",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "La ficha no permite esta accion: La fuente cambio o tiene bloqueos; recalcule antes de aprobar"
+    },
+    {
+      "test": "Review: calculador no decide; motivo mínimo y rechazo versionado",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "La ficha no permite esta accion: Se requiere un revisor independiente del calculador y del beneficiario"
+    },
+    {
+      "test": "Review: calculador no decide; motivo mínimo y rechazo versionado",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "Accion invalida o motivo menor a diez caracteres"
+    },
+    {
+      "test": "Review/pago: ficha propia bloqueada incluso con flag_super_admin",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "La ficha no permite esta accion: Se requiere un revisor independiente del calculador y del beneficiario"
+    },
+    {
+      "test": "Review/pago: ficha propia bloqueada incluso con flag_super_admin",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "No puede revisar, aprobar ni pagar su propia ficha"
+    },
+    {
+      "test": "Review/pago: ficha propia bloqueada incluso con flag_super_admin",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "No puede revisar, aprobar ni pagar su propia ficha"
+    },
+    {
+      "test": "Review: reabrir sin pagos conserva trazabilidad y con movimientos se deniega",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "La ficha no permite esta accion: Importes aprobados conservados; correcciones mediante ajuste"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_get_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "No tiene acceso administrativo a la opcion /compensaciones/liquidaciones"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "No tiene acceso administrativo a la opcion /compensaciones/liquidaciones"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "No tiene acceso administrativo a la opcion /compensaciones/liquidaciones"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "Pagos: captura y consulta propias, sin gestion administrativa"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Pagos: captura y consulta propias, sin gestion administrativa"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "Liquidaciones es exclusiva de administracion"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Liquidaciones es exclusiva de administracion"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "Liquidaciones es exclusiva de administracion"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Liquidaciones es exclusiva de administracion"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "Liquidaciones es exclusiva de administracion"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Liquidaciones es exclusiva de administracion"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_compensacion_sueldo_revision",
+      "code": "P0001",
+      "message": "Marketing: capturas propias con revision independiente"
+    },
+    {
+      "test": "Permiso exacto Sueldos y denegación de roles no administrativos",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Marketing: capturas propias con revision independiente"
+    },
+    {
+      "test": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Referencia de pago reutilizada con payload diferente"
+    },
+    {
+      "test": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Referencia de pago reutilizada con payload diferente"
+    },
+    {
+      "test": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Referencia de pago reutilizada con payload diferente"
+    },
+    {
+      "test": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Referencia de pago reutilizada con payload diferente"
+    },
+    {
+      "test": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Referencia de pago reutilizada con payload diferente"
+    },
+    {
+      "test": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "La liquidacion ya usa pagos separados por componentes"
+    },
+    {
+      "test": "Pagos: componentes, idempotencia, payload exacto, sobrepago y balance",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "El monto excede el saldo del componente: 50.00"
+    },
+    {
+      "test": "Pagos TOTAL: retry tras pago completo, no mezclar y exactitud monetaria",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "El monto excede el saldo del componente: 140.00"
+    },
+    {
+      "test": "Pagos TOTAL: retry tras pago completo, no mezclar y exactitud monetaria",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "Referencia y monto exacto obligatorios"
+    },
+    {
+      "test": "Pagos TOTAL: retry tras pago completo, no mezclar y exactitud monetaria",
+      "rpc": "f_post_tb_compensacion_pago",
+      "code": "P0001",
+      "message": "La liquidacion ya usa pagos por total"
+    },
+    {
+      "test": "Reversa: default NULL, retry implícito y fecha explícita diferente rechazada",
+      "rpc": "f_post_tb_compensacion_pago_reversar",
+      "code": "P0001",
+      "message": "Referencia de reversa reutilizada con payload diferente"
+    },
+    {
+      "test": "Reversa: default NULL, retry implícito y fecha explícita diferente rechazada",
+      "rpc": "f_post_tb_compensacion_pago_reversar",
+      "code": "P0001",
+      "message": "El pago ya fue reversado"
+    },
+    {
+      "test": "Reversa: motivo y cronología; referencias de pago no se reciclan",
+      "rpc": "f_post_tb_compensacion_pago_reversar",
+      "code": "P0001",
+      "message": "Referencia y motivo de al menos diez caracteres obligatorios"
+    },
+    {
+      "test": "Reversa: motivo y cronología; referencias de pago no se reciclan",
+      "rpc": "f_post_tb_compensacion_pago_reversar",
+      "code": "P0001",
+      "message": "La reversa no puede ser anterior al pago original"
+    },
+    {
+      "test": "Reversa: motivo y cronología; referencias de pago no se reciclan",
+      "rpc": "f_post_tb_compensacion_pago_reversar",
+      "code": "P0001",
+      "message": "Referencia de reversa reutilizada con payload diferente"
+    },
+    {
+      "test": "Cierres: permiso propio sin Sueldos y catálogo mínimo",
+      "rpc": "f_get_compensacion_cierre_periodos",
+      "code": "P0001",
+      "message": "No tiene acceso administrativo a la opcion /compensaciones/cierres"
+    },
+    {
+      "test": "Cierre: saldos bloquean total; versión, política e integridad",
+      "rpc": "f_post_compensacion_cierre_versionado",
+      "code": "P0001",
+      "message": "La prevalidacion cambio; actualice antes de cerrar"
+    },
+    {
+      "test": "Cierre: saldos bloquean total; versión, política e integridad",
+      "rpc": "f_post_compensacion_cierre_versionado",
+      "code": "P0001",
+      "message": "La prevalidacion cambio; actualice antes de cerrar"
+    },
+    {
+      "test": "Cierre: saldos bloquean total; versión, política e integridad",
+      "rpc": "f_post_compensacion_cierre_versionado",
+      "code": "P0001",
+      "message": "La prevalidacion cambio; actualice antes de cerrar"
+    },
+    {
+      "test": "Cierre: saldos bloquean total; versión, política e integridad",
+      "rpc": "f_post_tb_compensacion_pago_reversar",
+      "code": "P0001",
+      "message": "Para reversar un pago congelado por el cierre debe reabrir el periodo"
+    },
+    {
+      "test": "Cierre: pago completo, reapertura motivada e historial conservado",
+      "rpc": "f_post_tb_compensacion_cierre_reabrir",
+      "code": "P0001",
+      "message": "La justificacion requiere al menos diez caracteres"
+    },
+    {
+      "test": "Ajustes: solicitud idempotente, contenido, independencia y cálculo posterior",
+      "rpc": "f_post_tb_compensacion_ajuste",
+      "code": "P0001",
+      "message": "Clave de ajuste reutilizada con payload diferente"
+    },
+    {
+      "test": "Ajustes: solicitud idempotente, contenido, independencia y cálculo posterior",
+      "rpc": "f_post_tb_compensacion_ajuste_decidir",
+      "code": "P0001",
+      "message": "Quien solicito el ajuste no puede decidirlo"
+    },
+    {
+      "test": "Ajustes: solicitud idempotente, contenido, independencia y cálculo posterior",
+      "rpc": "f_post_tb_compensacion_ajuste_decidir",
+      "code": "P0001",
+      "message": "La justificacion requiere al menos diez caracteres"
+    }
+  ],
+  "functionNames": [
+    "f_get_compensacion_cierre_periodos",
+    "f_get_compensacion_sueldo_revision",
+    "f_get_tb_compensacion_cierre_prevalidar",
+    "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+    "f_post_compensacion_cierre_versionado",
+    "f_post_compensacion_sueldo_revision",
+    "f_post_tb_compensacion_ajuste",
+    "f_post_tb_compensacion_ajuste_anular",
+    "f_post_tb_compensacion_ajuste_decidir",
+    "f_post_tb_compensacion_cierre_reabrir",
+    "f_post_tb_compensacion_pago",
+    "f_post_tb_compensacion_pago_reversar",
+    "f_private_compensacion_cierre_bloquear",
+    "f_private_compensacion_cierre_version",
+    "f_private_compensacion_contexto",
+    "f_private_compensacion_liquidacion_decidir",
+    "f_private_compensacion_liquidacion_validar_alcance",
+    "f_private_compensacion_sueldo_fuente_vigente",
+    "f_private_compensacion_sueldo_version"
+  ],
+  "before": {
+    "tb_compensacion_acceso": "72367dcaec69111ff45e56fd59b3e51a",
+    "tb_compensacion_acceso_his": "72367dcaec69111ff45e56fd59b3e51a",
+    "tb_compensacion_ajuste": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_ajuste_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_aprobacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_asignacion": "bf98664d9355ab2ec7778ce9b73e440e",
+    "tb_compensacion_asignacion_his": "bf98664d9355ab2ec7778ce9b73e440e",
+    "tb_compensacion_atencion": "ca153b48e44b7a9813ecd83d4c0f34c8",
+    "tb_compensacion_calificacion_enlace": "9d7445100ba66ba94965a254d5c3e94a",
+    "tb_compensacion_calificacion_envio": "cdc71a58cd216b061a7e95ce9cd20d9c",
+    "tb_compensacion_cargo": "81cb2cd62f582662c0faaa2557277882",
+    "tb_compensacion_cargo_his": "471db762e3b8d588f26e2a455edb16ae",
+    "tb_compensacion_cierre": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_cierre_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_cierre_liquidacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_colaborador": "48d81719118dc3a0103172a3ba08b721",
+    "tb_compensacion_colaborador_his": "452471e4af351537687829eb1af28ebc",
+    "tb_compensacion_colaborador_importe": "40e03e9733aaa806bf9fa67239a86de7",
+    "tb_compensacion_colaborador_importe_his": "40e03e9733aaa806bf9fa67239a86de7",
+    "tb_compensacion_concepto": "c5600f00a87b2457acebc2454c140dba",
+    "tb_compensacion_concepto_his": "c5600f00a87b2457acebc2454c140dba",
+    "tb_compensacion_configuracion_efectiva": "ef4844dcd638320303d771e4b81f67a4",
+    "tb_compensacion_cuenta_pago": "82e2384efa4da928e04661be48bb38a4",
+    "tb_compensacion_cuenta_pago_his": "82e2384efa4da928e04661be48bb38a4",
+    "tb_compensacion_equipo_liderazgo": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_equipo_liderazgo_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_evento": "bb8ab760760502c457bca9bb1abbfc3a",
+    "tb_compensacion_evento_his": "8caef5e529d802bf0296e7a3fe657844",
+    "tb_compensacion_evento_referencia": "133c00138d99af06c3324e63252e7845",
+    "tb_compensacion_evento_revision": "98af1c3332882782de05f1b5353e04ea",
+    "tb_compensacion_evento_tipo": "e18f81cc4ee3a115cb56aef338b06615",
+    "tb_compensacion_evento_tipo_his": "7cf74fa41c04d2ac449e3a5156bfcdb4",
+    "tb_compensacion_excepcion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_excepcion_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_exportacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_jornada": "8dbde8645eacc65942a7244998b3f45e",
+    "tb_compensacion_jornada_his": "9d450f5a53199a7a40d786e170c7d9e4",
+    "tb_compensacion_jornada_vigencia": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion_detalle": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion_tramo": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_marketing_campana": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_mes_adjudicacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_mes_premio": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_meta_sede": "8be5753a0330edbfcf6c51d533074033",
+    "tb_compensacion_meta_sede_his": "66c16c5ef52f3b38069aa85ca9ad229a",
+    "tb_compensacion_pago": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pagos_entrega": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_conversacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_identidad": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_importacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_mes": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_penalidad_tipo": "47f07a42f26a3b06afd9442670db35c3",
+    "tb_compensacion_penalidad_tipo_his": "e4f1787aa8ba079cc4cb4f315e49302b",
+    "tb_compensacion_periodo": "2627484a81a0b34228b073bb6d9256f5",
+    "tb_compensacion_periodo_his": "2627484a81a0b34228b073bb6d9256f5",
+    "tb_compensacion_plan": "3340dda08905ab84b8d0bc79f0ca040d",
+    "tb_compensacion_plan_his": "1ab2652fcaa77f3fcebd6d6ab0ea7bbd",
+    "tb_compensacion_plan_version": "297bda9f05c0eb0369a965488d32c660",
+    "tb_compensacion_plan_version_his": "43177c957cfaeb00ecf5deb8d93ba610",
+    "tb_compensacion_referido": "4d7577c30d481bcfeaa03ae25723fb26",
+    "tb_compensacion_referido_his": "3db350dbc0d4279e115024e9618e78d2",
+    "tb_compensacion_referido_operacion": "0a4a4012624b13ea524f8838d4850f9c",
+    "tb_compensacion_regla": "8ca6c9562377fbe82e88da9a76b7ad44",
+    "tb_compensacion_regla_his": "5f4635ba39be5dfdebbbaf854d6089a0",
+    "tb_permiso_menu": "22b9ce4544ffdc1df95e03f4258166bb",
+    "tb_permiso_usuario": "c5297ed0fbeafe3a5c8958f217c2e0e3",
+    "tb_usuario": "4d5e57b00090a4b8f62627b3c563b443",
+    "functions": "f22d99d75835b1eb7f5c373200a3c6ec1293e778efde283107942abe30ad3a80"
+  },
+  "testedFunctions": {
+    "count": 19,
+    "names": [
+      "f_get_compensacion_cierre_periodos",
+      "f_get_compensacion_sueldo_revision",
+      "f_get_tb_compensacion_cierre_prevalidar",
+      "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+      "f_post_compensacion_cierre_versionado",
+      "f_post_compensacion_sueldo_revision",
+      "f_post_tb_compensacion_ajuste",
+      "f_post_tb_compensacion_ajuste_anular",
+      "f_post_tb_compensacion_ajuste_decidir",
+      "f_post_tb_compensacion_cierre_reabrir",
+      "f_post_tb_compensacion_pago",
+      "f_post_tb_compensacion_pago_reversar",
+      "f_private_compensacion_cierre_bloquear",
+      "f_private_compensacion_cierre_version",
+      "f_private_compensacion_contexto",
+      "f_private_compensacion_liquidacion_decidir",
+      "f_private_compensacion_liquidacion_validar_alcance",
+      "f_private_compensacion_sueldo_fuente_vigente",
+      "f_private_compensacion_sueldo_version"
+    ],
+    "hash": "65df24779d830cf9261c361b66bf14a38382704f00f341e74bd1af215ea453bb",
+    "functions": [
+      {
+        "name": "f_get_compensacion_cierre_periodos",
+        "signature": "",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "a3aa213688634eba8fcbe274f299bbd75ad1f347d808b47836beec8d3c139b23"
+      },
+      {
+        "name": "f_get_compensacion_sueldo_revision",
+        "signature": "p_id_liquidacion bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "f6aacebd5a3401f3254370590df17ccd5320b7b7db693efc24a494d0983dd686"
+      },
+      {
+        "name": "f_get_tb_compensacion_cierre_prevalidar",
+        "signature": "p_id_periodo bigint, p_exigir_pago_total boolean",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "b3257df1b39fdd55379525e156886a512703ffe75bf1b657240d7d25cac221a5"
+      },
+      {
+        "name": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+        "signature": "p_id_liquidacion bigint, p_motivo text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "5754e43386ad05a4ad10d1aaea46c2c6cc06781e68dc1ff67bc2be3ff7bfaad7"
+      },
+      {
+        "name": "f_post_compensacion_cierre_versionado",
+        "signature": "p_id_periodo bigint, p_version text, p_exigir_pago_total boolean",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "90fe18da57698d6bce89d13c569c4fd15ab6ca4bd7d05843809baf84a1ecf66a"
+      },
+      {
+        "name": "f_post_compensacion_sueldo_revision",
+        "signature": "p_id_liquidacion bigint, p_version text, p_accion text, p_comentario text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "476211ada1c4c3311494d51c3be7e7bddd4a42a5fe44dc4cb1850d33dd92776d"
+      },
+      {
+        "name": "f_post_tb_compensacion_ajuste",
+        "signature": "p_id_periodo_destino bigint, p_id_colaborador bigint, p_id_concepto bigint, p_naturaleza character varying, p_monto numeric, p_motivo text, p_id_detalle_origen bigint, p_evidencia jsonb",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "709f7caec4d7453b6cced9419a56607d654155f9b00f62a3a189ea2e849ec89e"
+      },
+      {
+        "name": "f_post_tb_compensacion_ajuste_anular",
+        "signature": "p_id_ajuste bigint, p_motivo text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "5c146f3abefbd9a5f7961e9307a1821501d6bbb86005d9e369a387a264f672ee"
+      },
+      {
+        "name": "f_post_tb_compensacion_ajuste_decidir",
+        "signature": "p_id_ajuste bigint, p_decision character varying, p_comentario text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "08c448f192ab4374eceea4b7c5a46c3c4aece96352f81ab374a6118df58f5de0"
+      },
+      {
+        "name": "f_post_tb_compensacion_cierre_reabrir",
+        "signature": "p_id_periodo bigint, p_motivo text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "0c0a87883db756814d30e627f1e732e6115701c09e9f36f77b5a624d3a1fa6fe"
+      },
+      {
+        "name": "f_post_tb_compensacion_pago",
+        "signature": "p_id_liquidacion bigint, p_componente character varying, p_monto numeric, p_fecha_pago timestamp with time zone, p_referencia character varying, p_medio_pago character varying, p_id_cuenta_pago bigint, p_observacion text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "46e82462f91ff77f4a23fbd70cdc13e6261efee0278fcbac5b65609f37c9aaab"
+      },
+      {
+        "name": "f_post_tb_compensacion_pago_reversar",
+        "signature": "p_id_pago bigint, p_referencia character varying, p_motivo text, p_fecha_reversa timestamp with time zone",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "6680fec6dbcf6caa21ed5aafad5b06ac030b41327fbae9649fb968ced7f9827e"
+      },
+      {
+        "name": "f_private_compensacion_cierre_bloquear",
+        "signature": "p_id_periodo bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "9ecb1e3573369af518f6f7498cef331181b7da4d1cbe54863e7c9800e65c2eeb"
+      },
+      {
+        "name": "f_private_compensacion_cierre_version",
+        "signature": "p_id_periodo bigint, p_exigir_pago_total boolean",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "8d463facbc4cd498bcff8bd8ff06f7f2c580f7aebb52457c450f34df29544574"
+      },
+      {
+        "name": "f_private_compensacion_contexto",
+        "signature": "p_recurso character varying, p_accion character varying",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "8a52cabc33281256e7d589bbea062bdfc65cf28b9c3ef659128aae2671675bb7"
+      },
+      {
+        "name": "f_private_compensacion_liquidacion_decidir",
+        "signature": "p_id_liquidacion bigint, p_decision character varying, p_comentario text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "7ed66f21314ae12252f175024f5b33d3a7f5edae0cc34f186ffcfe93ba55da0b"
+      },
+      {
+        "name": "f_private_compensacion_liquidacion_validar_alcance",
+        "signature": "p_id_colaborador bigint, p_accion character varying, p_fecha_referencia date",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "63c5e916bfa1b70a154bec18371b26a97a2790c63c070351c42f0aa96f185c53"
+      },
+      {
+        "name": "f_private_compensacion_sueldo_fuente_vigente",
+        "signature": "p_id_liquidacion bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "cf99a51c6f1a02a23d40fde1d7c67374e085cc9a63eda1e5f4d074970771771c"
+      },
+      {
+        "name": "f_private_compensacion_sueldo_version",
+        "signature": "p_id bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "8c4f69003e782a18e6ba60e621bdb54d8e18b299b95b82cd7319aacec74e6799"
+      }
+    ]
+  },
+  "fixtureToken": "QA98-67f90c4d-c01",
+  "afterRollback": {
+    "tb_compensacion_acceso": "72367dcaec69111ff45e56fd59b3e51a",
+    "tb_compensacion_acceso_his": "72367dcaec69111ff45e56fd59b3e51a",
+    "tb_compensacion_ajuste": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_ajuste_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_aprobacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_asignacion": "bf98664d9355ab2ec7778ce9b73e440e",
+    "tb_compensacion_asignacion_his": "bf98664d9355ab2ec7778ce9b73e440e",
+    "tb_compensacion_atencion": "ca153b48e44b7a9813ecd83d4c0f34c8",
+    "tb_compensacion_calificacion_enlace": "9d7445100ba66ba94965a254d5c3e94a",
+    "tb_compensacion_calificacion_envio": "cdc71a58cd216b061a7e95ce9cd20d9c",
+    "tb_compensacion_cargo": "81cb2cd62f582662c0faaa2557277882",
+    "tb_compensacion_cargo_his": "471db762e3b8d588f26e2a455edb16ae",
+    "tb_compensacion_cierre": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_cierre_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_cierre_liquidacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_colaborador": "48d81719118dc3a0103172a3ba08b721",
+    "tb_compensacion_colaborador_his": "452471e4af351537687829eb1af28ebc",
+    "tb_compensacion_colaborador_importe": "40e03e9733aaa806bf9fa67239a86de7",
+    "tb_compensacion_colaborador_importe_his": "40e03e9733aaa806bf9fa67239a86de7",
+    "tb_compensacion_concepto": "c5600f00a87b2457acebc2454c140dba",
+    "tb_compensacion_concepto_his": "c5600f00a87b2457acebc2454c140dba",
+    "tb_compensacion_configuracion_efectiva": "ef4844dcd638320303d771e4b81f67a4",
+    "tb_compensacion_cuenta_pago": "82e2384efa4da928e04661be48bb38a4",
+    "tb_compensacion_cuenta_pago_his": "82e2384efa4da928e04661be48bb38a4",
+    "tb_compensacion_equipo_liderazgo": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_equipo_liderazgo_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_evento": "bb8ab760760502c457bca9bb1abbfc3a",
+    "tb_compensacion_evento_his": "8caef5e529d802bf0296e7a3fe657844",
+    "tb_compensacion_evento_referencia": "133c00138d99af06c3324e63252e7845",
+    "tb_compensacion_evento_revision": "98af1c3332882782de05f1b5353e04ea",
+    "tb_compensacion_evento_tipo": "e18f81cc4ee3a115cb56aef338b06615",
+    "tb_compensacion_evento_tipo_his": "7cf74fa41c04d2ac449e3a5156bfcdb4",
+    "tb_compensacion_excepcion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_excepcion_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_exportacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_jornada": "8dbde8645eacc65942a7244998b3f45e",
+    "tb_compensacion_jornada_his": "9d450f5a53199a7a40d786e170c7d9e4",
+    "tb_compensacion_jornada_vigencia": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion_detalle": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion_his": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_liquidacion_tramo": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_marketing_campana": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_mes_adjudicacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_mes_premio": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_meta_sede": "8be5753a0330edbfcf6c51d533074033",
+    "tb_compensacion_meta_sede_his": "66c16c5ef52f3b38069aa85ca9ad229a",
+    "tb_compensacion_pago": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pagos_entrega": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_conversacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_identidad": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_importacion": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_pancake_mes": "d41d8cd98f00b204e9800998ecf8427e",
+    "tb_compensacion_penalidad_tipo": "47f07a42f26a3b06afd9442670db35c3",
+    "tb_compensacion_penalidad_tipo_his": "e4f1787aa8ba079cc4cb4f315e49302b",
+    "tb_compensacion_periodo": "2627484a81a0b34228b073bb6d9256f5",
+    "tb_compensacion_periodo_his": "2627484a81a0b34228b073bb6d9256f5",
+    "tb_compensacion_plan": "3340dda08905ab84b8d0bc79f0ca040d",
+    "tb_compensacion_plan_his": "1ab2652fcaa77f3fcebd6d6ab0ea7bbd",
+    "tb_compensacion_plan_version": "297bda9f05c0eb0369a965488d32c660",
+    "tb_compensacion_plan_version_his": "43177c957cfaeb00ecf5deb8d93ba610",
+    "tb_compensacion_referido": "4d7577c30d481bcfeaa03ae25723fb26",
+    "tb_compensacion_referido_his": "3db350dbc0d4279e115024e9618e78d2",
+    "tb_compensacion_referido_operacion": "0a4a4012624b13ea524f8838d4850f9c",
+    "tb_compensacion_regla": "8ca6c9562377fbe82e88da9a76b7ad44",
+    "tb_compensacion_regla_his": "5f4635ba39be5dfdebbbaf854d6089a0",
+    "tb_permiso_menu": "22b9ce4544ffdc1df95e03f4258166bb",
+    "tb_permiso_usuario": "c5297ed0fbeafe3a5c8958f217c2e0e3",
+    "tb_usuario": "4d5e57b00090a4b8f62627b3c563b443",
+    "functions": "f22d99d75835b1eb7f5c373200a3c6ec1293e778efde283107942abe30ad3a80"
+  },
+  "backgroundTablesExcluded": "tb_compensacion_seguimiento_*: job automático concurrente; no son fixtures de estas pruebas",
+  "installedFunctions": {
+    "count": 19,
+    "names": [
+      "f_get_compensacion_cierre_periodos",
+      "f_get_compensacion_sueldo_revision",
+      "f_get_tb_compensacion_cierre_prevalidar",
+      "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+      "f_post_compensacion_cierre_versionado",
+      "f_post_compensacion_sueldo_revision",
+      "f_post_tb_compensacion_ajuste",
+      "f_post_tb_compensacion_ajuste_anular",
+      "f_post_tb_compensacion_ajuste_decidir",
+      "f_post_tb_compensacion_cierre_reabrir",
+      "f_post_tb_compensacion_pago",
+      "f_post_tb_compensacion_pago_reversar",
+      "f_private_compensacion_cierre_bloquear",
+      "f_private_compensacion_cierre_version",
+      "f_private_compensacion_contexto",
+      "f_private_compensacion_liquidacion_decidir",
+      "f_private_compensacion_liquidacion_validar_alcance",
+      "f_private_compensacion_sueldo_fuente_vigente",
+      "f_private_compensacion_sueldo_version"
+    ],
+    "hash": "65df24779d830cf9261c361b66bf14a38382704f00f341e74bd1af215ea453bb",
+    "functions": [
+      {
+        "name": "f_get_compensacion_cierre_periodos",
+        "signature": "",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "a3aa213688634eba8fcbe274f299bbd75ad1f347d808b47836beec8d3c139b23"
+      },
+      {
+        "name": "f_get_compensacion_sueldo_revision",
+        "signature": "p_id_liquidacion bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "f6aacebd5a3401f3254370590df17ccd5320b7b7db693efc24a494d0983dd686"
+      },
+      {
+        "name": "f_get_tb_compensacion_cierre_prevalidar",
+        "signature": "p_id_periodo bigint, p_exigir_pago_total boolean",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "b3257df1b39fdd55379525e156886a512703ffe75bf1b657240d7d25cac221a5"
+      },
+      {
+        "name": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+        "signature": "p_id_liquidacion bigint, p_motivo text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "5754e43386ad05a4ad10d1aaea46c2c6cc06781e68dc1ff67bc2be3ff7bfaad7"
+      },
+      {
+        "name": "f_post_compensacion_cierre_versionado",
+        "signature": "p_id_periodo bigint, p_version text, p_exigir_pago_total boolean",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "90fe18da57698d6bce89d13c569c4fd15ab6ca4bd7d05843809baf84a1ecf66a"
+      },
+      {
+        "name": "f_post_compensacion_sueldo_revision",
+        "signature": "p_id_liquidacion bigint, p_version text, p_accion text, p_comentario text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "476211ada1c4c3311494d51c3be7e7bddd4a42a5fe44dc4cb1850d33dd92776d"
+      },
+      {
+        "name": "f_post_tb_compensacion_ajuste",
+        "signature": "p_id_periodo_destino bigint, p_id_colaborador bigint, p_id_concepto bigint, p_naturaleza character varying, p_monto numeric, p_motivo text, p_id_detalle_origen bigint, p_evidencia jsonb",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "709f7caec4d7453b6cced9419a56607d654155f9b00f62a3a189ea2e849ec89e"
+      },
+      {
+        "name": "f_post_tb_compensacion_ajuste_anular",
+        "signature": "p_id_ajuste bigint, p_motivo text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "5c146f3abefbd9a5f7961e9307a1821501d6bbb86005d9e369a387a264f672ee"
+      },
+      {
+        "name": "f_post_tb_compensacion_ajuste_decidir",
+        "signature": "p_id_ajuste bigint, p_decision character varying, p_comentario text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "08c448f192ab4374eceea4b7c5a46c3c4aece96352f81ab374a6118df58f5de0"
+      },
+      {
+        "name": "f_post_tb_compensacion_cierre_reabrir",
+        "signature": "p_id_periodo bigint, p_motivo text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "0c0a87883db756814d30e627f1e732e6115701c09e9f36f77b5a624d3a1fa6fe"
+      },
+      {
+        "name": "f_post_tb_compensacion_pago",
+        "signature": "p_id_liquidacion bigint, p_componente character varying, p_monto numeric, p_fecha_pago timestamp with time zone, p_referencia character varying, p_medio_pago character varying, p_id_cuenta_pago bigint, p_observacion text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "46e82462f91ff77f4a23fbd70cdc13e6261efee0278fcbac5b65609f37c9aaab"
+      },
+      {
+        "name": "f_post_tb_compensacion_pago_reversar",
+        "signature": "p_id_pago bigint, p_referencia character varying, p_motivo text, p_fecha_reversa timestamp with time zone",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+        "hash": "6680fec6dbcf6caa21ed5aafad5b06ac030b41327fbae9649fb968ced7f9827e"
+      },
+      {
+        "name": "f_private_compensacion_cierre_bloquear",
+        "signature": "p_id_periodo bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "9ecb1e3573369af518f6f7498cef331181b7da4d1cbe54863e7c9800e65c2eeb"
+      },
+      {
+        "name": "f_private_compensacion_cierre_version",
+        "signature": "p_id_periodo bigint, p_exigir_pago_total boolean",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "8d463facbc4cd498bcff8bd8ff06f7f2c580f7aebb52457c450f34df29544574"
+      },
+      {
+        "name": "f_private_compensacion_contexto",
+        "signature": "p_recurso character varying, p_accion character varying",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "8a52cabc33281256e7d589bbea062bdfc65cf28b9c3ef659128aae2671675bb7"
+      },
+      {
+        "name": "f_private_compensacion_liquidacion_decidir",
+        "signature": "p_id_liquidacion bigint, p_decision character varying, p_comentario text",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "7ed66f21314ae12252f175024f5b33d3a7f5edae0cc34f186ffcfe93ba55da0b"
+      },
+      {
+        "name": "f_private_compensacion_liquidacion_validar_alcance",
+        "signature": "p_id_colaborador bigint, p_accion character varying, p_fecha_referencia date",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "63c5e916bfa1b70a154bec18371b26a97a2790c63c070351c42f0aa96f185c53"
+      },
+      {
+        "name": "f_private_compensacion_sueldo_fuente_vigente",
+        "signature": "p_id_liquidacion bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "cf99a51c6f1a02a23d40fde1d7c67374e085cc9a63eda1e5f4d074970771771c"
+      },
+      {
+        "name": "f_private_compensacion_sueldo_version",
+        "signature": "p_id bigint",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "hash": "8c4f69003e782a18e6ba60e621bdb54d8e18b299b95b82cd7319aacec74e6799"
+      }
+    ]
+  },
+  "schemaReloadNotified": true,
+  "passed": true,
+  "finishedAt": "2026-11-04T21:44:36.966Z"
+}

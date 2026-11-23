@@ -1,0 +1,54 @@
+{
+  "environment": "development",
+  "allRolledBack": true,
+  "financialBefore": [
+    {
+      "scope": "boxes",
+      "hash": "179f98e51e2356d040d9eed92d5d54aa"
+    },
+    {
+      "scope": "movements",
+      "hash": null
+    },
+    {
+      "scope": "operations",
+      "hash": "8bfe42c55e7d050d7e81dbf2408aaba2"
+    }
+  ],
+  "financialAfter": [
+    {
+      "scope": "boxes",
+      "hash": "179f98e51e2356d040d9eed92d5d54aa"
+    },
+    {
+      "scope": "movements",
+      "hash": null
+    },
+    {
+      "scope": "operations",
+      "hash": "8bfe42c55e7d050d7e81dbf2408aaba2"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Payment does not acquire global BCP gate",
+      "passed": true
+    },
+    {
+      "name": "Different BCP operations complete in concurrent transactions",
+      "passed": true
+    },
+    {
+      "name": "Same operation remains protected",
+      "passed": true
+    },
+    {
+      "name": "Same cashbox remains protected with NOWAIT",
+      "passed": true
+    },
+    {
+      "name": "Different cashbox does not reserve every BCP box",
+      "passed": true
+    }
+  ]
+}

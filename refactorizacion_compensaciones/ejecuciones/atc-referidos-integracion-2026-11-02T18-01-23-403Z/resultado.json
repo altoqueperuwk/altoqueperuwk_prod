@@ -1,0 +1,12 @@
+{
+  "development": true,
+  "rollback": true,
+  "tests": [
+    "Cliente inexistente no crea referido",
+    "Declaración y reintento conservan un caso pendiente, sin comisión inventada",
+    "ATC no valida su propio referido",
+    "Otro ATC no consulta el historial del referido ajeno",
+    "Revisor autorizado valida operación pagada; no permite doble aprobación",
+    "Reversión administrativa devuelve Pendiente y conserva historial"
+  ]
+}

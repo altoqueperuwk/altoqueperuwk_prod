@@ -1,0 +1,8 @@
+{
+  "commit": "f47b9a13f4f6ab2050dd5cfd18be10ec56257271",
+  "files": [
+    "src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css",
+    "src/features/operaciones/efectivizacion/shared/components/operation-table-selection.test.tsx"
+  ],
+  "verified": true
+}

@@ -1,0 +1,7 @@
+{
+  "pages": 11,
+  "actors": 51,
+  "nodes": 130,
+  "edges": 132,
+  "checks": "All edge endpoints valid; embedded JavaScript parses. Browser: actor selection, reset, page switch, keyboard verified."
+}

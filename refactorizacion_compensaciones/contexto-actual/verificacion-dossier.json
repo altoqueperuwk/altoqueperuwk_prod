@@ -1,0 +1,10 @@
+{
+  "cutoff": "2026-11-12 America/Lima",
+  "scope": "Solo documentación local, sin BD/SQL/DOM ni nuevas pruebas de aplicación",
+  "files": 1341,
+  "links": 3864,
+  "sourceCopies": 6,
+  "conceptRows": 135,
+  "concepts": 40,
+  "errors": []
+}

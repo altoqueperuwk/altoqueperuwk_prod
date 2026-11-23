@@ -1,0 +1,14 @@
+{
+  "development": true,
+  "applied": false,
+  "sqlHash": "7f81ade644ed5840410f9428d5a281e4bd69c401647664a449834500f3a30164",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Menu exacto de capturas asignadas; sin supervision laboral",
+    "Cliente nuevo propio, duplicado rechazado, innovacion idempotente sin autoaprobar, referido y QR con concepto/tarifa presencial propios",
+    "Deteccion: cartera exacta, originales conservados, idempotencia y duplicados por hecho, sin importe pendiente ni bypass generico/privado",
+    "Abandono exige mas de 20 minutos; error posterior al pago rechazado; atribucion del cliente queda en revision, calificacion enlaza fuente",
+    "Lectura ajena denegada, revision independiente reconoce una unidad por deteccion y S/0.30 por calificacion de Pagos"
+  ]
+}

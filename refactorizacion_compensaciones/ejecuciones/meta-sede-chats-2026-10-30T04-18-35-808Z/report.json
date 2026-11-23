@@ -1,0 +1,42 @@
+{
+  "development": true,
+  "applied": true,
+  "status": "passed",
+  "fixturesReverted": true,
+  "checks": [
+    "compiled_targeted_functions",
+    "preparar_copia_sin_publicar",
+    "preparar_idempotente",
+    "copia_reglas_condiciones",
+    "copia_metas",
+    "preparar_no_activa_tarifas",
+    "preparacion_permite_guardado_simple",
+    "jefatura_no_autoaprueba",
+    "jefatura_no_meta_99_9",
+    "jefatura_no_omite_confirmacion_chats",
+    "pending_chat_holds_without_annulling",
+    "confirmed_chat_blocks_bonus",
+    "rejected_chat_does_not_block",
+    "other_month_does_not_block",
+    "jefatura_no_omite_comentario",
+    "rpc_general_no_evade_revision",
+    "jefatura_requiere_sustento",
+    "jefatura_meta_cumplida_paga_fijo",
+    "jefatura_captura_meta_aprobada",
+    "jefatura_captura_revisor",
+    "jefatura_conserva_snapshot_historico_sin_aplicar_cuotas",
+    "jefatura_revision_solo_chats",
+    "jefatura_un_bono_por_mes",
+    "jefatura_no_multiplica_cantidad",
+    "late_pending_holds_unliquidated_bonus",
+    "late_confirmed_excludes_bonus",
+    "rejected_restores_eligibility",
+    "private_helper_not_exposed"
+  ],
+  "sourceHashes": {
+    "70.compensaciones_meta_sede_chats.sql": "46b9983c5681bd0e90fdb0e82c16337b22d372dd2af5c37c758a15983c954b2f",
+    "27.compensaciones_evidencias_funciones.sql": "bf5059ecafd5ff55bb7b3aa6465bc783f6b803f0781f47541b10903ddbf7dbde",
+    "30.compensaciones_preliquidacion_funciones.sql": "1a5926fcc7563ce2a08fa5220bc384ba9f7319eb84d50a56210e604b98f38ff3",
+    "53.compensaciones_safetypay_panel_sede.sql": "4f98e002177747ebc0db12bb496d169620ca7c7e1a1dd453abb9afac7c1fef22"
+  }
+}

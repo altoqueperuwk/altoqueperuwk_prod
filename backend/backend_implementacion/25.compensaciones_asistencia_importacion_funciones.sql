@@ -14,11 +14,56 @@
 --   18.compensaciones_asistencia_evidencias.sql
 --   19.compensaciones_liquidaciones_cierres_reportes.sql
 --   20.compensaciones_seguridad_personal_funciones.sql
+--   22.compensaciones_matriz_funciones.sql
 -- ============================================================================
 
 -- ============================================================================
 -- 1. CONSOLIDACION PRIVADA DE JORNADAS
 -- ============================================================================
+
+-- La tolerancia es un umbral, no minutos descontables de la tardanza.
+-- Ejemplo: ingreso 09:09 con horario 09:00 y tolerancia 5 => 9 minutos.
+CREATE OR REPLACE FUNCTION public.f_private_asistencia_minutos_tardanza(
+  p_entrada_programada timestamp with time zone,
+  p_entrada_real timestamp with time zone,
+  p_minutos_tolerancia integer
+)
+RETURNS integer
+LANGUAGE sql
+IMMUTABLE
+SET search_path = pg_catalog
+AS $$
+  SELECT CASE
+    WHEN p_entrada_programada IS NULL OR p_entrada_real IS NULL THEN 0
+    WHEN p_entrada_real <= p_entrada_programada
+      + INTERVAL '5 minutes' THEN 0
+    ELSE GREATEST(
+      FLOOR(EXTRACT(EPOCH FROM (p_entrada_real - p_entrada_programada)) / 60)::integer,
+      0
+    )
+  END;
+$$;
+
+REVOKE ALL ON FUNCTION public.f_private_asistencia_minutos_tardanza(
+  timestamp with time zone, timestamp with time zone, integer
+) FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_private_asistencia_minutos_extra(
+  p_salida_programada timestamptz, p_entrada_real timestamptz,
+  p_salida_real timestamptz, p_estado_dia character varying
+)
+RETURNS integer LANGUAGE sql IMMUTABLE SECURITY DEFINER
+SET search_path = pg_catalog
+AS $$
+  SELECT CASE WHEN p_salida_programada IS NULL OR p_entrada_real IS NULL
+    OR p_salida_real IS NULL OR p_estado_dia IS DISTINCT FROM 'COMPLETO'
+    OR p_salida_real < p_entrada_real THEN 0
+    ELSE GREATEST(FLOOR(EXTRACT(EPOCH FROM (
+      p_salida_real - GREATEST(p_salida_programada, p_entrada_real)
+    )) / 60)::integer, 0) END;
+$$;
+REVOKE ALL ON FUNCTION public.f_private_asistencia_minutos_extra(timestamptz,timestamptz,timestamptz,character varying)
+  FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.f_private_asistencia_consolidar_carga(
   p_id_carga bigint,
@@ -43,6 +88,7 @@ DECLARE
   v_cantidad_desconocidas integer;
   v_total_marcaciones integer;
   v_minutos_tardanza integer;
+  v_minutos_extra integer;
   v_minutos_trabajados integer;
   v_estado_dia character varying;
   v_observacion text;
@@ -77,9 +123,11 @@ BEGIN
       j.minutos_tolerancia,
       j.minutos_descanso,
       j.cruza_medianoche,
+      to_jsonb(j) AS horario_snapshot,
+      public.f_private_compensacion_calendario_asignacion(a.id, d.fecha) AS fechas_no_laborables,
       d.fecha
     FROM public.tb_compensacion_asignacion a
-    JOIN public.tb_compensacion_jornada j ON j.id = a.id_jornada
+    JOIN public.tb_compensacion_cargo cargo ON cargo.id = a.id_cargo
     JOIN public.tb_estado ea ON ea.id = a.id_estado
     CROSS JOIN LATERAL (
       SELECT gs::date AS fecha
@@ -89,7 +137,10 @@ BEGIN
         INTERVAL '1 day'
       ) gs
     ) d
+    CROSS JOIN LATERAL public.f_private_compensacion_horario_asignacion(a.id,d.fecha) j
     WHERE UPPER(ea.nombre) = 'ACTIVO'
+      -- Confirmacion del cliente: el perfil virtual no marca en el huellero.
+      AND cargo.codigo <> 'ASISTENTE_VIRTUAL_PAGOS'
       AND a.fecha_inicio <= v_carga.fecha_hasta
       AND (a.fecha_fin IS NULL OR a.fecha_fin >= v_carga.fecha_desde)
       AND EXTRACT(ISODOW FROM d.fecha)::smallint = ANY(j.dias_semana)
@@ -173,6 +224,9 @@ BEGIN
 
     IF v_estado_dia = 'PENDIENTE' THEN
       NULL;
+    ELSIF v_total_marcaciones = 0 AND v_registro.fecha = ANY(v_registro.fechas_no_laborables) THEN
+      v_estado_dia := 'DESCANSO';
+      v_observacion := 'Fecha no laborable del calendario de la matriz publicada';
     ELSIF v_total_marcaciones = 0 THEN
       v_estado_dia := 'AUSENTE';
       v_observacion := 'Sin marcaciones validas para la jornada programada';
@@ -190,21 +244,12 @@ BEGIN
       v_observacion := 'Marcacion sin tipo que requiere conciliacion manual';
     END IF;
 
-    v_minutos_tardanza := CASE
-      WHEN v_entrada_real IS NULL THEN 0
-      WHEN v_entrada_real <= v_entrada_programada
-           + make_interval(mins => v_registro.minutos_tolerancia) THEN 0
-      ELSE GREATEST(
-        FLOOR(
-          EXTRACT(EPOCH FROM (
-            v_entrada_real
-            - v_entrada_programada
-            - make_interval(mins => v_registro.minutos_tolerancia)
-          )) / 60
-        )::integer,
-        0
-      )
-    END;
+    v_minutos_tardanza := public.f_private_asistencia_minutos_tardanza(
+      v_entrada_programada, v_entrada_real, v_registro.minutos_tolerancia
+    );
+    v_minutos_extra := public.f_private_asistencia_minutos_extra(
+      v_salida_programada, v_entrada_real, v_salida_real, v_estado_dia
+    );
 
     v_minutos_trabajados := CASE
       WHEN v_entrada_real IS NULL OR v_salida_real IS NULL THEN 0
@@ -242,7 +287,8 @@ BEGIN
       fuente,
       version,
       observacion,
-      id_usuario
+      id_usuario,
+      horario_snapshot
     ) VALUES (
       v_registro.id_colaborador,
       v_registro.id_asignacion,
@@ -253,13 +299,14 @@ BEGIN
       v_entrada_real,
       v_salida_real,
       v_minutos_tardanza,
-      0,
+      v_minutos_extra,
       v_minutos_trabajados,
       v_estado_dia,
       'HUELLERO',
       1,
       v_observacion,
-      p_id_usuario
+      p_id_usuario,
+      v_registro.horario_snapshot
     )
     ON CONFLICT (id_colaborador, fecha) DO UPDATE
     SET id_asignacion = EXCLUDED.id_asignacion,
@@ -276,6 +323,7 @@ BEGIN
         version = public.tb_asistencia_jornada.version + 1,
         observacion = EXCLUDED.observacion,
         id_usuario = EXCLUDED.id_usuario,
+        horario_snapshot = EXCLUDED.horario_snapshot,
         fecha_actualizacion = now()
     WHERE public.tb_asistencia_jornada.fuente IN ('HUELLERO', 'MIGRACION');
 
@@ -299,8 +347,8 @@ BEGIN
     'jornadas_insertadas', v_insertadas,
     'jornadas_actualizadas', v_actualizadas,
     'jornadas_omitidas', v_omitidas,
-    'minutos_extra_calculados', false,
-    'observacion', 'Los minutos extra permanecen en cero hasta aprobar su regla funcional'
+    'minutos_extra_calculados', true,
+    'observacion', 'Minutos posteriores a la salida; valorizacion sujeta a regla publicada y aprobacion de liquidacion'
   );
 END;
 $$;
@@ -1175,9 +1223,248 @@ GRANT EXECUTE ON FUNCTION public.f_get_tb_asistencia_jornada(
 ) TO authenticated;
 
 -- ============================================================================
--- 8. GENERADOR DROP FUNCTION
+-- 8. CABECERA Y ESTADOS OPERATIVOS (B2-02)
 -- ============================================================================
 
+CREATE OR REPLACE FUNCTION public.f_private_asistencia_estados_visualizacion(
+  p_entrada_programada timestamptz, p_salida_programada timestamptz,
+  p_entrada_real timestamptz, p_salida_real timestamptz,
+  p_minutos_tardanza integer, p_estado_dia character varying,
+  p_es_virtual boolean DEFAULT false
+)
+RETURNS jsonb LANGUAGE sql IMMUTABLE SECURITY DEFINER
+SET search_path = pg_catalog
+AS $$
+  SELECT jsonb_build_object(
+    'estado_entrada', CASE
+      WHEN p_es_virtual THEN 'NO_APLICA'
+      WHEN p_salida_real < p_entrada_real THEN 'DATOS_INCONSISTENTES'
+      WHEN p_estado_dia IN ('JUSTIFICADO','VACACIONES','LICENCIA','DESCANSO','AUSENTE','PENDIENTE') THEN p_estado_dia
+      WHEN p_entrada_real IS NULL THEN 'SIN_MARCACION'
+      WHEN p_entrada_programada IS NULL THEN 'SIN_HORARIO'
+      WHEN COALESCE(p_minutos_tardanza,0) > 0 THEN 'TARDE'
+      ELSE 'A_TIEMPO' END,
+    'estado_salida', CASE
+      WHEN p_es_virtual THEN 'NO_APLICA'
+      WHEN p_salida_real < p_entrada_real THEN 'DATOS_INCONSISTENTES'
+      WHEN p_estado_dia IN ('JUSTIFICADO','VACACIONES','LICENCIA','DESCANSO','AUSENTE','PENDIENTE') THEN p_estado_dia
+      WHEN p_salida_real IS NULL THEN 'SIN_MARCACION'
+      WHEN p_salida_programada IS NULL THEN 'SIN_HORARIO'
+      WHEN p_salida_real < p_salida_programada THEN 'ANTICIPADA'
+      ELSE 'A_TIEMPO' END);
+$$;
+REVOKE ALL ON FUNCTION public.f_private_asistencia_estados_visualizacion(
+  timestamptz,timestamptz,timestamptz,timestamptz,integer,character varying,boolean
+) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_get_tb_asistencia_panel(
+  p_fecha_desde date, p_fecha_hasta date,
+  p_id_colaborador bigint DEFAULT NULL, p_id_sucursal bigint DEFAULT NULL,
+  p_estado_dia character varying DEFAULT NULL, p_busqueda character varying DEFAULT NULL,
+  p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50
+)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+DECLARE
+  v_contexto jsonb;
+  v_base jsonb;
+  v_items jsonb;
+  v_cabecera jsonb;
+BEGIN
+  v_contexto := public.f_private_compensacion_contexto('ASISTENCIA','CONSULTAR');
+  -- La consulta actual conserva rango, filtros, KPI, paginacion y alcance.
+  v_base := public.f_get_tb_asistencia_jornada(p_fecha_desde,p_fecha_hasta,
+    p_id_colaborador,p_id_sucursal,p_estado_dia,p_busqueda,p_pagina,p_tamano_pagina);
+
+  SELECT COALESCE(jsonb_agg(x.item ||
+    public.f_private_asistencia_estados_visualizacion(
+      aj.entrada_programada,aj.salida_programada,aj.entrada_real,aj.salida_real,
+      aj.minutos_tardanza,aj.estado_dia,ca.codigo='ASISTENTE_VIRTUAL_PAGOS') ||
+    jsonb_build_object('horario',jsonb_build_object(
+      'id_jornada',j.id,'nombre',j.nombre,'modalidad',j.modalidad,
+      'minutos_tolerancia',5,'minutos_descanso',j.minutos_descanso,
+      'dias_semana',j.dias_semana,'cruza_medianoche',j.cruza_medianoche,
+      'requiere_marcacion',ca.codigo<>'ASISTENTE_VIRTUAL_PAGOS',
+      'origen_parametros',CASE WHEN aj.horario_snapshot IS NOT NULL THEN 'HORARIO_REGISTRADO' ELSE 'HORARIO_POR_FECHA_COMPATIBLE' END)) ORDER BY x.orden),'[]'::jsonb)
+  INTO v_items
+  FROM jsonb_array_elements(v_base -> 'items') WITH ORDINALITY x(item,orden)
+  JOIN public.tb_asistencia_jornada aj ON aj.id=(x.item ->> 'id')::bigint
+  JOIN public.tb_compensacion_asignacion a ON a.id=aj.id_asignacion
+  CROSS JOIN LATERAL public.f_private_compensacion_horario_asignacion(aj.id_asignacion,aj.fecha) j
+  JOIN public.tb_compensacion_cargo ca ON ca.id=a.id_cargo;
+
+  WITH visibles AS (
+    SELECT aj.*,a.id_jornada,a.id_sucursal,ca.codigo AS cargo_codigo
+    FROM public.tb_asistencia_jornada aj
+    JOIN public.tb_compensacion_colaborador c ON c.id=aj.id_colaborador
+    JOIN public.tb_compensacion_asignacion a ON a.id=aj.id_asignacion
+    JOIN public.tb_compensacion_cargo ca ON ca.id=a.id_cargo
+    WHERE aj.fecha BETWEEN p_fecha_desde AND p_fecha_hasta
+      AND (p_id_colaborador IS NULL OR aj.id_colaborador=p_id_colaborador)
+      AND (p_id_sucursal IS NULL OR a.id_sucursal=p_id_sucursal)
+      AND (p_estado_dia IS NULL OR aj.estado_dia=UPPER(TRIM(p_estado_dia)))
+      AND (p_busqueda IS NULL OR c.nombre_completo ILIKE '%'||TRIM(p_busqueda)||'%'
+        OR c.numero_documento ILIKE '%'||TRIM(p_busqueda)||'%')
+      AND (v_contexto ->> 'alcance'='GLOBAL'
+        OR (v_contexto ->> 'alcance'='SEDE' AND a.id_sucursal=(v_contexto ->> 'id_sucursal_alcance')::bigint)
+        OR (v_contexto ->> 'alcance'='PROPIO' AND aj.id_colaborador=(v_contexto ->> 'id_colaborador')::bigint))
+  ), horarios AS (
+    SELECT DISTINCT j.id,j.nombre,j.modalidad,j.hora_entrada,j.hora_salida,
+      5 AS minutos_tolerancia,j.minutos_descanso,j.dias_semana,j.cruza_medianoche
+    FROM visibles v CROSS JOIN LATERAL public.f_private_compensacion_horario_asignacion(v.id_asignacion,v.fecha) j
+    WHERE v.cargo_codigo<>'ASISTENTE_VIRTUAL_PAGOS'
+  ), archivo AS (
+    SELECT ca.id,ca.nombre_archivo,ca.formato,ca.nombre_hoja,ca.fecha_desde,ca.fecha_hasta,
+      ca.zona_horaria,ca.fecha_confirmacion,ca.estado_carga
+    FROM public.tb_asistencia_carga ca
+    WHERE ca.estado_carga='CONFIRMADA'
+      AND v_contexto ->> 'alcance'<>'PROPIO'
+      AND EXISTS(SELECT 1 FROM visibles v WHERE v.id_carga=ca.id)
+    ORDER BY ca.fecha_confirmacion DESC,ca.id DESC LIMIT 1
+  )
+  SELECT jsonb_build_object(
+    'fecha_desde',p_fecha_desde,'fecha_hasta',p_fecha_hasta,
+    'alcance',v_contexto ->> 'alcance',
+    'archivo', (SELECT to_jsonb(ar) || jsonb_build_object(
+      'jornadas_visibles_vinculadas',(SELECT count(*) FROM visibles v WHERE v.id_carga=ar.id)) FROM archivo ar),
+    'estado_archivo',CASE WHEN v_contexto ->> 'alcance'='PROPIO' THEN 'RESTRINGIDO_POR_ALCANCE'
+      WHEN EXISTS(SELECT 1 FROM archivo) THEN 'CARGA_CONFIRMADA_VINCULADA' ELSE 'SIN_CARGA_VINCULADA' END,
+    'multiples_archivos',CASE WHEN v_contexto ->> 'alcance'='PROPIO' THEN NULL ELSE
+      (SELECT count(DISTINCT v.id_carga)>1 FROM visibles v
+        JOIN public.tb_asistencia_carga ca ON ca.id=v.id_carga AND ca.estado_carga='CONFIRMADA') END,
+    'horarios',COALESCE((SELECT jsonb_agg(to_jsonb(h) ORDER BY h.id) FROM horarios h),'[]'::jsonb),
+    'horario_unico',(SELECT to_jsonb(h) FROM horarios h WHERE (SELECT count(*) FROM horarios)=1),
+    'horarios_mixtos',(SELECT count(*)>1 FROM horarios),
+    'origen_parametros_horario','HORARIOS_REGISTRADOS_Y_VIGENCIAS',
+    'origen_estado_entrada','MINUTOS_TARDANZA_CONSOLIDADOS',
+    'origen_estado_salida','SALIDA_REAL_VS_PROGRAMADA',
+    'ultima_actualizacion_jornadas',(SELECT max(v.fecha_actualizacion) FROM visibles v),
+    'sin_jornadas_visibles',NOT EXISTS(SELECT 1 FROM visibles)) INTO v_cabecera;
+
+  RETURN v_base || jsonb_build_object('version_contrato','B2_02',
+    'cabecera',v_cabecera,'items',v_items);
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_get_tb_asistencia_panel(
+  date,date,bigint,bigint,character varying,character varying,integer,integer
+) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_get_tb_asistencia_panel(
+  date,date,bigint,bigint,character varying,character varying,integer,integer
+) TO authenticated;
+
+-- ============================================================================
+-- 9. PUNTUALIDAD MENSUAL AUTOMATICA
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_puntualidad_mes(
+  p_periodo date, p_id_colaborador bigint
+)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+DECLARE
+  desde date := date_trunc('month',p_periodo)::date;
+  hasta date := (date_trunc('month',p_periodo)+interval '1 month - 1 day')::date;
+  referencia date;
+  a public.tb_compensacion_asignacion%ROWTYPE;
+  r public.tb_compensacion_regla%ROWTYPE;
+  jornadas integer; tardanzas integer; incompletas integer; incidencias integer; evaluables integer;
+  primera bigint; monto numeric := 0; importe numeric := 0; estado text; motivo text;
+  detalle jsonb; concepto bigint; seguimiento jsonb;
+BEGIN
+  IF p_periodo IS NULL OR p_id_colaborador IS NULL THEN RAISE EXCEPTION 'Mes y colaborador obligatorios'; END IF;
+  referencia := LEAST(hasta,(now() AT TIME ZONE 'America/Lima')::date);
+  SELECT ax.* INTO a FROM public.tb_compensacion_asignacion ax
+    JOIN public.tb_estado e ON e.id=ax.id_estado AND upper(e.nombre)='ACTIVO'
+    WHERE ax.id_colaborador=p_id_colaborador AND ax.fecha_inicio<=LEAST(hasta,referencia)
+      AND (ax.fecha_fin IS NULL OR ax.fecha_fin>=desde)
+    ORDER BY ax.fecha_inicio DESC,ax.id DESC LIMIT 1;
+  IF a.id IS NOT NULL THEN
+    SELECT rx.* INTO r FROM public.f_private_compensacion_reglas_colaborador_fecha(a.id_plan,referencia,p_id_colaborador) rx
+      JOIN public.tb_compensacion_concepto co ON co.id=rx.id_concepto AND co.codigo='BONO_PUNTUALIDAD'
+      JOIN public.tb_estado ec ON ec.id=co.id_estado AND upper(ec.nombre)='ACTIVO'
+      JOIN public.tb_estado er ON er.id=rx.id_estado AND upper(er.nombre)='ACTIVO'
+      WHERE (rx.id_cargo IS NULL OR rx.id_cargo=a.id_cargo) AND (rx.id_sucursal IS NULL OR rx.id_sucursal=a.id_sucursal)
+      ORDER BY ((rx.id_cargo IS NOT NULL)::int+(rx.id_sucursal IS NOT NULL)::int) DESC,rx.prioridad DESC,rx.id DESC LIMIT 1;
+  END IF;
+  monto := GREATEST(LEAST(COALESCE(r.monto,0),COALESCE(r.tope_importe,r.monto,0)),0);
+  SELECT count(*)::int,
+    count(*) FILTER(WHERE public.f_private_asistencia_minutos_tardanza(j.entrada_programada,j.entrada_real,5)>0)::int,
+    count(*) FILTER(WHERE j.estado_dia IN('PENDIENTE','FALTA_ENTRADA','FALTA_SALIDA')
+      OR (j.estado_dia='COMPLETO' AND (j.entrada_programada IS NULL OR j.entrada_real IS NULL OR j.salida_real IS NULL)))::int,
+    min(j.id) FILTER(WHERE j.entrada_real IS NOT NULL AND j.entrada_programada IS NOT NULL),
+    count(*) FILTER(WHERE j.entrada_real IS NOT NULL AND j.entrada_programada IS NOT NULL)::int,
+    COALESCE(jsonb_agg(jsonb_build_object('fecha',j.fecha,'entrada_programada',j.entrada_programada,
+      'entrada_real',j.entrada_real,'minutos',public.f_private_asistencia_minutos_tardanza(j.entrada_programada,j.entrada_real,5))
+      ORDER BY j.fecha) FILTER(WHERE public.f_private_asistencia_minutos_tardanza(j.entrada_programada,j.entrada_real,5)>0),'[]'::jsonb)
+    INTO jornadas,tardanzas,incompletas,primera,evaluables,detalle
+    FROM public.tb_asistencia_jornada j WHERE j.id_colaborador=p_id_colaborador AND j.fecha BETWEEN desde AND hasta;
+  SELECT count(*)::int INTO incidencias FROM public.tb_compensacion_evento ev
+    LEFT JOIN public.tb_compensacion_penalidad_tipo pt ON pt.id=ev.id_penalidad_tipo
+    WHERE ev.id_colaborador_responsable=p_id_colaborador AND ev.periodo_imputacion=desde
+      AND ev.estado_evento IN('APROBADO','LIQUIDADO')
+      AND COALESCE(ev.datos#>>'{penalidad_tipo_snapshot,codigo}',pt.codigo,'') ~ '(UNIFORME|INDISCIPLINA)$';
+  IF tardanzas>0 THEN estado:='PERDIDO'; motivo:='Una tardanza mayor a 5 minutos hace perder el bono de todo el mes';
+  ELSIF incidencias>0 THEN estado:='PERDIDO'; motivo:='Incidencia aprobada de uniforme o indisciplina en el mes';
+  ELSIF jornadas=0 OR evaluables=0 THEN estado:='SIN_DATOS'; motivo:='Importa y confirma el Excel con entradas y horarios evaluables de este mes';
+  ELSIF incompletas>0 THEN estado:='REVISAR'; motivo:='Completa las marcaciones pendientes para evaluar el bono';
+  ELSIF r.id IS NULL OR r.tipo_calculo<>'FIJO' OR r.monto IS NULL THEN estado:='SIN_TARIFA'; motivo:='No hay un importe fijo de puntualidad configurado para el colaborador';
+  ELSIF monto=0 THEN estado:='NO_APLICA'; motivo:='El importe configurado del bono es S/ 0.00';
+  ELSE estado:='CONSERVA'; importe:=monto; motivo:='Sin tardanzas mayores a 5 minutos ni incidencias aprobadas que retiren el bono'; END IF;
+  -- Resumen mensual por persona. La tarifa se resuelve por fecha/asignacion,
+  -- no con el cargo actual: conserva importes personalizados y su vigencia.
+  WITH dias AS (
+    SELECT j.*,
+      public.f_private_asistencia_minutos_tardanza(j.entrada_programada,j.entrada_real,5) tarde,
+      CASE WHEN j.salida_programada IS NULL OR j.salida_real IS NULL THEN 0
+        ELSE GREATEST(FLOOR(EXTRACT(EPOCH FROM (j.salida_programada-j.salida_real))/60)::int,0) END anticipada,
+      rx.monto tarifa,
+      (ca.codigo<>'ASISTENTE_VIRTUAL_PAGOS'
+        AND EXTRACT(isodow FROM j.fecha)::smallint=ANY(h.dias_semana)
+        AND NOT(j.fecha=ANY(public.f_private_compensacion_calendario_asignacion(ax.id,j.fecha)))) penalizable
+    FROM public.tb_asistencia_jornada j
+    JOIN public.tb_compensacion_asignacion ax ON ax.id=j.id_asignacion
+    JOIN public.tb_compensacion_cargo ca ON ca.id=ax.id_cargo
+    CROSS JOIN LATERAL public.f_private_compensacion_jornada_fecha(ax.id_jornada,j.fecha) h
+    LEFT JOIN LATERAL (
+      SELECT rr.monto FROM public.f_private_compensacion_reglas_colaborador_fecha(ax.id_plan,j.fecha,p_id_colaborador) rr
+      JOIN public.tb_compensacion_concepto co ON co.id=rr.id_concepto AND co.codigo='PENALIDAD_TARDANZA'
+      JOIN public.tb_estado er ON er.id=rr.id_estado AND upper(er.nombre)='ACTIVO'
+      WHERE rr.tipo_calculo='POR_MINUTO'
+        AND (rr.id_cargo IS NULL OR rr.id_cargo=ax.id_cargo)
+        AND (rr.id_sucursal IS NULL OR rr.id_sucursal=ax.id_sucursal)
+      ORDER BY ((rr.id_cargo IS NOT NULL)::int+(rr.id_sucursal IS NOT NULL)::int) DESC,rr.prioridad DESC,rr.id DESC LIMIT 1
+    ) rx ON true
+    WHERE j.id_colaborador=p_id_colaborador AND j.fecha BETWEEN desde AND hasta
+  )
+  SELECT jsonb_build_object(
+    'minutos_tarde',COALESCE(sum(tarde),0),
+    'salidas_anticipadas',count(*) FILTER(WHERE anticipada>0),
+    'minutos_salida_anticipada',COALESCE(sum(anticipada),0),
+    'descuento_tardanzas',COALESCE(sum(ROUND(tarde*tarifa,2)) FILTER(WHERE penalizable),0),
+    'descuento_salidas_anticipadas',COALESCE(sum(ROUND(anticipada*tarifa,2)) FILTER(WHERE penalizable),0),
+    'descuentos_sin_tarifa',count(*) FILTER(WHERE penalizable AND (tarde>0 OR anticipada>0) AND tarifa IS NULL),
+    'horarios',COALESCE(jsonb_agg(DISTINCT jsonb_build_object(
+      'entrada',to_char(entrada_programada AT TIME ZONE 'America/Lima','HH24:MI'),
+      'salida',to_char(salida_programada AT TIME ZONE 'America/Lima','HH24:MI')))
+      FILTER(WHERE entrada_programada IS NOT NULL AND salida_programada IS NOT NULL),'[]'::jsonb))
+  INTO seguimiento FROM dias;
+  -- Mostrar el horario asignado aun cuando todavia no hay marcaciones.
+  IF seguimiento->'horarios'='[]'::jsonb AND a.id IS NOT NULL THEN
+    SELECT seguimiento||jsonb_build_object('horarios',jsonb_build_array(jsonb_build_object(
+      'entrada',to_char(h.hora_entrada,'HH24:MI'),'salida',to_char(h.hora_salida,'HH24:MI'))))
+      INTO seguimiento FROM public.f_private_compensacion_jornada_fecha(a.id_jornada,referencia) h;
+  END IF;
+  RETURN COALESCE(seguimiento,'{}'::jsonb)||jsonb_build_object('id_colaborador',p_id_colaborador,'periodo',desde,'estado',estado,'motivo',motivo,
+    'tolerancia_minutos',5,'jornadas',jornadas,'tardanzas',tardanzas,'marcaciones_pendientes',incompletas,
+    'incidencias',incidencias,'bono_referencia',monto,'importe',importe,'detalle_tardanzas',detalle,
+    'id_jornada',primera,'id_asignacion',a.id,'id_regla',r.id,'id_concepto',r.id_concepto,
+    'regla_snapshot',to_jsonb(r),'provisional',hasta >= (now() AT TIME ZONE 'America/Lima')::date);
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_puntualidad_mes(date,bigint) FROM PUBLIC,anon,authenticated;
+
+-- GENERADOR DROP FUNCTION: FUNCIONES AFECTADAS
 SELECT 'DROP FUNCTION IF EXISTS ' ||
        n.nspname || '.' ||
        p.proname || '(' ||
@@ -1185,12 +1472,9 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
+  'f_private_asistencia_minutos_tardanza',
+  'f_private_compensacion_puntualidad_mes',
   'f_private_asistencia_consolidar_carga',
-  'f_get_tb_asistencia_carga',
-  'f_post_tb_asistencia_carga',
-  'f_post_tb_asistencia_carga_validar',
-  'f_get_tb_asistencia_marcacion',
-  'f_post_tb_asistencia_carga_confirmar',
-  'f_get_tb_asistencia_jornada'
+  'f_get_tb_asistencia_panel'
 )
 ORDER BY n.nspname, p.proname;

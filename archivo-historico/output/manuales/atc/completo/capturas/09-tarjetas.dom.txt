@@ -1,0 +1,88 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Tarjetas Erróneas"
+- main:
+  - heading "Seguridad Tarjeta" [level=1]
+  - generic "Resumen de tarjetas":
+    - article:
+      - heading "Pendientes" [level=2]
+      - paragraph: "0"
+      - paragraph: Esperando revisión
+    - article:
+      - heading "Aprobadas" [level=2]
+      - paragraph: "0"
+      - paragraph: S/ 0.00
+    - article:
+      - heading "Rechazadas" [level=2]
+      - paragraph: "0"
+      - paragraph: Con motivo
+  - heading "Registrar Tarjeta de Terceros" [level=2]
+  - generic: Nro. Documento
+  - textbox "Nro. Documento":
+    - /placeholder: 8 dígitos
+  - generic: Nombre
+  - textbox "Nombre":
+    - /placeholder: Ingrese el nombre
+  - generic: Fecha
+  - group "Fecha":
+    - button "Calendario Fecha":
+      - generic: 2 nov. 2026
+  - textbox: 2026-11-02
+  - generic: Tipo
+  - textbox "Tipo" [disabled]: Tarjeta de terceros
+  - generic: Notas
+  - textbox "Notas":
+    - /placeholder: Escribe una nota
+  - button "Ampliar nota":
+  - text: Evidencia
+  - generic: "*"
+  - textbox "Evidencia *":
+    - /placeholder: Enlace HTTPS de la detección
+  - generic: Operación
+  - textbox "Operación":
+    - /placeholder: Código, si existe
+  - button "Guardar":
+    - generic: Guardar
+  - paragraph: Un intento bloqueado con evidencia puede revisarse sin operación pagada. Si existe una operación, indica su código exacto.
+  - region "Tarjetas reportadas":
+    - heading "Filtros de Búsqueda" [level=2]
+    - generic: Buscar
+    - textbox "Buscar":
+      - /placeholder: Cliente, DNI o notas
+    - generic: Estado
+    - button "Todos Estado":
+      - paragraph: Todos
+    - combobox
+    - generic: Mes
+    - 'button "Mes: noviembre de 2026"':
+      - generic: noviembre de 2026
+    - button "Limpiar":
+      - generic: Limpiar
+    - button "Actualizar":
+      - generic: Actualizar
+    - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+      - table:
+        - rowgroup:
+          - row "DNI Cliente Detectado por Fecha detectada Comisión Estado Notas Acciones":
+            - columnheader "DNI"
+            - columnheader "Cliente"
+            - columnheader "Detectado por"
+            - columnheader "Fecha detectada"
+            - columnheader "Comisión"
+            - columnheader "Estado"
+            - columnheader "Notas"
+            - columnheader "Acciones"
+        - rowgroup:
+          - row "No hay tarjetas reportadas en este período Revisa el mes y los filtros seleccionados.":
+            - cell "No hay tarjetas reportadas en este período Revisa el mes y los filtros seleccionados.":
+              - paragraph: No hay tarjetas reportadas en este período
+              - paragraph: Revisa el mes y los filtros seleccionados.
+    - generic: Página 1 de 1
+    - button "20 por página Filas por página":
+      - paragraph: 20 por página
+    - combobox
+    - button "Página anterior" [disabled]:
+    - button "Página siguiente" [disabled]:

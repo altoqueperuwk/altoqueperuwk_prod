@@ -1,0 +1,13 @@
+{
+  "environment": "development",
+  "at": "2026-10-21T09:59:23.323Z",
+  "functions": [
+    "f_lock_tb_cajas_operativas",
+    "f_lock_tb_pago_deuda_familia",
+    "f_patch_tb_pago_deuda_match",
+    "f_patch_tb_pago_deuda_salida",
+    "f_patch_tb_pago_deuda_pagado",
+    "f_post_tb_operacion_caja_desde_proceso"
+  ],
+  "committed": true
+}

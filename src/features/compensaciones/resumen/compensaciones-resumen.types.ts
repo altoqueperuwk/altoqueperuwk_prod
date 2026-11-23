@@ -18,4 +18,3 @@ export interface CompensacionPeriodo {
     eventosPendientes: number | null;
     tieneCierreVigente: boolean;
 }
-

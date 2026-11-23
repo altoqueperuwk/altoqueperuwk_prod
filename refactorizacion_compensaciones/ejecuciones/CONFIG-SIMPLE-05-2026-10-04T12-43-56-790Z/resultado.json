@@ -1,0 +1,331 @@
+{
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    "contrato_f_patch_tb_compensacion_jornada",
+    "contrato_f_private_compensacion_jornada_fecha",
+    "contrato_f_private_compensacion_jornada_tramos",
+    "contrato_f_private_compensacion_horario_asignacion",
+    "contrato_f_post_compensacion_configuracion_guardar",
+    "contrato_f_private_asistencia_consolidar_carga",
+    "contrato_f_get_tb_asistencia_panel",
+    "contrato_f_post_tb_asistencia_solicitud_resolver",
+    "contrato_f_private_compensacion_liquidacion_simular",
+    {
+      "name": "captura_tolerancia_original",
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "horario_hoy_no_cambia",
+      "actual": "09:00:00",
+      "expected": "09:00:00"
+    },
+    {
+      "name": "horario_manana_aplica",
+      "actual": "10:00:00",
+      "expected": "10:00:00"
+    },
+    {
+      "name": "dos_capturas_automaticas",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "sin_cambio_no_duplica_vigencia",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "reimportacion_preserva_entrada",
+      "actual": "09:00",
+      "expected": "09:00"
+    },
+    {
+      "name": "reimportacion_preserva_tolerancia",
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "reimportacion_preserva_descanso",
+      "actual": 60,
+      "expected": 60
+    },
+    {
+      "name": "reimportacion_preserva_tardanza",
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "name": "nueva_jornada_entrada",
+      "actual": "10:00",
+      "expected": "10:00"
+    },
+    {
+      "name": "nueva_jornada_tolerancia",
+      "actual": 15,
+      "expected": 15
+    },
+    {
+      "name": "nueva_jornada_sin_tardanza",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "nueva_jornada_descanso",
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "name": "correccion_usa_tolerancia_registrada",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "name": "correccion_preserva_descanso",
+      "actual": 60,
+      "expected": 60
+    },
+    {
+      "name": "extra_preserva_horas_ordinarias_registradas",
+      "actual": 7.81,
+      "expected": 7.81
+    },
+    {
+      "name": "extra_nuevo_usa_refrigerio_nuevo",
+      "actual": 8.33,
+      "expected": 8.33
+    },
+    {
+      "name": "panel_muestra_horarios_mixtos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "panel_dos_horarios_mismo_catalogo",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "legacy_preserva_hora_conocida",
+      "actual": "08:00:00",
+      "expected": "08:00:00"
+    },
+    {
+      "name": "motor_separa_cambio_horario",
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "motor_preserva_sueldo_cambio_horas",
+      "actual": 1500,
+      "expected": 1500
+    },
+    {
+      "name": "historial_captura_horario",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "tabla_vigencias_privada",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "helper_horario_privado",
+      "actual": true,
+      "expected": true
+    },
+    "catalogo_sin_matriz_publicada",
+    "captura_completa_al_registrar",
+    "catalogo_efectivo_no_lee_mutacion_origen",
+    "no_autoaprobacion_incidencia",
+    "descargo_capturado_sigue_obligatorio",
+    "descuento_original_conservado",
+    "nuevo_reporte_toma_nueva_captura",
+    "lectura_coincide_con_aprobacion",
+    "fecha_evento_lima_en_limite_mes",
+    "snapshot_antiguo_parcial_conserva_importes",
+    "bono_nulo_capturado_no_se_reemplaza",
+    "helper_penalidades_privado_anon",
+    "helper_incidencia_privado_anon",
+    "helper_penalidades_privado_authenticated",
+    "helper_incidencia_privado_authenticated",
+    "guardado_sin_publicacion_y_fecha_lima",
+    "matriz_no_publicada",
+    "tarifa_efectiva_manana",
+    "ultimo_guardado_del_dia",
+    "snapshot_anterior_inmutable",
+    "referencia_anterior_obsoleta",
+    "guardado_repetido_sin_snapshot_nuevo",
+    "sin_acceso_tabla_anon",
+    "helper_privado_anon",
+    "sin_acceso_tabla_authenticated",
+    "helper_privado_authenticated",
+    "rpc_authenticated",
+    "no_guarda_en_periodo_cerrado",
+    "sin_autenticacion",
+    "motor_tramos_sin_version_publicada",
+    "motor_sueldo_con_parametros_efectivos",
+    "calendario_efectivo_sin_publicacion",
+    "recalculo_no_lee_monto_mutado_del_origen",
+    "captura_al_registrar",
+    "nuevo_registro_nueva_tarifa",
+    "no_autoaprobacion",
+    "tarifa_anterior_conservada",
+    "tarifa_nueva_conservada",
+    "snapshot_no_se_pierde",
+    "sin_tarifa_no_registra",
+    "fecha_lima_independiente_sesion",
+    "febrero_completo",
+    "medio_mes",
+    "solo_domingo",
+    "sin_dias",
+    "rango_inverso",
+    "inicio_null",
+    "sin_calendario",
+    "independiente_timezone",
+    "sin_huellero_bloquea_presencial",
+    "mes_completo_importe",
+    "mes_completo_sin_bloqueos",
+    "ausencia_descuenta_dia",
+    "justificado_pagable",
+    "domingo_no_infla_sueldo",
+    "domingo_no_oculta_dia_faltante",
+    "alta_medio_mes",
+    "cese_tramo",
+    "part_am_usa_sueldo_configurado",
+    "part_pm_usa_sueldo_configurado",
+    "virtual_sin_huellero_pagable",
+    "virtual_sin_bloqueo_asistencia",
+    "virtual_no_recibe_penalidad_minutos",
+    "huellero_no_genera_ausencias_virtuales",
+    "huellero_no_actualiza_virtuales",
+    "compatibilidad_calendario_virtual",
+    "extra_puntual",
+    "entrada_anticipada_no_extra",
+    "extra_una_hora",
+    "extra_sin_entrada",
+    "extra_incompleta",
+    "entrada_posterior_al_horario",
+    "extra_salida_invertida",
+    "extra_nocturna",
+    "valor_extra_0",
+    "valor_extra_60",
+    "valor_extra_120",
+    "valor_extra_180",
+    "recargos_configurables",
+    "feriado_inexistente_rechazado",
+    "feriados_objeto_rechazado",
+    "recargo_texto_rechazado",
+    "feriado_desduplicado",
+    "calendario_excluye_feriado",
+    "motor_extra_180",
+    "huellero_calcula_extra_180",
+    "feriado_sin_marcacion_no_bloquea",
+    "feriado_preserva_sueldo_mes",
+    "huellero_feriado_descanso",
+    "trabajo_feriado_requiere_revision",
+    "calendario_otro_anio_bloquea",
+    "cambio_cargo_tramos",
+    "cambio_cargo_dos_tramos",
+    "extra_part_time_respeta_refrigerio",
+    "cambio_version_medio_mes",
+    "cambio_version_dos_tramos",
+    "rpc_config_rechaza_feriado_invalido",
+    "rpc_patch_rechaza_calendario_invalido",
+    "rpc_correccion_recalcula_extra",
+    "rpc_correccion_protege_periodo_cerrado",
+    "b04_baseline_sin_bloqueos",
+    "FALTA_ENTRADA_bloquea",
+    "FALTA_ENTRADA_identifica_jornada",
+    "FALTA_ENTRADA_impide_persistir",
+    "FALTA_ENTRADA_sin_liquidacion",
+    "FALTA_ENTRADA_resolucion_desbloquea",
+    "FALTA_ENTRADA_resolucion_sueldo",
+    "FALTA_SALIDA_bloquea",
+    "FALTA_SALIDA_identifica_jornada",
+    "FALTA_SALIDA_impide_persistir",
+    "FALTA_SALIDA_sin_liquidacion",
+    "FALTA_SALIDA_resolucion_desbloquea",
+    "FALTA_SALIDA_resolucion_sueldo",
+    "PENDIENTE_bloquea",
+    "PENDIENTE_identifica_jornada",
+    "PENDIENTE_impide_persistir",
+    "PENDIENTE_sin_liquidacion",
+    "PENDIENTE_resolucion_desbloquea",
+    "PENDIENTE_resolucion_sueldo",
+    "JUSTIFICADO_no_requiere_marcacion",
+    "JUSTIFICADO_preserva_sueldo",
+    "VACACIONES_no_requiere_marcacion",
+    "VACACIONES_preserva_sueldo",
+    "LICENCIA_no_requiere_marcacion",
+    "LICENCIA_preserva_sueldo",
+    "sueldo_por_dia_bloquea_marcacion",
+    "virtual_sin_bloqueo_marcacion",
+    "feriado_sin_bloqueo_marcacion"
+  ],
+  "changes": [
+    {
+      "file": "17.compensaciones_personal_configuracion.sql",
+      "sha256": "acb4d771938dd4fb5ca77478494eed912e832c5a05d377c8e1f7b4a26d61fab0"
+    },
+    {
+      "file": "18.compensaciones_asistencia_evidencias.sql",
+      "table": "tb_asistencia_jornada",
+      "sha256": "87e94331d867961015f4a8b90ec4bfdd22c761769f300acc40f7a6c79d42b3ed"
+    },
+    {
+      "file": "18.compensaciones_asistencia_evidencias.sql",
+      "table": "tb_asistencia_jornada_his",
+      "sha256": "59362388aece110add168120b3a09f01aba3ed88a16b34c730f0374bdfbeda99"
+    },
+    {
+      "file": "20.compensaciones_seguridad_personal_funciones.sql",
+      "name": "f_patch_tb_compensacion_jornada",
+      "sha256": "f9599a932f8d5b2a24646a33ca5c25bcaa340deaf5bbf907fcf051e74b5784b6"
+    },
+    {
+      "file": "22.compensaciones_matriz_funciones.sql",
+      "name": "f_private_compensacion_jornada_fecha",
+      "sha256": "c4741759cac8e9a7a49c177a497112ead335ceb7d4f1d2fffa941751b881789e"
+    },
+    {
+      "file": "22.compensaciones_matriz_funciones.sql",
+      "name": "f_private_compensacion_jornada_tramos",
+      "sha256": "5ef718585fc79423503c735454148c45235199e88d658f1e8089efddc219d874"
+    },
+    {
+      "file": "22.compensaciones_matriz_funciones.sql",
+      "name": "f_private_compensacion_horario_asignacion",
+      "sha256": "66f30070f386671da2f4dda41fe416cd031a2d37c04c11d5150d14f87c6eff70"
+    },
+    {
+      "file": "22.compensaciones_matriz_funciones.sql",
+      "name": "f_post_compensacion_configuracion_guardar",
+      "sha256": "66554fd0b0e578de544afe02288b916ceb163af44151b222565075602908b00c"
+    },
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_private_asistencia_consolidar_carga",
+      "sha256": "81c7003dc7d7c3666fd4b14ee220bfbda64f22d7e8571695510bae89ed6268c8"
+    },
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_get_tb_asistencia_panel",
+      "sha256": "c5d2478dbc8ec677437f2d5b6c6df8ba282c8b4720a0b803279a8dbf20fc4607"
+    },
+    {
+      "file": "26.compensaciones_asistencia_correcciones_funciones.sql",
+      "name": "f_post_tb_asistencia_solicitud_resolver",
+      "sha256": "6990793e96c001ba6ce6097dab39d39acfaa30d07398780ac2bda6c3f5930c02"
+    },
+    {
+      "file": "30.compensaciones_preliquidacion_funciones.sql",
+      "name": "f_private_compensacion_liquidacion_simular",
+      "sha256": "f714ec54b8d0efacebcb31ae52404a8dccfd1269ca9a531e745dcc33b447f86c"
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-05-2026-10-04T12-43-56-790Z",
+  "status": "validated_rolled_back"
+}

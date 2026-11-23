@@ -1,0 +1,10 @@
+{
+  "base": "562382dd9c01691c36bfed1fb25be2dba2847ec7",
+  "commit": "043bed29f5c863f6dc4fa98dd1e623d9f87838a7",
+  "files": [
+    "src/features/operaciones/efectivizacion/bancaria/utils/saldo-banco.test.ts",
+    "src/features/operaciones/efectivizacion/bancaria/utils/saldo-banco.ts"
+  ],
+  "head": "35bddd044e96e899dfb0b46994769ec60c6f0924",
+  "isolatedIndex": true
+}

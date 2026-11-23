@@ -1,0 +1,25 @@
+- complementary:
+  - button "Cerrar menu":
+  - button "Al Toque Peru":
+    - generic: Al Toque Peru
+  - list:
+    - generic "Operaciones":
+      - generic: Operaciones
+  - button "Bandeja":
+    - generic: Bandeja
+  - button "Light mode":
+    - generic: Light mode
+  - button "Cerrar sesión":
+    - generic: Cerrar sesión
+  - generic: J
+  - paragraph: Área de Pagos
+  - paragraph: bcp_uno
+- banner:
+  - button "Abrir menu" [active]:
+  - navigation "Breadcrumb":
+    - generic: Home
+- main:
+  - heading "Bienvenido, bcp_uno" [level=1]
+  - paragraph: Panel de administración Al Toque Peru
+  - heading "Resumen" [level=2]
+  - paragraph: Selecciona una sección del menú para comenzar.

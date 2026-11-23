@@ -1,0 +1,261 @@
+diff --git a/backend/backend_implementacion/03.operacion_proceso_y_excel.sql b/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
+index 81392e5..ab425fe 100644
+--- a/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
++++ b/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
+@@ -1660,12 +1660,18 @@ DECLARE
+   v_dup_id bigint;
+   v_monto_duplicidad numeric;
+   v_codigo_duplicidad character varying;
++  v_es_safetypay boolean := false;
+   v_calc_serv jsonb;
+   v_comision_efectivizacion jsonb;
+   v_calc_ing jsonb;
+   v_calc_sal jsonb;
+   v_sincroniza_cliente boolean := false;
+ BEGIN
++  SELECT EXISTS (
++    SELECT 1 FROM public.tb_codigo_servicio cs
++    WHERE cs.id = p_id_codigo_servicio
++      AND LOWER(BTRIM(cs.nombre)) = 'safetypay'
++  ) INTO v_es_safetypay;
+   IF p_monto_deposito_cliente IS NOT NULL THEN
+     p_monto_deposito_cliente := ROUND(p_monto_deposito_cliente::numeric, 2);
+   END IF;
+@@ -1923,6 +1929,10 @@ BEGIN
+   v_flag_retenido_final := COALESCE((v_clasificacion_horaria->>'flag_retenido')::boolean, false);
+ 
+   v_codigo_duplicidad := NULLIF(BTRIM(COALESCE(p_codigo_operacion_deposito_cliente, '')), '');
++    -- Solo se normaliza la clave; se guarda el código original.
++    IF v_es_safetypay AND v_codigo_duplicidad ~ '^[0-9]+$' THEN
++      v_codigo_duplicidad := COALESCE(NULLIF(LTRIM(v_codigo_duplicidad, '0'), ''), '0');
++    END IF;
+ 
+   IF v_codigo_duplicidad IS NOT NULL
+      AND p_id_codigo_servicio IS NOT NULL
+@@ -1944,7 +1954,11 @@ BEGIN
+     WHERE 1 = 1
+       -- AND dni_cliente = p_dni_cliente
+       AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = v_monto_duplicidad
+-      AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
++      AND (CASE
++            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
++              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
++            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
++          END) = UPPER(v_codigo_duplicidad)
+       AND id_codigo_servicio = p_id_codigo_servicio
+       AND fecha_deposito_cliente::date BETWEEN (p_fecha_deposito_cliente::date - 7) AND (p_fecha_deposito_cliente::date + 7)
+     LIMIT 1;
+@@ -4671,6 +4685,7 @@ DECLARE
+   v_cliente_comunidad bigint;
+   v_dup_id bigint;
+   v_codigo_duplicidad character varying;
++  v_es_safetypay boolean := false;
+   v_banco_cliente_id bigint;
+   v_banco_cliente_nombre character varying;
+   v_calc_serv jsonb;
+@@ -4697,6 +4712,11 @@ DECLARE
+   v_nombre_archivo_final character varying;
+   v_fecha_carga_excel timestamp with time zone;
+ BEGIN
++  SELECT EXISTS (
++    SELECT 1 FROM public.tb_codigo_servicio cs
++    WHERE cs.id = p_id_codigo_servicio
++      AND LOWER(BTRIM(cs.nombre)) = 'safetypay'
++  ) INTO v_es_safetypay;
+   SELECT username INTO v_username
+   FROM public.tb_usuario
+   WHERE id = p_id_usuario;
+@@ -5071,6 +5091,10 @@ BEGIN
+ 
+     IF v_error_motivo IS NULL THEN
+       v_codigo_duplicidad := NULLIF(BTRIM(COALESCE(v_fila.codigo_operacion, '')), '');
++    -- Solo se normaliza la clave; se guarda el código original.
++    IF v_es_safetypay AND v_codigo_duplicidad ~ '^[0-9]+$' THEN
++      v_codigo_duplicidad := COALESCE(NULLIF(LTRIM(v_codigo_duplicidad, '0'), ''), '0');
++    END IF;
+       IF v_codigo_duplicidad IS NOT NULL THEN
+         -- Fast path: duplicated rows do not need to wait for an advisory lock.
+         SELECT id
+@@ -5078,7 +5102,11 @@ BEGIN
+         FROM public.tb_operacion_proceso
+         WHERE id_codigo_servicio = p_id_codigo_servicio
+           AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = ROUND(COALESCE(v_monto, 0)::numeric, 2)
+-          AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
++          AND (CASE
++            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
++              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
++            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
++          END) = UPPER(v_codigo_duplicidad)
+           AND fecha_deposito_cliente >= (v_fecha_deposito::date - 7)
+           AND fecha_deposito_cliente < (v_fecha_deposito::date + 8)
+         LIMIT 1;
+@@ -5098,7 +5126,11 @@ BEGIN
+           FROM public.tb_operacion_proceso
+           WHERE id_codigo_servicio = p_id_codigo_servicio
+             AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = ROUND(COALESCE(v_monto, 0)::numeric, 2)
+-            AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
++            AND (CASE
++            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
++              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
++            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
++          END) = UPPER(v_codigo_duplicidad)
+             AND fecha_deposito_cliente >= (v_fecha_deposito::date - 7)
+             AND fecha_deposito_cliente < (v_fecha_deposito::date + 8)
+           LIMIT 1;
+@@ -5516,6 +5548,7 @@ DECLARE
+   v_cliente_nombre character varying;
+   v_dup_id bigint;
+   v_codigo_duplicidad character varying;
++  v_es_safetypay boolean := false;
+   v_id_empresa_cuenta_ingreso bigint;
+   v_itf_cuenta numeric := 0;
+   v_flag_por_sol_comision_banco_ingreso boolean := false;
+@@ -5546,6 +5579,11 @@ DECLARE
+   v_nombre_archivo_final character varying;
+   v_fecha_carga_excel timestamp with time zone;
+ BEGIN
++  SELECT EXISTS (
++    SELECT 1 FROM public.tb_codigo_servicio cs
++    WHERE cs.id = p_id_codigo_servicio
++      AND LOWER(BTRIM(cs.nombre)) = 'safetypay'
++  ) INTO v_es_safetypay;
+   SELECT username INTO v_username
+   FROM public.tb_usuario
+   WHERE id = p_id_usuario;
+@@ -5874,6 +5912,10 @@ BEGIN
+     END IF;
+ 
+     v_codigo_duplicidad := NULLIF(BTRIM(COALESCE(v_fila.codigo_operacion, '')), '');
++    -- Solo se normaliza la clave; se guarda el código original.
++    IF v_es_safetypay AND v_codigo_duplicidad ~ '^[0-9]+$' THEN
++      v_codigo_duplicidad := COALESCE(NULLIF(LTRIM(v_codigo_duplicidad, '0'), ''), '0');
++    END IF;
+     IF v_codigo_duplicidad IS NOT NULL THEN
+       -- Serialize identical deposits across simultaneous Excel loads.
+       PERFORM pg_advisory_xact_lock(
+@@ -5889,7 +5931,11 @@ BEGIN
+       WHERE 1 = 1
+         -- AND dni_cliente = v_dni_parseado
+         AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = ROUND(COALESCE(v_monto, 0)::numeric, 2)
+-        AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
++        AND (CASE
++            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
++              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
++            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
++          END) = UPPER(v_codigo_duplicidad)
+         AND id_codigo_servicio = p_id_codigo_servicio
+         AND fecha_deposito_cliente::date BETWEEN (v_fecha_deposito::date - 7) AND (v_fecha_deposito::date + 7)
+       LIMIT 1;
+@@ -6507,11 +6553,7 @@ END;
+ $$;
+ 
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN ('f_patch_tb_operacion_proceso_eliminar')
+-ORDER BY n.nspname, p.proname;
++SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
++WHERE p.proname IN ('f_post_tb_operacion_proceso', 'f_post_tb_operacion_proceso_excel', 'f_post_tb_operacion_proceso_excel_ganancia')
++ORDER BY n.nspname,p.proname;
+diff --git a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
+index 402b06b..736cd5e 100644
+--- a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
++++ b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
+@@ -275,8 +275,8 @@ describe("excel-parser", () => {
+ 
+ describe("formatos SafetyPay", () => {
+     it.each([
+-        [["Nro. Documento", "Importe", "Orden de pago", "Fecha", "Estado"], "11/12/2026 16:10:00"],
+-        [["Nro Documento", "Importe de la venta", "Id. de transacción", "Fecha", "Estado"], "11/12/2026 16:10:00"],
++        [["Nro. Documento", "Importe", "Operación", "Fecha", "Estado"], "11/12/2026 16:10:00"],
++        [["Nro Documento", "Importe de la venta", "Id. de operación", "Fecha", "Estado"], "11/12/2026 16:10:00"],
+         [["DNI", "Monto", "Operación", "Pagado", "Estado"], "12/11/26, 4:10 p. m."],
+     ])("conserva los formatos anteriores y admite el nuevo %j", (headers, date) => {
+         const [row] = mapExcelRows([headers, ["01234567", 1500, "126316922236236", date, "Pagado"]], "safetypay");
+@@ -305,3 +305,20 @@ it("no desplaza columnas cuando Pagado está vacío en SafetyPay", () => {
+     const rows = mapExcelRows([["Cliente","DNI","Monto","Estado","Vence","Referencia","Operación","Solicitud","Pagado"], ["Cliente", "01234567",1500,"Pendiente","12/11/26, 6:14 p. m.","", "126316922236236", "12/11/26, 4:14 p. m.", ""]], "safetypay");
+     expect(rows[0]).toMatchObject({dni:"01234567", monto:"1500",estado:"Pendiente",codigo_operacion:"126316922236236"});
+ });
++
++it("conserva ceros de operación en HTML solo para SafetyPay", async () => {
++    const code = "0126321177805405";
++    const html = `<html><head><meta charset="utf-8" /></head><body><table><tr><th>DNI</th><th>Monto</th><th>Operación</th><th>Pagado</th><th>Estado</th></tr><tr><td>12345678</td><td>1500</td><td style="mso-number-format:'@'">${code}</td><td>18/11/26, 4:10 p. m.</td><td>Pagado</td></tr></table></body></html>`;
++    const bytes = new TextEncoder().encode(html);
++    const rows = await readExcelRowsFromFile({name:"safetypay.xls",arrayBuffer:async()=>bytes.buffer} as File, "safetypay");
++    expect(rows[0]).toMatchObject({codigo_operacion:code,monto:"1500",fecha_pago:"2026-11-18 16:10:00"});
++});
++
++it("conserva el texto y el formato numérico de operación en XLSX SafetyPay", async () => {
++    const sheet = XLSX.utils.aoa_to_sheet([["DNI","Monto","Id. de operación","Pagado","Estado"],["12345678",1500,"0126321177805405","18/11/26, 4:10 p. m.","Pagado"],["12345678",1500,126321177805405,"18/11/26, 4:10 p. m.","Pagado"]]);
++    sheet.C3.z="0000000000000000";
++    const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,sheet,"Operaciones");
++    const bytes=XLSX.write(book,{type:"array",bookType:"xlsx"});
++    const rows=await readExcelRowsFromFile({name:"safetypay.xlsx",arrayBuffer:async()=>bytes} as File,"safetypay");
++    expect(rows.map(r=>r.codigo_operacion)).toEqual(["0126321177805405","0126321177805405"]);
++});
+diff --git a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
+index bacb49f..3258a85 100644
+--- a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
++++ b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
+@@ -81,7 +81,7 @@ const excelHeaderConfig: Record<`/operaciones/${OperacionRutaBancaria}`, HeaderA
+     "/operaciones/safetypay": {
+         dni: ["Nro. Documento", "Nro Documento", "DNI"],
+         monto: ["Importe", "Importe de la venta", "Monto"],
+-        codigo_operacion: ["Orden de pago", "Id. de transacción", "Operación"],
++        codigo_operacion: ["Operación", "Id. de operación"],
+         fecha_pago: ["Fecha", "Pagado"],
+         estado: ["Estado"],
+     },
+@@ -202,6 +202,18 @@ const parseHtmlMatrix = (content: string, config: HeaderAliasConfig): unknown[][
+     for (const table of tables) {
+         const sheet = XLSX.utils.table_to_sheet(table);
+         const matrix = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "", raw: true });
++        // Solo SafetyPay: table_to_sheet convierte identificadores numéricos a Number,
++        // incluso si el HTML declara formato de texto. Recuperar el texto original.
++        if (config === excelHeaderConfig["/operaciones/safetypay"]) {
++            const match = findHeaderMatch(matrix, config);
++            if (match) {
++                const sourceRows = Array.from(table.rows);
++                for (let row = match.headerRowIndex + 1; row < matrix.length; row += 1) {
++                    const cell = sourceRows[row]?.cells[match.idxCodigoOperacion];
++                    if (cell) matrix[row][match.idxCodigoOperacion] = cell.textContent?.trim() ?? "";
++                }
++            }
++        }
+         const nonEmptyCells = matrix.reduce(
+             (acc, row) => acc + row.filter((cell) => String(cell ?? "").trim() !== "").length,
+             0,
+@@ -243,7 +255,8 @@ export const readMatrix = (buffer: ArrayBuffer, config: HeaderAliasConfig, fileN
+ 
+     for (const options of readOptions) {
+         try {
+-            let workbook = XLSX.read(buffer, options);
++            const isSafetyPay = config === excelHeaderConfig["/operaciones/safetypay"];
++            let workbook = XLSX.read(buffer, { ...options, ...(isSafetyPay ? { cellNF: true } : {}) });
+             const xData = XLSX.write(workbook, { type: "array", bookType: "xlsx" });
+             workbook = XLSX.read(xData, { type: "array" });
+ 
+@@ -252,6 +265,18 @@ export const readMatrix = (buffer: ArrayBuffer, config: HeaderAliasConfig, fileN
+             if (!sheet) continue;
+ 
+             const matrix = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "", raw: true });
++            if (config === excelHeaderConfig["/operaciones/safetypay"]) {
++                const match = findHeaderMatch(matrix, config);
++                if (match) {
++                    const range = XLSX.utils.decode_range(sheet["!ref"] ?? "A1");
++                    for (let row = match.headerRowIndex + 1; row < matrix.length; row += 1) {
++                        const cell = sheet[XLSX.utils.encode_cell({ r: row + range.s.r, c: match.idxCodigoOperacion + range.s.c })];
++                        if (cell) matrix[row][match.idxCodigoOperacion] = String(
++                            cell.t === "n" && !/^\d+$/.test(cell.w ?? "") ? cell.v : cell.w ?? cell.v ?? "",
++                        ).trim();
++                    }
++                }
++            }
+             if (matrix.length > 1) return matrix;
+         } catch {
+             continue;

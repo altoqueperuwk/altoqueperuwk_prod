@@ -1,0 +1,8 @@
+{
+  "environment": "development",
+  "applied": false,
+  "sha256": "fe3d793262aefe4c90fdc570bc3b5de96407a2f59fb0282ebc8aed79f717cbab",
+  "fixtures_reverted": true,
+  "existing_functions_unchanged": true,
+  "acceptance": "RPC registro y pago, pendiente/valida, bono, mes, aislamiento, liberacion e idempotencia aprobados"
+}

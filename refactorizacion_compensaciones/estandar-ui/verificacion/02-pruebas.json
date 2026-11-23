@@ -1,0 +1,21 @@
+{
+    "date": "2026-11-17",
+    "wideAttempt": {
+        "passed": 1720,
+        "failed": 19,
+        "skipped": 14
+    },
+    "afterCorrections": {
+        "passed": 56,
+        "failed": 0,
+        "skipped": 0
+    },
+    "rerunSuites": [
+        "src/features/compensaciones/asistencia/asistencia-solicitudes-table.test.tsx",
+        "src/features/compensaciones/evidencias/referidos-page.test.tsx",
+        "src/features/compensaciones/evidencias/referidos.test.tsx"
+    ],
+    "remainingFailedSuites": [],
+    "typescriptRoot": true,
+    "typescriptApplication": true
+}

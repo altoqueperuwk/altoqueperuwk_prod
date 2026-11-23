@@ -1,0 +1,8 @@
+{
+  "environment": "production",
+  "function": "f_patch_tb_operacion_proceso_eliminar",
+  "committed": true,
+  "contractAndPermissionsPreserved": true,
+  "at": "2026-11-04T13:04:57.010Z",
+  "noFinancialOperationsExecuted": true
+}

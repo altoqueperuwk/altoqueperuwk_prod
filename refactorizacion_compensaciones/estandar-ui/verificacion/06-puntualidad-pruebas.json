@@ -1,0 +1,42 @@
+{
+    "date": "2026-11-17",
+    "route": "/compensaciones/otros-bonos/bono_puntualidad",
+    "brand": "unchanged",
+    "directedRun": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+    },
+    "folderAndComponentsRun": {
+        "passed": 550,
+        "failed": 0,
+        "skipped": 7
+    },
+    "typescript": {
+        "root": true,
+        "app": true
+    },
+    "browser": {
+        "profile": "Administrador",
+        "darkWidth": 1280,
+        "lightWidth": 1024,
+        "noPageOverflow": true,
+        "columns": 8,
+        "mainButtonHeight": 36,
+        "numericColumnsRightAligned": true,
+        "periodAndStateClearVerified": true,
+        "consoleErrors": 0,
+        "consoleWarnings": 0
+    },
+    "protectedBaseline": {
+        "files": 225,
+        "changed": 0
+    },
+    "sqlExecuted": false,
+    "businessRowsWritten": false,
+    "remaining": [
+        "Personal variants checked with mocks; not all profiles visually reviewed",
+        "Real row names/documents not copied into evidence",
+        "Other routes remain pending"
+    ]
+}

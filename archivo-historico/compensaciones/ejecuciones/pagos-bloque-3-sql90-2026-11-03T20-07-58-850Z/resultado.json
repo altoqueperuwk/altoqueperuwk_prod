@@ -1,0 +1,13 @@
+{
+  "development": true,
+  "applied": false,
+  "sqlHash": "2372f9d9097b68acad99faa977d34c96d0a63c0cf1fae20ed8eeb68d83282111",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Gestor recibe registro captado por ATC; panel propio, plazo de 48h, entrega idempotente, evidencia sin retrofecha, revision separada y tabla privada",
+    "Cuadre requiere solicitud y conciliacion independiente, tarifa propia S/75; una linea mensual; reversa de fuente bloquea consolidacion y muestra En Revision",
+    "Uniforme/indisciplina: primer hecho cero y perdida de bono, hecho posterior cobra PT; descargo propio y revision administrativa independientes",
+    "Calculo real, calculo obsoleto denegado, aprobador distinto, snapshot inmutable, pago parcial/total y reversa autorizada sin reescribir bonos liquidados"
+  ]
+}

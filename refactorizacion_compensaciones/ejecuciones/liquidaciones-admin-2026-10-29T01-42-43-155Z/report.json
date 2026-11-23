@@ -1,0 +1,17 @@
+{
+  "development": true,
+  "applied": true,
+  "checks": [
+    "migration-idempotent",
+    "only-permission-transfer-no-economic-changes",
+    "non-administrators-denied-even-direct-context",
+    "administrator-keeps-liquidations",
+    "own-summary-parity-on-dedicated-permission",
+    "personal-discounts-still-work",
+    "server-navigation-separated",
+    "summary-requires-its-own-active-permission"
+  ],
+  "revokedLiquidations": 4,
+  "ownSummaryUsers": 2,
+  "fixturesReverted": true
+}

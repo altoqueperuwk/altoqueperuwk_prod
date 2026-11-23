@@ -1,0 +1,395 @@
+{
+  "rolledBack": true,
+  "checks": [
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab:='UNIFICADO',p_ruta:='bcp')",
+      "before": {
+        "rows": 40,
+        "hash": "65b67903e1e1fff794db13d5a3d58017"
+      },
+      "after": {
+        "rows": 40,
+        "hash": "65b67903e1e1fff794db13d5a3d58017"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta:='bcp')",
+      "before": {
+        "rows": 5,
+        "hash": "ef122443f035d6b395a22fedb4bcb249"
+      },
+      "after": {
+        "rows": 5,
+        "hash": "ef122443f035d6b395a22fedb4bcb249"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta:='bcp')",
+      "before": {
+        "rows": 7,
+        "hash": "babf9599514b5178a21bbdf04096bf99"
+      },
+      "after": {
+        "rows": 7,
+        "hash": "babf9599514b5178a21bbdf04096bf99"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta:='bcp') value",
+      "before": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(p_ruta:='bcp')",
+      "before": {
+        "rows": 1,
+        "hash": "60e4168169feb90350880d7d7f65f1b5"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "60e4168169feb90350880d7d7f65f1b5"
+      },
+      "equal": true
+    },
+    {
+      "kind": "reader",
+      "sql": "SELECT to_jsonb(v) value FROM public.f_get_tb_ruta_operacion_kpi(p_ruta:='bcp') v",
+      "before": {
+        "rows": 1,
+        "hash": "9893f5a84c996a2888a6ffe1abad7db9"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "9893f5a84c996a2888a6ffe1abad7db9"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab:='UNIFICADO',p_ruta:='interbank')",
+      "before": {
+        "rows": 18,
+        "hash": "3c926c406844385488306d1778100bbb"
+      },
+      "after": {
+        "rows": 18,
+        "hash": "3c926c406844385488306d1778100bbb"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta:='interbank')",
+      "before": {
+        "rows": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "after": {
+        "rows": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta:='interbank')",
+      "before": {
+        "rows": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "rows": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta:='interbank') value",
+      "before": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(p_ruta:='interbank')",
+      "before": {
+        "rows": 1,
+        "hash": "8fbcccb8c66e913829519437db8d9e23"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "8fbcccb8c66e913829519437db8d9e23"
+      },
+      "equal": true
+    },
+    {
+      "kind": "reader",
+      "sql": "SELECT to_jsonb(v) value FROM public.f_get_tb_ruta_operacion_kpi(p_ruta:='interbank') v",
+      "before": {
+        "rows": 1,
+        "hash": "a7f0f8700284f3b054e2ae6ea103ce51"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "a7f0f8700284f3b054e2ae6ea103ce51"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab:='UNIFICADO',p_ruta:='scotiabank')",
+      "before": {
+        "rows": 124,
+        "hash": "c031b1a466ae1cc67e9d03eee8ab4adf"
+      },
+      "after": {
+        "rows": 124,
+        "hash": "c031b1a466ae1cc67e9d03eee8ab4adf"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta:='scotiabank')",
+      "before": {
+        "rows": 5,
+        "hash": "b41bddfdc1dcf50d9c0941462a4c8726"
+      },
+      "after": {
+        "rows": 5,
+        "hash": "b41bddfdc1dcf50d9c0941462a4c8726"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta:='scotiabank')",
+      "before": {
+        "rows": 3,
+        "hash": "c358100e395f5ad2f0b436fb1673b22f"
+      },
+      "after": {
+        "rows": 3,
+        "hash": "c358100e395f5ad2f0b436fb1673b22f"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta:='scotiabank') value",
+      "before": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(p_ruta:='scotiabank')",
+      "before": {
+        "rows": 1,
+        "hash": "e71b74aee7e4e2903b10161cae5489fb"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "e71b74aee7e4e2903b10161cae5489fb"
+      },
+      "equal": true
+    },
+    {
+      "kind": "reader",
+      "sql": "SELECT to_jsonb(v) value FROM public.f_get_tb_ruta_operacion_kpi(p_ruta:='scotiabank') v",
+      "before": {
+        "rows": 1,
+        "hash": "a08935cd36d5937a9d3b04a769b4faef"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "a08935cd36d5937a9d3b04a769b4faef"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab:='UNIFICADO',p_ruta:='bbva')",
+      "before": {
+        "rows": 18,
+        "hash": "9696529dd3fc46061d8a1e50f9b8db57"
+      },
+      "after": {
+        "rows": 18,
+        "hash": "9696529dd3fc46061d8a1e50f9b8db57"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta:='bbva')",
+      "before": {
+        "rows": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "after": {
+        "rows": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta:='bbva')",
+      "before": {
+        "rows": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "rows": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta:='bbva') value",
+      "before": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(p_ruta:='bbva')",
+      "before": {
+        "rows": 1,
+        "hash": "730f5a4e2cab3d1a60c88e9bd77bdcc3"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "730f5a4e2cab3d1a60c88e9bd77bdcc3"
+      },
+      "equal": true
+    },
+    {
+      "kind": "reader",
+      "sql": "SELECT to_jsonb(v) value FROM public.f_get_tb_ruta_operacion_kpi(p_ruta:='bbva') v",
+      "before": {
+        "rows": 1,
+        "hash": "41c1150859cb8f7dc6872f89ef59e652"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "41c1150859cb8f7dc6872f89ef59e652"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab:='UNIFICADO',p_ruta:='banbif')",
+      "before": {
+        "rows": 4,
+        "hash": "a02d0f3b695f59538d13460d6eb4b55c"
+      },
+      "after": {
+        "rows": 4,
+        "hash": "a02d0f3b695f59538d13460d6eb4b55c"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta:='banbif')",
+      "before": {
+        "rows": 5,
+        "hash": "0a6f2915e7b2e32f1e3c1f63602ee18a"
+      },
+      "after": {
+        "rows": 5,
+        "hash": "0a6f2915e7b2e32f1e3c1f63602ee18a"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta:='banbif')",
+      "before": {
+        "rows": 2,
+        "hash": "23b80f0e737c73db7a7c0396ab10bf29"
+      },
+      "after": {
+        "rows": 2,
+        "hash": "23b80f0e737c73db7a7c0396ab10bf29"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta:='banbif') value",
+      "before": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "d1e00d448b622af47a0c7fbac1a7208e"
+      },
+      "equal": true
+    },
+    {
+      "kind": "same",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(p_ruta:='banbif')",
+      "before": {
+        "rows": 1,
+        "hash": "c80ced2b299a182bb5e510505a49ad63"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "c80ced2b299a182bb5e510505a49ad63"
+      },
+      "equal": true
+    },
+    {
+      "kind": "reader",
+      "sql": "SELECT to_jsonb(v) value FROM public.f_get_tb_ruta_operacion_kpi(p_ruta:='banbif') v",
+      "before": {
+        "rows": 1,
+        "hash": "29252609a469470604cd2ddcd3c78e1a"
+      },
+      "after": {
+        "rows": 1,
+        "hash": "29252609a469470604cd2ddcd3c78e1a"
+      },
+      "equal": true
+    }
+  ]
+}

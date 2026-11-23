@@ -574,6 +574,13 @@ CREATE TABLE IF NOT EXISTS public.tb_ruta_operacion_kpi (
 ALTER TABLE public.tb_ruta_operacion_kpi
   ADD COLUMN IF NOT EXISTS fuera_horario numeric NOT NULL DEFAULT 0;
 
+-- Proyeccion de metadatos: conserva identificadores historicos sin duplicar
+-- almacenamiento ni escribir el resumen comercial en cada pago.
+CREATE OR REPLACE VIEW public.v_ruta_operacion_metadata AS
+SELECT id, ruta, id_estado, id_usuario, fecha_registro
+FROM public.tb_ruta_operacion_kpi;
+REVOKE ALL ON public.v_ruta_operacion_metadata FROM PUBLIC, anon, authenticated;
+
 /*
 Funcion: f_get_tb_ruta_operacion_kpi
 Objetivo:
@@ -614,6 +621,37 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 AS $$
 BEGIN
+  -- Compatibilidad: los lectores antiguos de bancos no consumen el cache
+  -- comercial, que ya no se recalcula en cada movimiento.
+  IF p_ruta IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif')
+     AND (p_id_estado IS NULL OR p_id_estado = 1)
+     AND EXISTS (SELECT 1 FROM public.v_ruta_operacion_metadata m WHERE m.ruta = p_ruta AND m.id_estado = 1) THEN
+    RETURN QUERY
+    SELECT v.id, v.ruta, v.caja_inicial, v.caja_actual, v.total_recaudado,
+      v.ingresos, v.salidas, v.gastos_operacionales, v.ganancias,
+      v.ingresos_retenidos, v.fuera_horario, v.pendiente_depositar,
+      v.total_efectivizacion, v.total_pago_deuda, v.id_estado,
+      v.nombre_estado, v.id_usuario, v.nombre_usuario, v.fecha_registro
+    FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(
+      p_ruta, p_id_empresa, p_id_empresa_cuenta_bancaria
+    ) v
+    WHERE (p_id IS NULL OR v.id = p_id)
+      AND (p_id_estado IS NULL OR v.id_estado = p_id_estado);
+    RETURN;
+  ELSIF p_ruta IS NULL THEN
+    RETURN QUERY
+    SELECT v.*
+    FROM public.v_ruta_operacion_metadata m
+    CROSS JOIN LATERAL public.f_get_tb_ruta_operacion_kpi(
+      p_id := m.id, p_ruta := m.ruta, p_id_empresa := p_id_empresa,
+      p_id_empresa_cuenta_bancaria := p_id_empresa_cuenta_bancaria,
+      p_id_estado := p_id_estado
+    ) v
+    WHERE (p_id IS NULL OR m.id = p_id)
+    ORDER BY v.ruta, v.id;
+    RETURN;
+  END IF;
+
   IF p_id_empresa IS NOT NULL OR p_id_empresa_cuenta_bancaria IS NOT NULL THEN
     RETURN QUERY
     WITH base AS (
@@ -1513,7 +1551,8 @@ WITH cuentas_especiales(ruta, id_empresa, id_empresa_cuenta_bancaria, id_banco) 
   VALUES
     ('scotiabank'::character varying, 5::bigint, 33::bigint, 3::bigint),
     ('scotiabank'::character varying, 8::bigint, 7::bigint, 3::bigint),
-    ('banbif'::character varying, 7::bigint, 16::bigint, 4::bigint)
+    ('banbif'::character varying, 7::bigint, 16::bigint, 4::bigint),
+    ('banbif'::character varying, 5::bigint, 39::bigint, 4::bigint)
 ), parametros AS (
   SELECT
     LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta,
@@ -1584,12 +1623,34 @@ WITH cuentas_especiales(ruta, id_empresa, id_empresa_cuenta_bancaria, id_banco) 
       )
     ), 0)::numeric AS ganancias
   FROM operaciones_ganancia o
+), comisiones_pago_deuda AS (
+  -- La cuenta receptora determina la ruta; no el banco solicitado por el cliente.
+  -- No reinterpretar cierres históricos con la comisión del ciclo vigente.
+  SELECT COALESCE(SUM(COALESCE(oc.monto_ganancia, 0)), 0)::numeric AS ganancias
+  FROM public.tb_ruta_operacion_caja rc
+  JOIN public.tb_caja_operativa c
+    ON c.id_empresa = rc.id_empresa
+   AND c.id_empresa_cuenta_bancaria = rc.id_empresa_cuenta_bancaria
+  JOIN public.tb_operacion_caja oc ON oc.id_caja = c.id
+  WHERE NOT COALESCE(p_historico, false)
+    AND rc.ruta = (SELECT ruta FROM parametros)
+    AND rc.id_estado = 1 AND c.id_estado = 1
+    AND (p_id_empresa IS NULL OR c.id_empresa = p_id_empresa)
+    AND (p_id_empresa_cuenta_bancaria IS NULL OR c.id_empresa_cuenta_bancaria = p_id_empresa_cuenta_bancaria)
+    AND (p_id_caja IS NULL OR c.id = p_id_caja)
+    AND oc.id_caja_cierre IS NULL
+    AND oc.fecha_registro >= COALESCE(c.fecha_apertura, '-infinity'::timestamp with time zone)
+    AND oc.id_estado = 4
+    AND UPPER(BTRIM(COALESCE(oc.nombre_estado, ''))) = 'PAGADO'
+    AND UPPER(BTRIM(COALESCE(oc.tipo_origen, ''))) = 'PAGO_DEUDA_COMISION'
+    AND UPPER(BTRIM(COALESCE(oc.tipo_movimiento, ''))) = 'INGRESO'
 )
 SELECT
-  t.ganancias,
+  t.ganancias + pd.ganancias AS ganancias,
   NULL::bigint AS id_caja_cierre_referencia,
   NULL::timestamp with time zone AS fecha_cierre_referencia
-FROM total t;
+FROM total t
+CROSS JOIN comisiones_pago_deuda pd;
 $$;
 
 /*
@@ -1682,6 +1743,27 @@ DECLARE
 BEGIN
   IF COALESCE(p_ruta, '') = '' THEN
     RETURN NULL;
+  END IF;
+
+  -- Los importes de estos bancos se consultan en vivo. Mantener el camino
+  -- antiguo solo para inicializar una ruta sin metadatos y rutas no migradas.
+  IF p_ruta IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif')
+     AND EXISTS (SELECT 1 FROM public.v_ruta_operacion_metadata m WHERE m.ruta = p_ruta) THEN
+    IF p_incluir_resultado THEN
+      SELECT to_jsonb(x) INTO v_result
+      FROM public.f_get_tb_ruta_operacion_kpi(p_ruta := p_ruta) x LIMIT 1;
+      RETURN v_result;
+    END IF;
+    RETURN NULL;
+  END IF;
+
+  -- HOTFIX 2026-10-20: coordinacion transaccional sin espera, compartida por ambos KPI.
+  -- Si hay conflicto se aborta; nunca se omite la sincronizacion contable.
+  IF NOT pg_catalog.pg_try_advisory_xact_lock(
+    1096043344, pg_catalog.hashtext(pg_catalog.lower(pg_catalog.btrim(p_ruta)))
+  ) THEN
+    RAISE EXCEPTION USING ERRCODE = '55P03',
+      MESSAGE = 'Otra operacion esta actualizando las cajas de esta ruta. Reintenta en unos segundos.';
   END IF;
 
   SELECT id
@@ -2041,6 +2123,15 @@ BEGIN
     RETURN NULL;
   END IF;
 
+  -- HOTFIX 2026-10-20: coordinacion transaccional sin espera, compartida por ambos KPI.
+  -- Si hay conflicto se aborta; nunca se omite la sincronizacion contable.
+  IF NOT pg_catalog.pg_try_advisory_xact_lock(
+    1096043344, pg_catalog.hashtext(pg_catalog.lower(pg_catalog.btrim(p_ruta)))
+  ) THEN
+    RAISE EXCEPTION USING ERRCODE = '55P03',
+      MESSAGE = 'Otra operacion esta actualizando las cajas de esta ruta. Reintenta en unos segundos.';
+  END IF;
+
   SELECT id
   INTO v_estado_activo_id
   FROM public.tb_estado
@@ -2048,6 +2139,22 @@ BEGIN
   LIMIT 1;
 
   v_estado_activo_id := COALESCE(v_estado_activo_id, 1);
+
+  -- HOTFIX 2026-10-20: reservar las cajas que el UPDATE siguiente ya modifica.
+  -- Orden estable + NOWAIT: no esperar otra caja conservando bloqueos previos.
+  PERFORM c.id
+  FROM public.tb_caja_operativa c
+  WHERE c.id_estado = v_estado_activo_id
+    AND EXISTS (
+      SELECT 1
+      FROM public.tb_ruta_operacion_caja rc
+      WHERE rc.ruta = p_ruta
+        AND rc.id_estado = v_estado_activo_id
+        AND rc.id_empresa = c.id_empresa
+        AND rc.id_empresa_cuenta_bancaria = c.id_empresa_cuenta_bancaria
+    )
+  ORDER BY c.id
+  FOR UPDATE OF c NOWAIT;
 
   INSERT INTO public.tb_ruta_operacion_kpi (
     ruta,
@@ -4223,7 +4330,8 @@ WITH caja AS (
   SELECT
     c.id,
     c.id_empresa,
-    c.id_empresa_cuenta_bancaria
+    c.id_empresa_cuenta_bancaria,
+    c.fecha_apertura
   FROM public.tb_caja_operativa c
   WHERE c.id = p_id_caja
     AND (p_id_empresa IS NULL OR c.id_empresa = p_id_empresa)
@@ -4232,7 +4340,19 @@ WITH caja AS (
       OR c.id_empresa_cuenta_bancaria = p_id_empresa_cuenta_bancaria
     )
 ), operaciones AS (
-  SELECT op.*
+  -- Ingreso, pago y pendiente tienen ciclos distintos: un ingreso cerrado
+  -- puede seguir pendiente y pagarse en la apertura siguiente.
+  SELECT op.*,
+    (p_id_caja_cierre IS NOT NULL OR (
+      op.id_caja_cierre_ingreso IS NULL
+      AND op.fecha_registro >= c.fecha_apertura
+      AND (op.id_caja_cierre IS NULL OR COALESCE(op.flag_derivado, false))
+    )) AS ingreso_periodo,
+    (p_id_caja_cierre IS NOT NULL OR (
+      op.fecha_pagado >= c.fecha_apertura
+      AND (op.id_caja_cierre_salida IS NULL OR COALESCE(op.flag_derivado, false))
+    )) AS salida_periodo,
+    (p_id_caja_cierre IS NOT NULL OR op.id_caja_cierre IS NULL) AS pendiente_actual
   FROM public.tb_operacion_proceso op
   JOIN caja c
     ON c.id_empresa = op.id_empresa_ingreso
@@ -4247,10 +4367,14 @@ WITH caja AS (
     AND (
       (
         p_id_caja_cierre IS NULL
-        AND op.id_caja_cierre_ingreso IS NULL
         AND (
-          op.id_caja_cierre IS NULL
-          OR COALESCE(op.flag_derivado, false) = true
+          (op.id_caja_cierre_ingreso IS NULL
+            AND op.fecha_registro >= c.fecha_apertura
+            AND (op.id_caja_cierre IS NULL OR COALESCE(op.flag_derivado, false)))
+          OR (op.fecha_pagado >= c.fecha_apertura
+            AND (op.id_caja_cierre_salida IS NULL OR COALESCE(op.flag_derivado, false)))
+          OR (op.id_caja_cierre IS NULL AND UPPER(BTRIM(COALESCE(op.nombre_estado, '')))
+            NOT IN ('ELIMINADO', 'PAGADO', 'PROCESADO', 'DEVUELTO', 'RECHAZADO'))
         )
       )
       OR (
@@ -4277,12 +4401,12 @@ WITH caja AS (
 ), metricas AS (
   SELECT
     COALESCE(SUM(CASE
-      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')
+      WHEN op.ingreso_periodo AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')
       THEN COALESCE(op.monto_deposito_cliente, 0)
       ELSE 0
     END), 0)::numeric AS caja_recaudacion,
     COALESCE(SUM(CASE
-      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')
+      WHEN op.ingreso_periodo AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')
       THEN COALESCE(op.monto_deposito_cliente, 0)
         - COALESCE(op.monto_transferencia_cliente, 0)
         - COALESCE(op.resultado_comision_banco_ingreso, 0)
@@ -4290,25 +4414,25 @@ WITH caja AS (
       ELSE 0
     END), 0)::numeric AS ganancias,
     COALESCE(SUM(CASE
-      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
+      WHEN op.salida_periodo AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
        AND COALESCE(op.monto_transferencia_cliente, 0) > 0
       THEN COALESCE(op.monto_transferencia_cliente, 0)
       ELSE 0
     END), 0)::numeric AS salidas,
     (
       COALESCE(SUM(CASE
-        WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')
+        WHEN op.ingreso_periodo AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')
         THEN COALESCE(op.resultado_comision_banco_ingreso, 0)
         ELSE 0
       END), 0)
       + COALESCE(SUM(CASE
-        WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
+        WHEN op.salida_periodo AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
         THEN COALESCE(op.resultado_comision_banco_salida, 0)
         ELSE 0
       END), 0)
     )::numeric AS gastos_operacionales,
     COALESCE(SUM(CASE
-      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) NOT IN (
+      WHEN op.pendiente_actual AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) NOT IN (
         'ELIMINADO', 'PAGADO', 'PROCESADO', 'DEVUELTO', 'RECHAZADO'
       )
        AND COALESCE(op.monto_transferencia_cliente, 0) > 0
@@ -4316,7 +4440,7 @@ WITH caja AS (
       ELSE 0
     END), 0)::numeric AS pendiente_transferencia,
     COUNT(*) FILTER (
-      WHERE UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
+      WHERE op.salida_periodo AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
         AND COALESCE(op.monto_transferencia_cliente, 0) > 0
     )::integer AS total_transferencia
   FROM operaciones op
@@ -4338,7 +4462,7 @@ WITH caja AS (
       COALESCE(NULLIF(BTRIM(op.nombre_banco_empresa_cuenta_salida), ''), '-') AS cuenta,
       SUM(COALESCE(op.monto_transferencia_cliente, 0))::numeric AS monto
     FROM operaciones op
-    WHERE op.flag_derivado = true
+    WHERE op.salida_periodo AND op.flag_derivado = true
       AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
       AND COALESCE(op.monto_transferencia_cliente, 0) > 0
     GROUP BY
@@ -4790,6 +4914,8 @@ BEGIN
   FROM (
     SELECT
       op.codigo_operacion_deposito_cliente AS operacion,
+      op.nombre_pos,
+      op.nombre_empresa_pos,
       op.dni_cliente AS dni,
       op.nombre_empresa_salida AS empresa,
       op.nombre_banco_empresa_cuenta_salida AS cuenta,
@@ -5557,6 +5683,83 @@ Reglas compactas:
   - monto_ganancia queda congelado como dato de reporte, sin alterar por si solo
     el saldo porque ya esta implÃ­cito en la combinacion ingreso/gasto.
 */
+-- Solo normaliza la caja tocada por el movimiento. No reserva todas las cajas
+-- de BCP ni actualiza el resumen global de la ruta.
+-- Espera acotada por caja y orden estable; nunca bloquear la ruta completa.
+CREATE OR REPLACE FUNCTION public.f_lock_tb_cajas_operativas(p_ids bigint[])
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+SET lock_timeout = '1500ms'
+AS $$
+BEGIN
+  PERFORM c.id FROM public.tb_caja_operativa c
+  WHERE c.id = ANY(p_ids) ORDER BY c.id FOR UPDATE OF c;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_lock_tb_cajas_operativas(bigint[])
+FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_sync_tb_caja_operativa_despues_movimiento(
+  p_id_caja bigint,
+  p_id_usuario bigint DEFAULT NULL
+)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_caja public.tb_caja_operativa%ROWTYPE;
+  v_ruta character varying;
+BEGIN
+  SELECT c.* INTO v_caja FROM public.tb_caja_operativa c
+  WHERE c.id = p_id_caja FOR UPDATE OF c NOWAIT;
+  IF NOT FOUND THEN RAISE EXCEPTION 'La caja no existe.'; END IF;
+
+  FOR v_ruta IN
+    SELECT rc.ruta FROM public.tb_ruta_operacion_caja rc
+    WHERE rc.id_empresa = v_caja.id_empresa
+      AND rc.id_empresa_cuenta_bancaria = v_caja.id_empresa_cuenta_bancaria
+      AND rc.id_estado = 1 ORDER BY rc.ruta
+  LOOP
+    IF v_ruta IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif') THEN
+      UPDATE public.tb_caja_operativa c
+      SET ingresos_retenido = COALESCE((
+        SELECT SUM(op.monto_deposito_cliente)
+        FROM public.tb_operacion_proceso op
+        WHERE op.flag_retenido = true
+          AND COALESCE(op.flag_fuera_horario, false) = false
+          AND op.id_empresa_ingreso = c.id_empresa
+          AND op.id_empresa_cuenta_ingreso = c.id_empresa_cuenta_bancaria
+          AND COALESCE(op.ruta_destino, op.ruta_origen) = v_ruta
+          AND op.id_caja_cierre IS NULL
+          AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
+          AND NOT EXISTS (
+            SELECT 1 FROM public.tb_operacion_caja oc
+            WHERE oc.id_operacion_proceso = op.id
+              AND oc.id_caja_cierre IS NOT NULL
+              AND UPPER(BTRIM(COALESCE(oc.tipo_movimiento, ''))) = 'INGRESO'
+          )
+          AND NOT EXISTS (
+            SELECT 1 FROM public.tb_ruta_operacion_caja rc
+            WHERE rc.ruta = v_ruta AND rc.id_estado = 1
+              AND rc.id_empresa = c.id_empresa
+              AND rc.id_empresa_cuenta_bancaria = c.id_empresa_cuenta_bancaria
+              AND op.fecha_registro < c.fecha_apertura
+          )
+      ), 0)
+      WHERE c.id = p_id_caja AND c.id_estado = 1;
+    ELSE
+      PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(v_ruta, p_id_usuario);
+    END IF;
+  END LOOP;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_sync_tb_caja_operativa_despues_movimiento(bigint,bigint)
+FROM PUBLIC, anon, authenticated;
+
 CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja(
   p_id_caja bigint,
   p_tipo_origen character varying,
@@ -5621,7 +5824,7 @@ BEGIN
   JOIN public.tb_banco b ON b.id = ecb.id_banco
   WHERE c.id = p_id_caja
   LIMIT 1
-  FOR UPDATE;
+  FOR UPDATE OF c NOWAIT;
 
   IF v_caja.id IS NULL THEN
     RETURN jsonb_build_object('error', 'La caja no existe.');
@@ -5804,11 +6007,7 @@ BEGIN
 
   -- Las cargas Excel difieren esta sincronizacion y la ejecutan una vez al final.
   IF current_setting('app.defer_kpi_sync', true) IS DISTINCT FROM 'on' THEN
-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario)
-    FROM public.tb_ruta_operacion_caja rc
-    WHERE rc.id_empresa = v_caja.id_empresa
-      AND rc.id_empresa_cuenta_bancaria = v_caja.id_empresa_cuenta_bancaria
-      AND rc.id_estado = 1;
+    PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_caja.id, p_id_usuario);
   END IF;
 
   RETURN (
@@ -5971,7 +6170,7 @@ BEGIN
   FROM public.tb_caja_operativa c
   WHERE c.id = p_id_caja
   LIMIT 1
-  FOR UPDATE;
+  FOR UPDATE OF c NOWAIT;
 
   IF v_caja.id IS NULL THEN
     RAISE EXCEPTION 'La caja no existe.';
@@ -6023,11 +6222,7 @@ BEGIN
 
   -- Los lotes de pago sincronizan el KPI una sola vez al finalizar.
   IF current_setting('app.defer_kpi_sync', true) IS DISTINCT FROM 'on' THEN
-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario)
-    FROM public.tb_ruta_operacion_caja rc
-    WHERE rc.id_empresa = v_caja.id_empresa
-      AND rc.id_empresa_cuenta_bancaria = v_caja.id_empresa_cuenta_bancaria
-      AND rc.id_estado = 1;
+    PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_caja.id, p_id_usuario);
   END IF;
 
   RETURN v_saldo_nuevo;
@@ -6582,12 +6777,20 @@ BEGIN
       WHERE id = v_id_caja;
 
       IF current_setting('app.defer_kpi_sync', true) IS DISTINCT FROM 'on' THEN
-        PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario)
-        FROM public.tb_ruta_operacion_caja rc
-        WHERE rc.id_empresa = v_caja_destino.id_empresa
-          AND rc.id_empresa_cuenta_bancaria = v_caja_destino.id_empresa_cuenta_bancaria
-          AND rc.id_estado = 1;
+        PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_id_caja, p_id_usuario);
       END IF;
+    ELSIF v_tipo_movimiento = 'SALIDA'
+      AND UPPER(BTRIM(COALESCE(v_mov.tipo_movimiento, ''))) = 'SALIDA'
+      AND UPPER(BTRIM(COALESCE(p_tipo_origen, ''))) = 'PAGO_DEUDA'
+      AND UPPER(BTRIM(COALESCE(v_mov.tipo_origen, ''))) = 'PAGO_DEUDA'
+      AND v_mov.id_caja = v_id_caja
+      AND COALESCE(v_mov.monto_salida, 0) = COALESCE(v_monto_salida, 0)
+      AND COALESCE(v_mov.monto_gasto, 0) = COALESCE(v_monto_gasto, 0)
+      AND COALESCE(v_mov.flag_contabiliza_operacion, true) = true THEN
+      -- Procesado -> Pagado no cambia dinero ni contador. Mantener el
+      -- movimiento y su saldo historico; actualizar solo metadatos abajo.
+      v_saldo_anterior_nuevo := v_mov.saldo_anterior;
+      v_saldo_actual_nuevo := v_mov.saldo_actual;
     ELSE
       PERFORM public.f_apply_tb_operacion_caja_delta(
         p_id_caja := v_mov.id_caja,
@@ -7761,7 +7964,7 @@ por_caja AS (
     COALESCE(a.ingresos, 0)::numeric AS ingresos,
     COALESCE(a.salidas, 0)::numeric AS salidas,
     COALESCE(a.gastos, 0)::numeric AS gastos,
-    COALESCE(a.ganancias, 0)::numeric AS ganancias,
+    (COALESCE(a.ganancias, 0) + COALESCE(cm.ganancias, 0))::numeric AS ganancias,
     COALESCE(a.recaudacion, 0)::numeric AS recaudacion,
     COALESCE(a.retenidos, 0)::numeric AS retenidos,
     COALESCE(a.pendiente_transferencia, 0)::numeric AS pendiente_transferencia,
@@ -7805,8 +8008,12 @@ por_caja AS (
              AND op.id_caja_cierre_salida IS NULL
              AND (
                (op.id_empresa_ingreso = 7 AND op.id_empresa_cuenta_ingreso = 16 AND op.id_banco_empresa_cuenta_ingreso = 4)
+               OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 39 AND op.id_banco_empresa_cuenta_ingreso = 4)
                OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
                OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
+               OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
+               OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
+               OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
                OR (op.id_empresa_ingreso = 8 AND op.id_empresa_cuenta_ingreso = 7 AND op.id_banco_empresa_cuenta_ingreso = 3)
                OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 33 AND op.id_banco_empresa_cuenta_ingreso = 3)
              )
@@ -7820,8 +8027,12 @@ por_caja AS (
                AND UPPER(BTRIM(COALESCE(op.tipo_flujo_pago_deuda, ''))) NOT IN ('DIRECTO_CAJA', 'RETORNO_DIRECTO')
                AND (
                  (op.id_empresa_ingreso = 7 AND op.id_empresa_cuenta_ingreso = 16 AND op.id_banco_empresa_cuenta_ingreso = 4)
+                 OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 39 AND op.id_banco_empresa_cuenta_ingreso = 4)
                  OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
                  OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
+                 OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
+                 OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
+                 OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
                  OR (op.id_empresa_ingreso = 8 AND op.id_empresa_cuenta_ingreso = 7 AND op.id_banco_empresa_cuenta_ingreso = 3)
                  OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 33 AND op.id_banco_empresa_cuenta_ingreso = 3)
                )
@@ -7959,6 +8170,8 @@ por_caja AS (
          AND op.fecha_registro >= COALESCE(c.fecha_apertura, '-infinity'::timestamp with time zone)
          AND UPPER(BTRIM(COALESCE(op.tipo_flujo_pago_deuda, ''))) NOT IN ('DIRECTO_CAJA', 'RETORNO', 'RETORNO_DIRECTO')
          AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')
+         -- Pago Deuda aporta su comisión cobrada, nunca el capital de la familia.
+         AND UPPER(BTRIM(COALESCE(op.tipo_servicio, op.nombre_codigo_servicio, ''))) <> 'PAGO DEUDA'
         THEN COALESCE(op.monto_deposito_cliente, 0)
            - COALESCE(op.monto_transferencia_cliente, 0)
            - COALESCE(op.resultado_comision_banco_ingreso, 0)
@@ -7996,12 +8209,16 @@ por_caja AS (
         WHEN (
           (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
           OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
+          OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
+          OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
+          OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
         ) THEN
           (op.fecha_deposito_cliente AT TIME ZONE 'America/Lima')::date =
           (CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima')::date
         WHEN (
           (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 33 AND op.id_banco_empresa_cuenta_ingreso = 3)
           OR (op.id_empresa_ingreso = 7 AND op.id_empresa_cuenta_ingreso = 16 AND op.id_banco_empresa_cuenta_ingreso = 4)
+          OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 39 AND op.id_banco_empresa_cuenta_ingreso = 4)
           OR (op.id_empresa_ingreso = 8 AND op.id_empresa_cuenta_ingreso = 7 AND op.id_banco_empresa_cuenta_ingreso = 3)
         ) THEN
           (op.fecha_deposito_cliente AT TIME ZONE 'America/Lima') >= CASE
@@ -8019,7 +8236,13 @@ por_caja AS (
         ELSE false
       END AS retenido_hardcodeado
     ) retencion ON true
-    WHERE UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
+    -- Efectivizacion: 3 Pendiente / 4 Pagado; no altera estados de Pago Deuda.
+    WHERE op.id_estado <> 10
+      AND (
+        UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) <> 'EFECTIVIZACION'
+        OR op.id_estado IN (3, 4)
+      )
+      AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
       AND (
         (op.id_empresa_ingreso = c.id_empresa AND op.id_empresa_cuenta_ingreso = c.id_empresa_cuenta_bancaria)
         OR
@@ -8032,6 +8255,17 @@ por_caja AS (
         OR (c.ruta = 'safetypay' AND op.ruta_destino = 'interbank')
       )
   ) a ON true
+  LEFT JOIN LATERAL (
+    SELECT COALESCE(SUM(COALESCE(oc.monto_ganancia, 0)), 0)::numeric AS ganancias
+    FROM public.tb_operacion_caja oc
+    WHERE oc.id_caja = c.id_caja
+      AND oc.id_caja_cierre IS NULL
+      AND oc.fecha_registro >= COALESCE(c.fecha_apertura, '-infinity'::timestamp with time zone)
+      AND oc.id_estado = 4
+      AND UPPER(BTRIM(COALESCE(oc.nombre_estado, ''))) = 'PAGADO'
+      AND UPPER(BTRIM(COALESCE(oc.tipo_origen, ''))) = 'PAGO_DEUDA_COMISION'
+      AND UPPER(BTRIM(COALESCE(oc.tipo_movimiento, ''))) = 'INGRESO'
+  ) cm ON true
   LEFT JOIN LATERAL (
     SELECT
       COALESCE(SUM(COALESCE(oc.monto_salida, 0)), 0) AS salidas
@@ -8081,7 +8315,7 @@ ruta_kpi AS (
     k.id_usuario,
     u.nombre AS nombre_usuario,
     k.fecha_registro
-  FROM public.tb_ruta_operacion_kpi k
+  FROM public.v_ruta_operacion_metadata k
   LEFT JOIN public.tb_estado est ON est.id = k.id_estado
   LEFT JOIN public.tb_usuario u ON u.id = k.id_usuario
   WHERE k.ruta = p_ruta
@@ -8241,15 +8475,22 @@ operaciones AS (
       WHEN (
         (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 33 AND op.id_banco_empresa_cuenta_ingreso = 3)
         OR (op.id_empresa_ingreso = 7 AND op.id_empresa_cuenta_ingreso = 16 AND op.id_banco_empresa_cuenta_ingreso = 4)
+        OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 39 AND op.id_banco_empresa_cuenta_ingreso = 4)
         OR (op.id_empresa_ingreso = 8 AND op.id_empresa_cuenta_ingreso = 7 AND op.id_banco_empresa_cuenta_ingreso = 3)
         OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
         OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
+        OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
+        OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
+        OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
       )
       AND op.fecha_deposito_cliente IS NOT NULL
       AND (
         (
           (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
           OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
+          OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
+          OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
+          OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
         )
         AND (op.fecha_deposito_cliente AT TIME ZONE 'America/Lima') >= c.fecha_cierre_lima::date
         AND (op.fecha_deposito_cliente AT TIME ZONE 'America/Lima') < c.fecha_cierre_lima::date + 1
@@ -8258,6 +8499,7 @@ operaciones AS (
         (
           (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 33 AND op.id_banco_empresa_cuenta_ingreso = 3)
           OR (op.id_empresa_ingreso = 7 AND op.id_empresa_cuenta_ingreso = 16 AND op.id_banco_empresa_cuenta_ingreso = 4)
+          OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 39 AND op.id_banco_empresa_cuenta_ingreso = 4)
           OR (op.id_empresa_ingreso = 8 AND op.id_empresa_cuenta_ingreso = 7 AND op.id_banco_empresa_cuenta_ingreso = 3)
         )
         AND (op.fecha_deposito_cliente AT TIME ZONE 'America/Lima') >= CASE
@@ -8389,6 +8631,7 @@ agregado AS (
           (LOWER(BTRIM(COALESCE(c.ruta, ''))) = 'scotiabank' AND c.id_empresa = 5 AND c.id_empresa_cuenta_bancaria = 33 AND o.id_banco_empresa_cuenta_ingreso = 3)
           OR (LOWER(BTRIM(COALESCE(c.ruta, ''))) = 'scotiabank' AND c.id_empresa = 8 AND c.id_empresa_cuenta_bancaria = 7 AND o.id_banco_empresa_cuenta_ingreso = 3)
           OR (LOWER(BTRIM(COALESCE(c.ruta, ''))) = 'banbif' AND c.id_empresa = 7 AND c.id_empresa_cuenta_bancaria = 16 AND o.id_banco_empresa_cuenta_ingreso = 4)
+          OR (LOWER(BTRIM(COALESCE(c.ruta, ''))) = 'banbif' AND c.id_empresa = 5 AND c.id_empresa_cuenta_bancaria = 39 AND o.id_banco_empresa_cuenta_ingreso = 4)
         ) THEN
           CASE
             WHEN o.atribucion_ingreso
@@ -8474,7 +8717,8 @@ STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  WITH caja AS (
+  -- Una sola lectura del contexto de cajas, no una por operación candidata.
+  WITH caja AS MATERIALIZED (
     SELECT
       c.id,
       c.fecha_apertura
@@ -8493,7 +8737,13 @@ AS $$
   )
   SELECT COALESCE(SUM(COALESCE(op.resultado_comision_banco_salida, 0)), 0)
   FROM public.tb_operacion_proceso op
-  WHERE UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
+  -- Efectivizacion: 3 Pendiente / 4 Pagado; no altera estados de Pago Deuda.
+  WHERE op.id_estado <> 10
+    AND (
+      UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) <> 'EFECTIVIZACION'
+      OR op.id_estado IN (3, 4)
+    )
+    AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
     AND UPPER(BTRIM(COALESCE(op.tipo_flujo_pago_deuda, ''))) NOT IN (
       'DIRECTO_CAJA', 'RETORNO', 'RETORNO_DIRECTO'
     )
@@ -8513,7 +8763,7 @@ AS $$
           WHERE c.id = COALESCE(p_id_caja, c.id)
             AND (
               (
-                UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
+                op.id_estado = 4
                 AND op.fecha_pagado IS NOT NULL
                 AND op.fecha_pagado >= COALESCE(c.fecha_apertura, '-infinity'::timestamp with time zone)
               )
@@ -8542,7 +8792,7 @@ AS $$
           )
         )
         AND (
-          UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
+          op.id_estado = 4
           OR (
             UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) = 'PAGO DEUDA'
             AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PROCESADO'
@@ -8560,11 +8810,18 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
-  'f_sync_tb_operacion_cierre_atribucion_v2',
-  'f_post_tb_caja_operativa_cierre',
-  'f_get_tb_ruta_operacion_kpi_safetypay',
-  'f_get_tb_ruta_operacion_kpi_operaciones_v2',
   'f_get_reporte_cierre'
+)
+ORDER BY n.nspname, p.proname;
+
+SELECT 'DROP FUNCTION IF EXISTS ' ||
+       n.nspname || '.' || p.proname || '(' ||
+       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE p.proname IN (
+  'f_get_tb_ruta_operacion_kpi_operaciones_v2',
+  'f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2'
 )
 ORDER BY n.nspname, p.proname;
 
@@ -8574,5 +8831,8 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
        pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
-WHERE p.proname IN ('f_sync_tb_ruta_operacion_kpi_operacion')
+WHERE p.proname IN (
+  'f_get_tb_ruta_operacion_ganancias_efectivizacion_v2',
+  'f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2'
+)
 ORDER BY n.nspname, p.proname;

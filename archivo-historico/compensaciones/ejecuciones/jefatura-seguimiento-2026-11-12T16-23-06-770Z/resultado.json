@@ -1,0 +1,37 @@
+{
+  "environment": "development",
+  "rollbackFixtures": true,
+  "installed": false,
+  "file": "backend/backend_implementacion/115.compensaciones_jefatura_seguimiento_expediente.sql",
+  "tests": [
+    {
+      "name": "Cuota, calidad, auditoria y version optimista",
+      "passed": true
+    },
+    {
+      "name": "ATC y otra sede no pueden registrar controles del equipo",
+      "passed": true
+    },
+    {
+      "name": "Periodo cerrado bloquea captura diaria",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_periodo\" violates check constraint \"tb_compensacion_periodo_aprobacion_ck\""
+    },
+    {
+      "name": "Cantidades negativas y fecha futura se rechazan",
+      "passed": true
+    },
+    {
+      "name": "Hallazgo: correccion estructurada, privacidad y comision independiente",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Penalidad'\n- 'Comision'\n"
+    },
+    {
+      "name": "Ningun usuario autenticado tiene acceso directo a las tablas nuevas",
+      "passed": true
+    }
+  ],
+  "passed": 4,
+  "failed": 2,
+  "artifact": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\jefatura-seguimiento-2026-11-12T16-23-06-770Z"
+}

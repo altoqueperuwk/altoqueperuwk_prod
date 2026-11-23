@@ -291,7 +291,10 @@ AS $$
       UPPER(BTRIM(COALESCE(p_filtro_estado, 'TODOS'))) AS filtro_estado,
       (p_fecha_caja_cierre_desde IS NOT NULL OR p_fecha_caja_cierre_hasta IS NOT NULL) AS historico
   )
-  SELECT to_jsonb(op)
+  -- Ordenar filas antes de expandirlas a JSON evita ordenar el payload JSON completo.
+  SELECT to_jsonb(ordered_op)
+  FROM (
+  SELECT op.*
   FROM public.tb_operacion_proceso op
   CROSS JOIN args a
   WHERE
@@ -331,6 +334,14 @@ AS $$
     AND (
       a.filtro_estado = 'TODOS'
       OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = a.filtro_estado
+      OR (
+        a.filtro_estado = 'PENDIENTE'
+        AND (
+          UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) = 'POS'
+          OR LOWER(BTRIM(COALESCE(op.ruta_origen, ''))) = 'pos'
+        )
+        AND (op.id_estado = 7 OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'SOLICITADO')
+      )
     )
     AND (
       (
@@ -362,7 +373,9 @@ AS $$
   ORDER BY
     COALESCE(op.fecha_deposito_cliente, op.fecha_registro) ASC,
     op.fecha_registro ASC,
-    op.id ASC;
+    op.id ASC
+  OFFSET 0
+  ) ordered_op;
 $$;
 
 /*
@@ -390,12 +403,19 @@ AS $$
     SELECT LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta
   ),
   base AS (
-    SELECT op.*
+    SELECT op.tipo_servicio, op.flag_derivado, op.id_estado,
+      op.id_empresa_salida, op.id_empresa_cuenta_salida, op.nombre_estado,
+      op.ruta_origen, op.id_empresa_ingreso, op.id_empresa_cuenta_ingreso,
+      op.flag_retenido, op.flag_fuera_horario, op.id_caja_cierre, op.fecha_caja_cierre
     FROM public.tb_operacion_proceso op
     CROSS JOIN args a
     WHERE a.ruta IN ('bcp', 'scotiabank', 'banbif', 'safetypay')
       AND LOWER(COALESCE(op.ruta_destino, '')) = a.ruta
-      AND COALESCE(op.id_estado, 0) <> 10
+      AND op.id_estado <> 10
+      AND (
+        UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) <> 'EFECTIVIZACION'
+        OR op.id_estado IN (3, 4)
+      )
       AND (
         (p_fecha_caja_cierre_desde IS NULL AND p_fecha_caja_cierre_hasta IS NULL)
         OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) NOT IN (
@@ -464,7 +484,7 @@ AS $$
       COUNT(*) FILTER (
         WHERE UPPER(COALESCE(tipo_servicio, '')) = 'EFECTIVIZACION'
           AND COALESCE(flag_derivado, false) = false
-          AND UPPER(BTRIM(COALESCE(nombre_estado, ''))) IN ('PENDIENTE', 'SOLICITADO', 'RECHAZADO')
+          AND id_estado = 3
           AND (p_id_empresa IS NULL OR id_empresa_salida = p_id_empresa)
           AND (p_id_empresa_cuenta_bancaria IS NULL OR id_empresa_cuenta_salida = p_id_empresa_cuenta_bancaria)
       )::integer AS efectivizacion,
@@ -545,7 +565,11 @@ AS $$
     SELECT LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta
   ),
   base AS (
-    SELECT op.*
+    -- Esta CTE se reutiliza: no materializar columnas ajenas a los conteos.
+    SELECT op.tipo_servicio, op.flag_derivado, op.nombre_estado,
+      op.id_empresa_salida, op.id_empresa_cuenta_salida, op.ruta_origen,
+      op.id_empresa_ingreso, op.id_empresa_cuenta_ingreso, op.flag_retenido,
+      op.flag_fuera_horario, op.id_caja_cierre, op.fecha_caja_cierre
     FROM public.tb_operacion_proceso op
     CROSS JOIN args a
     WHERE a.ruta IN ('bcp', 'scotiabank', 'banbif', 'safetypay')
@@ -693,7 +717,6 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
-  'f_get_tb_operacion_bandeja_unificada',
-  'f_get_tb_operacion_retencion_empresa_badges'
+  'f_get_tb_operacion_bandeja_unificada'
 )
 ORDER BY n.nspname, p.proname;

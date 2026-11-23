@@ -1,0 +1,16 @@
+{
+  "environment": "development",
+  "checks": [
+    "limpieza_tb_operacion_proceso",
+    "limpieza_tb_cliente",
+    "limpieza_tb_compensacion_asignacion",
+    "limpieza_tb_compensacion_colaborador",
+    "limpieza_tb_compensacion_regla",
+    "limpieza_tb_compensacion_plan_version",
+    "limpieza_tb_compensacion_plan",
+    "limpieza_tb_usuario"
+  ],
+  "races": [],
+  "fixtureCommitted": false,
+  "cleaned": true
+}

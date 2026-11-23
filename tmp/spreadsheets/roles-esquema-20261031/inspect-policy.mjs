@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root='D:/empresa/altoqueperuwk_prod';
+const w=await SpreadsheetFile.importXlsx(await FileBlob.load(root+'/outputs/roles-esquema-20261031/matriz-roles-compensaciones.xlsx'));
+const s=w.worksheets.getItemAt(0),rows=s.getRange('A9:G132').values;
+await fs.writeFile(root+'/tmp/spreadsheets/roles-esquema-20261031/policy-input.json',JSON.stringify(rows,null,2));
+const clean=x=>String(x??'').replace(/\s+/g,' ').trim();
+console.log(JSON.stringify({roles:[...new Set(rows.map(r=>clean(r[0])))],concepts:[...new Set(rows.map(r=>clean(r[1])))],rows:rows.map((r,i)=>({r:i+9,rol:clean(r[0]),concepto:clean(r[1]),monto:r[3],sistema:r[6]}))},null,2));
+const p=await w.render({sheetName:s.name,range:'A134:G143',scale:1,format:'png'});
+await fs.writeFile(root+'/tmp/spreadsheets/roles-esquema-20261031/policy-before.png',new Uint8Array(await p.arrayBuffer()));

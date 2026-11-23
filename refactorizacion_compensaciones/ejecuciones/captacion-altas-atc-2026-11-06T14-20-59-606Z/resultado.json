@@ -1,0 +1,11 @@
+{
+  "tests": [
+    "Clientes: alta atribuida a ATC, aparece automaticamente; duplicado y autor ajeno rechazados",
+    "Editar un existente no crea ni reasigna una captacion",
+    "Pago Deuda: alta visible automaticamente, sin duplicar cliente por solicitudes posteriores",
+    "Match automatico: Efectivizacion pagada; Pago Deuda solo con comision final cobrada; ambos requieren aprobacion",
+    "Pago fuera de los siete dias no habilita la captacion"
+  ],
+  "fixturesRolledBack": true,
+  "applied": true
+}

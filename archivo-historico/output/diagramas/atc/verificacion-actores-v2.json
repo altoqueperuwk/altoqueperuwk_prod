@@ -1,0 +1,63 @@
+{
+  "Perfil": "ATC",
+  "Paginas": 11,
+  "ActoresConectados": 51.0,
+  "SHA256": "B97466804E485E972A0F800E6FFD3469A7986288070FEB1C9A14B56CAD646F45",
+  "Verificacion": [
+    {
+      "Pagina": "01 · Centro de Trabajo",
+      "ActoresConectados": 3,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "02 · Dashboard",
+      "ActoresConectados": 7,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "03 · Asistencia",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "04 · Registro de Clientes",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "05 · TikTok Live",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "06 · Calificaciones",
+      "ActoresConectados": 6,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "07 · SafetyPay",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "08 · Referidos",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "09 · Llamadas",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "10 · Tarjetas Erróneas",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "11 · Propuesta de Innovación",
+      "ActoresConectados": 3,
+      "ContenidoOriginalConservado": true
+    }
+  ]
+}

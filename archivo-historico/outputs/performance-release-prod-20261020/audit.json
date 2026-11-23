@@ -1,0 +1,149 @@
+{
+  "project": "hyckmismfektoypudzar",
+  "existing": {
+    "view": null,
+    "helper": null
+  },
+  "refs": [
+    {
+      "proname": "f_get_tb_ruta_operacion_kpi",
+      "pronargs": 5
+    },
+    {
+      "proname": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+      "pronargs": 4
+    },
+    {
+      "proname": "f_patch_tb_ruta_operacion_kpi_delta",
+      "pronargs": 5
+    },
+    {
+      "proname": "f_sync_tb_ruta_operacion_kpi_caja",
+      "pronargs": 2
+    },
+    {
+      "proname": "f_sync_tb_ruta_operacion_kpi_operacion",
+      "pronargs": 2
+    },
+    {
+      "proname": "f_sync_tb_ruta_operacion_kpi_operacion",
+      "pronargs": 3
+    }
+  ],
+  "dependencies": [],
+  "locks": {
+    "blocked": 0
+  },
+  "metadata": [
+    {
+      "ruta": "banbif",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "bbva",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "bcp",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "deuda",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "interbank",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "linkpago",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "pos",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "safetypay",
+      "id_estado": "1"
+    },
+    {
+      "ruta": "scotiabank",
+      "id_estado": "1"
+    }
+  ],
+  "compares": [
+    {
+      "name": "f_apply_tb_operacion_caja_delta",
+      "args": 10,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "args": 11,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "args": 5,
+      "sameAsDevelopmentBaseline": false,
+      "commercialCut": false
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "args": 4,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "args": 5,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_kpi",
+      "args": 5,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+      "args": 4,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_pagado_lote",
+      "args": 5,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_post_tb_operacion_caja",
+      "args": 24,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    },
+    {
+      "name": "f_post_tb_operacion_caja_desde_proceso",
+      "args": 6,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": true
+    },
+    {
+      "name": "f_sync_tb_ruta_operacion_kpi_operacion",
+      "args": 2,
+      "sameAsDevelopmentBaseline": false,
+      "commercialCut": false
+    },
+    {
+      "name": "f_sync_tb_ruta_operacion_kpi_operacion",
+      "args": 3,
+      "sameAsDevelopmentBaseline": true,
+      "commercialCut": false
+    }
+  ]
+}

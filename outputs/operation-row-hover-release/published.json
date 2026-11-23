@@ -1,0 +1,9 @@
+{
+  "commit": "210c1016f53c0f692001b0af8c76a50e2eb526d6",
+  "files": [
+    "src/features/operaciones/efectivizacion/shared/components/operation-row-styles.css",
+    "src/features/operaciones/efectivizacion/shared/components/operation-table.tsx",
+    "src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx"
+  ],
+  "verified": true
+}

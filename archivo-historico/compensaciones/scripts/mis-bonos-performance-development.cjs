@@ -1,0 +1,24 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {connection,root,artifactDir}=require('./db-development.cjs');
+const c=connection(path.join(root,'tmp/liderazgo-runtime/node_modules/pg'));
+(async()=>{await c.connect();try{
+ await c.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
+ const actor=(await c.query('SELECT auth_user_id FROM tb_usuario WHERE id=24 AND id_rol=4')).rows[0];assert.ok(actor);
+ await c.query("SELECT set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[actor.auth_user_id,JSON.stringify({sub:actor.auth_user_id,role:'authenticated'})]);
+ const ctx=(await c.query("SELECT f_private_compensacion_contexto('MIS_BONOS','CONSULTAR') v")).rows[0].v;
+ const ctxId=ctx.id_colaborador;assert.ok(ctxId);
+ const queries=[['datos',"SELECT f_private_compensacion_mis_bonos_datos('2026-10-01','SEGUIMIENTO') v"],['detalle',"SELECT f_get_compensacion_mis_bonos_descuentos_detalle('2026-10-01','SEGUIMIENTO','COMISION_TIKTOK_LIVE',1,20) v"],['liquidado',"SELECT f_private_compensacion_mis_bonos_datos('2026-10-01','LIQUIDADO') v"]];
+ const run=async()=>{const result={};for(const [name,sql]of queries){const t=performance.now();const r=await c.query(sql);result[name]={ms:Math.round(performance.now()-t),value:r.rows[0].v};}return result;};
+ const before=await run();
+ const backup=(await c.query("SELECT pg_get_functiondef('public.f_private_compensacion_mis_bonos_datos(date,text)'::regprocedure) def")).rows[0].def;
+ const file=fs.readFileSync(path.join(root,'backend/backend_implementacion/59.compensaciones_mis_bonos_descuentos.sql'),'utf8');
+ const start=file.indexOf('CREATE OR REPLACE FUNCTION public.f_private_compensacion_mis_bonos_datos(');
+ const end=file.indexOf('\n$$;',start)+4;
+ assert.ok(start>=0&&end>start);await c.query(file.slice(start,end));
+ const after=await run();for(const[name]of queries)assert.deepEqual(after[name].value,before[name].value,'Paridad '+name);
+ assert.ok(after.detalle.ms<before.detalle.ms,'El detalle debe mejorar');
+ const dir=artifactDir('mis-bonos-performance');fs.writeFileSync(path.join(dir,'helper-before.sql'),backup);
+ const report={development:true,applied:process.argv.includes('--apply-development'),fixturesCreated:false,parity:true,before:Object.fromEntries(queries.map(([n])=>[n,before[n].ms])),after:Object.fromEntries(queries.map(([n])=>[n,after[n].ms]))};
+ await c.query(process.argv.includes('--apply-development')?'COMMIT':'ROLLBACK');
+ fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+}catch(e){await c.query('ROLLBACK');console.error(e.message);process.exitCode=1;}finally{await c.end();}})();

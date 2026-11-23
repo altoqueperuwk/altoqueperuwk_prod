@@ -1,0 +1,177 @@
+{
+  "block": "B02",
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    {
+      "name": "febrero_completo",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "medio_mes",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "name": "solo_domingo",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_dias",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "rango_inverso",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "inicio_null",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_calendario",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "independiente_timezone",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "sin_huellero_bloquea_presencial",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "mes_completo_importe",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "mes_completo_sin_bloqueos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ausencia_descuenta_dia",
+      "actual": 1150,
+      "expected": 1150
+    },
+    {
+      "name": "justificado_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_infla_sueldo",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_oculta_dia_faltante",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "alta_medio_mes",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "cese_tramo",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "name": "part_am_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "part_pm_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "virtual_sin_huellero_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "virtual_sin_bloqueo_asistencia",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "virtual_no_recibe_penalidad_minutos",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_genera_ausencias_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_actualiza_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "compatibilidad_calendario_virtual",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "helper_privado_anon",
+      "actual": false
+    },
+    {
+      "name": "helper_privado_authenticated",
+      "actual": false
+    },
+    {
+      "name": "contrato_f_private_asistencia_consolidar_carga",
+      "actual": "conservado"
+    },
+    {
+      "name": "contrato_f_private_compensacion_liquidacion_simular",
+      "actual": "conservado"
+    },
+    {
+      "name": "semilla_idempotente",
+      "actual": true
+    }
+  ],
+  "changes": [
+    {
+      "file": "30.compensaciones_preliquidacion_funciones.sql",
+      "name": "f_private_compensacion_dias_laborables",
+      "sha256": "0f92bde69c053d2f0660571dd9d28252efa1c1d5bf3674e26c2daed92e32d581"
+    },
+    {
+      "file": "30.compensaciones_preliquidacion_funciones.sql",
+      "name": "f_private_compensacion_liquidacion_simular",
+      "sha256": "bfc6e5393d8b602c0017401b937ed19d4cb127cea40a92ee8f4853b461869951"
+    },
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_private_asistencia_consolidar_carga",
+      "sha256": "56e4dd509d92d66e102add8ab21354fe2ff9d081a88c681f42dcd8c1dba22e5f"
+    },
+    {
+      "file": "17.compensaciones_personal_configuracion.sql",
+      "block": "refactor_b02_prorrateo",
+      "sha256": "8c6b7294914d554ac8ec3e0d4b33e5f080ed637da98b93b7f852432bb6649180"
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\B02-2026-10-03T13-34-43-248Z",
+  "rules_changed": 7,
+  "status": "validated_rolled_back"
+}

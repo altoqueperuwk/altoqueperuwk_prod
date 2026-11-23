@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path'),os=require('os');const {connection}=require('../../refactorizacion_compensaciones/scripts/db-development.cjs');const c=connection(path.join(os.tmpdir(),'codex-compensacion-pg-5b9fbd7dcd6041278643b580fc8ae5c2/node_modules/pg'));
+(async()=>{await c.connect();for(const n of ['f_private_compensacion_atc_trazabilidad_validar','f_private_compensacion_operacion_vigente','f_private_compensacion_administracion_revision']){const r=await c.query('select pg_get_functiondef(oid) def from pg_proc where proname=$1',[n]);if(r.rows[0])fs.writeFileSync('tmp/captacion-conceptos/'+n+'.sql',r.rows[0].def);}await c.end()})().catch(e=>{console.error(e.message);process.exitCode=1});
+

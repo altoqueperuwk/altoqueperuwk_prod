@@ -1,0 +1,179 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Referidos
+- main:
+  - heading "Referidos" [level=1]
+  - paragraph: Atención al cliente y jefatura registran. El administrador valida o rechaza.
+  - region "Registrar referido":
+    - heading "Registrar referido" [level=2]
+    - paragraph: No aplica a pago de tarjeta, tarjetas comerciales ni operaciones con comisión distinta al 1%. Requiere validación del administrador.
+    - generic: Nombre del referido *
+    - textbox "Nombre del referido *":
+      - /placeholder: Nombre completo
+    - generic: DNI del referido *
+    - textbox "DNI del referido *":
+      - /placeholder: "12345678"
+    - generic: Monto efectivizado *
+    - spinbutton "Monto efectivizado *"
+    - generic: Banco *
+    - button "Seleccionar banco Banco *":
+      - paragraph: Seleccionar banco
+    - combobox
+    - generic: Notas
+    - textbox "Notas":
+      - /placeholder: Opcional
+    - paragraph: "Monto base: S/ 0.00 – Comisión referido: S/ 0.00 (estimada)"
+    - button "Guardar referido":
+      - generic: Guardar referido
+  - article:
+    - paragraph: Referidos visibles
+    - paragraph: "5"
+    - paragraph: 3 pendientes de validación
+    - paragraph: 0 efectivizaciones pendientes
+  - article:
+    - paragraph: Comisión validada
+    - paragraph: S/ 12.00
+    - paragraph: Acumulada de las operaciones validadas.
+  - heading "Referidos (5)" [level=2]
+  - button "Actualizar":
+    - generic: Actualizar
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: DNI, nombre o colaborador
+  - generic: Estado
+  - button "Todo estado Estado":
+    - paragraph: Todo estado
+  - combobox
+  - generic: Mes
+  - textbox "Mes": 2026-10
+  - button "Todo el tiempo":
+    - generic: Todo el tiempo
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Referido DNI Subido por Banco Monto efectivizado Comisión referido Estado Subido Notas Acciones":
+          - columnheader "Referido"
+          - columnheader "DNI"
+          - columnheader "Subido por"
+          - columnheader "Banco"
+          - columnheader "Monto efectivizado"
+          - columnheader "Comisión referido"
+          - columnheader "Estado"
+          - columnheader "Subido"
+          - columnheader "Notas"
+          - columnheader "Acciones"
+      - rowgroup:
+        - 'row "QA BCP 70362416 70362416 Historial: 1 efectivizaciones · 0 pendientes IM IVONNE MARÍA RUIZ ANGELES Sede Lince BCP S/ 3,000.00 S/ 12.00 Validado 10/10/26, 12:11 p. m. QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado. Historial"':
+          - cell "QA BCP 70362416":
+            - paragraph: QA BCP 70362416
+          - 'cell "70362416 Historial: 1 efectivizaciones · 0 pendientes"':
+            - paragraph: "70362416"
+            - paragraph: "Historial: 1 efectivizaciones · 0 pendientes"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "BCP"
+          - cell "S/ 3,000.00"
+          - cell "S/ 12.00"
+          - cell "Validado":
+            - generic: Validado
+          - cell "10/10/26, 12:11 p. m."
+          - 'cell "QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado."':
+            - paragraph: "QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado."
+          - cell "Historial":
+            - button "Historial":
+              - generic: Historial
+        - 'row "QA BCP 76763506 76763506 Historial: 0 efectivizaciones · 0 pendientes IM IVONNE MARÍA RUIZ ANGELES Sede Lince BCP S/ 2,000.00 — Pendiente de aprobación 10/10/26, 12:11 p. m. QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado. Historial"':
+          - cell "QA BCP 76763506":
+            - paragraph: QA BCP 76763506
+          - 'cell "76763506 Historial: 0 efectivizaciones · 0 pendientes"':
+            - paragraph: "76763506"
+            - paragraph: "Historial: 0 efectivizaciones · 0 pendientes"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "BCP"
+          - cell "S/ 2,000.00"
+          - cell "—"
+          - cell "Pendiente de aprobación":
+            - generic: Pendiente de aprobación
+          - cell "10/10/26, 12:11 p. m."
+          - 'cell "QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado."':
+            - paragraph: "QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado."
+          - cell "Historial":
+            - button "Historial":
+              - generic: Historial
+        - 'row "QA BCP 74349643 74349643 Historial: 0 efectivizaciones · 0 pendientes IM IVONNE MARÍA RUIZ ANGELES Sede Lince BCP S/ 212.00 — Pendiente de aprobación 10/10/26, 12:11 p. m. QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado. Historial"':
+          - cell "QA BCP 74349643":
+            - paragraph: QA BCP 74349643
+          - 'cell "74349643 Historial: 0 efectivizaciones · 0 pendientes"':
+            - paragraph: "74349643"
+            - paragraph: "Historial: 0 efectivizaciones · 0 pendientes"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "BCP"
+          - cell "S/ 212.00"
+          - cell "—"
+          - cell "Pendiente de aprobación":
+            - generic: Pendiente de aprobación
+          - cell "10/10/26, 12:11 p. m."
+          - 'cell "QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado."':
+            - paragraph: "QA BCP persistente: DNI proporcionado para pruebas. Pendiente de validación del administrador; no constituye bono aprobado."
+          - cell "Historial":
+            - button "Historial":
+              - generic: Historial
+        - 'row "QA REFERIDO ATC RECHAZO 99061002 Historial: 0 efectivizaciones · 0 pendientes IM IVONNE MARÍA RUIZ ANGELES Sede Lince BCP S/ 3,804.00 — Rechazado 10/10/26, 11:33 a. m. QA DOM 10-10-2026: caso de rechazo por administrador. Datos ficticios, sin operación real. Historial"':
+          - cell "QA REFERIDO ATC RECHAZO":
+            - paragraph: QA REFERIDO ATC RECHAZO
+          - 'cell "99061002 Historial: 0 efectivizaciones · 0 pendientes"':
+            - paragraph: "99061002"
+            - paragraph: "Historial: 0 efectivizaciones · 0 pendientes"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "BCP"
+          - cell "S/ 3,804.00"
+          - cell "—"
+          - cell "Rechazado":
+            - generic: Rechazado
+          - cell "10/10/26, 11:33 a. m."
+          - 'cell "QA DOM 10-10-2026: caso de rechazo por administrador. Datos ficticios, sin operación real."':
+            - paragraph: "QA DOM 10-10-2026: caso de rechazo por administrador. Datos ficticios, sin operación real."
+          - cell "Historial":
+            - button "Historial":
+              - generic: Historial
+        - 'row "QA REFERIDO ATC PENDIENTE 99061001 Historial: 0 efectivizaciones · 0 pendientes IM IVONNE MARÍA RUIZ ANGELES Sede Lince BBVA S/ 5,500.00 — Pendiente de aprobación 10/10/26, 11:33 a. m. QA DOM 10-10-2026: prueba de registro ATC. Datos ficticios; sin operación ni bono aprobado. Historial"':
+          - cell "QA REFERIDO ATC PENDIENTE":
+            - paragraph: QA REFERIDO ATC PENDIENTE
+          - 'cell "99061001 Historial: 0 efectivizaciones · 0 pendientes"':
+            - paragraph: "99061001"
+            - paragraph: "Historial: 0 efectivizaciones · 0 pendientes"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "BBVA"
+          - cell "S/ 5,500.00"
+          - cell "—"
+          - cell "Pendiente de aprobación":
+            - generic: Pendiente de aprobación
+          - cell "10/10/26, 11:33 a. m."
+          - 'cell "QA DOM 10-10-2026: prueba de registro ATC. Datos ficticios; sin operación ni bono aprobado."':
+            - paragraph: "QA DOM 10-10-2026: prueba de registro ATC. Datos ficticios; sin operación ni bono aprobado."
+          - cell "Historial":
+            - button "Historial":
+              - generic: Historial
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

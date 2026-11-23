@@ -1,0 +1,11 @@
+{
+  "development": true,
+  "rollback": true,
+  "tests": [
+    "ATC consulta Sin Fuente sin datos privados",
+    "llamada: RPC autenticada, sustento sin operación, reintento único",
+    "tarjeta: RPC autenticada, sustento sin operación, reintento único",
+    "Ranking ATENCIONES: contrato real disponible, sin adjudicar",
+    "Ranking CALIFICACIONES: contrato real disponible, sin adjudicar"
+  ]
+}

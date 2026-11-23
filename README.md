@@ -1,3 +1,11 @@
+# Al Toque Perú — Contexto Activo
+
+Para continuar el proyecto, leer primero [AGENTS.md](AGENTS.md). La base operativa está descrita en [docs/contexto-base-web-sin-compensaciones.md](docs/contexto-base-web-sin-compensaciones.md); para Compensaciones usar [su contexto vigente](refactorizacion_compensaciones/README.md).
+
+`archivo-historico/` conserva antecedentes y respaldos reubicados. **No leer ni indexar esa carpeta por defecto**; consultar solo un archivo concreto por solicitud del usuario o dependencia activa. El código, las instrucciones de la raíz y las decisiones vigentes prevalecen sobre el material archivado.
+
+La documentación original del starter se conserva debajo.
+
 # Untitled UI starter kit for Vite
 
 This is an official Untitled UI starter kit for Vite. Kickstart your Untitled UI project with Vite in seconds.

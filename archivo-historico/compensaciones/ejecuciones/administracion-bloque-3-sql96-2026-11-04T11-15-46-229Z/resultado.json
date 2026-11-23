@@ -1,0 +1,16 @@
+{
+  "development": true,
+  "applied": false,
+  "sqlHash": "58444c18d48d682d8d0ae5fdf07c497f1a6feb00aea6a7d69e698e8e0f251060",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Revision exclusiva de Administracion, fuente faltante impide aprobar pero permite observar/rechazar; sin datos salariales ni credenciales",
+    "Sin autoaprobacion por autor, beneficiario o responsable, incluso por RPC generica",
+    "Evidencias conjunta permite lectura, no decisiones de una opcion sin permiso especifico",
+    "Version obsoleta y doble decision rechazadas; una sola revision con comentario y autor",
+    "TikTok nuevo conserva conversion automatica por pago real, sin aprobacion manual alternativa",
+    "Innovacion aprobada no habilita importe hasta implementacion comprobada; conserva flujo especializado",
+    "Periodos aprobados bloquean observacion y anulacion aun desde RPC antiguas"
+  ]
+}

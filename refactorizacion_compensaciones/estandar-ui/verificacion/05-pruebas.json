@@ -1,0 +1,31 @@
+{
+    "date": "2026-11-17",
+    "wideAttempt": {
+        "passed": 1761,
+        "failed": 2,
+        "skipped": 14
+    },
+    "correctedSuites": {
+        "passed": 675,
+        "failed": 0,
+        "skipped": 2
+    },
+    "formsFinal": {
+        "passed": 542,
+        "failed": 0,
+        "skipped": 7
+    },
+    "referralCloseFinal": {
+        "passed": 55,
+        "failed": 0,
+        "skipped": 0
+    },
+    "runsOverlap": true,
+    "typescriptRoot": true,
+    "typescriptApplication": true,
+    "visualRoutes": ["/compensaciones/atenciones"],
+    "visualWidths": [1280, 1024],
+    "visualThemes": ["dark", "light"],
+    "databaseWrites": false,
+    "additionalBrandRoutes": 0
+}

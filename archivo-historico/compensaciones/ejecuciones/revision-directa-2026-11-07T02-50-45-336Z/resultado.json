@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "applied": false,
+  "fixturesRolledBack": true,
+  "coverage": {
+    "LLAMADA": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "TARJETA_TERCERO": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "REFERIDO": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "TIKTOK_LIVE": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "CALIFICACION": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "PROPUESTA_INNOVACION": [
+      "APROBADO",
+      "RECHAZADO"
+    ]
+  },
+  "checks": [
+    "Llamada: aprobar/rechazar sin nota, auditoria, version obsoleta, auto-resolucion/edicion/anulacion denegadas",
+    "Tarjeta: objeto real validado, idempotencia, no reutilizar, metadata exacta, evidencia obligatoria, aprobar/rechazar sin nota"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "fecha_local": "2026-11-02",
+  "zona": "America/Lima",
+  "perfil_observado": "Atención al Cliente",
+  "cuenta_observada": "atc_ivonne",
+  "origen": "Navegador integrado: DOM y capturas de la pestaña; no pantalla del equipo",
+  "periodos_observados": [
+    "2026-11",
+    "2026-10"
+  ],
+  "opciones": 10,
+  "conceptos_pdf": 18,
+  "pagina_pdf": 2,
+  "capturas_incluidas": 16,
+  "mutaciones_de_negocio": false,
+  "archivos": [
+    {
+      "nombre": "00-menu.dom.txt",
+      "sha256": "82bfecd1196a32f1837f055946557f3660860424438059fd95119a5ca5bde215",
+      "bytes": 5034
+    },
+    {
+      "nombre": "00-menu.png",
+      "sha256": "0a17b0061de006426e53bf88a79850bb3a695d3fca0fa512c8b966f54395f1e6",
+      "bytes": 57046
+    },
+    {
+      "nombre": "01-dashboard-conceptos.dom.txt",
+      "sha256": "97b42b19e5b0f6cf16cdac3a9f54a7049e0f751a45531650caf9c1ffe3045fb5",
+      "bytes": 4677
+    },
+    {
+      "nombre": "01-dashboard-conceptos.png",
+      "sha256": "65e2a57e30ddfa5c84e9bb33e4547f283c411f8047c3787a484801f4fe40198e",
+      "bytes": 79270
+    },
+    {
+      "nombre": "01-dashboard-octubre.dom.txt",
+      "sha256": "7da31276860a90a03d6eb45d7d7e2b43fc83640acc079c88b012156e762acbb4",
+      "bytes": 5812
+    },
+    {
+      "nombre": "01-dashboard-octubre.png",
+      "sha256": "e4ee64f2dd51e4222918f43600c1054a9aff002377681733fdefc04cd18c118b",
+      "bytes": 81029
+    },
+    {
+      "nombre": "01-dashboard-puntualidad.dom.txt",
+      "sha256": "aa17f49727220b2a9bff29c9f48fea3f302323cbcd64c9fe3eb80a161d7b3255",
+      "bytes": 7131
+    },
+    {
+      "nombre": "01-dashboard-puntualidad.png",
+      "sha256": "afd6637b54c821d8610a0a7fc5a66c45031c231a84f168a1a4173b9230de19b1",
+      "bytes": 33290
+    },
+    {
+      "nombre": "01-dashboard.dom.txt",
+      "sha256": "a7dac639e35a7f6a18de954f1ab58db1dafb4d138bb5a62a75b85577d8951398",
+      "bytes": 3052
+    },
+    {
+      "nombre": "01-dashboard.png",
+      "sha256": "12d741307aa4a819ea197838c27d7b59e2565012c58e09c7bf256f1f130623cb",
+      "bytes": 73938
+    },
+    {
+      "nombre": "02-centro.dom.txt",
+      "sha256": "f48de510b6d1d4cca2c38a8fbad1c755e22b12ce73d47ff257b309e252264e3b",
+      "bytes": 5514
+    },
+    {
+      "nombre": "02-centro.png",
+      "sha256": "2e273b4e87738a584efa78f45f5a210d5daf24682bd787488f0280aa74459d85",
+      "bytes": 66945
+    },
+    {
+      "nombre": "03-clientes.dom.txt",
+      "sha256": "79e574584628336928d67ce985f4c5c4f549426b0958df6fb320017a69ad23a9",
+      "bytes": 3574
+    },
+    {
+      "nombre": "03-clientes.png",
+      "sha256": "52fe4efee470559ce90dc1690192e657d3b10879d0eeb5a5e53fed2bd56fc498",
+      "bytes": 68488
+    },
+    {
+      "nombre": "04-tiktok.dom.txt",
+      "sha256": "acdb58e55599c34982bc5d923017d4fbba6c0431a17f4c7b447232f021ae811a",
+      "bytes": 3827
+    },
+    {
+      "nombre": "04-tiktok.png",
+      "sha256": "bce746f3526cd09d864c1ad196cef104fd5b8555e023653f46ab5b3d05db2cb3",
+      "bytes": 61151
+    },
+    {
+      "nombre": "05-calificaciones-octubre.dom.txt",
+      "sha256": "cdf39ad7cd2e435e7a4edfd00fe5e6008bfcb80c98654f27b6c94a01c2f41829",
+      "bytes": 4654
+    },
+    {
+      "nombre": "05-calificaciones-operaciones.dom.txt",
+      "sha256": "37f8a8141b258a768f130417d65d81f9da2309f18902a4064536561644c4bf91",
+      "bytes": 6110
+    },
+    {
+      "nombre": "05-calificaciones-operaciones.png",
+      "sha256": "4b1da487c68ddbebc876385b8b227abcfeb0cce10fbcd925c7dfdfceb59e72fb",
+      "bytes": 41061
+    },
+    {
+      "nombre": "05-calificaciones-tabla.png",
+      "sha256": "cb904e544c09e3ceb8007a2d6c3e76eca46e9c2ee4691afadbeb37892c75298e",
+      "bytes": 87901
+    },
+    {
+      "nombre": "05-calificaciones.dom.txt",
+      "sha256": "8bbd520df8a8d66e60e885e1dbef700eb397e3560d08e8c908ad1d09faffae01",
+      "bytes": 3548
+    },
+    {
+      "nombre": "05-calificaciones.png",
+      "sha256": "431acbf55c00b3926dff264d60d861d409631a26f84bf440bfa0adc849e21485",
+      "bytes": 73296
+    },
+    {
+      "nombre": "06-safetypay-registro.png",
+      "sha256": "038524df4e8d9716596c45349db8343a37b1084fb8e40b25e0f4c21a793294f1",
+      "bytes": 58988
+    },
+    {
+      "nombre": "06-safetypay.dom.txt",
+      "sha256": "d515a0b32a55c58de274783e286883edf39b37f90a0c51e53a35ccdd271b7663",
+      "bytes": 4639
+    },
+    {
+      "nombre": "06-safetypay.png",
+      "sha256": "c0384188b95862f2823da640e49041e3597305d73b6825e6aa9df23197bc8c9a",
+      "bytes": 56801
+    },
+    {
+      "nombre": "07-referidos.dom.txt",
+      "sha256": "7811c2f2b7f8376b4c01b9523d3dcf2a69f87d82a8270bafb020d3163d5a3ce3",
+      "bytes": 3453
+    },
+    {
+      "nombre": "07-referidos.png",
+      "sha256": "4eabab6635f8b0d819ed2061ffa7e1960c8f10c004b11294c87f5624753d8fd7",
+      "bytes": 79781
+    },
+    {
+      "nombre": "08-llamadas.dom.txt",
+      "sha256": "3e37c301f51b77fc6f66cfbbfe61a1da0bc2e36ddd45616e0db26dfe70e7cc2c",
+      "bytes": 2862
+    },
+    {
+      "nombre": "08-llamadas.png",
+      "sha256": "374def2273ebc44e8dc07778ba017281971866249acea8b2e648a9580769b553",
+      "bytes": 58737
+    },
+    {
+      "nombre": "09-tarjetas.dom.txt",
+      "sha256": "de7ad8d6d8ce84262f3bb3fa3ef06b0ed2c352f551cda10034b383a887093ae0",
+      "bytes": 3037
+    },
+    {
+      "nombre": "09-tarjetas.png",
+      "sha256": "b79bded380e9c64e7ed7bf495743e30c76eaaa777e0f980e918a06140a27b939",
+      "bytes": 56885
+    },
+    {
+      "nombre": "10-innovacion.dom.txt",
+      "sha256": "ce8f878fb32432bd77d113e26027c03745215eb2766d063ae6592feb229c3ae5",
+      "bytes": 3191
+    },
+    {
+      "nombre": "10-innovacion.png",
+      "sha256": "9cd4adf9a11c5d59a61075b2a6a75eff22de77e2b3bbb3b54cdb9a3254c5f6b3",
+      "bytes": 67298
+    },
+    {
+      "nombre": "11-asistencia-correccion.dom.txt",
+      "sha256": "c09ababf09b73eb8f4e3ad4ef718db7d834701a7efa16e8826cbf904501a5545",
+      "bytes": 5947
+    },
+    {
+      "nombre": "11-asistencia-correccion.png",
+      "sha256": "33c65e27f6a1c92bb24f7207e60aad2829e17a27c380da22d388f03a78af892f",
+      "bytes": 36135
+    },
+    {
+      "nombre": "11-asistencia-octubre.dom.txt",
+      "sha256": "8098ed6e2483c75108d206049d100eced15e394a6c00be47e7837865611d3eac",
+      "bytes": 5045
+    },
+    {
+      "nombre": "11-asistencia-octubre.png",
+      "sha256": "47e7516033e35d16942cda662a1dcea247150a1381561c0ebed51c2c86d840d1",
+      "bytes": 64742
+    },
+    {
+      "nombre": "11-asistencia.dom.txt",
+      "sha256": "84ddd8e4247621beab8b336b5628dd51798915fd8141990aa8e9042d5bbb9c90",
+      "bytes": 3855
+    },
+    {
+      "nombre": "11-asistencia.png",
+      "sha256": "061caa89f46376673e8325f0544e34d51f71ed7518b633be398e9abfbe36c843",
+      "bytes": 54468
+    }
+  ]
+}

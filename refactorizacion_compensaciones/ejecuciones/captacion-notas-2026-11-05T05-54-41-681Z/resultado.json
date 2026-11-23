@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "notesPersist": false,
+  "approvalUnchanged": true,
+  "checks": [
+    "nota auditada",
+    "decision e importe intactos",
+    "version intacta",
+    "longitud",
+    "RLS",
+    "ATC denegado"
+  ],
+  "applied": true
+}

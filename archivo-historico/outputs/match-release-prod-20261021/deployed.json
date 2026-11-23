@@ -1,0 +1,72 @@
+{
+  "environment": "production",
+  "at": "2026-10-21T10:18:52.750Z",
+  "functions": [
+    {
+      "name": "f_lock_tb_cajas_operativas",
+      "args": "p_ids bigint[]",
+      "config": [
+        "search_path=public",
+        "lock_timeout=1500ms"
+      ]
+    },
+    {
+      "name": "f_lock_tb_pago_deuda_familia",
+      "args": "p_id_operacion bigint, p_id_retorno bigint",
+      "config": [
+        "search_path=public",
+        "lock_timeout=1500ms"
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_match",
+      "args": "p_id_pago_deuda bigint, p_id_operacion_efectivizacion bigint, p_id_usuario_gestor bigint, p_nombre_usuario_gestor character varying",
+      "config": null
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_pagado",
+      "args": "p_id_operacion bigint, p_resultado_comision_servicio numeric, p_id_usuario_gestor bigint, p_nombre_usuario_gestor character varying",
+      "config": null
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_salida",
+      "args": "p_id_operacion bigint, p_id_empresa_salida bigint, p_id_empresa_cuenta_salida bigint, p_id_usuario_gestor bigint, p_nombre_usuario_gestor character varying, p_ruta_destino character varying",
+      "config": null
+    },
+    {
+      "name": "f_post_tb_operacion_caja_desde_proceso",
+      "args": "p_id_operacion_proceso bigint, p_tipo_origen character varying, p_tipo_movimiento character varying, p_id_usuario bigint, p_nombre_usuario character varying, p_id_estado bigint",
+      "config": null
+    }
+  ],
+  "contractsPreserved": true,
+  "helperPermissions": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": false
+  },
+  "smoke": [
+    {
+      "route": "bcp",
+      "rows": 1
+    },
+    {
+      "route": "interbank",
+      "rows": 1
+    },
+    {
+      "route": "scotiabank",
+      "rows": 1
+    },
+    {
+      "route": "bbva",
+      "rows": 1
+    },
+    {
+      "route": "banbif",
+      "rows": 1
+    }
+  ],
+  "committed": true
+}

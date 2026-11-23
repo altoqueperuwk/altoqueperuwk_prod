@@ -1,0 +1,19 @@
+{
+  "environment": "development",
+  "committed": false,
+  "checks": [
+    "destino_coincide_con_lote_desarrollo",
+    "cinco_ids_ficticios",
+    "fichas_originales_sin_cambios",
+    "ningun_periodo_preexistente",
+    "administrador_activo",
+    "mes_ficticio_creado_por_rpc"
+  ],
+  "rows": [],
+  "periodId": 7,
+  "status": "failed_rolled_back",
+  "error": {
+    "code": "P0001",
+    "message": "La preliquidacion tiene bloqueos: [{\"codigo\": \"ASISTENCIA_INCOMPLETA\", \"mensaje\": \"Faltan jornadas consolidadas para un tramo con prorrateo por asistencia\", \"id_asignacion\": -96020, \"jornadas_esperadas\": 27, \"jornadas_registradas\": 2}]"
+  }
+}

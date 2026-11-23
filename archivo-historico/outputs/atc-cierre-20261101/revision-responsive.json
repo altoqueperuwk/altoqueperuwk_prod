@@ -1,0 +1,166 @@
+[
+  {
+    "route": "/compensaciones/resumen",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Dashboard",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/asistencia",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Mi Asistencia",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/calificaciones",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Mis Calificaciones",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Meta de Área · SafetyPay",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/referidos",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Referidos",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/llamadas",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Llamadas",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/tarjetas-erroneas",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Seguridad Tarjeta",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/atenciones",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Todos los Registros",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+    "screen": "mobile",
+    "alerts": [],
+    "documentWidth": 390,
+    "heading": "Bono por Propuesta de Innovación. (Toda Área)",
+    "theme": "",
+    "width": 390
+  },
+  {
+    "route": "/compensaciones/resumen",
+    "screen": "laptop",
+    "alerts": [
+      "Datos IncompletosFaltan jornadas consolidadas para un tramo con prorrateo por asistencia; Importes provisionales del motor de preliquidación. Los registros pendientes no generan importes; esta vista no acredita un pago. El motor tiene observaciones: Faltan jornadas consolidadas para un tramo con prorrateo por asistencia"
+    ],
+    "documentWidth": 1280,
+    "heading": "Dashboard",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/asistencia",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Mi Asistencia",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/calificaciones",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Mis Calificaciones",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Meta de Área · SafetyPay",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/referidos",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Referidos",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/llamadas",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Llamadas",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/tarjetas-erroneas",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Seguridad Tarjeta",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/atenciones",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Todos los Registros",
+    "theme": "dark-mode",
+    "width": 1280
+  },
+  {
+    "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+    "screen": "laptop",
+    "alerts": [],
+    "documentWidth": 1280,
+    "heading": "Bono por Propuesta de Innovación. (Toda Área)",
+    "theme": "dark-mode",
+    "width": 1280
+  }
+]

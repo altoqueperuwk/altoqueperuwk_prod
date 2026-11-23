@@ -1,0 +1,108 @@
+{
+  "Perfil": "Jefe de Sede",
+  "Paginas": 20,
+  "ActoresConectados": 93.0,
+  "SHA256": "E91DF20BD802554592D2F62E691FC3E2F915781654E2B5E7C3434AC0158657B2",
+  "Verificacion": [
+    {
+      "Pagina": "01 · Centro de Trabajo",
+      "ActoresConectados": 3,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "02 · Dashboard",
+      "ActoresConectados": 6,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "03 · Colaboradores",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "04 · Asistencia",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "05 · Puntualidad y Disciplina",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "06 · Registro de Clientes",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "07 · TikTok Live",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "08 · Calificaciones",
+      "ActoresConectados": 6,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "09 · SafetyPay",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "10 · Referidos",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "11 · Llamadas",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "12 · Tarjetas Erróneas",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "13 · Bono Liderazgo",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "14 · Propuesta de Innovación",
+      "ActoresConectados": 3,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "15 · Reportes de Penalidad",
+      "ActoresConectados": 6,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "16 · Falta de Uniforme Completo",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "17 · Indisciplina Recurrente Activa",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "18 · Auditoría de Pagos · Equipo",
+      "ActoresConectados": 6,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "19 · Evidencias",
+      "ActoresConectados": 4,
+      "ContenidoOriginalConservado": true
+    },
+    {
+      "Pagina": "20 · Mis Bonos y Descuentos",
+      "ActoresConectados": 5,
+      "ContenidoOriginalConservado": true
+    }
+  ]
+}

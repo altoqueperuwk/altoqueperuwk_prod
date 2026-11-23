@@ -1,0 +1,665 @@
+{
+  "sheets": 8,
+  "data_rows": 135,
+  "role_concepts": 124,
+  "concepts": 40,
+  "roles": 8,
+  "menus": [
+    {
+      "row": 2,
+      "section": "GENERAL",
+      "option": "Dashboard",
+      "origin": "Legacy ampliado",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 20
+    },
+    {
+      "row": 3,
+      "section": "GENERAL",
+      "option": "Estadísticas",
+      "origin": "Legacy",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 4,
+      "section": "PERSONAL",
+      "option": "Asistencia",
+      "origin": "Legacy ampliado",
+      "capture": "No (importa Excel)",
+      "actor": "—",
+      "concepts_cached": 2
+    },
+    {
+      "row": 5,
+      "section": "PERSONAL",
+      "option": "Sueldos",
+      "origin": "Legacy ampliado",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 6,
+      "section": "PERSONAL",
+      "option": "Colaboradores",
+      "origin": "Legacy ampliado",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 7,
+      "section": "PERSONAL",
+      "option": "Calificaciones",
+      "origin": "Legacy ampliado",
+      "capture": "Sí",
+      "actor": "Atención al Cliente, Jefe de Tienda, Pagos (4 roles)",
+      "concepts_cached": 2
+    },
+    {
+      "row": 8,
+      "section": "OPERACIONES",
+      "option": "Safetypay",
+      "origin": "Legacy ampliado",
+      "capture": "No (metas automáticas)",
+      "actor": "—",
+      "concepts_cached": 2
+    },
+    {
+      "row": 9,
+      "section": "OPERACIONES",
+      "option": "Tarjetas comerciales",
+      "origin": "Legacy",
+      "capture": "Sí (administración)",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 10,
+      "section": "OPERACIONES",
+      "option": "Referidos",
+      "origin": "Legacy ampliado",
+      "capture": "Sí",
+      "actor": "Los 8 roles",
+      "concepts_cached": 1
+    },
+    {
+      "row": 11,
+      "section": "OPERACIONES",
+      "option": "Llamadas",
+      "origin": "Legacy",
+      "capture": "Sí",
+      "actor": "Atención al Cliente, Jefe de Tienda",
+      "concepts_cached": 1
+    },
+    {
+      "row": 12,
+      "section": "OPERACIONES",
+      "option": "Tarjetas erróneas",
+      "origin": "Legacy",
+      "capture": "Sí",
+      "actor": "Atención al Cliente",
+      "concepts_cached": 1
+    },
+    {
+      "row": 13,
+      "section": "OPERACIONES",
+      "option": "Todos los Registros",
+      "origin": "Legacy",
+      "capture": "No (consulta)",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 14,
+      "section": "OPERACIONES",
+      "option": "Registro nuevo y efectivización",
+      "origin": "Nueva",
+      "capture": "Sí",
+      "actor": "Atención al Cliente, Jefe de Tienda, Pagos (4 roles)",
+      "concepts_cached": 1
+    },
+    {
+      "row": 15,
+      "section": "OPERACIONES",
+      "option": "TikTok Live",
+      "origin": "Nueva",
+      "capture": "Sí",
+      "actor": "Los 7 roles que lo cobran (todos menos Facturación)",
+      "concepts_cached": 1
+    },
+    {
+      "row": 16,
+      "section": "OPERACIONES",
+      "option": "Propuesta de innovación",
+      "origin": "Nueva",
+      "capture": "Sí",
+      "actor": "Los 8 roles",
+      "concepts_cached": 1
+    },
+    {
+      "row": 17,
+      "section": "OPERACIONES",
+      "option": "Campañas de Marketing",
+      "origin": "Nueva",
+      "capture": "Sí",
+      "actor": "Diseño y Marketing",
+      "concepts_cached": 2
+    },
+    {
+      "row": 18,
+      "section": "OPERACIONES",
+      "option": "Operación extra",
+      "origin": "Nueva",
+      "capture": "Sí",
+      "actor": "Facturación",
+      "concepts_cached": 1
+    },
+    {
+      "row": 19,
+      "section": "CONTROL",
+      "option": "Reportes de penalidad",
+      "origin": "Legacy ampliado",
+      "capture": "Sí (excepciones)",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 20,
+      "section": "CONTROL",
+      "option": "Auditoría de pagos",
+      "origin": "Legacy ampliado",
+      "capture": "Sí",
+      "actor": "Pagos (4 roles), Facturación, Jefe de Tienda, Diseño y Marketing",
+      "concepts_cached": 5
+    },
+    {
+      "row": 21,
+      "section": "CONTROL",
+      "option": "Cierre mensual",
+      "origin": "Legacy ampliado",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 22,
+      "section": "CONTROL",
+      "option": "Archivo mensual",
+      "origin": "Legacy",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 23,
+      "section": "CONTROL",
+      "option": "Alertas",
+      "origin": "Legacy",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 24,
+      "section": "SISTEMA",
+      "option": "Administración",
+      "origin": "Legacy ampliado",
+      "capture": "No (configura importes)",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 25,
+      "section": "SISTEMA",
+      "option": "Grupos por DNI",
+      "origin": "Legacy",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 26,
+      "section": "SISTEMA",
+      "option": "Historial de cambios",
+      "origin": "Legacy",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    },
+    {
+      "row": 27,
+      "section": "SISTEMA",
+      "option": "Reportes",
+      "origin": "Legacy ampliado",
+      "capture": "No",
+      "actor": "—",
+      "concepts_cached": 0
+    }
+  ],
+  "origins": {
+    "Legacy ampliado": 12,
+    "Legacy": 9,
+    "Nueva": 5
+  },
+  "sections": {
+    "GENERAL": 2,
+    "PERSONAL": 4,
+    "OPERACIONES": 11,
+    "CONTROL": 5,
+    "SISTEMA": 4
+  },
+  "arrival": {
+    "Automático": 13,
+    "Se registra": 16,
+    "Automático (confirmar)": 11
+  },
+  "nature": {
+    "Gana": 22,
+    "Descuenta": 18
+  },
+  "unmatched_menus": [],
+  "unmatched_concepts": [],
+  "formula_errors": [],
+  "role_summary": [
+    {
+      "role": "Atención al Cliente",
+      "detail_rows": 20,
+      "concepts": 19,
+      "capture_options": 7,
+      "options": [
+        "Calificaciones",
+        "Llamadas",
+        "Propuesta de innovación",
+        "Referidos",
+        "Registro nuevo y efectivización",
+        "Tarjetas erróneas",
+        "TikTok Live"
+      ],
+      "counts": [
+        7,
+        3,
+        6,
+        3
+      ]
+    },
+    {
+      "role": "Jefe de Tienda (Norte / Sur / Lince)",
+      "detail_rows": 20,
+      "concepts": 18,
+      "capture_options": 7,
+      "options": [
+        "Auditoría de pagos",
+        "Calificaciones",
+        "Llamadas",
+        "Propuesta de innovación",
+        "Referidos",
+        "Registro nuevo y efectivización",
+        "TikTok Live"
+      ],
+      "counts": [
+        8,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "role": "Facturación",
+      "detail_rows": 10,
+      "concepts": 10,
+      "capture_options": 4,
+      "options": [
+        "Auditoría de pagos",
+        "Operación extra",
+        "Propuesta de innovación",
+        "Referidos"
+      ],
+      "counts": [
+        4,
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "role": "Jefe Superior de Pagos",
+      "detail_rows": 19,
+      "concepts": 17,
+      "capture_options": 6,
+      "options": [
+        "Auditoría de pagos",
+        "Calificaciones",
+        "Propuesta de innovación",
+        "Referidos",
+        "Registro nuevo y efectivización",
+        "TikTok Live"
+      ],
+      "counts": [
+        7,
+        2,
+        2,
+        6
+      ]
+    },
+    {
+      "role": "Operador de Alta Demanda (Pagos)",
+      "detail_rows": 19,
+      "concepts": 17,
+      "capture_options": 6,
+      "options": [
+        "Auditoría de pagos",
+        "Calificaciones",
+        "Propuesta de innovación",
+        "Referidos",
+        "Registro nuevo y efectivización",
+        "TikTok Live"
+      ],
+      "counts": [
+        7,
+        2,
+        2,
+        6
+      ]
+    },
+    {
+      "role": "Encargada de Cartera Media (Pagos)",
+      "detail_rows": 19,
+      "concepts": 17,
+      "capture_options": 6,
+      "options": [
+        "Auditoría de pagos",
+        "Calificaciones",
+        "Propuesta de innovación",
+        "Referidos",
+        "Registro nuevo y efectivización",
+        "TikTok Live"
+      ],
+      "counts": [
+        7,
+        2,
+        2,
+        6
+      ]
+    },
+    {
+      "role": "Asistente Virtual de Pagos",
+      "detail_rows": 19,
+      "concepts": 17,
+      "capture_options": 6,
+      "options": [
+        "Auditoría de pagos",
+        "Calificaciones",
+        "Propuesta de innovación",
+        "Referidos",
+        "Registro nuevo y efectivización",
+        "TikTok Live"
+      ],
+      "counts": [
+        7,
+        2,
+        2,
+        6
+      ]
+    },
+    {
+      "role": "Diseño y Marketing",
+      "detail_rows": 9,
+      "concepts": 9,
+      "capture_options": 5,
+      "options": [
+        "Auditoría de pagos",
+        "Campañas de Marketing",
+        "Propuesta de innovación",
+        "Referidos",
+        "TikTok Live"
+      ],
+      "counts": [
+        6,
+        1,
+        0,
+        2
+      ]
+    }
+  ],
+  "duplicates": [
+    {
+      "role": "Atención al Cliente",
+      "concept": "Bono Colaborador del Mes",
+      "rows": [
+        3,
+        4
+      ]
+    },
+    {
+      "role": "Jefe de Tienda (Norte / Sur / Lince)",
+      "concept": "Error en Cuadro de Comisiones",
+      "rows": [
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "role": "Jefe Superior de Pagos",
+      "concept": "Error en Cuadro de Comisiones",
+      "rows": [
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "role": "Operador de Alta Demanda (Pagos)",
+      "concept": "Error en Cuadro de Comisiones",
+      "rows": [
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "role": "Encargada de Cartera Media (Pagos)",
+      "concept": "Error en Cuadro de Comisiones",
+      "rows": [
+        106,
+        107,
+        108
+      ]
+    },
+    {
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Error en Cuadro de Comisiones",
+      "rows": [
+        125,
+        126,
+        127
+      ]
+    }
+  ],
+  "amount_formats": [
+    {
+      "row": 10,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    },
+    {
+      "row": 21,
+      "concept": "Regla de Tolerancia Cero Digital (Auditoría Antifraude)",
+      "amount": 1,
+      "format": "0%"
+    },
+    {
+      "row": 31,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    },
+    {
+      "row": 38,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.3,
+      "format": "0%"
+    },
+    {
+      "row": 39,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.6,
+      "format": "0%"
+    },
+    {
+      "row": 40,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.9,
+      "format": "0%"
+    },
+    {
+      "row": 46,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    },
+    {
+      "row": 61,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    },
+    {
+      "row": 64,
+      "concept": "Error de Pago Crítico",
+      "amount": 1,
+      "format": "0%"
+    },
+    {
+      "row": 68,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.3,
+      "format": "0%"
+    },
+    {
+      "row": 69,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.6,
+      "format": "0%"
+    },
+    {
+      "row": 70,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.9,
+      "format": "0%"
+    },
+    {
+      "row": 80,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    },
+    {
+      "row": 83,
+      "concept": "Error de Pago Crítico",
+      "amount": 1,
+      "format": "0%"
+    },
+    {
+      "row": 87,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.3,
+      "format": "0%"
+    },
+    {
+      "row": 88,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.6,
+      "format": "0%"
+    },
+    {
+      "row": 89,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.9,
+      "format": "0%"
+    },
+    {
+      "row": 99,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    },
+    {
+      "row": 102,
+      "concept": "Error de Pago Crítico",
+      "amount": 1,
+      "format": "0%"
+    },
+    {
+      "row": 106,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.3,
+      "format": "0%"
+    },
+    {
+      "row": 107,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.6,
+      "format": "0%"
+    },
+    {
+      "row": 108,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.9,
+      "format": "0%"
+    },
+    {
+      "row": 109,
+      "concept": "Bono Puntualidad y Disciplina",
+      "amount": "Sujeto a evaluación",
+      "format": "General"
+    },
+    {
+      "row": 110,
+      "concept": "Tardanza",
+      "amount": "No aplica",
+      "format": "General"
+    },
+    {
+      "row": 118,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    },
+    {
+      "row": 121,
+      "concept": "Error de Pago Crítico",
+      "amount": 1,
+      "format": "0%"
+    },
+    {
+      "row": 125,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.3,
+      "format": "0%"
+    },
+    {
+      "row": 126,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.6,
+      "format": "0%"
+    },
+    {
+      "row": 127,
+      "concept": "Error en Cuadro de Comisiones",
+      "amount": 0.9,
+      "format": "0%"
+    },
+    {
+      "row": 133,
+      "concept": "Referido",
+      "amount": 0.004,
+      "format": "0.00%"
+    }
+  ]
+}

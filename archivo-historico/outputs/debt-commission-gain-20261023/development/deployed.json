@@ -1,0 +1,498 @@
+{
+  "committed": true,
+  "at": "2026-10-23T23:23:17.015Z",
+  "functions": [
+    "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "f_get_tb_ruta_operacion_ganancias_efectivizacion_v2"
+  ],
+  "routeReports": [
+    {
+      "args": [
+        "bcp",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "54000",
+          "caja_actual": "238916.00",
+          "total_recaudado": "238825.00",
+          "ingresos": "1045.00",
+          "salidas": "454",
+          "gastos_operacionales": "4806.00",
+          "ganancias": "4806.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "242000.00",
+          "total_efectivizacion": 802,
+          "total_pago_deuda": 50,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "238825.00",
+          "pendiente_transferencia": "242000.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "54000",
+          "caja_actual": "238916.00",
+          "total_recaudado": "238825.00",
+          "ingresos": "1045.00",
+          "salidas": "454",
+          "gastos_operacionales": "4806.00",
+          "ganancias": "4806.00",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "242000.00",
+          "total_efectivizacion": 802,
+          "total_pago_deuda": 50,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "238825.00",
+          "pendiente_transferencia": "242000.00"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 4806
+    },
+    {
+      "args": [
+        "bbva",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "3420.00",
+          "total_recaudado": "62400.00",
+          "ingresos": "1000",
+          "salidas": "59980.00",
+          "gastos_operacionales": "83.80",
+          "ganancias": "33.45",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "18042.00",
+          "total_efectivizacion": 4,
+          "total_pago_deuda": 28,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "62400.00",
+          "pendiente_transferencia": "18042.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "3420.00",
+          "total_recaudado": "62400.00",
+          "ingresos": "1000",
+          "salidas": "59980.00",
+          "gastos_operacionales": "83.80",
+          "ganancias": "93.65",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "18042.00",
+          "total_efectivizacion": 4,
+          "total_pago_deuda": 28,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "62400.00",
+          "pendiente_transferencia": "18042.00"
+        }
+      ],
+      "oldDebt": "-0.20",
+      "received": "60.00",
+      "expected": 93.65
+    },
+    {
+      "args": [
+        "interbank",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 0
+    },
+    {
+      "args": [
+        "scotiabank",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "987433.90",
+          "total_recaudado": "987433.90",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "668.10",
+          "ganancias": "8509.74",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "978211.76",
+          "total_efectivizacion": 124,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "987433.90",
+          "pendiente_transferencia": "978211.76"
+        }
+      ],
+      "next": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "987433.90",
+          "total_recaudado": "987433.90",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "668.10",
+          "ganancias": "8509.74",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "978211.76",
+          "total_efectivizacion": 124,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "987433.90",
+          "pendiente_transferencia": "978211.76"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 8509.74
+    },
+    {
+      "args": [
+        "banbif",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "1",
+          "nombre_usuario": "jhon",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 0
+    }
+  ],
+  "companyCount": 25,
+  "specialChecks": [
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    }
+  ]
+}

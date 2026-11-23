@@ -178,8 +178,11 @@ AS $$
       )
     )
     AND (
-      UPPER(BTRIM(COALESCE(p_nombre_estado, ''))) = 'ELIMINADO'
-      OR COALESCE(op.id_estado, 0) <> 10
+      op.id_estado IN (3, 4, 7)
+      OR (
+        UPPER(BTRIM(COALESCE(p_nombre_estado, ''))) = 'ELIMINADO'
+        AND op.id_estado = 10
+      )
     )
     AND (
       (p_fecha_registro_desde IS NULL AND p_fecha_registro_hasta IS NULL)
@@ -188,7 +191,16 @@ AS $$
         AND (p_fecha_registro_hasta IS NULL OR op.fecha_registro <= p_fecha_registro_hasta)
       )
     )
-    AND (p_nombre_estado IS NULL OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = UPPER(BTRIM(p_nombre_estado)))
+    AND (
+      p_nombre_estado IS NULL
+      OR CASE UPPER(BTRIM(p_nombre_estado))
+        WHEN 'PENDIENTE' THEN op.id_estado = 3
+        WHEN 'SOLICITADO' THEN op.id_estado = 7
+        WHEN 'PAGADO' THEN op.id_estado = 4
+        WHEN 'ELIMINADO' THEN op.id_estado = 10
+        ELSE false
+      END
+    )
     AND (p_dni_cliente IS NULL OR COALESCE(op.dni_cliente, '') ILIKE '%' || p_dni_cliente || '%')
     AND (
       NULLIF(BTRIM(COALESCE(p_codigo_operacion, '')), '') IS NULL
@@ -1719,7 +1731,6 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
-  'f_patch_tb_operacion_asistida_fecha_deposito',
-  'f_patch_tb_operacion_asistida'
+  'f_get_tb_operacion_asistida_bandeja'
 )
 ORDER BY n.nspname, p.proname;

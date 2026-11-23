@@ -1,0 +1,130 @@
+- complementary:
+  - button "Cerrar menu" [active]:
+  - button "Al Toque Peru":
+    - generic: Al Toque Peru
+  - list:
+    - generic "Operaciones":
+      - generic: Operaciones
+    - generic "General":
+      - generic: General
+    - list:
+      - link "Centro de Trabajo":
+        - /url: /compensaciones/resumen?vista=centro
+        - generic: Centro de Trabajo
+      - link "Dashboard":
+        - /url: /compensaciones/resumen
+        - generic: Dashboard
+    - generic "Personal":
+      - generic: Personal
+    - list:
+      - link "Asistencia":
+        - /url: /compensaciones/asistencia
+        - generic: Asistencia
+      - link "Calificaciones":
+        - /url: /compensaciones/calificaciones
+        - generic: Calificaciones
+    - generic "Registros":
+      - generic: Registros
+    - list:
+      - link "SafetyPay":
+        - /url: /compensaciones/otros-bonos/meta_sede_safetypay
+        - generic: SafetyPay
+      - link "Referidos":
+        - /url: /compensaciones/referidos
+        - generic: Referidos
+      - link "Llamadas":
+        - /url: /compensaciones/llamadas
+        - generic: Llamadas
+      - link "Tarjetas Erróneas":
+        - /url: /compensaciones/tarjetas-erroneas
+        - generic: Tarjetas Erróneas
+      - link "Registro de Clientes":
+        - /url: /compensaciones/atenciones
+        - generic: Registro de Clientes
+    - generic "Bonos":
+      - generic: Bonos
+    - list:
+      - link "Propuesta de Innovación":
+        - /url: /compensaciones/otros-bonos/propuesta_innovacion
+        - generic: Propuesta de Innovación
+      - link "TikTok Live":
+        - /url: /compensaciones/otros-bonos/tiktok_live
+        - generic: TikTok Live
+    - generic "Atencion al Cliente":
+      - generic: Atencion al Cliente
+  - button "Bandeja":
+    - generic: Bandeja
+  - button "Light mode":
+    - generic: Light mode
+  - button "Cerrar sesión":
+    - generic: Cerrar sesión
+  - generic: I
+  - paragraph: Atención al Cliente
+  - paragraph: atc_ivonne
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Centro de Trabajo"
+- main:
+  - heading "Centro de Trabajo" [level=1]
+  - paragraph: Accede a las mismas opciones de tu menú desde un solo lugar.
+  - heading "Buscar Opción" [level=2]
+  - generic: 10 opciones disponibles
+  - textbox "Buscar opción":
+    - /placeholder: Nombre o tarea que necesitas realizar
+  - heading "Registrar Actividad" [level=2]
+  - navigation "Registrar Actividad":
+    - link "Registro de Clientes Registra un cliente nuevo y consulta el seguimiento autorizado de su primera operación.":
+      - /url: /compensaciones/atenciones
+      - heading "Registro de Clientes" [level=3]
+      - paragraph: Registra un cliente nuevo y consulta el seguimiento autorizado de su primera operación.
+      - generic: Abrir
+    - link "TikTok Live Registra al cliente y la evidencia de tu atención durante el live.":
+      - /url: /compensaciones/otros-bonos/tiktok_live
+      - heading "TikTok Live" [level=3]
+      - paragraph: Registra al cliente y la evidencia de tu atención durante el live.
+      - generic: Abrir
+    - link "Calificaciones Comparte tu QR y vincula las operaciones de la atención calificada.":
+      - /url: /compensaciones/calificaciones
+      - heading "Calificaciones" [level=3]
+      - paragraph: Comparte tu QR y vincula las operaciones de la atención calificada.
+      - generic: Abrir
+    - link "SafetyPay Registra códigos y consulta operaciones y avance de la sede.":
+      - /url: /compensaciones/otros-bonos/meta_sede_safetypay
+      - heading "SafetyPay" [level=3]
+      - paragraph: Registra códigos y consulta operaciones y avance de la sede.
+      - generic: Abrir
+    - link "Referidos Registra al cliente referido y consulta sus operaciones vinculadas.":
+      - /url: /compensaciones/referidos
+      - heading "Referidos" [level=3]
+      - paragraph: Registra al cliente referido y consulta sus operaciones vinculadas.
+      - generic: Abrir
+    - link "Llamadas Registra una llamada atendida y consulta su revisión.":
+      - /url: /compensaciones/llamadas
+      - heading "Llamadas" [level=3]
+      - paragraph: Registra una llamada atendida y consulta su revisión.
+      - generic: Abrir
+    - link "Tarjetas Erróneas Reporta una detección de tarjeta de terceros con su sustento.":
+      - /url: /compensaciones/tarjetas-erroneas
+      - heading "Tarjetas Erróneas" [level=3]
+      - paragraph: Reporta una detección de tarjeta de terceros con su sustento.
+      - generic: Abrir
+    - link "Propuesta de Innovación Prepara tu propuesta y consulta la decisión de Administración.":
+      - /url: /compensaciones/otros-bonos/propuesta_innovacion
+      - heading "Propuesta de Innovación" [level=3]
+      - paragraph: Prepara tu propuesta y consulta la decisión de Administración.
+      - generic: Abrir
+  - heading "Consultar Resultados" [level=2]
+  - navigation "Consultar Resultados":
+    - link "Dashboard Consulta tus bonos, comisiones, descuentos y sus estados.":
+      - /url: /compensaciones/resumen
+      - heading "Dashboard" [level=3]
+      - paragraph: Consulta tus bonos, comisiones, descuentos y sus estados.
+      - generic: Abrir
+    - link "Asistencia Consulta marcaciones, solicita correcciones y revisa sus resultados.":
+      - /url: /compensaciones/asistencia
+      - heading "Asistencia" [level=3]
+      - paragraph: Consulta marcaciones, solicita correcciones y revisa sus resultados.
+      - generic: Abrir

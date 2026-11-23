@@ -571,14 +571,15 @@ BEGIN
           SELECT 1
           FROM public.tb_operacion_proceso op
           WHERE op.id_cliente = cli.id
+            AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'pagada')::boolean
             AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
             AND NOT EXISTS (
               SELECT 1 FROM public.tb_operacion_proceso_eliminada oe
               WHERE oe.id_operacion_proceso = op.id
             )
-            AND COALESCE(op.fecha_pagado, op.fecha_deposito_cliente, op.fecha_registro)
+            AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz
               >= cli.fecha_registro
-            AND COALESCE(op.fecha_pagado, op.fecha_deposito_cliente, op.fecha_registro)
+            AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz
               <= cli.fecha_registro + INTERVAL '7 days'
         ))::integer AS clientes_convertidos_7_dias
       FROM public.tb_cliente cli
@@ -1527,6 +1528,6 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
-  'f_get_tb_compensacion_ajuste_catalogo'
+  'f_post_tb_compensacion_cierre'
 )
 ORDER BY n.nspname, p.proname;

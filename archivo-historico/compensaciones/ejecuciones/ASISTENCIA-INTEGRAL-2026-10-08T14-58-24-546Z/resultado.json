@@ -1,0 +1,6 @@
+{
+  "checks": [],
+  "status": "failed",
+  "rolledBack": true,
+  "error": "dos_administradores_para_separacion_funciones: expected false to be true // Object.is equality"
+}

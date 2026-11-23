@@ -1,0 +1,85 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Dashboard"
+- main:
+  - heading "Dashboard" [level=1]
+  - link "Centro de Trabajo":
+    - /url: /compensaciones/resumen?vista=centro
+    - generic: Centro de Trabajo
+  - heading "En Seguimiento" [level=2]
+  - paragraph: "0"
+  - paragraph: Sin incluir en los importes
+  - heading "Bonos" [level=2]
+  - paragraph: —
+  - paragraph: Importe habilitado del periodo
+  - heading "Comisiones" [level=2]
+  - paragraph: —
+  - paragraph: Importe habilitado del periodo
+  - heading "Descuentos Confirmados" [level=2]
+  - paragraph: —
+  - paragraph: Importe habilitado del periodo
+  - paragraph: Seguimiento muestra importes habilitados, sujetos a liquidación. Los registros pendientes no se suman. Consulta personal por concepto; no incluye sueldo. Las dos vistas se consultan por separado.
+  - generic "Cómo Leer el Resumen"
+  - alert:
+    - paragraph: Datos Incompletos
+    - paragraph: Faltan jornadas consolidadas para un tramo con prorrateo por asistencia
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Vista
+  - button "Seguimiento Vista":
+    - paragraph: Seguimiento
+  - combobox
+  - generic: Tipo
+  - button "Todos Tipo":
+    - paragraph: Todos
+  - combobox
+  - generic: Concepto
+  - button "Todos los conceptos Concepto":
+    - paragraph: Todos los conceptos
+  - combobox
+  - generic: Estado de Origen
+  - button "Todos Estado de Origen":
+    - paragraph: Todos
+  - combobox
+  - generic: Desde
+  - group "Desde":
+    - button "Calendario Desde":
+      - generic: 1 nov. 2026
+  - textbox: 2026-11-01
+  - generic: Hasta
+  - group "Hasta":
+    - button "Calendario Hasta":
+      - generic: 30 nov. 2026
+  - textbox: 2026-11-30
+  - generic: Periodo
+  - 'button "Periodo: noviembre de 2026"':
+    - generic: noviembre de 2026
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar":
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Periodo Concepto Tipo Cantidad Pendientes Estado del Resumen Importe Habilitado Detalle":
+          - columnheader "Periodo"
+          - columnheader "Concepto"
+          - columnheader "Tipo"
+          - columnheader "Cantidad"
+          - columnheader "Pendientes"
+          - columnheader "Estado del Resumen"
+          - columnheader "Importe Habilitado"
+          - columnheader "Detalle"
+      - rowgroup:
+        - row "Sin conceptos para los filtros seleccionados No hay datos disponibles en este momento.":
+          - cell "Sin conceptos para los filtros seleccionados No hay datos disponibles en este momento.":
+            - paragraph: Sin conceptos para los filtros seleccionados
+            - paragraph: No hay datos disponibles en este momento.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

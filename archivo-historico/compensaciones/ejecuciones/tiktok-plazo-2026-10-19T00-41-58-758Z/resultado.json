@@ -1,0 +1,15 @@
+{
+  "environment": "development",
+  "applied": false,
+  "functions": [
+    "f_private_compensacion_tiktok_validar",
+    "f_get_compensacion_tiktok_operaciones",
+    "f_post_tb_compensacion_evento_enviar",
+    "f_post_tb_compensacion_evento_resolver"
+  ],
+  "sourceSha256": "3bac59deb5c37bd1637802ec8594f6c568d790799fa64649403f3e276194567b",
+  "database": "postgres",
+  "databaseRole": "postgres",
+  "status": "failed_rolled_back",
+  "error": "Se esperaba exactamente una funcion existente para f_private_compensacion_tiktok_validar; se cancela para no cambiar firmas inesperadas"
+}

@@ -1,0 +1,49 @@
+{
+  "environment": "development",
+  "rollback": true,
+  "remainingTestEvents": 0,
+  "tests": [
+    {
+      "name": "SafetyPay: monto/código: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_evento_revision\" violates check constraint \"tb_compensacion_evento_revision_decision_ck\""
+    },
+    {
+      "name": "Conversación: abandono: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_evento_revision\" violates check constraint \"tb_compensacion_evento_revision_decision_ck\""
+    },
+    {
+      "name": "Conversación: proceso: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_evento_revision\" violates check constraint \"tb_compensacion_evento_revision_decision_ck\""
+    },
+    {
+      "name": "Registro: datos: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_evento_revision\" violates check constraint \"tb_compensacion_evento_revision_decision_ck\""
+    },
+    {
+      "name": "Registro: manual: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_evento_revision\" violates check constraint \"tb_compensacion_evento_revision_decision_ck\""
+    },
+    {
+      "name": "Registro: códigos: guardar, consultar y enviar sin evidencia",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_evento_revision\" violates check constraint \"tb_compensacion_evento_revision_decision_ck\""
+    },
+    {
+      "name": "Concepto de otra ruta, cliente inválido y responsable propio bloqueados",
+      "passed": true
+    },
+    {
+      "name": "Reintentar envío no duplica ni rechaza un registro ya enviado",
+      "passed": false,
+      "error": "new row for relation \"tb_compensacion_evento_revision\" violates check constraint \"tb_compensacion_evento_revision_decision_ck\""
+    }
+  ],
+  "passed": 1,
+  "failed": 7,
+  "artifact": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\hallazgos-registro-2026-11-12T13-10-17-008Z"
+}

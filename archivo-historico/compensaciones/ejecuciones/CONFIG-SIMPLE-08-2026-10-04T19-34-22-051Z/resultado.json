@@ -1,0 +1,17 @@
+{
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    "compilado_f_post_compensacion_configuracion_preparar",
+    "compilado_f_post_tb_compensacion_evento_resolver",
+    "compilado_f_post_compensacion_meta_jefatura_resolver"
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-08-2026-10-04T19-34-22-051Z",
+  "stage": "pruebas-configuracion-simple-08",
+  "status": "failed_rolled_back",
+  "error": {
+    "message": "La fecha del pago es obligatoria y no puede ser futura",
+    "code": "P0001",
+    "where": "PL/pgSQL function f_post_tb_compensacion_pago(bigint,character varying,numeric,timestamp with time zone,character varying,character varying,bigint,text) line 25 at RAISE"
+  }
+}

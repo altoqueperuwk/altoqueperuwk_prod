@@ -1,0 +1,10 @@
+{
+  "environment": "development",
+  "names": [
+    "f_get_tb_pago_deuda",
+    "f_get_tb_pago_deuda_bandeja",
+    "f_patch_tb_pago_deuda_match_multiple"
+  ],
+  "committed": true,
+  "at": "2026-10-28T11:41:17.792Z"
+}

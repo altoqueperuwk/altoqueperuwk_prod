@@ -1,0 +1,40 @@
+// Siempre prueba con ROLLBACK. --apply-development instala después SOLO las funciones.
+const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');const {randomUUID,randomInt}=require('node:crypto');
+const {connection,root,artifactDir}=require('./db-development.cjs');
+const c=connection(process.argv[2]);const apply=process.argv.includes('--apply-development');
+(async()=>{await c.connect();const dir=artifactDir('llamadas-contacto');const report={environment:'development',productionTouched:false,fixturesRolledBack:false,applied:false,checks:[]};try{
+ const source=fs.readFileSync(path.join(root,'backend/backend_implementacion/27.compensaciones_evidencias_funciones.sql'),'utf8');
+ const list=source.match(/CREATE OR REPLACE FUNCTION public\.f_get_tb_compensacion_evento\([\s\S]*?\n\$\$;/)?.[0];assert.ok(list);
+ const sql=fs.readFileSync(path.join(root,'backend/backend_implementacion/50.compensaciones_llamadas_contacto.sql'),'utf8');
+ const baseline=(await c.query("SELECT proname,pg_get_functiondef(oid) definition,proacl::text privileges FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname=ANY($1::text[])",[['f_get_tb_compensacion_evento','f_post_compensacion_llamada_contacto']])).rows;
+ fs.writeFileSync(path.join(dir,'respaldo.json'),JSON.stringify(baseline,null,2));
+ fs.writeFileSync(path.join(dir,'despliegue.sql'),'-- Revisar respaldo y ejecutar expresamente en el destino autorizado.\nBEGIN;\n'+list+'\n'+sql+"\nNOTIFY pgrst,'reload schema';\nCOMMIT;\n");
+ await c.query('BEGIN');await c.query(list);await c.query(sql);
+ const actors=(await c.query('SELECT id,auth_user_id FROM tb_usuario WHERE id IN(24,30)')).rows;
+ const actor=async id=>{await c.query('RESET ROLE');const u=actors.find(x=>Number(x.id)===id);assert.ok(u?.auth_user_id);await c.query("SELECT set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[u.auth_user_id,JSON.stringify({sub:u.auth_user_id,role:'authenticated'})]);await c.query('SET LOCAL ROLE authenticated');};
+ const denied=async(query,args,pattern)=>{await c.query('SAVEPOINT denied');let error;try{await c.query(query,args)}catch(e){error=e}await c.query('ROLLBACK TO SAVEPOINT denied');assert.match(error?.message||'',pattern);};
+ let dni;do{dni=String(randomInt(99000000,99999999))}while((await c.query('SELECT 1 FROM tb_cliente WHERE numero_documento=$1',[dni])).rowCount);
+ await actor(24);const key=randomUUID();
+ const call=async(phone,token=key)=> (await c.query('SELECT f_post_compensacion_llamada_contacto($1,$2,$3,$4) v',[dni,'QA llamada contacto rollback',token,phone])).rows[0].v;
+ const first=await call('987654321');assert.ok(first.id);assert.equal(first.estado_evento,'PENDIENTE');
+ const client=(await c.query('SELECT f_get_tb_cliente(p_tipo_documento=>1,p_numero_documento=>$1) v',[dni])).rows.find(x=>x.v.numero_documento===dni)?.v;
+ assert.ok(client?.id);assert.equal(String(client.celular),'987654321');report.checks.push('Cliente nuevo y llamada pendiente se crean juntos con celular');
+ assert.equal((await call('987654321')).id,first.id);report.checks.push('Reintento devuelve el mismo ID sin duplicar llamada ni cliente');
+ await denied('SELECT f_post_compensacion_llamada_contacto($1,$2,$3,$4)',[dni,'QA llamada contacto rollback',key,'999999999'],/clave/);
+ await call(null,randomUUID());
+ const kept=(await c.query('SELECT f_get_tb_cliente(p_id=>$1) v',[client.id])).rows[0].v;
+ assert.equal(String(kept.celular),'987654321');report.checks.push('Celular omitido es válido y no elimina el celular existente');
+ await denied('SELECT f_post_compensacion_llamada_contacto($1,$2,$3,$4)',[dni,'QA llamada contacto rollback',randomUUID(),'123'],/celular/);
+ await c.query('RESET ROLE');
+ const other=(await c.query('SELECT id FROM tb_compensacion_colaborador WHERE id_usuario=30')).rows[0].id;
+ await actor(24);await denied('SELECT f_post_compensacion_llamada_contacto($1,$2,$3,$4,$5)',[dni,'QA llamada contacto rollback',randomUUID(),null,other],/propias/);
+ const results=(await c.query("SELECT f_get_tb_compensacion_evento(p_categoria=>'LLAMADA',p_busqueda=>'atc_ivonne',p_tamano_pagina=>100) v")).rows[0].v;
+ assert.ok(results.items.some(x=>x.id===first.id));assert.ok(results.items.every(x=>Number(x.id_usuario_registra)===24));
+ report.checks.push('Búsqueda por usuario funciona sin ampliar el alcance personal');
+ await actor(30);const foreign=(await c.query('SELECT f_get_tb_compensacion_evento(p_id=>$1) v',[first.id])).rows[0].v;assert.equal(foreign.items.length,0);
+ await c.query('SET LOCAL ROLE anon');await denied('SELECT f_post_compensacion_llamada_contacto($1,$2,$3,$4)',[dni,'QA llamada contacto rollback',randomUUID(),null],/permission denied/);
+ report.checks.push('ATC no registra para otra asesora, Nicolle no ve la llamada ajena y anon no ejecuta la RPC');
+ await c.query('ROLLBACK');report.fixturesRolledBack=true;
+ if(apply){await c.query('BEGIN');await c.query(list);await c.query(sql);await c.query("NOTIFY pgrst,'reload schema'");await c.query('COMMIT');report.applied=true;}
+ fs.writeFileSync(path.join(dir,'resultado.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({...report,artifacts:dir},null,2));
+}catch(e){await c.query('ROLLBACK');fs.writeFileSync(path.join(dir,'resultado.json'),JSON.stringify({...report,error:e.message},null,2));throw e}finally{await c.end()}})().catch(e=>{console.error(e.message);process.exitCode=1});

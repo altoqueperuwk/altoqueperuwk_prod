@@ -1,0 +1,88 @@
+{
+  "Formato": "draw.io XML sin comprimir",
+  "Paginas": 20,
+  "Archivo": "Flujos_Jefe_de_Sede_Compensaciones.drawio",
+  "SHA256": "2B0F336B0EF72BD65646AA41E4FD887436C48ADFC2C924B27C8C458A695B8F8F",
+  "Detalle": [
+    {
+      "Pagina": "01 · Centro de Trabajo",
+      "Flechas": 8
+    },
+    {
+      "Pagina": "02 · Dashboard",
+      "Flechas": 12
+    },
+    {
+      "Pagina": "03 · Colaboradores",
+      "Flechas": 11
+    },
+    {
+      "Pagina": "04 · Asistencia",
+      "Flechas": 12
+    },
+    {
+      "Pagina": "05 · Puntualidad y Disciplina",
+      "Flechas": 10
+    },
+    {
+      "Pagina": "06 · Registro de Clientes",
+      "Flechas": 11
+    },
+    {
+      "Pagina": "07 · TikTok Live",
+      "Flechas": 10
+    },
+    {
+      "Pagina": "08 · Calificaciones",
+      "Flechas": 12
+    },
+    {
+      "Pagina": "09 · SafetyPay",
+      "Flechas": 11
+    },
+    {
+      "Pagina": "10 · Referidos",
+      "Flechas": 9
+    },
+    {
+      "Pagina": "11 · Llamadas",
+      "Flechas": 10
+    },
+    {
+      "Pagina": "12 · Tarjetas Erróneas",
+      "Flechas": 9
+    },
+    {
+      "Pagina": "13 · Bono Liderazgo",
+      "Flechas": 10
+    },
+    {
+      "Pagina": "14 · Propuesta de Innovación",
+      "Flechas": 12
+    },
+    {
+      "Pagina": "15 · Reportes de Penalidad",
+      "Flechas": 11
+    },
+    {
+      "Pagina": "16 · Falta de Uniforme Completo",
+      "Flechas": 16
+    },
+    {
+      "Pagina": "17 · Indisciplina Recurrente Activa",
+      "Flechas": 16
+    },
+    {
+      "Pagina": "18 · Auditoría de Pagos · Equipo",
+      "Flechas": 13
+    },
+    {
+      "Pagina": "19 · Evidencias",
+      "Flechas": 10
+    },
+    {
+      "Pagina": "20 · Mis Bonos y Descuentos",
+      "Flechas": 9
+    }
+  ]
+}

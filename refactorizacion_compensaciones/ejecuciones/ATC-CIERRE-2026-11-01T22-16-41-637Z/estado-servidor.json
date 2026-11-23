@@ -1,0 +1,160 @@
+{
+  "environment": "development",
+  "readOnly": true,
+  "job": [
+    {
+      "jobid": "7",
+      "schedule": "* * * * *",
+      "command": "SELECT public.f_private_compensacion_seguimiento_ciclo(25);",
+      "active": true,
+      "username": "postgres"
+    }
+  ],
+  "runs": [
+    {
+      "status": "succeeded",
+      "start_time": "2026-11-01T22:16:00.072Z",
+      "end_time": "2026-11-01T22:16:04.979Z",
+      "return_message": "1 row"
+    },
+    {
+      "status": "succeeded",
+      "start_time": "2026-11-01T22:15:00.030Z",
+      "end_time": "2026-11-01T22:15:03.210Z",
+      "return_message": "1 row"
+    },
+    {
+      "status": "succeeded",
+      "start_time": "2026-11-01T22:14:00.255Z",
+      "end_time": "2026-11-01T22:14:00.292Z",
+      "return_message": "1 row"
+    }
+  ],
+  "queue": {
+    "tareas": 4,
+    "errores": 0
+  },
+  "snapshots": {
+    "total": 4
+  },
+  "periods": [
+    {
+      "periodo": "2026-11-01T05:00:00.000Z",
+      "estado_periodo": "ABIERTO"
+    },
+    {
+      "periodo": "2026-10-01T05:00:00.000Z",
+      "estado_periodo": "ABIERTO"
+    }
+  ],
+  "source": {
+    "meses_configurados": 0
+  },
+  "functions": [
+    {
+      "proname": "f_get_compensacion_mes_ranking",
+      "firma": "p_mes date, p_criterio text",
+      "huella": "15e7fb9ed8fa54f94926c1ee1c12a7c9"
+    },
+    {
+      "proname": "f_get_compensacion_pancake_estado",
+      "firma": "p_mes date",
+      "huella": "0949761ea523538e4a1e829157fb015e"
+    },
+    {
+      "proname": "f_post_compensacion_atc_sustento",
+      "firma": "p_id bigint, p_evidencia text, p_codigo_operacion text",
+      "huella": "4d8a09880c1db814dee7d865c8f5dd04"
+    },
+    {
+      "proname": "f_post_compensacion_atencion_trazable",
+      "firma": "p_id_operacion bigint, p_pancake text",
+      "huella": "39a17d595e7e22f0ece25cb54ddfb0bf"
+    },
+    {
+      "proname": "f_post_compensacion_llamada_trazable",
+      "firma": "p_dni character varying, p_nombre character varying, p_clave uuid, p_celular text, p_id_colaborador bigint, p_evidencia text",
+      "huella": "dfa6a91d36994c30fb6ae0263e88d2f4"
+    },
+    {
+      "proname": "f_post_compensacion_mes_adjudicar",
+      "firma": "p_mes date, p_criterio text, p_version text, p_justificacion text",
+      "huella": "2c107d34b4e1664406a782593205e21b"
+    },
+    {
+      "proname": "f_post_compensacion_pancake_certificar",
+      "firma": "p_mes date, p_justificacion text",
+      "huella": "01efb8569b8692ce012e8c21358fdf77"
+    },
+    {
+      "proname": "f_post_compensacion_pancake_configurar",
+      "firma": "p_mes date, p_paginas text[], p_identidades jsonb",
+      "huella": "47b35f6aca654949fecd0e3932c475a1"
+    },
+    {
+      "proname": "f_post_compensacion_pancake_importar",
+      "firma": "p_mes date, p_pagina text, p_archivo text, p_original text, p_mapeo jsonb, p_justificacion text",
+      "huella": "55ae08d29a39e9788f2c82ff220f44cd"
+    },
+    {
+      "proname": "f_post_compensacion_tarjeta_trazable",
+      "firma": "p_dni character varying, p_nombre character varying, p_fecha date, p_notas character varying, p_clave uuid, p_evidencia text, p_codigo_operacion text",
+      "huella": "548b28519b7e87bec6a5a91b811c2aed"
+    },
+    {
+      "proname": "f_private_compensacion_mes_premio_guard",
+      "firma": "",
+      "huella": "039648e7cc7b985259e3eb565a133bd8"
+    },
+    {
+      "proname": "f_private_compensacion_mes_ranking",
+      "firma": "p_mes date, p_criterio text",
+      "huella": "d17f44431bfe29d10edb5bdeda9c86ba"
+    },
+    {
+      "proname": "f_private_compensacion_pancake_abierto",
+      "firma": "p_mes date",
+      "huella": "41dbd90f742e275b06b246ca4cb508fb"
+    },
+    {
+      "proname": "f_private_compensacion_pancake_actor",
+      "firma": "",
+      "huella": "0db3effbfe754e5fb57628bc8559ea99"
+    },
+    {
+      "proname": "f_private_compensacion_pancake_csv",
+      "firma": "p_original text, p_separador text",
+      "huella": "363e41f4055c712c1a50d730f61242e4"
+    },
+    {
+      "proname": "f_private_compensacion_seguimiento_ciclo",
+      "firma": "p_limite integer",
+      "huella": "065bbeeb14018ec9b3265f04b5141f03"
+    },
+    {
+      "proname": "f_private_compensacion_seguimiento_consultar",
+      "firma": "p_id_periodo bigint, p_id_colaborador bigint",
+      "huella": "5eefd7a8a71937f8cbd4acc0cf331c59"
+    },
+    {
+      "proname": "f_private_compensacion_seguimiento_encolar",
+      "firma": "p_periodo date, p_motivo text",
+      "huella": "58342b87242553e736d1514942229131"
+    },
+    {
+      "proname": "f_private_compensacion_seguimiento_evento",
+      "firma": "",
+      "huella": "2c302f3649a7fe8fd4d2bccbffc8b7e2"
+    },
+    {
+      "proname": "f_private_compensacion_seguimiento_procesar",
+      "firma": "p_limite integer",
+      "huella": "0a2203a5e03c2c8529717fa23c13520b"
+    },
+    {
+      "proname": "f_private_compensacion_seguimiento_recuperar",
+      "firma": "p_limite integer",
+      "huella": "ac0e8cc6d898669f2f9e9f25313f2afa"
+    }
+  ]
+}

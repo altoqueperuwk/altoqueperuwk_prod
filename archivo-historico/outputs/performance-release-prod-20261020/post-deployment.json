@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "route": "bcp",
+      "equal": true
+    },
+    {
+      "route": "interbank",
+      "equal": true
+    },
+    {
+      "route": "scotiabank",
+      "equal": true
+    },
+    {
+      "route": "bbva",
+      "equal": true
+    },
+    {
+      "route": "banbif",
+      "equal": true
+    }
+  ],
+  "indexes": [
+    {
+      "indexname": "idx_tb_operacion_proceso_match",
+      "indexdef": "CREATE INDEX idx_tb_operacion_proceso_match ON public.tb_operacion_proceso USING btree (id_operacion_match)"
+    },
+    {
+      "indexname": "idx_tb_operacion_proceso_padre",
+      "indexdef": "CREATE INDEX idx_tb_operacion_proceso_padre ON public.tb_operacion_proceso USING btree (id_operacion_padre)"
+    }
+  ],
+  "locks": {
+    "blocked": 0
+  }
+}

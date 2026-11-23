@@ -1,0 +1,640 @@
+{
+  "environment": "development",
+  "committed": true,
+  "checks": [
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'bcp')",
+      "before": {
+        "n": 1100,
+        "hash": "9bcdcaaf8fa069f3fd5807e7435002a4"
+      },
+      "after": {
+        "n": 1100,
+        "hash": "9bcdcaaf8fa069f3fd5807e7435002a4"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'interbank')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'scotiabank')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'bbva')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'banbif')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'bcp')",
+      "before": {
+        "n": 5,
+        "hash": "01bba011f69172f9dfecf741fd98b4e6"
+      },
+      "after": {
+        "n": 5,
+        "hash": "01bba011f69172f9dfecf741fd98b4e6"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'interbank')",
+      "before": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "after": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'scotiabank')",
+      "before": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "after": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'bbva')",
+      "before": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "after": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'banbif')",
+      "before": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "after": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta := 'bcp')",
+      "before": {
+        "n": 5,
+        "hash": "4682373e767c078facaf1b20f5399c16"
+      },
+      "after": {
+        "n": 5,
+        "hash": "4682373e767c078facaf1b20f5399c16"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta := 'interbank')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta := 'scotiabank')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta := 'bbva')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta := 'banbif')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'bcp')",
+      "before": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "after": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'interbank')",
+      "before": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "after": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'scotiabank')",
+      "before": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "after": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'bbva')",
+      "before": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "after": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'banbif')",
+      "before": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "after": {
+        "n": 1,
+        "hash": "e6081ecadac0ac60215b4d872bd62514"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'bcp', p_id_empresa := 2, p_id_empresa_cuenta_bancaria := 1)",
+      "before": {
+        "n": 800,
+        "hash": "47cafba6b678da3ace1db3f59722206e"
+      },
+      "after": {
+        "n": 800,
+        "hash": "47cafba6b678da3ace1db3f59722206e"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'bcp', p_id_empresa := 5, p_id_empresa_cuenta_bancaria := 4)",
+      "before": {
+        "n": 300,
+        "hash": "57a4f921b94ec2208c9487040079ec47"
+      },
+      "after": {
+        "n": 300,
+        "hash": "57a4f921b94ec2208c9487040079ec47"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'bcp', p_fecha_caja_cierre_desde := '2026-10-01T00:00:00-05', p_fecha_caja_cierre_hasta := '2026-10-19T23:59:59-05')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'bcp', p_id_empresa := 2, p_id_empresa_cuenta_bancaria := 1)",
+      "before": {
+        "n": 5,
+        "hash": "06b67da868681c2dc1271ac35c160cce"
+      },
+      "after": {
+        "n": 5,
+        "hash": "06b67da868681c2dc1271ac35c160cce"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'bcp', p_id_empresa := 5, p_id_empresa_cuenta_bancaria := 4)",
+      "before": {
+        "n": 5,
+        "hash": "190016b351c14e4915907814b0dcee78"
+      },
+      "after": {
+        "n": 5,
+        "hash": "190016b351c14e4915907814b0dcee78"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'bcp', p_fecha_caja_cierre_desde := '2026-10-01T00:00:00-05', p_fecha_caja_cierre_hasta := '2026-10-19T23:59:59-05')",
+      "before": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "after": {
+        "n": 5,
+        "hash": "ee19fe6e3ad25dc3371d7a38e3fa844a"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "sql": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta := 'bcp', p_fecha_caja_cierre_desde := '2026-10-01T00:00:00-05', p_fecha_caja_cierre_hasta := '2026-10-19T23:59:59-05')",
+      "before": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "after": {
+        "n": 0,
+        "hash": "37a6259cc0c1dae299a7866489dff0bd"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'bcp', p_id_empresa := 2, p_id_empresa_cuenta_bancaria := 1)",
+      "before": {
+        "n": 1,
+        "hash": "5105230cf324e78e2fb49a3442fcd06d"
+      },
+      "after": {
+        "n": 1,
+        "hash": "5105230cf324e78e2fb49a3442fcd06d"
+      },
+      "equal": true
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "sql": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'bcp', p_id_empresa := 5, p_id_empresa_cuenta_bancaria := 4)",
+      "before": {
+        "n": 1,
+        "hash": "5105230cf324e78e2fb49a3442fcd06d"
+      },
+      "after": {
+        "n": 1,
+        "hash": "5105230cf324e78e2fb49a3442fcd06d"
+      },
+      "equal": true
+    }
+  ],
+  "plans": [
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "plan": [
+        {
+          "QUERY PLAN": [
+            {
+              "Plan": {
+                "Node Type": "Function Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "f_get_tb_operacion_bandeja_unificada",
+                "Alias": "f_get_tb_operacion_bandeja_unificada",
+                "Startup Cost": 0.25,
+                "Total Cost": 10.25,
+                "Plan Rows": 1000,
+                "Plan Width": 32,
+                "Actual Startup Time": 84.179,
+                "Actual Total Time": 85.166,
+                "Actual Rows": 800,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 90,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 322,
+                "Temp Written Blocks": 322
+              },
+              "Planning": {
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning Time": 0.096,
+              "Triggers": [],
+              "Execution Time": 85.951
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "plan": [
+        {
+          "QUERY PLAN": [
+            {
+              "Plan": {
+                "Node Type": "Function Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "f_get_tb_operacion_retencion_bandeja_badges",
+                "Alias": "f_get_tb_operacion_retencion_bandeja_badges",
+                "Startup Cost": 0.25,
+                "Total Cost": 10.25,
+                "Plan Rows": 1000,
+                "Plan Width": 36,
+                "Actual Startup Time": 11.069,
+                "Actual Total Time": 11.07,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 90,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning": {
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning Time": 0.048,
+              "Triggers": [],
+              "Execution Time": 11.094
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "plan": [
+        {
+          "QUERY PLAN": [
+            {
+              "Plan": {
+                "Node Type": "Function Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "f_get_tb_operacion_retencion_empresa_badges",
+                "Alias": "f_get_tb_operacion_retencion_empresa_badges",
+                "Startup Cost": 0.25,
+                "Total Cost": 10.25,
+                "Plan Rows": 1000,
+                "Plan Width": 44,
+                "Actual Startup Time": 92.851,
+                "Actual Total Time": 92.852,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 5087,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning": {
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning Time": 0.038,
+              "Triggers": [],
+              "Execution Time": 92.878
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+      "plan": [
+        {
+          "QUERY PLAN": [
+            {
+              "Plan": {
+                "Node Type": "Function Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+                "Alias": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+                "Startup Cost": 0.25,
+                "Total Cost": 10.25,
+                "Plan Rows": 1000,
+                "Plan Width": 520,
+                "Actual Startup Time": 30.044,
+                "Actual Total Time": 30.045,
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 590,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning": {
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning Time": 0.052,
+              "Triggers": [],
+              "Execution Time": 30.076
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "plan": [
+        {
+          "QUERY PLAN": [
+            {
+              "Plan": {
+                "Node Type": "Function Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+                "Alias": "f_get_tb_ruta_operacion_gastos_salida_v2",
+                "Startup Cost": 0.25,
+                "Total Cost": 0.26,
+                "Plan Rows": 1,
+                "Plan Width": 32,
+                "Actual Startup Time": 6.437,
+                "Actual Total Time": 6.437,
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 110,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning": {
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              "Planning Time": 0.043,
+              "Triggers": [],
+              "Execution Time": 6.458
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "block": "B01",
+  "environment": "development",
+  "applied": true,
+  "timestamp": "2026-10-03T13:21:40.117Z",
+  "target_fingerprint": "8bc260f07cdaab0786a17d3d76daa1937165fd7837147a7ae9d9f923f59055fb",
+  "baseline": [
+    {
+      "proname": "f_post_tb_asistencia_solicitud_resolver",
+      "signature": "p_id bigint, p_decision character varying, p_motivo_resolucion text",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "sha256": "75177a11462303565f5b82a6b780db374777a51a540c237206a12138c73703af"
+    },
+    {
+      "proname": "f_private_asistencia_consolidar_carga",
+      "signature": "p_id_carga bigint, p_id_usuario bigint",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=public, auth"
+      ],
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "sha256": "b539154bcdba2e0c1f4ae464b5f1a4ae87bd0f5839ce5ae51487b6c4d7764a9c"
+    }
+  ],
+  "changes": [
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_private_asistencia_minutos_tardanza",
+      "sha256": "81148675377fdaa262b01ae6a2d2292cd4990149f54c07b1fde709b77e765847"
+    },
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_private_asistencia_consolidar_carga",
+      "sha256": "fecb8222ee065404ee1e0f4c841899c6103d54a22abd6b2c0e7262a1c13d8de7"
+    },
+    {
+      "file": "26.compensaciones_asistencia_correcciones_funciones.sql",
+      "name": "f_post_tb_asistencia_solicitud_resolver",
+      "sha256": "26f74fa5b4d39cb927dd5db8076e771d0a1d714cb1b1fb87ef349b90324466cf"
+    }
+  ],
+  "checks": [
+    {
+      "name": "anticipado",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "puntual",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "limite",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "supera_por_segundo",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "name": "seis_minutos",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "name": "nueve_minutos",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "name": "veintidos_minutos",
+      "expected": 22,
+      "actual": 22
+    },
+    {
+      "name": "sin_tolerancia",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "name": "tolerancia_null",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "name": "tolerancia_negativa",
+      "expected": 9,
+      "actual": 9
+    },
+    {
+      "name": "sin_marcacion",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "sin_horario",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "helper_privado_anon",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "helper_privado_authenticated",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "contrato_f_post_tb_asistencia_solicitud_resolver",
+      "actual": "conservado"
+    },
+    {
+      "name": "contrato_f_private_asistencia_consolidar_carga",
+      "actual": "conservado"
+    }
+  ],
+  "status": "committed"
+}

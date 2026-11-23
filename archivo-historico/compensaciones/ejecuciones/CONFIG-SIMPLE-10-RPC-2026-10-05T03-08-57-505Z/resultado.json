@@ -1,0 +1,11 @@
+{
+  "environment": "development",
+  "checks": [],
+  "races": [],
+  "fixturesCommitted": true,
+  "cleaned": true,
+  "status": "failed",
+  "error": {
+    "message": "Caso fallido: rpc_2_iniciadas_antes_de_liberar"
+  }
+}

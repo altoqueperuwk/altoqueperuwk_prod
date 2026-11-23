@@ -1,0 +1,113 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Otros bonos"
+    - generic "Campañas de Marketing"
+- main:
+  - heading "Campañas de Marketing" [level=1]
+  - button "Videos":
+    - generic: Videos
+  - button "Clientes Recuperados":
+    - generic: Clientes Recuperados
+  - heading "Pendientes" [level=2]
+  - paragraph: "0"
+  - heading "Aprobados" [level=2]
+  - paragraph: "0"
+  - heading "Rechazados" [level=2]
+  - paragraph: "0"
+  - heading "Registrar Campaña" [level=2]
+  - text: Nombre
+  - generic: "*"
+  - textbox "Nombre *"
+  - generic: Canal
+  - button "TIKTOK Canal":
+    - paragraph: TIKTOK
+  - combobox
+  - generic: Inicio
+  - group "Inicio":
+    - button "Calendario Inicio":
+      - generic: 3 nov. 2026
+  - textbox: 2026-11-03
+  - generic: Descripción
+  - textbox "Descripción":
+    - /placeholder: Escribe una nota
+  - button "Ampliar nota":
+  - button "Guardar" [disabled]:
+    - generic: Guardar
+  - heading "Registrar Video" [level=2]
+  - generic: Campaña
+  - button "Seleccionar Campaña":
+    - paragraph: Seleccionar
+  - combobox
+  - text: Título
+  - generic: "*"
+  - textbox "Título *"
+  - generic: Publicación
+  - textbox "Publicación":
+    - /placeholder: https://…
+  - generic: Vistas
+  - spinbutton "Vistas": "0"
+  - generic: Likes
+  - spinbutton "Likes": "0"
+  - generic: Comentarios
+  - spinbutton "Comentarios": "0"
+  - generic: Fecha
+  - group "Fecha":
+    - button "Calendario Fecha":
+      - generic: 3 nov. 2026
+  - textbox: 2026-11-03
+  - generic: Evidencia
+  - textbox "Evidencia":
+    - /placeholder: https://…
+  - generic: Descripción
+  - textbox "Descripción":
+    - /placeholder: Escribe una nota
+  - button "Ampliar nota":
+  - button "Borrador":
+    - generic: Borrador
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: Título, descripción o DNI
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Periodo
+  - 'button "Periodo: noviembre de 2026"':
+    - generic: noviembre de 2026
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar":
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Fecha Título Descripción Métricas Estado Validación Comisión / Bono Evidencia Resultado Acciones":
+          - columnheader "Fecha"
+          - columnheader "Título"
+          - columnheader "Descripción"
+          - columnheader "Métricas"
+          - columnheader "Estado"
+          - columnheader "Validación"
+          - columnheader "Comisión / Bono"
+          - columnheader "Evidencia"
+          - columnheader "Resultado"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No se encontraron registros No hay datos disponibles en este momento.":
+          - cell "No se encontraron registros No hay datos disponibles en este momento.":
+            - paragraph: No se encontraron registros
+            - paragraph: No hay datos disponibles en este momento.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

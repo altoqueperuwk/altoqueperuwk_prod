@@ -1,0 +1,21 @@
+{
+  "development": true,
+  "status": "passed",
+  "applied": false,
+  "fixturesReverted": true,
+  "sourceHash": "e6cd309341c39fae09670b3452bcf2cca9017fb3c9df67eaa537e3c08717ee61",
+  "checks": [
+    "compiled_targeted_functions",
+    "two_eligible_members_and_missing_attendance_pending",
+    "tardiness_identifies_member_date_and_reduces_only_own_contribution",
+    "corrected_attendance_restores_contribution",
+    "pending_incident_is_review_not_confirmed_loss",
+    "approved_uniform_incident_identifies_cause",
+    "rejected_incident_does_not_cancel_contribution",
+    "future_attendance_excluded",
+    "incomplete_attendance_requires_review",
+    "confirmed_monthly_payroll_calculation_unchanged",
+    "head_rpc_returns_own_daily_and_confirmed_views",
+    "private_helper_not_directly_executable"
+  ]
+}

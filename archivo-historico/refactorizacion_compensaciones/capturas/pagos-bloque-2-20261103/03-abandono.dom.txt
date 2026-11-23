@@ -1,0 +1,85 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Otros bonos"
+    - generic "Abandono Comercial"
+- main:
+  - heading "Abandono Comercial" [level=1]
+  - paragraph: Registra tu intervención. Administración revisa el sustento antes de reconocer el bono.
+  - heading "Pendientes" [level=2]
+  - paragraph: "0"
+  - heading "Aprobados" [level=2]
+  - paragraph: "0"
+  - heading "Comisión" [level=2]
+  - paragraph: S/ 0.00
+  - heading "Registrar Abandono Comercial" [level=2]
+  - generic: DNI
+  - textbox "DNI"
+  - button "Buscar" [disabled]:
+    - generic: Buscar
+  - generic: Operación
+  - button "Seleccionar Operación":
+    - paragraph: Seleccionar
+  - combobox
+  - generic: Conversación
+  - textbox "Conversación"
+  - generic: Sin Respuesta Desde
+  - textbox "Sin Respuesta Desde"
+  - generic: Atención Asumida
+  - textbox "Atención Asumida"
+  - text: Detalle
+  - generic: "*"
+  - textbox "Detalle *":
+    - /placeholder: Escribe una nota
+  - button "Ampliar nota":
+  - generic: Evidencia
+  - textbox "Evidencia":
+    - /placeholder: https://…
+  - button "Guardar" [disabled]:
+    - generic: Guardar
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Buscar
+  - textbox "Buscar"
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Desde
+  - group "Desde":
+    - button "Calendario Desde":
+      - generic: 1 nov. 2026
+  - textbox: 2026-11-01
+  - generic: Hasta
+  - group "Hasta":
+    - button "Calendario Hasta":
+      - generic: 30 nov. 2026
+  - textbox: 2026-11-30
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar":
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "DNI Cliente Operación Registro Detalle Estado Comisión Acciones":
+          - columnheader "DNI"
+          - columnheader "Cliente"
+          - columnheader "Operación"
+          - columnheader "Registro"
+          - columnheader "Detalle"
+          - columnheader "Estado"
+          - columnheader "Comisión"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No se encontraron registros No hay datos disponibles en este momento.":
+          - cell "No se encontraron registros No hay datos disponibles en este momento.":
+            - paragraph: No se encontraron registros
+            - paragraph: No hay datos disponibles en este momento.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

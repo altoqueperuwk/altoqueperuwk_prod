@@ -1,0 +1,44 @@
+{
+    "date": "2026-11-17",
+    "route": "/compensaciones/llamadas",
+    "brand": "unchanged",
+    "folderRun": {
+        "passed": 546,
+        "failed": 0,
+        "skipped": 7
+    },
+    "requiredFieldsRerun": {
+        "passed": 70,
+        "failed": 0,
+        "skipped": 0
+    },
+    "sql129": {
+        "mode": "verify",
+        "predicateCases": 19,
+        "queryAnalyzed": true,
+        "contractPreserved": true,
+        "rollbackVerified": true,
+        "persistentFunctionChange": false,
+        "businessRowsWritten": false
+    },
+    "browser": {
+        "profile": "Jefe de Sede",
+        "darkWidth": 1280,
+        "lightWidth": 1024,
+        "noPageOverflow": true,
+        "documentWidth": 144,
+        "buttonHeight": 36,
+        "hmrWarningsObserved": true,
+        "freshPageConsoleErrors": 0
+    },
+    "remaining": ["No real data rows; row states and history tested with mocks", "Other routes and profiles remain pending"],
+    "installation": {
+        "userApproved": true,
+        "environment": "development",
+        "mode": "apply",
+        "predicateCases": 19,
+        "contractPreserved": true,
+        "persistentFunctionChange": true,
+        "independentReadOnlyConnectionConfirmed": true
+    }
+}

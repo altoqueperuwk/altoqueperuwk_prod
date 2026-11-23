@@ -1,0 +1,41 @@
+{
+  "url": "https://registros-atk.vercel.app/",
+  "fecha": "2026-10-31",
+  "sesion": "Admin General",
+  "metodo": "DOM visible mediante cua_repl/Playwright; accesibilidad como apoyo en páginas con carga lenta. Solo lectura, apertura de formularios y cancelación sin guardar.",
+  "limite": "Una sesión administrativa no demuestra permisos efectivos de otros roles ni permite certificar lógica interna del backend. Sin específica visible no significa inexistencia absoluta.",
+  "menu": {
+    "GENERAL": ["Dashboard", "Estadisticas"],
+    "PERSONAL": ["Asistencia", "Sueldos", "Colaboradores", "Calificaciones"],
+    "OPERACIONES": ["Safetypay", "Referidos", "Llamadas", "Tarjetas erroneas", "Todos los Registros"],
+    "CONTROL": ["Reportes de penalidad", "Auditoría de pagos", "Cierre mensual", "Archivo mensual", "Alertas"],
+    "SISTEMA": ["Administracion", "Grupos por DNI", "Historial de cambios", "Reportes"]
+  },
+  "hallazgos": [
+    {"opcion":"Safetypay", "evidencia":"Bono de sede: S/300, cinco colaboradores elegibles, Atención al Cliente y Jefe de Sede. Ver reparto presenta cinco cuotas de S/60.", "lectura":"La bolsa incluye a jefatura; no asumir reparto exclusivo a ATC."},
+    {"opcion":"Sueldos > Jefe de Sede > Desglose", "evidencia":"Bono sede Safetypay compartido; Bono jefe meta Safetypay S/200; Bono personal puntual a cargo: dos unidades de S/30.", "lectura":"La jefatura acumula cuota compartida y bono personal en el caso observado. Liderazgo ya aparece integrado al sueldo."},
+    {"opcion":"Administracion > Bonos de jefatura y SafetyPay", "evidencia":"SafetyPay mínimo compartido 80%; bolsa S/300; bono jefe 100% S/200; jefe aprobar calificación S/0.30; validar operación S/0.30; penalidad aprobada S/1.", "lectura":"Diferenciar comisión por validar de atención propia; no equiparar por coincidencia de importe."},
+    {"opcion":"Administracion > Parámetros generales", "evidencia":"Registro válido S/0.70; llamada aprobada S/0.20; calificación aprobada S/2; tarjeta errónea aprobada S/10."},
+    {"opcion":"Administracion > Valores por cargo", "evidencia":"Jefe de Pagos: tardanza S/1/min, puntualidad S/150, cuadre S/100. Subjefe: S/1, S/100, S/75. Encargado: S/1, S/100, S/50. Jefe de Sede: S/0.70, S/70. Personal Registro: S/0.50, S/50. Facturación: S/0.70, S/50. Marketing: tardanza y puntualidad por defecto S/0. No figura Asistente Virtual."},
+    {"opcion":"Sueldos > Ajustes de bonos > Editar bonos", "evidencia":"ATC: propuesta de innovación S/50, máximo ocho. Jefatura: aporte e innovación S/50, máximo ocho; liderazgo S/30, máximo cincuenta. Subjefe de Pagos: cuadre S/75, máximo uno. Facturación y Marketing: Este cargo no tiene bonos manuales configurables."},
+    {"opcion":"Sueldos > Jefatura > Registros", "evidencia":"El desglose observado suma S/57.40 por 82 registros propios: S/0.70 por unidad; además muestra S/0.30 por operaciones aprobadas.", "lectura":"El PDF indica S/0.30 por registro nuevo de jefatura; hay una diferencia, no corregirla en la fuente PDF."},
+    {"opcion":"Asistencia", "evidencia":"Resumen, historial y revisión de cambios; fecha, persona, entrada/salida, tardanza y minutos extra; enlace con marcaciones Zlink y correcciones."},
+    {"opcion":"Calificaciones", "evidencia":"Formulario conectado por asesor y sede; estados Pendiente, Aprobada, Nula y Rechazada. Parámetro de pago S/2 para cuatro/cinco estrellas."},
+    {"opcion":"Referidos", "evidencia":"Nuevo referido; monto efectivizado, banco, comisión y aprobación. Texto: solo Jhonatan y administradores pueden aprobar o rechazar."},
+    {"opcion":"Llamadas", "evidencia":"DNI y nombre del cliente; registra llamada; aprobación del jefe suma S/0.20."},
+    {"opcion":"Tarjetas erroneas", "evidencia":"Tarjeta de terceros: DNI, cliente, fecha y notas; aprobación del jefe suma S/10."},
+    {"opcion":"Todos los Registros", "evidencia":"Registro/Operación; modalidad Virtual/Presencial; plataforma Web/Drive; estado y aprobación. Editor permite fecha de operación y validar/rechazar. No se observó una modalidad TikTok Live."},
+    {"opcion":"Reportes", "evidencia":"Define Registro como cliente que no efectivizó en siete días y Operación como el que sí lo hizo; productividad por sede, colaborador y calificaciones."},
+    {"opcion":"Alertas", "evidencia":"Día 6, expirados, duplicados, registros y tarjetas pendientes."},
+    {"opcion":"Reportes de penalidad > Nuevo reporte", "evidencia":"Error de datos; Abandono chat; Mal flujo CMR / Safety; Dejar conversación / proceso al aire; Error en registro manual o código; Falta de uniforme completo. Misma sede: aprobación directa; otra sede: decisión del jefe receptor con motivo."},
+    {"opcion":"Auditoría de pagos", "evidencia":"Errores reportados por Pagos requieren aprobación de la jefa del asesor; S/1 para el reportante y S/2 de descuento según tipo. No demuestra auditoría de errores bancarios de Facturación."},
+    {"opcion":"Sueldos > Detalle completo", "evidencia":"Se muestran penalidades aprobadas y bono puntualidad retirado por Indisciplina. Esto no demuestra descuento recurrente de S/15 o S/40."},
+    {"opcion":"Cierre mensual", "evidencia":"Congela el mes; bloqueado hasta marcar sueldos y comisiones pagadas; pendientes, consolidado e historial. No es un cierre bancario diario."},
+    {"opcion":"Archivo mensual", "evidencia":"Carga JSON archivado para revisar un cierre anterior."},
+    {"opcion":"Estadisticas", "evidencia":"Registros, operaciones, conversión, comisiones y rendimiento por colaborador con calificaciones; no se confirmó premio mensual automático de S/100."},
+    {"opcion":"Colaboradores", "evidencia":"Fichas, cargo, sueldo, sede, jornada y cuentas; cargos legacy distintos a los nombres de niveles del PDF."},
+    {"opcion":"Grupos por DNI", "evidencia":"Grupos con jefe y miembros. La propia pantalla aclara que no cambia roles, sueldos ni historial."},
+    {"opcion":"Historial de cambios", "evidencia":"Módulos auditados: Asistencia, Registros, Calificaciones, Referidos, Llamadas, Tarjetas, Penalidades, Auditoría de pagos, Safetypay, Colaboradores, Sueldos, Usuarios, Grupos, Calendario, Configuración y Cierres."},
+    {"opcion":"Dashboard", "evidencia":"Resumen de registros, operaciones aprobadas, comisiones, asistencia, pendientes, sede y SafetyPay."}
+  ]
+}

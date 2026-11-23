@@ -1,0 +1,97 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Otros bonos"
+    - generic "Propuesta de Innovación"
+- main:
+  - heading "Bono por Propuesta de Innovación. (Toda Área)" [level=1]
+  - generic "Resumen de propuestas":
+    - article:
+      - heading "Borradores" [level=2]
+      - paragraph: "0"
+      - paragraph: Pendientes de envío
+    - article:
+      - heading "Pendientes" [level=2]
+      - paragraph: "0"
+      - paragraph: Esperando revisión
+    - article:
+      - heading "Aprobadas" [level=2]
+      - paragraph: "0"
+      - paragraph: S/ 0.00
+    - article:
+      - heading "Rechazadas" [level=2]
+      - paragraph: "0"
+      - paragraph: 0 anulada(s)
+  - heading "Registrar Propuesta de Innovación" [level=2]
+  - text: Usuario
+  - generic: "*"
+  - button "JUNIOR EUGENIO PINGO IPANAQUE Usuario *":
+    - paragraph: JUNIOR EUGENIO PINGO IPANAQUE
+  - combobox
+  - text: Título
+  - generic: "*"
+  - textbox "Título *":
+    - /placeholder: Nombre de tu propuesta
+  - text: Descripción
+  - generic: "*"
+  - textbox "Descripción *":
+    - /placeholder: Describe tu idea, qué mejora y cómo se podría aplicar
+  - button "Ampliar nota":
+  - generic: Fecha *
+  - group "Fecha *":
+    - button "Calendario Fecha *":
+      - generic: 3 nov. 2026
+  - textbox: 2026-11-03
+  - button "Borrador":
+    - generic: Borrador
+  - button "Guardar":
+    - generic: Guardar
+  - region "Propuestas registradas":
+    - heading "Filtros de Búsqueda" [level=2]
+    - generic: Buscar
+    - textbox "Buscar":
+      - /placeholder: Título o descripción
+    - generic: Estado
+    - button "Todos Estado":
+      - paragraph: Todos
+    - combobox
+    - generic: Desde
+    - group "Desde":
+      - button "Calendario Desde":
+        - generic: 1 nov. 2026
+    - textbox: 2026-11-01
+    - generic: Hasta
+    - group "Hasta":
+      - button "Calendario Hasta":
+        - generic: 30 nov. 2026
+    - textbox: 2026-11-30
+    - generic: Periodo
+    - 'button "Periodo: noviembre de 2026"':
+      - generic: noviembre de 2026
+    - button "Limpiar":
+      - generic: Limpiar
+    - button "Actualizar":
+      - generic: Actualizar
+    - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+      - table:
+        - rowgroup:
+          - row "Fecha Propuesta Descripción Estado Comisión Acciones":
+            - columnheader "Fecha"
+            - columnheader "Propuesta"
+            - columnheader "Descripción"
+            - columnheader "Estado"
+            - columnheader "Comisión"
+            - columnheader "Acciones"
+        - rowgroup:
+          - row "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+            - cell "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+              - paragraph: No hay evidencias en el período
+              - paragraph: Cambia los filtros o registra una nueva evidencia.
+    - generic: Página 1 de 1
+    - button "20 por página Filas por página":
+      - paragraph: 20 por página
+    - combobox
+    - button "Página anterior" [disabled]:
+    - button "Página siguiente" [disabled]:

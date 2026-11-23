@@ -9,9 +9,14 @@ export interface CierreTotales {
     totalPendiente: number;
 }
 
-export interface CierreMensaje { codigo: string; mensaje: string; cantidad: number | null; }
+export interface CierreMensaje {
+    codigo: string;
+    mensaje: string;
+    cantidad: number | null;
+}
 
 export interface CierreValidacion {
+    version?: string;
     idPeriodo: number;
     periodo: string;
     estadoPeriodo: string;
@@ -57,9 +62,23 @@ export interface CierreIntegridad {
     integro: boolean;
 }
 
-export interface AjusteCatalogoPersona { id: number; nombre: string; documento: string; sucursal: string; }
-export interface AjusteCatalogoConcepto { id: number; codigo: string; nombre: string; categoria: string; naturaleza: "INGRESO" | "DESCUENTO"; }
-export interface AjusteCatalogo { colaboradores: AjusteCatalogoPersona[]; conceptos: AjusteCatalogoConcepto[]; }
+export interface AjusteCatalogoPersona {
+    id: number;
+    nombre: string;
+    documento: string;
+    sucursal: string;
+}
+export interface AjusteCatalogoConcepto {
+    id: number;
+    codigo: string;
+    nombre: string;
+    categoria: string;
+    naturaleza: "INGRESO" | "DESCUENTO";
+}
+export interface AjusteCatalogo {
+    colaboradores: AjusteCatalogoPersona[];
+    conceptos: AjusteCatalogoConcepto[];
+}
 
 export interface AjusteCompensacion {
     id: number;
@@ -79,6 +98,7 @@ export interface AjusteCompensacion {
 }
 
 export interface AjusteCreateValues {
+    requestKey?: string;
     periodId: number;
     collaboratorId: number;
     conceptId: number;

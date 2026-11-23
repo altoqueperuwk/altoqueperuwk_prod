@@ -1,0 +1,84 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Llamadas
+- main:
+  - heading "Llamadas" [level=1]
+  - paragraph: Registra llamadas contestadas. Si el jefe lo aprueba, suma S/ 0.20 al colaborador.
+  - article:
+    - paragraph: Pendientes
+    - paragraph: "1"
+    - paragraph: Esperando revisión
+  - article:
+    - paragraph: Aprobadas
+    - paragraph: "0"
+    - paragraph: S/ 0.00
+  - article:
+    - paragraph: Rechazadas
+    - paragraph: "0"
+    - paragraph: Con motivo
+  - heading "Registrar llamada" [level=2]
+  - generic: DNI del cliente
+  - textbox "DNI del cliente" [active]: "47356534"
+  - generic: Nombre del cliente
+  - textbox "Nombre del cliente": JHON SMITH
+  - generic: Celular
+  - textbox "Celular":
+    - /placeholder: Opcional
+    - text: "962703670"
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - status: Cliente encontrado
+  - heading "Llamadas registradas" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: DNI, cliente o usuario
+  - generic: Estado
+  - button "Todo estado Estado":
+    - paragraph: Todo estado
+  - combobox
+  - generic: Período
+  - button "Todo tiempo Período":
+    - paragraph: Todo tiempo
+  - combobox
+  - generic: Mes
+  - 'button "Mes: octubre de 2026"':
+    - generic: octubre de 2026
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Cliente DNI Registrado por Fecha Comisión Estado Acciones":
+          - columnheader "Cliente"
+          - columnheader "DNI"
+          - columnheader "Registrado por"
+          - columnheader "Fecha"
+          - columnheader "Comisión"
+          - columnheader "Estado"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "JHON SMITH 47356534 IM IVONNE MARÍA RUIZ ANGELES Sede Lince 19/10/26, 12:35 a. m. Pendiente Pendiente Ver detalle":
+          - cell "JHON SMITH":
+            - paragraph: JHON SMITH
+          - cell "47356534":
+            - paragraph: "47356534"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "19/10/26, 12:35 a. m."
+          - cell "Pendiente"
+          - cell "Pendiente":
+            - generic: Pendiente
+          - cell "Ver detalle":
+            - button "Ver detalle":
+              - generic: Ver detalle
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

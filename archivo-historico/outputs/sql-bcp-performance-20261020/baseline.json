@@ -1,0 +1,347 @@
+[
+  {
+    "name": "f_get_tb_operacion_bandeja_unificada",
+    "query": "SELECT * FROM public.f_get_tb_operacion_bandeja_unificada(p_tab := 'Unificado', p_ruta := 'bcp', p_id_empresa := 2)",
+    "timings": [
+      {
+        "ms": 1975.95,
+        "rows": 800,
+        "hash": "286516362e0197fb2d608aa6d269a0a6aaa7a4d6a1d98307d12401f618280cd1"
+      },
+      {
+        "ms": 1440.96,
+        "rows": 800,
+        "hash": "286516362e0197fb2d608aa6d269a0a6aaa7a4d6a1d98307d12401f618280cd1"
+      },
+      {
+        "ms": 1301.35,
+        "rows": 800,
+        "hash": "286516362e0197fb2d608aa6d269a0a6aaa7a4d6a1d98307d12401f618280cd1"
+      }
+    ],
+    "plan": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Function Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Function Name": "f_get_tb_operacion_bandeja_unificada",
+              "Alias": "f_get_tb_operacion_bandeja_unificada",
+              "Startup Cost": 0.25,
+              "Total Cost": 10.25,
+              "Plan Rows": 1000,
+              "Plan Width": 32,
+              "Actual Startup Time": 89.933,
+              "Actual Total Time": 90.846,
+              "Actual Rows": 800,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 90,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 648,
+              "Temp Written Blocks": 649
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.059,
+            "Triggers": [],
+            "Execution Time": 92.097
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "f_get_tb_operacion_retencion_bandeja_badges",
+    "query": "SELECT * FROM public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta := 'bcp', p_id_empresa := 2)",
+    "timings": [
+      {
+        "ms": 333.36,
+        "rows": 5,
+        "hash": "ea63411c22086b273934170aabf853e729ee23951e86e659e4859c13ce2c972f"
+      },
+      {
+        "ms": 550.51,
+        "rows": 5,
+        "hash": "ea63411c22086b273934170aabf853e729ee23951e86e659e4859c13ce2c972f"
+      },
+      {
+        "ms": 564.66,
+        "rows": 5,
+        "hash": "ea63411c22086b273934170aabf853e729ee23951e86e659e4859c13ce2c972f"
+      }
+    ],
+    "plan": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Function Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Function Name": "f_get_tb_operacion_retencion_bandeja_badges",
+              "Alias": "f_get_tb_operacion_retencion_bandeja_badges",
+              "Startup Cost": 0.25,
+              "Total Cost": 10.25,
+              "Plan Rows": 1000,
+              "Plan Width": 36,
+              "Actual Startup Time": 11.229,
+              "Actual Total Time": 11.23,
+              "Actual Rows": 5,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 90,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.049,
+            "Triggers": [],
+            "Execution Time": 11.253
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "f_get_tb_operacion_retencion_empresa_badges",
+    "query": "SELECT * FROM public.f_get_tb_operacion_retencion_empresa_badges(p_ruta := 'bcp')",
+    "timings": [
+      {
+        "ms": 502.38,
+        "rows": 5,
+        "hash": "4f82611c8f3240537fdc97c6b020db1f1fc84572a0c59425ee0ddb7f7320a2fc"
+      },
+      {
+        "ms": 261.63,
+        "rows": 5,
+        "hash": "4f82611c8f3240537fdc97c6b020db1f1fc84572a0c59425ee0ddb7f7320a2fc"
+      },
+      {
+        "ms": 435.25,
+        "rows": 5,
+        "hash": "4f82611c8f3240537fdc97c6b020db1f1fc84572a0c59425ee0ddb7f7320a2fc"
+      }
+    ],
+    "plan": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Function Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Function Name": "f_get_tb_operacion_retencion_empresa_badges",
+              "Alias": "f_get_tb_operacion_retencion_empresa_badges",
+              "Startup Cost": 0.25,
+              "Total Cost": 10.25,
+              "Plan Rows": 1000,
+              "Plan Width": 44,
+              "Actual Startup Time": 101.855,
+              "Actual Total Time": 101.856,
+              "Actual Rows": 5,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 5087,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.04,
+            "Triggers": [],
+            "Execution Time": 101.882
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "query": "SELECT * FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(p_ruta := 'bcp', p_id_empresa := 2)",
+    "timings": [
+      {
+        "ms": 295.7,
+        "rows": 1,
+        "hash": "5031ce26f2073a7e4d1660dbaf71e802385bcda5274fc308732c814bc3e14a10"
+      },
+      {
+        "ms": 209.72,
+        "rows": 1,
+        "hash": "5031ce26f2073a7e4d1660dbaf71e802385bcda5274fc308732c814bc3e14a10"
+      },
+      {
+        "ms": 187.54,
+        "rows": 1,
+        "hash": "5031ce26f2073a7e4d1660dbaf71e802385bcda5274fc308732c814bc3e14a10"
+      }
+    ],
+    "plan": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Function Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Function Name": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+              "Alias": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+              "Startup Cost": 0.25,
+              "Total Cost": 10.25,
+              "Plan Rows": 1000,
+              "Plan Width": 520,
+              "Actual Startup Time": 27.534,
+              "Actual Total Time": 27.535,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 99,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.055,
+            "Triggers": [],
+            "Execution Time": 27.565
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "query": "SELECT * FROM public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta := 'bcp', p_id_empresa := 2)",
+    "timings": [
+      {
+        "ms": 240.65,
+        "rows": 1,
+        "hash": "42c10ced6cd142ef93ba87ec00e0a958232b3f6450e9869f19cdbc8cb9dc6301"
+      },
+      {
+        "ms": 226.54,
+        "rows": 1,
+        "hash": "42c10ced6cd142ef93ba87ec00e0a958232b3f6450e9869f19cdbc8cb9dc6301"
+      },
+      {
+        "ms": 233,
+        "rows": 1,
+        "hash": "42c10ced6cd142ef93ba87ec00e0a958232b3f6450e9869f19cdbc8cb9dc6301"
+      }
+    ],
+    "plan": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Function Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Function Name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+              "Alias": "f_get_tb_ruta_operacion_gastos_salida_v2",
+              "Startup Cost": 0.25,
+              "Total Cost": 0.26,
+              "Plan Rows": 1,
+              "Plan Width": 32,
+              "Actual Startup Time": 70.005,
+              "Actual Total Time": 70.005,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 12485,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.05,
+            "Triggers": [],
+            "Execution Time": 70.027
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "development": true,
+  "dummy": true,
+  "applied": false,
+  "items": [
+    {
+      "username": "jefe_norte",
+      "status": "blocked",
+      "reason": "El usuario jefe_norte no tiene cuenta de acceso en Supabase Auth. Completa su alta de acceso antes de guardar la ficha"
+    },
+    {
+      "username": "jefe_miraflores",
+      "status": "created",
+      "id": "19",
+      "documentoFicticio": "99000021",
+      "fechaIngresoFicticia": "2026-10-30",
+      "result": {
+        "id": 19,
+        "mensaje": "Colaborador y asignacion inicial registrados correctamente",
+        "id_asignacion": 19
+      }
+    }
+  ],
+  "status": "completed"
+}

@@ -57,7 +57,7 @@ interface CompactBadgeLineProps {
 }
 
 export const CompactBadgeLine = ({ children, className, color = "gray" }: CompactBadgeLineProps) => (
-    <Badge size="sm" color={color} className={cx("max-w-full truncate text-xs", className)}>
+    <Badge size="sm" color={color} className={cx("max-w-full text-xs", className)}>
         {children}
     </Badge>
 );

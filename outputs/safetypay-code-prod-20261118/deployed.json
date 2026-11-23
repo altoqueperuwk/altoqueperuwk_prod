@@ -1,0 +1,9 @@
+{
+  "functions": [
+    "f_post_tb_operacion_proceso",
+    "f_post_tb_operacion_proceso_excel",
+    "f_post_tb_operacion_proceso_excel_ganancia"
+  ],
+  "metadataPreserved": true,
+  "checks": true
+}

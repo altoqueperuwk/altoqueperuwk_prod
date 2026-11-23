@@ -1,4 +1,4 @@
-﻿-- ============================================================================
+-- ============================================================================
 -- 6. TB_CLIENTE
 -- ============================================================================
 
@@ -316,10 +316,24 @@ CREATE OR REPLACE FUNCTION public.f_post_tb_cliente(
 RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = pg_catalog, public, auth
 AS $$
 DECLARE
   v_id bigint;
+  v_actor_id bigint;
+  v_actor_rol bigint;
 BEGIN
+  SELECT u.id, u.id_rol INTO v_actor_id, v_actor_rol
+  FROM public.tb_usuario u JOIN public.tb_estado e ON e.id=u.id_estado AND upper(btrim(e.nombre))='ACTIVO'
+  WHERE u.auth_user_id=auth.uid();
+  IF auth.uid() IS NOT NULL AND v_actor_id IS NULL THEN RAISE EXCEPTION 'Usuario activo no disponible'; END IF;
+  -- Una alta nueva acredita a quien la registra; no confiar en un ID arbitrario del navegador.
+  IF v_actor_rol=4 THEN
+    IF p_id_usuario IS NOT NULL AND p_id_usuario<>v_actor_id THEN RAISE EXCEPTION 'El usuario creador debe ser el ATC autenticado'; END IF;
+    p_id_usuario:=v_actor_id;
+  ELSE
+    p_id_usuario:=coalesce(p_id_usuario,v_actor_id);
+  END IF;
   INSERT INTO public.tb_cliente (tipo_documento, numero_documento, nombre, celular, id_comunidad, id_estado, id_usuario)
   VALUES (p_tipo_documento, p_numero_documento, p_nombre, p_celular, p_id_comunidad, p_id_estado, p_id_usuario)
   RETURNING id INTO v_id;
@@ -360,7 +374,9 @@ BEGIN
       celular = CASE WHEN p_flag_limpiar_celular THEN NULL ELSE COALESCE(p_celular, celular) END,
       id_comunidad = COALESCE(p_id_comunidad, id_comunidad),
       id_estado = COALESCE(p_id_estado, id_estado),
-      id_usuario = COALESCE(p_id_usuario, id_usuario)
+      -- El creador acredita registros nuevos; el operador no debe sustituirlo.
+      id_usuario = CASE WHEN EXISTS(SELECT 1 FROM public.tb_usuario u WHERE u.auth_user_id=auth.uid() AND u.id_rol=4)
+                        THEN id_usuario ELSE COALESCE(id_usuario, p_id_usuario) END
   WHERE id = p_id;
 
   RETURN (
@@ -398,7 +414,7 @@ BEGIN
   UPDATE public.tb_cliente
   SET comision_servicio_recurrente = p_comision_servicio_recurrente,
       comision_monto_extra_servicio_recurrente = p_comision_monto_extra_servicio_recurrente,
-      id_usuario = COALESCE(p_id_usuario, id_usuario)
+      id_usuario = COALESCE(id_usuario, p_id_usuario)
   WHERE id = p_id;
 
   RETURN (
@@ -586,7 +602,7 @@ BEGIN
         SET nombre = v_nombre,
             celular = v_celular,
             id_comunidad = v_id_comunidad,
-            id_usuario = COALESCE(p_id_usuario, id_usuario)
+            id_usuario = COALESCE(id_usuario, p_id_usuario)
         WHERE id = v_id_cliente;
         v_estado := 'ACTUALIZADO';
         v_filas_actualizadas := v_filas_actualizadas + 1;
@@ -2003,15 +2019,8 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
-  'f_get_tb_cliente',
-  'f_get_tb_cliente_his',
-  'f_patch_tb_cliente_comision_recurrente',
-  'f_post_tb_reglas_efectivizacion',
-  'f_patch_tb_reglas_efectivizacion',
-  'f_get_tb_pos',
-  'f_get_tb_pos_his',
-  'f_post_tb_pos',
-  'f_patch_tb_pos'
+  'f_post_tb_cliente',
+  'f_patch_tb_cliente'
 )
 ORDER BY n.nspname, p.proname;
 

@@ -1,0 +1,791 @@
+diff --git a/backend/backend_implementacion/04.pago_deuda.sql b/backend/backend_implementacion/04.pago_deuda.sql
+index 26b10af..451f043 100644
+--- a/backend/backend_implementacion/04.pago_deuda.sql
++++ b/backend/backend_implementacion/04.pago_deuda.sql
+@@ -2127,18 +2127,11 @@ Objetivo:
+   Procesado y crea/sincroniza la SALIDA de caja. La caja puede quedar con
+   saldo negativo; no se bloquea el paso por falta de saldo disponible.
+ */
+-CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_salida(
+-  p_id_operacion bigint,
+-  p_id_empresa_salida bigint DEFAULT NULL,
+-  p_id_empresa_cuenta_salida bigint DEFAULT NULL,
+-  p_id_usuario_gestor bigint DEFAULT NULL,
+-  p_nombre_usuario_gestor character varying DEFAULT NULL,
+-  p_ruta_destino character varying DEFAULT NULL
+-)
+-RETURNS jsonb
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_salida(p_id_operacion bigint, p_id_empresa_salida bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_salida bigint DEFAULT NULL::bigint, p_id_usuario_gestor bigint DEFAULT NULL::bigint, p_nombre_usuario_gestor character varying DEFAULT NULL::character varying, p_ruta_destino character varying DEFAULT NULL::character varying)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $match_release$
+ DECLARE
+   v_input record;
+   v_op record;
+@@ -2154,6 +2147,8 @@ DECLARE
+   v_id_empresa_cuenta_salida_final bigint;
+   v_caja_salida record;
+ BEGIN
++  PERFORM public.f_lock_tb_pago_deuda_familia(p_id_operacion);
++
+   SELECT *
+   INTO v_input
+   FROM public.tb_operacion_proceso
+@@ -2223,6 +2218,15 @@ BEGIN
+   );
+ 
+   /* Mantener el lock y validar que exista la caja, sin bloquear por saldo. */
++  PERFORM public.f_lock_tb_cajas_operativas(ARRAY(
++    SELECT c.id FROM public.tb_caja_operativa c
++    WHERE (c.id_empresa = v_id_empresa_salida_final
++           AND c.id_empresa_cuenta_bancaria = v_id_empresa_cuenta_salida_final)
++       OR c.id IN (
++         SELECT oc.id_caja FROM public.tb_operacion_caja oc
++         WHERE oc.id_operacion_proceso = v_op.id AND oc.id_caja_cierre IS NULL
++       )
++  ));
+   SELECT c.id, c.saldo_actual
+   INTO v_caja_salida
+   FROM public.tb_caja_operativa c
+@@ -2284,7 +2288,7 @@ BEGIN
+   );
+ 
+   IF v_caja_result ? 'error' THEN
+-    RETURN v_caja_result;
++    RAISE EXCEPTION USING MESSAGE = v_caja_result->>'error';
+   END IF;
+ 
+   v_ruta_kpi_final := COALESCE(p_ruta_destino, v_op.ruta_destino, v_op.ruta_origen);
+@@ -2303,7 +2307,7 @@ BEGIN
+ 
+   RETURN v_result;
+ END;
+-$$;
++$match_release$;
+ 
+ /*
+ Funcion: f_patch_tb_pago_deuda_empresa
+@@ -2520,16 +2524,33 @@ Diseno compacto:
+   - no anula la efectivizacion original
+   - solo congela el snapshot que necesita la solicitud de pago de deuda
+ */
+-CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_match(
+-  p_id_pago_deuda bigint,
+-  p_id_operacion_efectivizacion bigint,
+-  p_id_usuario_gestor bigint DEFAULT NULL,
+-  p_nombre_usuario_gestor character varying DEFAULT NULL
++CREATE OR REPLACE FUNCTION public.f_lock_tb_pago_deuda_familia(
++  p_id_operacion bigint,
++  p_id_retorno bigint DEFAULT NULL
+ )
+-RETURNS jsonb
++RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
++SET search_path = public
++SET lock_timeout = '1500ms'
+ AS $$
++DECLARE
++  v_root bigint;
++BEGIN
++  SELECT COALESCE(op.id_operacion_padre, op.id) INTO v_root
++  FROM public.tb_operacion_proceso op WHERE op.id = p_id_operacion;
++  PERFORM op.id FROM public.tb_operacion_proceso op
++  WHERE op.id = v_root OR op.id_operacion_padre = v_root OR op.id = p_id_retorno
++  ORDER BY op.id FOR UPDATE OF op;
++END;
++$$;
++REVOKE ALL ON FUNCTION public.f_lock_tb_pago_deuda_familia(bigint,bigint) FROM PUBLIC, anon, authenticated;
++
++CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_match(p_id_pago_deuda bigint, p_id_operacion_efectivizacion bigint, p_id_usuario_gestor bigint DEFAULT NULL::bigint, p_nombre_usuario_gestor character varying DEFAULT NULL::character varying)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $match_release$
+ DECLARE
+   v_input record;
+   v_op_deuda record;
+@@ -2542,6 +2563,8 @@ DECLARE
+   v_ingreso_result jsonb;
+   v_monto_devuelto numeric;
+ BEGIN
++  PERFORM public.f_lock_tb_pago_deuda_familia(p_id_pago_deuda, p_id_operacion_efectivizacion);
++
+   SELECT *
+   INTO v_input
+   FROM public.tb_operacion_proceso
+@@ -2646,6 +2669,14 @@ BEGIN
+   v_monto_devuelto :=
+     COALESCE(v_op_deuda.monto_devuelto, 0) + COALESCE(v_op_efect.monto_deposito_cliente, 0);
+ 
++  -- Reservar solo las cajas realmente involucradas antes de mutar saldos.
++  PERFORM public.f_lock_tb_cajas_operativas(ARRAY(
++    SELECT c.id FROM public.tb_caja_operativa c
++    WHERE c.id = v_movimiento_efect.id_caja
++       OR (c.id_empresa = v_op_efect.id_empresa_ingreso
++           AND c.id_empresa_cuenta_bancaria = v_op_efect.id_empresa_cuenta_ingreso)
++  ));
++
+   UPDATE public.tb_operacion_proceso
+   SET fecha_deposito_cliente = v_op_efect.fecha_deposito_cliente,
+       monto_devuelto = v_monto_devuelto,
+@@ -2733,13 +2764,9 @@ BEGIN
+         id_usuario = COALESCE(p_id_usuario_gestor, id_usuario)
+     WHERE id = v_movimiento_efect.id_caja;
+ 
+-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario_gestor)
+-    FROM public.tb_ruta_operacion_caja rc
+-    JOIN public.tb_caja_operativa c
+-      ON c.id_empresa = rc.id_empresa
+-     AND c.id_empresa_cuenta_bancaria = rc.id_empresa_cuenta_bancaria
+-    WHERE c.id = v_movimiento_efect.id_caja
+-      AND rc.id_estado = 1;
++    PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(
++      v_movimiento_efect.id_caja, p_id_usuario_gestor
++    );
+   ELSE
+     v_ingreso_result := public.f_post_tb_operacion_caja_desde_proceso(
+       p_id_operacion_proceso := v_op_efect.id,
+@@ -2751,7 +2778,7 @@ BEGIN
+     );
+ 
+     IF v_ingreso_result ? 'error' THEN
+-      RETURN v_ingreso_result;
++      RAISE EXCEPTION USING MESSAGE = v_ingreso_result->>'error';
+     END IF;
+   END IF;
+ 
+@@ -2761,7 +2788,7 @@ BEGIN
+     LIMIT 1
+   );
+ END;
+-$$;
++$match_release$;
+ 
+ /*
+ Funcion: f_patch_tb_pago_deuda_pagado
+@@ -2769,16 +2796,11 @@ Objetivo:
+   Finalizar una operacion bancaria de Pago Deuda. Asegura SALIDA, INGRESO de
+   retorno e INGRESO de comision sin duplicar movimientos.
+ */
+-CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_pagado(
+-  p_id_operacion bigint,
+-  p_resultado_comision_servicio numeric DEFAULT NULL,
+-  p_id_usuario_gestor bigint DEFAULT NULL,
+-  p_nombre_usuario_gestor character varying DEFAULT NULL
+-)
+-RETURNS jsonb
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_pagado(p_id_operacion bigint, p_resultado_comision_servicio numeric DEFAULT NULL::numeric, p_id_usuario_gestor bigint DEFAULT NULL::bigint, p_nombre_usuario_gestor character varying DEFAULT NULL::character varying)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $match_release$
+ DECLARE
+   v_estado_pagado_id bigint;
+   v_estado_pagado_nombre character varying;
+@@ -2791,6 +2813,8 @@ DECLARE
+   v_salida_result jsonb;
+   v_comision_result jsonb;
+ BEGIN
++  PERFORM public.f_lock_tb_pago_deuda_familia(p_id_operacion);
++
+   SELECT *
+   INTO v_input
+   FROM public.tb_operacion_proceso
+@@ -2925,6 +2949,20 @@ BEGIN
+     RETURN jsonb_build_object('error', 'No existe caja inicial para la empresa y cuenta de salida seleccionada.');
+   END IF;
+ 
++  -- Bloquear cajas vieja/nueva de salida y comision en un orden unico.
++  PERFORM public.f_lock_tb_cajas_operativas(ARRAY(
++    SELECT c.id FROM public.tb_caja_operativa c
++    WHERE (c.id_empresa = v_op.id_empresa_salida
++           AND c.id_empresa_cuenta_bancaria = v_op.id_empresa_cuenta_salida)
++       OR (c.id_empresa = v_root.id_empresa_ingreso
++           AND c.id_empresa_cuenta_bancaria = v_root.id_empresa_cuenta_ingreso)
++       OR c.id IN (
++         SELECT oc.id_caja FROM public.tb_operacion_caja oc
++         WHERE oc.id_operacion_proceso IN (v_op.id, v_root.id)
++           AND oc.id_caja_cierre IS NULL
++       )
++  ));
++
+   UPDATE public.tb_operacion_proceso
+   SET id_empresa_ingreso = v_root.id_empresa_ingreso,
+       nombre_empresa_ingreso = v_cuenta_comision.empresa_nombre,
+@@ -2975,7 +3013,7 @@ BEGIN
+   );
+ 
+   IF v_salida_result ? 'error' THEN
+-    RETURN v_salida_result;
++    RAISE EXCEPTION USING MESSAGE = v_salida_result->>'error';
+   END IF;
+ 
+   v_comision_result := public.f_sync_tb_pago_deuda_comision_caja(
+@@ -2989,7 +3027,7 @@ BEGIN
+   );
+ 
+   IF v_comision_result ? 'error' THEN
+-    RETURN v_comision_result;
++    RAISE EXCEPTION USING MESSAGE = v_comision_result->>'error';
+   END IF;
+ 
+   v_ruta_kpi := COALESCE(v_op.ruta_destino, v_op.ruta_origen);
+@@ -3002,7 +3040,7 @@ BEGIN
+ 
+   RETURN v_result;
+ END;
+-$$;
++$match_release$;
+ 
+ /*
+ Funcion: f_patch_tb_pago_deuda_directo
+@@ -3469,6 +3507,5 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
+        pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+ FROM pg_proc p
+ JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE n.nspname = 'public'
+-  AND p.proname IN ('f_patch_tb_pago_deuda_match')
+-ORDER BY n.nspname, p.proname, pg_get_function_identity_arguments(p.oid);
++WHERE p.proname IN ('f_lock_tb_pago_deuda_familia', 'f_patch_tb_pago_deuda_match', 'f_patch_tb_pago_deuda_salida', 'f_patch_tb_pago_deuda_pagado')
++ORDER BY n.nspname, p.proname;
+diff --git a/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql b/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
+index 9ec1eab..0ab4a20 100644
+--- a/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
++++ b/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
+@@ -6202,11 +6202,25 @@ AS $$
+   ), 0);
+ $$;
+ 
++CREATE OR REPLACE FUNCTION public.f_lock_tb_cajas_operativas(p_ids bigint[])
++RETURNS void
++LANGUAGE plpgsql
++SECURITY DEFINER
++SET search_path = public
++SET lock_timeout = '1500ms'
++AS $$
++BEGIN
++  PERFORM c.id FROM public.tb_caja_operativa c
++  WHERE c.id = ANY(p_ids) ORDER BY c.id FOR UPDATE OF c;
++END;
++$$;
++REVOKE ALL ON FUNCTION public.f_lock_tb_cajas_operativas(bigint[]) FROM PUBLIC, anon, authenticated;
++
+ CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja_desde_proceso(p_id_operacion_proceso bigint, p_tipo_origen character varying DEFAULT 'EFECTIVIZACION'::character varying, p_tipo_movimiento character varying DEFAULT NULL::character varying, p_id_usuario bigint DEFAULT NULL::bigint, p_nombre_usuario character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint)
+  RETURNS jsonb
+  LANGUAGE plpgsql
+  SECURITY DEFINER
+-AS $function$
++AS $match_release$
+ DECLARE
+   v_op record;
+   v_mov record;
+@@ -6642,6 +6656,18 @@ BEGIN
+       IF current_setting('app.defer_kpi_sync', true) IS DISTINCT FROM 'on' THEN
+         PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_id_caja, p_id_usuario);
+       END IF;
++    ELSIF v_tipo_movimiento = 'SALIDA'
++      AND UPPER(BTRIM(COALESCE(v_mov.tipo_movimiento, ''))) = 'SALIDA'
++      AND UPPER(BTRIM(COALESCE(p_tipo_origen, ''))) = 'PAGO_DEUDA'
++      AND UPPER(BTRIM(COALESCE(v_mov.tipo_origen, ''))) = 'PAGO_DEUDA'
++      AND v_mov.id_caja = v_id_caja
++      AND COALESCE(v_mov.monto_salida, 0) = COALESCE(v_monto_salida, 0)
++      AND COALESCE(v_mov.monto_gasto, 0) = COALESCE(v_monto_gasto, 0)
++      AND COALESCE(v_mov.flag_contabiliza_operacion, true) = true THEN
++      -- Procesado -> Pagado no cambia dinero ni contador. Mantener el
++      -- movimiento y su saldo historico; actualizar solo metadatos abajo.
++      v_saldo_anterior_nuevo := v_mov.saldo_anterior;
++      v_saldo_actual_nuevo := v_mov.saldo_actual;
+     ELSE
+       PERFORM public.f_apply_tb_operacion_caja_delta(
+         p_id_caja := v_mov.id_caja,
+@@ -6793,7 +6819,7 @@ BEGIN
+ 
+   RETURN v_result;
+ END;
+-$function$
++$match_release$;
+ 
+ /*
+ Funcion: f_patch_tb_operacion_caja
+@@ -8596,7 +8622,11 @@ $function$
+ 
+ 
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+-WHERE p.proname IN ('f_apply_tb_operacion_caja_delta', 'f_get_tb_ruta_operacion_gastos_salida_v2', 'f_get_tb_ruta_operacion_kpi', 'f_get_tb_ruta_operacion_kpi_operaciones_v2', 'f_post_tb_operacion_caja', 'f_post_tb_operacion_caja_desde_proceso', 'f_sync_tb_ruta_operacion_kpi_operacion', 'f_sync_tb_caja_operativa_despues_movimiento')
+-ORDER BY n.nspname,p.proname;
++SELECT 'DROP FUNCTION IF EXISTS ' ||
++       n.nspname || '.' ||
++       p.proname || '(' ||
++       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p
++JOIN pg_namespace n ON n.oid = p.pronamespace
++WHERE p.proname IN ('f_lock_tb_cajas_operativas', 'f_post_tb_operacion_caja_desde_proceso')
++ORDER BY n.nspname, p.proname;
+diff --git a/backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql b/backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql
+index 9ccdc9a..092f2b6 100644
+--- a/backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql
++++ b/backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql
+@@ -135,24 +135,11 @@ DROP FUNCTION IF EXISTS public.f_get_tb_operacion_asistida_bandeja(
+   character varying, numeric
+ );
+ 
+-CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_asistida_bandeja(
+-  p_ruta character varying,
+-  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,
+-  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL,
+-  p_nombre_estado character varying DEFAULT NULL,
+-  p_dni_cliente character varying DEFAULT NULL,
+-  p_codigo_operacion character varying DEFAULT NULL,
+-  p_id_banco_cliente bigint DEFAULT NULL,
+-  p_id_usuario_solicitud bigint DEFAULT NULL,
+-  p_id_usuario_consulta bigint DEFAULT NULL,
+-  p_numero_tarjeta character varying DEFAULT NULL,
+-  p_monto_deposito_cliente numeric DEFAULT NULL
+-)
+-RETURNS SETOF jsonb
+-LANGUAGE sql
+-STABLE
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_asistida_bandeja(p_ruta character varying, p_fecha_registro_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_registro_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone, p_nombre_estado character varying DEFAULT NULL::character varying, p_dni_cliente character varying DEFAULT NULL::character varying, p_codigo_operacion character varying DEFAULT NULL::character varying, p_id_banco_cliente bigint DEFAULT NULL::bigint, p_id_usuario_solicitud bigint DEFAULT NULL::bigint, p_id_usuario_consulta bigint DEFAULT NULL::bigint, p_numero_tarjeta character varying DEFAULT NULL::character varying, p_monto_deposito_cliente numeric DEFAULT NULL::numeric)
++ RETURNS SETOF jsonb
++ LANGUAGE sql
++ STABLE SECURITY DEFINER
++AS $function$
+   SELECT to_jsonb(op)
+   FROM public.tb_operacion_proceso op
+   LEFT JOIN public.tb_usuario consulta_usuario ON consulta_usuario.id = p_id_usuario_consulta
+@@ -178,8 +165,11 @@ AS $$
+       )
+     )
+     AND (
+-      UPPER(BTRIM(COALESCE(p_nombre_estado, ''))) = 'ELIMINADO'
+-      OR COALESCE(op.id_estado, 0) <> 10
++      op.id_estado IN (3, 4, 7)
++      OR (
++        UPPER(BTRIM(COALESCE(p_nombre_estado, ''))) = 'ELIMINADO'
++        AND op.id_estado = 10
++      )
+     )
+     AND (
+       (p_fecha_registro_desde IS NULL AND p_fecha_registro_hasta IS NULL)
+@@ -188,7 +178,16 @@ AS $$
+         AND (p_fecha_registro_hasta IS NULL OR op.fecha_registro <= p_fecha_registro_hasta)
+       )
+     )
+-    AND (p_nombre_estado IS NULL OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = UPPER(BTRIM(p_nombre_estado)))
++    AND (
++      p_nombre_estado IS NULL
++      OR CASE UPPER(BTRIM(p_nombre_estado))
++        WHEN 'PENDIENTE' THEN op.id_estado = 3
++        WHEN 'SOLICITADO' THEN op.id_estado = 7
++        WHEN 'PAGADO' THEN op.id_estado = 4
++        WHEN 'ELIMINADO' THEN op.id_estado = 10
++        ELSE false
++      END
++    )
+     AND (p_dni_cliente IS NULL OR COALESCE(op.dni_cliente, '') ILIKE '%' || p_dni_cliente || '%')
+     AND (
+       NULLIF(BTRIM(COALESCE(p_codigo_operacion, '')), '') IS NULL
+@@ -201,7 +200,7 @@ AS $$
+     )
+     AND (p_monto_deposito_cliente IS NULL OR op.monto_deposito_cliente = p_monto_deposito_cliente)
+   ORDER BY op.fecha_registro DESC, op.id DESC;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_post_tb_operacion_asistida
+@@ -1718,8 +1717,5 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
+        pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+ FROM pg_proc p
+ JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN (
+-  'f_patch_tb_operacion_asistida_fecha_deposito',
+-  'f_patch_tb_operacion_asistida'
+-)
++WHERE p.proname IN ('f_get_tb_operacion_asistida_bandeja')
+ ORDER BY n.nspname, p.proname;
+diff --git a/backend/documentacion_funcional/75_validacion_estados_dom_desarrollo_20261020.md b/backend/documentacion_funcional/75_validacion_estados_dom_desarrollo_20261020.md
+new file mode 100644
+index 0000000..d0437ff
+--- /dev/null
++++ b/backend/documentacion_funcional/75_validacion_estados_dom_desarrollo_20261020.md
+@@ -0,0 +1,91 @@
++# Validación de estados, bandejas y KPI — desarrollo 2026-10-20
++
++## Actualización posterior y cierre de la muestra
++
++La evaluación inicial de etiquetas queda rectificada: POS Solicitado (estado 7) mostrado como Pendiente es una presentación funcional aceptada por el usuario, no un defecto. Se preserva esa presentación, también en la tabla bancaria. El único cambio visual implementado es mostrar Eliminado para estado 10/nombre Eliminado, tanto en presentación operativa como plana. Confirmado por DOM en operación 23306, código 784865656; seis tests unitarios y TypeScript del proyecto app correctos. Evidencia: `outputs/eliminado-label-fix-20261020/bbva.png`.
++
++Se repitió conciliación de los seis KPI fuera de Caja Inicial y Saldo Banco: recaudación 8,400; ingresos 0; ganancias 33.65; salidas 8,480; gastos 18.80; pendiente transferencia 12,604. Los resultados coinciden con las operaciones por ID y la fórmula vigente. POS/Deuda/Link Pago también coinciden en la muestra. El usuario da por cerrado este alcance; no equivale a certificar todos los roles, históricos o concurrencia. Saldo Banco/Caja Inicial quedaron fuera de la última validación solicitada; no se cambió su fórmula.
++
++Las observaciones iniciales que siguen se conservan como historial, no como pendientes vigentes de POS ni de la etiqueta Eliminado.
++
++## Alcance y resultado
++
++Validación de solo lectura contra el proyecto de desarrollo `ouehhtlrcvcixurgonrb` y frontend `127.0.0.1:5173`. No se accedió a producción, no se compilaron funciones, no se modificaron operaciones, no se ejecutaron pagos ni se hizo commit/push. Se inició Vite porque el servidor local estaba detenido; no se ejecutó build.
++
++Se revisaron BBVA (cuatro pestañas), POS, Pago Deuda y adicionalmente Link Pago, presente en los datos aunque la solicitud repite la URL de POS. La sesión local ya estaba autenticada. Prueba con el usuario actual, no constituye aceptación de todos los roles.
++
++**Resultado: conciliación numérica satisfactoria para las casuísticas presentes; aceptación visual pendiente por dos etiquetas de estado incorrectas.**
++
++## Cortes de datos
++
++- POS, Link Pago y Pago Deuda: fecha de registro del 20/10/2026 al 31/10/2026, tal como la interfaz.
++- BBVA: caja vigente, A Cuenta WK S.A., cuenta BBVA; no es un filtro de registro desde las 09:00.
++- Adjuntos: primera consulta filtra fecha de depósito; la segunda fecha de registro de movimientos. No son universos equivalentes. No sumar indiscriminadamente ambos resultados.
++- Se consultó además el registro desde las 09:00: hay 18 operaciones (incluidos SOLICITUD, BANCO y RETORNO) y ocho movimientos. El primer adjunto no incluye todas estas filas, por ejemplo 23297/23298, 23299/23300 y POS/Link Pago. Esta diferencia debe tenerse en cuenta al conciliar.
++
++## Matriz observada en DOM
++
++| Pantalla / pestaña | Filas comprobadas | Resultado |
++|---|---|---|
++| BBVA Efectivización TC, Todos | 23303 EF pendiente; 23289 POS pagado; 23305 POS solicitado | Tres filas, sin 23306 eliminado |
++| BBVA Efectivización TC, Pendientes | 23303 | Filtra Pendiente; no incluye el solicitado 23305 |
++| BBVA Efectivización TC, Pagados | 23289 | Correcto |
++| BBVA Pago Deuda TC, Todos | 23294, 23296, 23298, 23300 | Cuatro filas BANCO, sin duplicar SOLICITUD ni RETORNO |
++| BBVA Pago Deuda TC, Devuelto | 23294, S/400 | Correcto; estado físico 8 Procesado, etapa visual Devuelto por retorno |
++| BBVA Pago Deuda TC, Pagado | 23296, S/4,000 | Correcto |
++| BBVA Pago Deuda TC, Transferido | 23298, S/4,000 | Correcto; estado físico 8 Procesado, sin retorno |
++| BBVA Pago Deuda TC, Solicitado | 23300, S/8,000 | Correcto; etapa visual Solicitado sobre estado físico 3 |
++| BBVA Movimientos | 17696, 17697, 17698, 17699, 17700 | Tres salidas y dos devoluciones, correspondientes a caja BBVA |
++| BBVA Eliminados | 23306, código 784865656 | Se separa de bandeja activa; etiqueta incorrecta Pendiente |
++| POS Todos | 23305 y 23289 | Solicitud y pagado presentes |
++| POS Solicitado | 23305 | Filtro correcto, etiqueta incorrecta Pendiente |
++| POS Pagados | 23289 | Correcto |
++| Link Pago | 23304 | Pagado, S/5,000 depósito / S/4,600 transferencia |
++| Pago Deuda Todos | 23299, 23297, 23295, 23293 | Cuatro solicitudes raíz, sin duplicar BANCO/RETORNO |
++| Pago Deuda Pendiente Transferencia | 23299 | Correcto |
++| Pago Deuda Pendiente Devolución | 23297 | Correcto |
++| Pago Deuda Pendiente Comisión | 23293 | Correcto |
++
++Los contadores de pestaña son **pendientes**, no la cantidad de filas de Todos. BBVA Efectivización TC: 2 pendientes frente a 3 filas totales. Pago Deuda TC: 1 solicitud pendiente frente a 4 filas totales. Se confirmó la semántica de `f_get_tb_operacion_bandeja_badges`; no es un error de pérdida de registros.
++
++## Conciliación KPI
++
++SQL independiente y DOM coinciden para POS, Link Pago y Pago Deuda. En BBVA se reconstruyeron los ocho importes con las operaciones de las casuísticas y se contrastaron contra el RPC vigente y DOM. La coincidencia valida la fórmula actual, no define por sí misma una nueva regla contable.
++
++| Pantalla | Valores observados y conciliados |
++|---|---|
++| POS | Comisión 30; gastos 0; ganancia 30; salidas 80. Solo aporta el pagado 23289; solicitado 23305 no aporta a estos importes |
++| Link Pago | Comisión 400; gastos 250.45; ganancia 149.55; salidas 4,600 |
++| Pago Deuda | Pendientes 3; pagadas 1; solicitado 16,400; comisión cobrada 60; devuelto 4,400 |
++| BBVA | Caja inicial 0; saldo banco -80; recaudación 8,400; ingresos 0; ganancia 33.65; salidas 8,480; gastos 18.80; pendiente transferencia 12,604 |
++
++Desglose BBVA:
++
++- Recaudación: 4,000 EF pendiente + 400 y 4,000 de RETORNO = 8,400.
++- Salidas: transferencias de deuda 400 + 4,000 + 4,000, más POS pagado 80 = 8,480. No volver a sumar los movimientos que representan estas mismas transferencias.
++- Pendiente transferencia: EF 3,960 + POS solicitado 644 + deuda solicitada 8,000 = 12,604. El estado 7 no desaparece de este KPI.
++- Ganancia: 4,000 - 3,960 - 6.20 - 0.15 = 33.65, según la fórmula vigente.
++- Gastos: ingresos 6.20 + 6 + 6.20, más salidas de deuda 0.40 = 18.80.
++- Saldo banco calculado: 0 + 8,400 - 8,480 = -80. **No equivale al saldo transaccional persistido de caja**: los cinco movimientos BBVA adjuntos netean -4,000 y la caja 3 registra -4,000. El KPI incluye recaudación pendiente y reglas comerciales; confirmar esta definición de negocio antes de exigir igualdad con el libro de movimientos.
++- Eliminado 23306 queda fuera de las sumas; conserva su consulta en Eliminados.
++- El monto devuelto global de deuda se cuenta sobre SOLICITUD: 400 + 4,000; no agregar nuevamente BANCO ni RETORNO.
++- Pendientes globales de deuda incluye tres solicitudes no finalizadas: Solicitado, Transferido y Devuelto pendiente de comisión. No significa tres sin transferir.
++
++## Hallazgos para corregir antes de aceptación final
++
++1. **POS y fila POS de la tabla bancaria:** 23305 tiene estado 7/Solicitado en DB y RPC; el frontend imprime Pendiente. `asistida-operational-board.tsx` usa `pagado ? 'Pagado' : 'Pendiente'`; `bancaria-efectivizacion-table.tsx` usa la misma simplificación. Muestra un estado incorrecto y oculta la diferencia al usuario. El filtro Solicitado sí devuelve la fila. En la tabla bancaria, Pendientes no devuelve esta fila aunque en Todos se rotula Pendiente: incoherencia visual confirmada.
++2. **BBVA Eliminados:** 23306 tiene estado 10/Eliminado, pero su celda muestra Pendiente por el render binario de la tabla bancaria. La segregación SQL es correcta; no restaurar ni cambiar estado para arreglar la etiqueta.
++3. **Semántica contable pendiente de aceptación:** distinguir saldo proyectado/comercial del KPI y saldo bancario de movimientos persistidos (-80 versus -4,000 en esta prueba). No corregir con un ajuste de saldo sin acordar la definición.
++4. Advertencias de accesibilidad en consola sobre controles sin label/aria-label. No son evidencia de un fallo de las sumas.
++
++No se retiraron WHERE de estados ni se ampliaron indiscriminadamente: 8 Procesado en deuda tiene etapas propias; 7 Solicitado en POS es válido; 10 se excluye de activos y KPI pero debe conservarse en eliminados.
++
++## Evidencia y reproducción
++
++- `scripts/dev-state-dom-audit.cjs`: conexión guardada exclusivamente contra desarrollo, TLS validado, transacción READ ONLY con ROLLBACK. Lee configuración existente sin imprimir credenciales. Reconstrucción BBVA específica de estos IDs; no es un test genérico para futuros fixtures modificados.
++- `outputs/dev-state-dom-audit-20261020/database.json`: RPC, operaciones, movimientos, verificaciones numéricas y funciones leídas.
++- `outputs/dev-state-dom-audit-20261020/dom.json`: snapshots de los resultados finales. No interpretar estados transitorios de carga como resultados.
++- Capturas locales `bbva-eliminado.png`, `pos.png`, `linkpago.png`, `pagodeuda.png`. Contienen datos del entorno de prueba, no publicar indiscriminadamente.
++- Cero sesiones bloqueadas en la captura SQL. No es prueba de ausencia de bloqueos bajo concurrencia ni una prueba de estrés.
++
++Pendiente: corregir etiquetas con tests de 3/4/7/8/10 y repetir DOM; acordar definición de saldo; completar casuísticas sin fixture actual (eliminados POS/Link Pago/deuda, cierres históricos, otras cuentas y roles). No se certifica todo el sistema con esta muestra.
+diff --git a/backend/documentacion_funcional/76_mapa_entrega_estados_frontend_20261020.md b/backend/documentacion_funcional/76_mapa_entrega_estados_frontend_20261020.md
+new file mode 100644
+index 0000000..8823d83
+--- /dev/null
++++ b/backend/documentacion_funcional/76_mapa_entrega_estados_frontend_20261020.md
+@@ -0,0 +1,54 @@
++# Mapa de entrega posterior al release de rendimiento
++
++> Homologación posterior autorizada 21/10/2026: las seis funciones de concurrencia del documento 77 ya se compilaron en producción. La entrega Git se prepara sobre la base remota con SQL canónico y solo los cambios de este hilo; el alcance de seis archivos descrito abajo es histórico.
++
++> Actualización 21/10/2026: se implementó posteriormente la corrección de concurrencia de match en **desarrollo**. El alcance de seis archivos de este manifiesto es histórico e insuficiente para la próxima entrega. Incorporar el manifiesto técnico y las seis funciones del documento `77_match_pago_deuda_concurrencia_desarrollo_20261021.md`, además de `rpc-lock-retry.ts` y su test. Esas nuevas funciones aún NO están desplegadas en producción. Ningún push se ejecutó.
++
++## Base verificada
++
++`git ls-remote` del 20/10/2026: develop y main apuntan a `d9ebb71545129aa3dc27baa04d4b84ea77edde54`. Es la base de comparación, no el HEAD local `35bddd0`. El release de rendimiento de 20 archivos ya está publicado en ambas ramas; sus 13 firmas SQL ya fueron compiladas en producción según las evidencias del release.
++
++El checkout tiene numerosos cambios anteriores/ajenos. No usar `git add .` ni incluir todo lo marcado en `git status`. El HEAD local no se avanzó durante el release anterior para preservar ese trabajo: archivos publicados pueden seguir apareciendo modificados o untracked localmente.
++
++## Archivos que incluir en la siguiente entrega de este hilo
++
++| Archivo | Cambio | Verificación |
++|---|---|---|
++| `src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx` | Usar etiqueta compartida en ambas presentaciones de celda Estado | Diff frente a d9ebb715: solo import y dos sustituciones |
++| `src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts` | Mostrar Eliminado para ID 10/nombre Eliminado; conservar Pagado y Pendiente incluido POS Solicitado | Nuevo |
++| `src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts` | Seis casos, incluyendo estado 7 y prioridad del ID 10 | Seis tests pasan |
++| `backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql` | Homologar en Git la bandeja asistida que incluye estados 3/4/7 y consulta explícita de 10 | Hotfix ya compilado en producción, ver abajo |
++| `backend/documentacion_funcional/75_validacion_estados_dom_desarrollo_20261020.md` | Matriz de estados, conciliación y rectificación: POS Pendiente es válido; Eliminado corregido | Documentación, no despliegue |
++| `backend/documentacion_funcional/76_mapa_entrega_estados_frontend_20261020.md` | Este manifiesto | Documentación, no despliegue |
++
++Total propuesto: seis archivos (tres frontend incluyendo test, un SQL y dos documentos).
++
++## SQL y compilación en producción
++
++Única función SQL pendiente de versionar dentro de este alcance:
++
++- Archivo `11.operaciones_asistidas_pos_linkpago.sql`.
++- Función `f_get_tb_operacion_asistida_bandeja`.
++- Admite activos 3 Pendiente, 4 Pagado, 7 Solicitado; 10 Eliminado únicamente cuando se solicita ese filtro. Filtra por IDs para esos cuatro estados. Sin cambios de firma request/response, tablas ni operaciones.
++- El generador final de DROP se limita a esta función; genera texto, no debe ejecutarse el DROP.
++- **Ya compilada en producción durante el hotfix POS anterior**, después del commit d9ebb715. Evidencia `outputs/pos-solicitado-fix-20261020/verification.json`: committed true, ocho verificaciones, operación 68670 recuperada por Todos/Solicitado y confirmada tras commit.
++- Para este próximo release no hay nueva compilación SQL requerida por el ajuste visual. Antes de desplegar, verificar que la definición productiva no haya cambiado desde el hotfix. Si hay deriva, revisar; no recompilar todo el archivo a ciegas.
++- No se modificó SQL para conciliar los KPI ni para la etiqueta Eliminado.
++
++## Exclusiones
++
++- No volver a incluir rendimiento, virtualización ni reintentos ya publicados.
++- No incluir modificaciones locales residuales de 03/05/10 SQL: el release anterior usó definiciones canónicas basadas en producción y conservó configuración/seguridad. Los archivos locales no son automáticamente la versión que debe desplegarse.
++- Excluir compensaciones, autenticación/permisos, reportes, cambios de paquetes y otros pendientes ajenos a este ajuste.
++- Scripts de auditoría `dev-state-dom-audit.cjs` y `dev-state-id-verify.cjs` son utilidades locales con rutas específicas de esta máquina; no son necesarios para el producto. No versionar en esta entrega.
++- Excluir `outputs/`, `output/`, capturas y fixtures con datos de pruebas, `.env*`, credenciales, certificados y copias SQL productivas.
++
++## Secuencia de entrega preparada, no ejecutada
++
++1. Reconfirmar que ambas ramas remotas siguen en la base indicada.
++2. Preparar un commit aislado sobre esa base con solo estos seis archivos; preservar el checkout y su índice ordinario si sigue sucio.
++3. Verificar el diff y ejecutar tests dirigidos + `tsc -p tsconfig.app.json --noEmit` sobre el contenido a publicar; no hacer build sin solicitud.
++4. Cuando el usuario autorice el push, actualizar develop y main sin force; si las bases divergen, reevaluar antes de publicar.
++5. Verificar que ambos refs contienen el commit y confirmar el resultado del despliegue frontend. La publicación Git no prueba por sí sola que Cloudflare terminó.
++
++Esta tarea únicamente inventaría/prepara la entrega: no creó commit, no hizo push y no ejecutó compilación en producción.
+diff --git a/backend/documentacion_funcional/77_match_pago_deuda_concurrencia_desarrollo_20261021.md b/backend/documentacion_funcional/77_match_pago_deuda_concurrencia_desarrollo_20261021.md
+new file mode 100644
+index 0000000..9ea2e72
+--- /dev/null
++++ b/backend/documentacion_funcional/77_match_pago_deuda_concurrencia_desarrollo_20261021.md
+@@ -0,0 +1,75 @@
++# Match Pago Deuda: corrección y pruebas de concurrencia en desarrollo
++
++## Homologación autorizada a producción — 21/10/2026
++
++Posteriormente el usuario autorizó compilar en producción y publicar los cambios puntuales en develop/main. Las seis funciones se compilaron y se confirmó COMMIT. Los cuerpos de las cuatro funciones productivas anteriores coincidían exactamente con la base probada en desarrollo. Se conservaron OID, argumentos, retorno, propietario, SECURITY DEFINER, ACL y proconfig. Los dos auxiliares nuevos quedaron internos (anon/authenticated sin EXECUTE). Consultas KPI de lectura correctas en bcp, interbank, scotiabank, bbva y banbif; se notificó recarga de esquema PostgREST. Verificación posterior de las seis definiciones y del hotfix POS previo correcta. No se ejecutaron matches, pagos, fixtures ni pruebas financieras en producción. Evidencias locales: `outputs/match-release-prod-20261021/` (backup, rollback no ejecutado, candidatos, despliegue y verificación). Las secciones siguientes describen el trabajo previo en desarrollo y sus límites.
++
++## Entorno y límites
++
++Aplicado exclusivamente al proyecto `ouehhtlrcvcixurgonrb` (desarrollo). Frontend local `127.0.0.1:5173/operaciones/bbva`. Sin acceso ni despliegue a producción; sin commit/push ni build frontend. No hay ALTER TABLE, DROP COLUMN ni ejecución de DROP FUNCTION. Dos funciones auxiliares internas nuevas con EXECUTE revocado a PUBLIC, anon y authenticated.
++
++Los matches solicitados sí se confirmaron en desarrollo: diez operaciones preparadas por el usuario, cinco en A Cuenta WK S.A. (empresa 7, cuenta 6, caja 3) y cinco en Abitex S.A. (empresa 12, cuenta 36, caja 35). No se confirmó el pago final de comisiones; se mantiene la etapa Devuelto tras el match. Los ensayos adicionales de pago/transferencia/legacy/error se revirtieron.
++
++## Diagnóstico del adjunto
++
++151 eventos en el JSON; 146 con el mensaje exacto `could not obtain lock on row in relation "tb_caja_operativa"`: match 28, confirmación Pago Deuda 114, importador 1, sincronización global de cajas 3. Son intentos, no operaciones distintas. Los 28 matches fallan en f_post_tb_operacion_caja -> FOR UPDATE OF c NOWAIT, llamado por f_post_tb_operacion_caja_desde_proceso. Los logs no identifican al titular del bloqueo ni el id_caja del evento; no prueban que todos correspondan a BBVA.
++
++## Implementación
++
++### 04.pago_deuda.sql
++
++- `f_lock_tb_pago_deuda_familia(bigint,bigint)`: auxiliar privado. Reserva solicitud raíz, hijos bancarios y retorno indicado en orden ascendente de ID, con espera de lock acotada a 1500 ms por adquisición. El SET de función restaura la configuración al salir. No serializa toda la ruta.
++- `f_patch_tb_pago_deuda_match`: reserva familia antes de leer el acumulado; misma efectivización y misma deuda mantienen respuesta idempotente. Reserva caja(s) afectada(s) antes de escribir; rama con ingreso previo usa sincronización por caja, no recálculo de todas las cajas de la ruta. Un error JSON interno posterior a las escrituras se eleva como excepción para no confirmar cambios parciales.
++- `f_patch_tb_pago_deuda_salida`: mismo orden de familia; pre-reserva las cajas vieja/nueva afectadas con espera acotada. Propaga como excepción el fallo interno posterior a mutación.
++- `f_patch_tb_pago_deuda_pagado`: mismo orden de familia y de cajas de salida/comisión, incluyendo movimientos previos abiertos. Propaga errores internos para rollback del statement completo.
++
++### 05.ruta_operacion_y_cajas.sql
++
++- `f_lock_tb_cajas_operativas(bigint[])`: auxiliar privado, cajas ordenadas por ID y espera de lock de 1500 ms por adquisición. Los NOWAIT internos existentes no se retiraron globalmente; en este flujo operan sobre cajas ya reservadas.
++- `f_post_tb_operacion_caja_desde_proceso`: si una SALIDA PAGO_DEUDA existente permanece en la misma caja, con monto/gasto/contador iguales, no revierte ni reaplica dinero al confirmar Procesado -> Pagado. Conserva los saldos históricos del movimiento y actualiza los metadatos comunes. Los casos con diferencias financieras conservan la ruta de diferencias/reversa anterior.
++
++No cambian argumentos ni tipos de retorno de las RPC existentes. Sí cambia intencionalmente el canal de fallo interno tras mutaciones: error PostgreSQL P0001 en vez de JSON exitoso con escrituras parciales. Conflictos de lock siguen como 55P03, sin captura que los convierta a éxito.
++
++### Frontend
++
++`src/lib/rpc-lock-retry.ts` incluye ahora match y salida de deuda entre las RPC autorizadas a reintentar 55P03. Un intento inicial más tres reintentos, esperas 750/1500/3000 ms + jitter existente. No se reintentan red, 57014, 40P01 ni errores de negocio JSON/P0001. Sin cambios de formularios, firma o ruta de usuario.
++
++## Matches confirmados
++
++| Empresa | Efectivización -> deuda bancaria |
++|---|---|
++| A Cuenta WK | 23309 -> 23320; 23310 -> 23322; 23311 -> 23324; 23312 -> 23326; 23313 -> 23328 |
++| Abitex | 23314 -> 23330; 23315 -> 23332; 23316 -> 23334; 23317 -> 23338; 23318 -> 23336 |
++
++Cada retorno es S/5,000: S/25,000 por empresa, S/50,000 total. Verificación por IDs de raíz, hija y retorno: monto_devuelto correcto; una sola fila PAGO_DEUDA_DEVOLUCION por retorno; diferencia de saldo de caja igual al ingreso confirmado; incremento de contador igual a cinco; repetir cada match no altera dinero ni acumulados.
++
++La concurrencia real se ejecutó invocando las mismas funciones PostgreSQL mediante dos conexiones independientes, una por empresa, no con dos clics DOM. Se iniciaron los dos trabajadores juntos y cada uno procesó sus cinco operaciones. Todos los diez finalizaron al primer intento, sin 55P03/40P01, entre 318 y 330 ms por transacción incluyendo ida/vuelta y commit en este ensayo. No representa p95 de producción.
++
++El intento inicial de abrir diez conexiones adicionales alcanzó EMAXCONNSESSION (pool_size 15) antes de lanzar matches. Se cerró únicamente el proceso de prueba y se reemplazó por dos conexiones; no se aumentó el pool ni se mataron sesiones ajenas.
++
++## Ensayos adicionales
++
++- Comparación financiera antes/después de un match nuevo en cada empresa: misma salida de negocio, estados, movimientos y acumulados; rollback completo.
++- A mantiene su match sin COMMIT y B termina en 145 ms: evidencia de independencia entre las cajas, no solo peticiones que accidentalmente no se superponen.
++- Misma caja/diferentes deudas: segundo match espera; al liberar el primero después de 300 ms, termina correctamente (422 ms observados incluyendo red).
++- Caja ocupada persistentemente: devuelve 55P03 (~1707 ms con red), sin efectos financieros parciales.
++- Misma pareja concurrente + repetición: una sola devolución. El primer ensayo mantiene y revierte A; B continúa al liberarse la familia.
++- Comparación financiera de confirmación Pago Deuda contra definiciones anteriores: igual, con rollback.
++- Confirmación de pago mantiene caja; repetición de transferencia de otra deuda espera y finaliza al liberarla (530 ms en ensayo final); rollback de ambos.
++- Rama legacy con ingreso existente: reutiliza la fila sin duplicación y mantiene resultado financiero anterior; fixture transaccional -92121001 eliminado por ROLLBACK.
++- Error interno de match sin cuenta de ingreso: P0001 y fingerprint íntegro igual después de ROLLBACK TO SAVEPOINT; no persisten acumulados parciales.
++- Fingerprints de operaciones, cajas y movimientos iguales antes/después de todos los ensayos con rollback. Las secuencias de identidad pueden avanzar durante ensayos revertidos; no implican filas financieras persistidas.
++- 23 tests frontend dirigidos correctos; `tsc -p tsconfig.app.json --noEmit` correcto.
++- DOM tras refrescar: cinco nuevas filas Devuelto en cada empresa; Abitex Movimientos muestra cinco Transferidos y cinco Devoluciones. Las operaciones ya no están en Efectivización TC.
++
++## Evidencias locales
++
++`outputs/match-concurrency-dev-20261021/`: before-functions.json y rollback.sql (no ejecutado), deployed.json, pairs-before.json, rollback-tests.json, extra-tests.json, committed-matches.json, post-commit-verification.json, boxes-before-commit.json y capturas DOM WK/Abitex. No publicar datos de prueba indiscriminadamente.
++
++Scripts: `scripts/dev-match-concurrency.cjs`, `scripts/dev-match-concurrency-tests.cjs`, `scripts/dev-match-extra-tests.cjs`. Guardas de proyecto y TLS, sin credenciales en código. El runner de matches se niega a repetir la etapa confirmada si existe committed-matches.json; no borrarlo para forzar otra ejecución.
++
++## Entrega futura y pruebas pendientes
++
++El manifiesto 76 ya no basta para la siguiente entrega: añadir estos cambios acotados de 04/05 SQL y rpc-lock-retry.ts/.test.ts. Preparar diff desde la base remota sin incluir otros cambios locales de esos SQL. Compilar solo las seis funciones de este documento, auxiliares antes que consumidoras; conservar permisos/configuración productivos y no ejecutar el archivo completo ni los DROP generados. Requiere autorización explícita para producción y push.
++
++Este ensayo no certifica stress sostenido, devoluciones parciales distintas concurrentes confirmadas sobre una misma deuda, cierres simultáneos, todos los perfiles ni todos los flujos de reubicación/reversión. Los locks legítimos sobre una misma caja permanecen: si otro proceso mantiene el lock más tiempo que la espera/reintentos, la operación debe fallar con rollback, no forzar éxito.
+diff --git a/backend/documentacion_funcional/78_release_match_produccion_20261021.md b/backend/documentacion_funcional/78_release_match_produccion_20261021.md
+new file mode 100644
+index 0000000..154bf5e
+--- /dev/null
++++ b/backend/documentacion_funcional/78_release_match_produccion_20261021.md
+@@ -0,0 +1,34 @@
++# Release: concurrencia match Pago Deuda y etiquetas de eliminados
++
++## Base y alcance
++
++Base remota verificada: `d9ebb71545129aa3dc27baa04d4b84ea77edde54`, común a develop/main. El release incorpora la corrección de concurrencia probada el 21/10 y los pendientes puntuales anteriores: etiqueta Eliminado y versionado del hotfix de bandeja POS. No incluye compensaciones, permisos, reportes, cambios de dependencias ni otros cambios locales. El checkout ordinario y su índice se preservan; la preparación usa un índice alternativo.
++
++## Producción
++
++Compiladas únicamente estas seis funciones, en una transacción con lock_timeout de despliegue y sin ejecutar archivos SQL completos:
++
++- `f_lock_tb_cajas_operativas(bigint[])` (nueva, interna).
++- `f_lock_tb_pago_deuda_familia(bigint,bigint)` (nueva, interna).
++- `f_patch_tb_pago_deuda_match`.
++- `f_patch_tb_pago_deuda_salida`.
++- `f_patch_tb_pago_deuda_pagado`.
++- `f_post_tb_operacion_caja_desde_proceso`.
++
++Backup antes del cambio; base productiva idéntica a los cuerpos anteriores usados en la regresión de desarrollo. Preservados OIDs, firmas, retorno, propietario, ACL, SECURITY DEFINER y proconfig de las cuatro funciones existentes. Auxiliares sin EXECUTE para PUBLIC, anon y authenticated. COMMIT confirmado y NOTIFY pgrst reload schema. Seis definiciones verificadas de nuevo después del despliegue. Smoke de lectura de cinco rutas bancarias correcto; no se ejecutaron pagos, matches ni pruebas financieras en producción. No hubo ALTER TABLE, DROP COLUMN ni ejecución de DROP FUNCTION.
++
++`f_get_tb_operacion_asistida_bandeja` se incluye en Git para cerrar el hotfix anterior, pero no se recompiló en este release: su definición productiva actual se leyó y coincidió con el cuerpo esperado 3/4/7, con consulta explícita de 10.
++
++## Frontend y comprobaciones
++
++- Reintentos solo ante 55P03 también para match y transferencia de deuda; cuatro intentos totales, sin reintento de red o errores de negocio.
++- Estado Eliminado en tabla bancaria (ID 10), manteniendo Pendiente para POS Solicitado.
++- SQL canónico reconstruido desde la base Git remota y las seis definiciones productivas desplegadas, no desde archivos locales completos con trabajo ajeno.
++- Validación de tests dirigidos y TypeScript sobre un archivo Git limpio del commit preparado, sin build frontend.
++- Push previsto a las dos ramas en una única operación atómica, sin force y solo si ambas conservan la base esperada. El resultado de Git queda en evidencia local del release y en el resumen entregado al usuario. No confundir push con confirmación de despliegue Cloudflare.
++
++## Evidencia y límites
++
++`outputs/match-release-prod-20261021/`: before.json, rollback.sql no ejecutado, audit.json, candidates.json, deploy.sql, deployed.json, post.json, assisted-current.json y evidencia de Git/validación/publicación. No se versionan credenciales, archivos de configuración privada, certificados, snapshots de datos ni estos outputs.
++
++Pruebas financieras de desarrollo y detalles en documento 77: diez matches confirmados, dos trabajadores, cinco por empresa, sin duplicados ni pérdida de acumulados; 23 tests frontend dirigidos y TypeScript correctos. Esto no garantiza ausencia de todo conflicto futuro ni sustituye stress sostenido/cierres concurrentes. Los conflictos persistentes siguen abortando y requieren reintento; nunca se fuerza un pago artificial.
+diff --git a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+index 850ba43..9a95ed1 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
++++ b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+@@ -30,6 +30,7 @@ import { buildOperacionPagadoPayload, buildOperacionReanudarPayload } from "@/fe
+ import { cx } from "@/utils/cx";
+ import { getUnifiedFlowLabel } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja";
+ import { VirtualTableBody } from "@/features/operaciones/efectivizacion/shared/components/virtual-table-body";
++import { getBancariaEstadoLabel } from "@/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label";
+ 
+ interface EstadoRef {
+     id: number;
+@@ -1622,7 +1623,7 @@ export const BancariaEfectivizacionTable = ({
+                                         </td>}
+                                         <td className="px-2 py-2 align-top">
+                                             {isPlain ? (
+-                                                <span className="text-sm text-secondary">{isPagado(row) ? "Pagado" : "Pendiente"}</span>
++                                                <span className="text-sm text-secondary">{getBancariaEstadoLabel(row)}</span>
+                                             ) : <Button
+                                                 size="xs"
+                                                 color={isPagado(row) ? "secondary" : "primary"}
+@@ -1636,7 +1637,7 @@ export const BancariaEfectivizacionTable = ({
+                                                     if (estadoPagado) void handleEstado(row, String(estadoPagado.id));
+                                                 }}
+                                             >
+-                                                {isPagado(row) ? "Pagado" : "Pendiente"}
++                                                {getBancariaEstadoLabel(row)}
+                                             </Button>}
+                                         </td>
+                                         <td className="px-2 py-2 align-top">
+diff --git a/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts
+new file mode 100644
+index 0000000..d437881
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts
+@@ -0,0 +1,20 @@
++import { describe, expect, it } from "vitest";
++import { getBancariaEstadoLabel } from "./bancaria-estado-label";
++
++describe("getBancariaEstadoLabel", () => {
++    it("muestra Eliminado para la operación 23306 con estado 10", () => {
++        expect(getBancariaEstadoLabel({ id_estado: 10, nombre_estado: "Eliminado" })).toBe("Eliminado");
++    });
++    it("prioriza el ID eliminado aunque el nombre sea inconsistente", () => {
++        expect(getBancariaEstadoLabel({ id_estado: 10, nombre_estado: "Pendiente" })).toBe("Eliminado");
++    });
++    it("reconoce el nombre de estado eliminado", () => {
++        expect(getBancariaEstadoLabel({ id_estado: null, nombre_estado: " Eliminado " })).toBe("Eliminado");
++    });
++    it("conserva Pagado", () => {
++        expect(getBancariaEstadoLabel({ id_estado: 4, nombre_estado: "Pagado" })).toBe("Pagado");
++    });
++    it.each([3, 7])("conserva Pendiente para el estado %s, incluido POS solicitado", (id) => {
++        expect(getBancariaEstadoLabel({ id_estado: id, nombre_estado: id === 7 ? "Solicitado" : "Pendiente" })).toBe("Pendiente");
++    });
++});
+diff --git a/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts
+new file mode 100644
+index 0000000..3b936b9
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts
+@@ -0,0 +1,7 @@
++import type { OperacionProceso } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
++
++export const getBancariaEstadoLabel = (row: Pick<OperacionProceso, "id_estado" | "nombre_estado">) => {
++    const estado = (row.nombre_estado ?? "").trim().toUpperCase();
++    if (Number(row.id_estado) === 10 || estado === "ELIMINADO") return "Eliminado";
++    return estado === "PAGADO" ? "Pagado" : "Pendiente";
++};
+diff --git a/src/lib/rpc-lock-retry.test.ts b/src/lib/rpc-lock-retry.test.ts
+index e5bba77..62c8f28 100644
+--- a/src/lib/rpc-lock-retry.test.ts
++++ b/src/lib/rpc-lock-retry.test.ts
+@@ -91,6 +91,8 @@ describe("Reintento acotado de pagos", () => {
+         ["f_patch_tb_operacion_proceso_pagado", (params: Record<string, unknown>) => operacionesRpcService.patchOperacionPagado(params)],
+         ["f_patch_tb_operacion_proceso_pagado_lote", (params: Record<string, unknown>) => operacionesRpcService.patchOperacionPagadoLote(params)],
+         ["f_patch_tb_pago_deuda_pagado", (params: Record<string, unknown>) => pagoDeudaService.patchPagado(params)],
++        ["f_patch_tb_pago_deuda_match", (params: Record<string, unknown>) => pagoDeudaService.patchMatch(params)],
++        ["f_patch_tb_pago_deuda_salida", (params: Record<string, unknown>) => pagoDeudaService.patchSalida(params)],
+     ] as const)("integra %s sin cambiar los parámetros", async (fn, call) => {
+         mocks.rpc.mockReset().mockResolvedValueOnce(locked).mockResolvedValue(success);
+         const params = { p_id_operacion: 1 };
+diff --git a/src/lib/rpc-lock-retry.ts b/src/lib/rpc-lock-retry.ts
+index 5338a7e..7f5ccf8 100644
+--- a/src/lib/rpc-lock-retry.ts
++++ b/src/lib/rpc-lock-retry.ts
+@@ -4,6 +4,8 @@ const RETRYABLE_PAYMENT_RPCS = new Set([
+     "f_patch_tb_operacion_proceso_pagado",
+     "f_patch_tb_operacion_proceso_pagado_lote",
+     "f_patch_tb_pago_deuda_pagado",
++    "f_patch_tb_pago_deuda_match",
++    "f_patch_tb_pago_deuda_salida",
+ ]);
+ 
+ const RETRY_DELAYS_MS = [750, 1500, 3000] as const;

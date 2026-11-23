@@ -1,0 +1,17 @@
+{
+  "applied": false,
+  "environment": "development",
+  "checks": [],
+  "changes": [
+    {
+      "file": "27.compensaciones_evidencias_funciones.sql",
+      "name": "f_private_compensacion_evento_tarifa_registro",
+      "sha256": "93318f2697a4becefba4e5dc0b24b09051ae580e1326d08251365404d7882ac4"
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-02-2026-10-04T11-48-02-500Z",
+  "status": "failed_rolled_back",
+  "error": {
+    "message": "Cannot read properties of null (reading '1')"
+  }
+}

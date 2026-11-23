@@ -1,0 +1,126 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Calificaciones"
+- main:
+  - heading "Mis Calificaciones" [level=1]
+  - paragraph: Consulta las respuestas de tus clientes y tu ganancia aprobada.
+  - heading "Calificaciones Visibles" [level=2]
+  - paragraph: "1"
+  - heading "Pendientes" [level=2]
+  - paragraph: "1"
+  - heading "Aprobadas" [level=2]
+  - paragraph: "0"
+  - heading "Comisión Aprobada" [level=2]
+  - paragraph: S/ 0.00
+  - heading "Distribución de Estrellas" [level=2]
+  - 'img "Distribución de Estrellas: 4 estrellas, 1"':
+    - generic: Total
+    - generic: "1"
+  - list:
+    - generic: 5 estrellas
+    - generic: 0 respuestas
+    - generic: 4 estrellas
+    - generic: 1 respuesta
+    - generic: 3 estrellas
+    - generic: 0 respuestas
+    - generic: 2 estrellas
+    - generic: 0 respuestas
+    - generic: 1 estrella
+    - generic: 0 respuestas
+  - heading "Mi Enlace y QR" [level=2]
+  - generic "Mi QR de calificación":
+  - button "Copiar QR":
+    - generic: Copiar QR
+  - button "Descargar QR":
+    - generic: Descargar QR
+  - paragraph: Enlace de Calificación
+  - link "http://localhost:5173/calificar/4d7fbf29f8b940c6a0e4ee6345f7387742fcdda0600f44919a0da2cb9fdc5647":
+    - /url: http://localhost:5173/calificar/4d7fbf29f8b940c6a0e4ee6345f7387742fcdda0600f44919a0da2cb9fdc5647
+  - button "Copiar enlace":
+    - generic: Copiar enlace
+  - button "Renovar enlace y QR":
+    - generic: Renovar
+  - paragraph: "Enlace de desarrollo: no funciona en el celular del cliente."
+  - region "Registros de calificaciones":
+    - heading "Filtros de Búsqueda" [level=2]
+    - generic: Buscar
+    - textbox "Buscar":
+      - /placeholder: DNI o comentario del cliente
+    - generic: Estrellas
+    - button "Todas las estrellas Estrellas":
+      - paragraph: Todas las estrellas
+    - combobox
+    - generic: Estado
+    - button "Todo estado Estado":
+      - paragraph: Todo estado
+    - combobox
+    - generic: Tiempo
+    - button "Mes seleccionado Tiempo":
+      - paragraph: Mes seleccionado
+    - combobox
+    - generic: Desde
+    - group "Desde":
+      - button "Calendario Desde":
+        - generic: 1 oct. 2026
+    - textbox: 2026-10-01
+    - generic: Hasta
+    - group "Hasta":
+      - button "Calendario Hasta":
+        - generic: 31 oct. 2026
+    - textbox: 2026-10-31
+    - generic: Periodo
+    - 'button "Periodo: octubre de 2026"':
+      - generic: octubre de 2026
+    - button "Limpiar":
+      - generic: Limpiar
+    - button "Actualizar":
+      - generic: Actualizar
+    - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+      - table:
+        - rowgroup:
+          - row "DNI Cliente Fecha Asesor Sede Estrellas Comentario Estado Comisión Operaciones Acciones":
+            - columnheader "DNI"
+            - columnheader "Cliente"
+            - columnheader "Fecha"
+            - columnheader "Asesor"
+            - columnheader "Sede"
+            - columnheader "Estrellas"
+            - columnheader "Comentario"
+            - columnheader "Estado"
+            - columnheader "Comisión"
+            - columnheader "Operaciones"
+            - columnheader "Acciones"
+        - rowgroup:
+          - row "47356534 — 22/10/2026 9:06 p. m. IVONNE MARÍA RUIZ ANGELES 87541254 Sede Lince 4 de 5 estrellas Hola mundo Pendiente Pendiente Visualizar Consultar calificación y revisión":
+            - cell "47356534"
+            - cell "—"
+            - cell "22/10/2026 9:06 p. m.":
+              - paragraph: 22/10/2026
+              - paragraph: 9:06 p. m.
+            - cell "IVONNE MARÍA RUIZ ANGELES 87541254":
+              - paragraph: IVONNE MARÍA RUIZ ANGELES
+              - paragraph: "87541254"
+            - cell "Sede Lince"
+            - cell "4 de 5 estrellas":
+              - img "4 de 5 estrellas":
+                - generic: ★★★★☆
+            - cell "Hola mundo":
+              - paragraph: Hola mundo
+            - cell "Pendiente":
+              - generic: Pendiente
+            - cell "Pendiente"
+            - cell "Visualizar":
+              - button "Visualizar":
+                - generic: Visualizar
+            - cell "Consultar calificación y revisión":
+              - button "Consultar calificación y revisión":
+    - generic: Página 1 de 1
+    - button "20 por página Filas por página":
+      - paragraph: 20 por página
+    - combobox
+    - button "Página anterior" [disabled]:
+    - button "Página siguiente" [disabled]:
+  - paragraph: Las respuestas del enlace o QR se registran pendientes. La ganancia se determina al aprobar según las reglas configuradas.

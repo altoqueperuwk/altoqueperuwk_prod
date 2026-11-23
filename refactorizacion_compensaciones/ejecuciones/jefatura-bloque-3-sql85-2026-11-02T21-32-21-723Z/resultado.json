@@ -1,0 +1,18 @@
+{
+  "development": true,
+  "applied": false,
+  "fixturesRolledBack": true,
+  "sqlHash": "3e4410027f8ec875368aa33fa586e8cfcc57c8508bb2ab42b9f7f64619566cac",
+  "tests": [
+    "SQL85 compila sin cambios de tablas, tarifas ni pagos",
+    "Liderazgo exige equipo explicito; misma sede no agrega personas ni fechas anteriores a su asignacion",
+    "Jefatura consulta solo su Liderazgo y distingue seguimiento provisional; responsabilidades cuenta equipo asignado",
+    "Liderazgo: reporte pendiente no confirma incumplimiento; uniforme confirmado identifica persona y causa de perdida de su aporte",
+    "Innovacion propia atomica e idempotente; sin autoaprobacion ni importe por guardar",
+    "Borrador propio disponible; ATC mantiene captura y Administracion no suplanta al solicitante",
+    "TikTok registra con captura; filas, KPI y lectura privada excluyen ajenos de la misma sede; no cuota manual",
+    "TikTok habilita por pago real dentro de siete dias y retira habilitacion ante reversa; sin desembolso",
+    "SafetyPay: solicitud propia pendiente, resultado consultable, duplicado y autoaprobacion rechazados",
+    "Dashboard propio accesible; sustento inseguro y acceso directo a auxiliares privados rechazados"
+  ]
+}

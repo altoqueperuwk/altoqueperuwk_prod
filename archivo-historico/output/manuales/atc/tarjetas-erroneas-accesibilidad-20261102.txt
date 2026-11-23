@@ -1,0 +1,92 @@
+148 documento Al Toque Peru - Sistema de Gestion Operativa Value: http://localhost:5173/compensaciones/tarjetas-erroneas ID: RootWebArea
+											149 grupo ID: root
+												150 encabezado
+													151 botón Abrir menu ID: react-aria5568657055-_r_7_
+													152 navegación Breadcrumb
+														153 texto Home
+														154 texto Compensaciones
+														155 texto Tarjetas Erróneas
+												156 principal
+													157 encabezado de la sección
+														158 título Seguridad Tarjeta
+													159 grupo Resumen de tarjetas
+														160 artículo
+															161 título Pendientes
+															162 texto 0
+															163 texto Esperando revisión
+														164 artículo
+															165 título Aprobadas
+															166 texto 0
+															167 texto S/ 0.00
+														168 artículo
+															169 título Rechazadas
+															170 texto 0
+															171 texto Con motivo
+													172 título Registrar Tarjeta de Terceros
+													173 texto Nro. Documento
+													174 editar (settable, string) Nro. Documento Description: 8 dígitos ID: react-aria5568657055-_r_g_
+													175 texto Nombre
+													176 editar (settable, string) Nombre Description: Ingrese el nombre ID: react-aria5568657055-_r_l_
+													177 texto Fecha
+													178 grupo Fecha ID: react-aria5568657055-_r_u_
+														179 botón Calendario Fecha ID: react-aria5568657055-_r_r_
+													180 texto Tipo
+													181 editar (disabled) Tipo Value: Tarjeta de terceros ID: react-aria5568657055-_r_15_
+													182 grupo
+														183 texto Notas
+														184 editar (settable, string) Notas Description: Escribe una nota ID: react-aria5568657055-_r_1a_
+														185 botón Ampliar nota ID: react-aria5568657055-_r_1g_
+													186 texto Evidencia
+													187 texto *
+													188 editar (settable, string) Evidencia * Description: Enlace HTTPS de la detección ID: react-aria5568657055-_r_1i_
+													189 texto Operación
+													190 editar (settable, string) Operación Description: Código, si existe ID: react-aria5568657055-_r_1n_
+													191 botón Guardar ID: react-aria5568657055-_r_1s_
+													192 texto Un intento bloqueado con evidencia puede revisarse sin operación pagada. Si existe una operación, indica su código exacto.
+													193 región Tarjetas reportadas
+														194 título Filtros de Búsqueda
+														195 texto Buscar
+														196 editar (settable, string) Buscar Description: Cliente, DNI o notas ID: react-aria5568657055-_r_1u_
+														197 grupo ID: react-aria5568657055-_r_26_
+															198 texto Estado
+														199 botón Todos Estado ID: react-aria5568657055-_r_25_
+															200 texto Todos
+														201 texto Mes
+														202 botón Mes: noviembre de 2026 ID: react-aria5568657055-_r_2e_
+														203 botón Limpiar ID: react-aria5568657055-_r_2h_
+														204 botón Actualizar ID: react-aria5568657055-_r_2j_
+														205 región Tabla: desplázate horizontalmente para ver todas las columnas
+															206 tabla
+																207 fila
+																	208 encabezado de columna DNI
+																	209 encabezado de columna Cliente
+																	210 encabezado de columna Detectado por
+																	211 encabezado de columna Fecha detectada
+																	212 encabezado de columna Comisión
+																	213 encabezado de columna Estado
+																	214 encabezado de columna Notas
+																	215 encabezado de columna Acciones
+																216 fila
+																	217 elemento No hay tarjetas reportadas en este período Revisa el mes y los filtros seleccionados.
+																		218 gráfico
+														219 texto Página
+														220 texto 1
+														221 texto de
+														222 texto 1
+														223 botón 20 por página Filas por página ID: react-aria5568657055-_r_2p_
+															224 texto 20 por página
+														225 botón (disabled) Página anterior ID: react-aria5568657055-_r_31_
+														226 botón (disabled) Página siguiente ID: react-aria5568657055-_r_33_
+											227 grupo
+										228 grupo
+										229 estado ID: DndLiveRegion-0
+										230 grupo
+			231 región
+				232 región
+					233 botón Minimizar ID: view_1
+					234 botón Restaurar ID: view_3
+					235 botón Cerrar ID: view_4
+
+Document text: ```
+￼
+```

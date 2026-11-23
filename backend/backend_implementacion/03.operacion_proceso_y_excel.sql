@@ -189,6 +189,14 @@ ALTER TABLE public.tb_operacion_proceso
   ADD COLUMN IF NOT EXISTS id_pos bigint,
   ADD COLUMN IF NOT EXISTS nombre_pos character varying;
 
+-- Incidente 2026-10-19: acelerar relaciones de Pago Deuda sin cambiar datos.
+-- En produccion, ejecutar cada CREATE INDEX CONCURRENTLY fuera de BEGIN/COMMIT.
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_tb_operacion_proceso_padre
+  ON public.tb_operacion_proceso (id_operacion_padre);
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_tb_operacion_proceso_match
+  ON public.tb_operacion_proceso (id_operacion_match);
+
 CREATE INDEX IF NOT EXISTS idx_tb_operacion_proceso_pos
   ON public.tb_operacion_proceso (id_pos, id_empresa_pos);
 
@@ -859,8 +867,9 @@ CREATE TABLE IF NOT EXISTS public.tb_operacion_proceso_eliminada (
 /*
 Funcion: f_patch_tb_operacion_proceso_eliminar
 Objetivo:
-  Aplicar soft delete a una operacion no pagada, revirtiendo primero sus
-  movimientos abiertos y conservando un snapshot para restaurar.
+  Aplicar soft delete conservando un snapshot para restaurar. Link Pago y POS
+  pagado admiten administrador o jefe de tienda autenticados.
+  Las demas rutas conservan sus validaciones y reversiones de caja.
 */
 CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_eliminar(
   p_id bigint,
@@ -879,6 +888,9 @@ DECLARE
   v_usuario bigint;
   v_ruta character varying;
   v_es_linkpago boolean := false;
+  v_es_pos_pagado boolean := false;
+  v_actor_id bigint;
+  v_actor_autorizado boolean := false;
   v_saldo_caja numeric;
   v_saldo_simulado numeric;
   v_caja_simulada bigint;
@@ -896,10 +908,45 @@ BEGIN
   END IF;
 
   v_es_linkpago := LOWER(COALESCE(v_actual.ruta_origen, '')) = 'linkpago';
-  v_es_operacion_pendiente := UPPER(BTRIM(COALESCE(v_actual.nombre_estado, ''))) IN ('PENDIENTE', 'RECHAZADO');
+  v_es_pos_pagado := LOWER(COALESCE(v_actual.ruta_origen, '')) = 'pos'
+    AND (v_actual.id_estado = 4 OR UPPER(BTRIM(COALESCE(v_actual.nombre_estado, ''))) = 'PAGADO');
+  v_es_operacion_pendiente := NOT v_es_pos_pagado
+    AND UPPER(BTRIM(COALESCE(v_actual.nombre_estado, ''))) IN ('PENDIENTE', 'RECHAZADO');
   v_usuario := COALESCE(p_id_usuario, v_actual.id_usuario_gestor, v_actual.id_usuario);
 
-  IF LOWER(COALESCE(v_actual.ruta_origen, '')) IN ('pos', 'linkpago')
+  IF v_es_linkpago OR v_es_pos_pagado THEN
+    IF auth.uid() IS NULL THEN
+      RETURN jsonb_build_object('error', 'Sesion autenticada requerida para eliminar Link Pago o POS pagado.');
+    END IF;
+
+    SELECT u.id,
+      u.id_estado = 1 AND (
+        COALESCE(u.flag_super_admin, false)
+        OR u.id_rol IN (1, 3)
+        OR UPPER(BTRIM(COALESCE(r.nombre, ''))) IN ('ADMINISTRADOR', 'JEFE DE TIENDA')
+      )
+    INTO v_actor_id, v_actor_autorizado
+    FROM public.tb_usuario u
+    LEFT JOIN public.tb_rol r ON r.id = u.id_rol
+    WHERE u.auth_user_id = auth.uid()
+       OR (
+         u.auth_user_id IS NULL
+         AND LOWER(BTRIM(u.email)) = LOWER(BTRIM(auth.jwt() ->> 'email'))
+       )
+    ORDER BY (u.auth_user_id = auth.uid()) DESC NULLS LAST, u.id
+    LIMIT 1;
+
+    IF NOT COALESCE(v_actor_autorizado, false) THEN
+      RETURN jsonb_build_object('error', 'Solo administrador o jefe de tienda activo puede eliminar Link Pago o POS pagado.');
+    END IF;
+    IF p_id_usuario IS NOT NULL AND p_id_usuario IS DISTINCT FROM v_actor_id THEN
+      RETURN jsonb_build_object('error', 'El usuario indicado no corresponde a la sesion autenticada.');
+    END IF;
+    v_usuario := v_actor_id;
+  END IF;
+
+  IF LOWER(COALESCE(v_actual.ruta_origen, '')) = 'pos'
+     AND NOT v_es_pos_pagado
      AND EXISTS (
        SELECT 1
        FROM public.tb_usuario u
@@ -920,10 +967,14 @@ BEGIN
   IF COALESCE(v_actual.id_estado, 0) = 10
      OR UPPER(COALESCE(v_actual.nombre_estado, '')) = 'ELIMINADO'
      OR (
-       UPPER(COALESCE(v_actual.nombre_estado, '')) = 'PAGADO'
-       AND NOT v_es_linkpago
+       (v_actual.id_estado = 4 OR UPPER(COALESCE(v_actual.nombre_estado, '')) = 'PAGADO')
+       AND NOT (v_es_linkpago OR v_es_pos_pagado)
      ) THEN
     RETURN jsonb_build_object('error', 'No se puede eliminar una operacion Pagada o Eliminada.');
+  END IF;
+
+  IF v_es_pos_pagado AND v_actual.id_caja_cierre IS NOT NULL THEN
+    RETURN jsonb_build_object('error', 'No se puede eliminar una operacion incluida en un cierre de caja.');
   END IF;
 
   IF EXISTS (
@@ -1086,7 +1137,7 @@ BEGIN
   SET id_estado = v_estado_eliminado_id,
       nombre_estado = v_estado_eliminado_nombre,
       flag_retenido = false,
-      id_usuario_gestor = COALESCE(p_id_usuario, id_usuario_gestor),
+      id_usuario_gestor = CASE WHEN v_es_pos_pagado THEN v_usuario ELSE COALESCE(p_id_usuario, id_usuario_gestor) END,
       fecha_retencion = NULL,
       id_usuario_retiene = NULL,
       nombre_usuario_retiene = NULL,
@@ -1418,7 +1469,7 @@ Objetivo:
   Clasificar la retencion exclusivamente por empresa, cuenta bancaria y banco.
 
 Regla:
-  - Solo las cinco combinaciones declaradas pueden retener.
+  - Solo las combinaciones declaradas pueden retener.
   - La hora se interpreta en America/Lima usando la fecha real del deposito.
   - Scotiabank y BanBif usan la ventana vigente de 24 horas alrededor del corte:
     antes de las 21:00, ayer 21:00 a hoy 20:59; desde las 21:00, hoy 21:00 a manana 20:59.
@@ -1447,13 +1498,20 @@ BEGIN
   v_aplica_retencion := (
     (p_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 33 AND p_id_banco = 3)
     OR (p_id_empresa = 7 AND p_id_empresa_cuenta_bancaria = 16 AND p_id_banco = 4)
+    OR (p_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 39 AND p_id_banco = 4)
     OR (p_id_empresa = 8 AND p_id_empresa_cuenta_bancaria = 7 AND p_id_banco = 3)
     OR (p_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 4 AND p_id_banco = 2)
     OR (p_id_empresa = 6 AND p_id_empresa_cuenta_bancaria = 5 AND p_id_banco = 2)
+    OR (p_id_empresa = 4 AND p_id_empresa_cuenta_bancaria = 3 AND p_id_banco = 2)
+    OR (p_id_empresa = 11 AND p_id_empresa_cuenta_bancaria = 12 AND p_id_banco = 2)
+    OR (p_id_empresa = 12 AND p_id_empresa_cuenta_bancaria = 14 AND p_id_banco = 2)
   );
 
   IF (p_id_empresa = 5 AND p_id_empresa_cuenta_bancaria = 4 AND p_id_banco = 2)
-     OR (p_id_empresa = 6 AND p_id_empresa_cuenta_bancaria = 5 AND p_id_banco = 2) THEN
+     OR (p_id_empresa = 6 AND p_id_empresa_cuenta_bancaria = 5 AND p_id_banco = 2)
+     OR (p_id_empresa = 4 AND p_id_empresa_cuenta_bancaria = 3 AND p_id_banco = 2)
+     OR (p_id_empresa = 11 AND p_id_empresa_cuenta_bancaria = 12 AND p_id_banco = 2)
+     OR (p_id_empresa = 12 AND p_id_empresa_cuenta_bancaria = 14 AND p_id_banco = 2) THEN
     v_hora_corte := '00:00:00'::time;
   END IF;
 
@@ -1616,12 +1674,18 @@ DECLARE
   v_dup_id bigint;
   v_monto_duplicidad numeric;
   v_codigo_duplicidad character varying;
+  v_es_safetypay boolean := false;
   v_calc_serv jsonb;
   v_comision_efectivizacion jsonb;
   v_calc_ing jsonb;
   v_calc_sal jsonb;
   v_sincroniza_cliente boolean := false;
 BEGIN
+  SELECT EXISTS (
+    SELECT 1 FROM public.tb_codigo_servicio cs
+    WHERE cs.id = p_id_codigo_servicio
+      AND LOWER(BTRIM(cs.nombre)) = 'safetypay'
+  ) INTO v_es_safetypay;
   IF p_monto_deposito_cliente IS NOT NULL THEN
     p_monto_deposito_cliente := ROUND(p_monto_deposito_cliente::numeric, 2);
   END IF;
@@ -1879,6 +1943,10 @@ BEGIN
   v_flag_retenido_final := COALESCE((v_clasificacion_horaria->>'flag_retenido')::boolean, false);
 
   v_codigo_duplicidad := NULLIF(BTRIM(COALESCE(p_codigo_operacion_deposito_cliente, '')), '');
+    -- Solo se normaliza la clave; se guarda el código original.
+    IF v_es_safetypay AND v_codigo_duplicidad ~ '^[0-9]+$' THEN
+      v_codigo_duplicidad := COALESCE(NULLIF(LTRIM(v_codigo_duplicidad, '0'), ''), '0');
+    END IF;
 
   IF v_codigo_duplicidad IS NOT NULL
      AND p_id_codigo_servicio IS NOT NULL
@@ -1900,7 +1968,11 @@ BEGIN
     WHERE 1 = 1
       -- AND dni_cliente = p_dni_cliente
       AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = v_monto_duplicidad
-      AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
+      AND (CASE
+            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
+              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
+            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
+          END) = UPPER(v_codigo_duplicidad)
       AND id_codigo_servicio = p_id_codigo_servicio
       AND fecha_deposito_cliente::date BETWEEN (p_fecha_deposito_cliente::date - 7) AND (p_fecha_deposito_cliente::date + 7)
     LIMIT 1;
@@ -2518,9 +2590,9 @@ BEGIN
   IF v_regla.id IS NULL THEN RETURN jsonb_build_object('error', 'No se encontro una regla activa para recalcular la operacion.'); END IF;
 
   IF v_tipo = 'especial' THEN
-    UPDATE public.tb_cliente SET comision_servicio_recurrente = CASE WHEN p_limpiar THEN NULL ELSE p_valor END, id_usuario = COALESCE(p_id_usuario_gestor, id_usuario) WHERE id = v_cliente_id;
+    UPDATE public.tb_cliente SET comision_servicio_recurrente = CASE WHEN p_limpiar THEN NULL ELSE p_valor END, id_usuario = COALESCE(id_usuario, p_id_usuario_gestor) WHERE id = v_cliente_id;
   ELSE
-    UPDATE public.tb_cliente SET comision_monto_extra_servicio_recurrente = CASE WHEN p_limpiar THEN NULL ELSE p_valor END, id_usuario = COALESCE(p_id_usuario_gestor, id_usuario) WHERE id = v_cliente_id;
+    UPDATE public.tb_cliente SET comision_monto_extra_servicio_recurrente = CASE WHEN p_limpiar THEN NULL ELSE p_valor END, id_usuario = COALESCE(id_usuario, p_id_usuario_gestor) WHERE id = v_cliente_id;
   END IF;
 
   v_calc := public.f_get_tb_operacion_comision_efectivizacion_cliente(v_cliente_id, COALESCE(v_op.monto_deposito_cliente,0), v_regla.comision_servicio, v_regla.monto_minimo_deposito_servicio, v_regla.comision_minima_servicio);
@@ -3422,6 +3494,7 @@ DECLARE
   v_ruta character varying;
   v_rutas character varying[];
   v_ruta_sync character varying;
+  v_id_caja_sync bigint;
 BEGIN
   IF p_ids_operaciones IS NULL OR jsonb_typeof(p_ids_operaciones) <> 'array' THEN
     RETURN jsonb_build_object(
@@ -3533,7 +3606,17 @@ BEGIN
   PERFORM set_config('app.defer_kpi_sync', 'off', true);
 
   FOREACH v_ruta_sync IN ARRAY COALESCE(v_rutas, ARRAY[]::character varying[]) LOOP
-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(v_ruta_sync, p_id_usuario_gestor);
+    IF v_ruta_sync IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif') THEN
+      FOR v_id_caja_sync IN
+        SELECT DISTINCT oc.id_caja FROM public.tb_operacion_caja oc
+        WHERE oc.id_operacion_proceso = ANY(v_ids) AND oc.id_caja_cierre IS NULL
+        ORDER BY oc.id_caja
+      LOOP
+        PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_id_caja_sync, p_id_usuario_gestor);
+      END LOOP;
+    ELSE
+      PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(v_ruta_sync, p_id_usuario_gestor);
+    END IF;
     PERFORM public.f_sync_tb_ruta_operacion_kpi_operacion(v_ruta_sync, p_id_usuario_gestor);
   END LOOP;
 
@@ -4622,6 +4705,7 @@ DECLARE
   v_cliente_comunidad bigint;
   v_dup_id bigint;
   v_codigo_duplicidad character varying;
+  v_es_safetypay boolean := false;
   v_banco_cliente_id bigint;
   v_banco_cliente_nombre character varying;
   v_calc_serv jsonb;
@@ -4648,6 +4732,11 @@ DECLARE
   v_nombre_archivo_final character varying;
   v_fecha_carga_excel timestamp with time zone;
 BEGIN
+  SELECT EXISTS (
+    SELECT 1 FROM public.tb_codigo_servicio cs
+    WHERE cs.id = p_id_codigo_servicio
+      AND LOWER(BTRIM(cs.nombre)) = 'safetypay'
+  ) INTO v_es_safetypay;
   SELECT username INTO v_username
   FROM public.tb_usuario
   WHERE id = p_id_usuario;
@@ -5022,6 +5111,10 @@ BEGIN
 
     IF v_error_motivo IS NULL THEN
       v_codigo_duplicidad := NULLIF(BTRIM(COALESCE(v_fila.codigo_operacion, '')), '');
+    -- Solo se normaliza la clave; se guarda el código original.
+    IF v_es_safetypay AND v_codigo_duplicidad ~ '^[0-9]+$' THEN
+      v_codigo_duplicidad := COALESCE(NULLIF(LTRIM(v_codigo_duplicidad, '0'), ''), '0');
+    END IF;
       IF v_codigo_duplicidad IS NOT NULL THEN
         -- Fast path: duplicated rows do not need to wait for an advisory lock.
         SELECT id
@@ -5029,7 +5122,11 @@ BEGIN
         FROM public.tb_operacion_proceso
         WHERE id_codigo_servicio = p_id_codigo_servicio
           AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = ROUND(COALESCE(v_monto, 0)::numeric, 2)
-          AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
+          AND (CASE
+            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
+              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
+            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
+          END) = UPPER(v_codigo_duplicidad)
           AND fecha_deposito_cliente >= (v_fecha_deposito::date - 7)
           AND fecha_deposito_cliente < (v_fecha_deposito::date + 8)
         LIMIT 1;
@@ -5049,7 +5146,11 @@ BEGIN
           FROM public.tb_operacion_proceso
           WHERE id_codigo_servicio = p_id_codigo_servicio
             AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = ROUND(COALESCE(v_monto, 0)::numeric, 2)
-            AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
+            AND (CASE
+            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
+              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
+            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
+          END) = UPPER(v_codigo_duplicidad)
             AND fecha_deposito_cliente >= (v_fecha_deposito::date - 7)
             AND fecha_deposito_cliente < (v_fecha_deposito::date + 8)
           LIMIT 1;
@@ -5467,6 +5568,7 @@ DECLARE
   v_cliente_nombre character varying;
   v_dup_id bigint;
   v_codigo_duplicidad character varying;
+  v_es_safetypay boolean := false;
   v_id_empresa_cuenta_ingreso bigint;
   v_itf_cuenta numeric := 0;
   v_flag_por_sol_comision_banco_ingreso boolean := false;
@@ -5497,6 +5599,11 @@ DECLARE
   v_nombre_archivo_final character varying;
   v_fecha_carga_excel timestamp with time zone;
 BEGIN
+  SELECT EXISTS (
+    SELECT 1 FROM public.tb_codigo_servicio cs
+    WHERE cs.id = p_id_codigo_servicio
+      AND LOWER(BTRIM(cs.nombre)) = 'safetypay'
+  ) INTO v_es_safetypay;
   SELECT username INTO v_username
   FROM public.tb_usuario
   WHERE id = p_id_usuario;
@@ -5825,6 +5932,10 @@ BEGIN
     END IF;
 
     v_codigo_duplicidad := NULLIF(BTRIM(COALESCE(v_fila.codigo_operacion, '')), '');
+    -- Solo se normaliza la clave; se guarda el código original.
+    IF v_es_safetypay AND v_codigo_duplicidad ~ '^[0-9]+$' THEN
+      v_codigo_duplicidad := COALESCE(NULLIF(LTRIM(v_codigo_duplicidad, '0'), ''), '0');
+    END IF;
     IF v_codigo_duplicidad IS NOT NULL THEN
       -- Serialize identical deposits across simultaneous Excel loads.
       PERFORM pg_advisory_xact_lock(
@@ -5840,7 +5951,11 @@ BEGIN
       WHERE 1 = 1
         -- AND dni_cliente = v_dni_parseado
         AND ROUND(COALESCE(monto_deposito_cliente, 0)::numeric, 2) = ROUND(COALESCE(v_monto, 0)::numeric, 2)
-        AND UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)
+        AND (CASE
+            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'
+              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')
+            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))
+          END) = UPPER(v_codigo_duplicidad)
         AND id_codigo_servicio = p_id_codigo_servicio
         AND fecha_deposito_cliente::date BETWEEN (v_fecha_deposito::date - 7) AND (v_fecha_deposito::date + 7)
       LIMIT 1;
@@ -6458,37 +6573,17 @@ END;
 $$;
 
 SELECT 'DROP FUNCTION IF EXISTS ' ||
-       n.nspname || '.' ||
-       p.proname || '(' ||
+       n.nspname || '.' || p.proname || '(' ||
        pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
-WHERE p.proname IN (
-  'f_get_tb_operacion_retencion_hardcodeada',
-  'f_get_tb_operacion_calculo_comision_servicio',
-  'f_get_tb_operacion_proceso',
-  'f_post_tb_operacion_proceso',
-  'f_post_tb_operacion_proceso_excel',
-  'f_post_tb_operacion_proceso_excel_ganancia',
-  'f_patch_tb_operacion_proceso_derivacion',
-  'f_patch_tb_operacion_proceso_devolver_derivacion',
-  'f_patch_tb_operacion_proceso_retencion',
-  'f_patch_tb_operacion_proceso_reanudar',
-  'f_patch_tb_operacion_proceso_pagado',
-  'f_patch_tb_operacion_proceso_pagado_lote',
-  'f_patch_tb_operacion_proceso_directo_caja',
-  'f_patch_tb_operacion_proceso_directo_caja_lote',
-  'f_patch_tb_operacion_proceso_revertir_directo_caja',
-  'f_patch_tb_operacion_proceso_reanudar_lote',
-  'f_patch_tb_operacion_proceso_reanudar_post_cierre'
-)
+WHERE p.proname IN ('f_post_tb_operacion_proceso', 'f_post_tb_operacion_proceso_excel', 'f_post_tb_operacion_proceso_excel_ganancia')
 ORDER BY n.nspname, p.proname;
 
 SELECT 'DROP FUNCTION IF EXISTS ' ||
-       n.nspname || '.' ||
-       p.proname || '(' ||
+       n.nspname || '.' || p.proname || '(' ||
        pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
-WHERE p.proname IN ('f_patch_tb_operacion_proceso_pagado')
+WHERE p.proname IN ('f_get_tb_operacion_retencion_hardcodeada')
 ORDER BY n.nspname, p.proname;

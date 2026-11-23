@@ -1,0 +1,303 @@
+{
+  "date": "2026-11-04",
+  "scope": "17 rutas asignadas a cuentas de Jefatura en desarrollo + 3 vistas derivadas (Centro, Uniforme, Indisciplina). Permisos individuales y vigencia siguen siendo obligatorios.",
+  "pages": [
+    {
+      "page": "01 · Centro de Trabajo",
+      "route": "/compensaciones/resumen?vista=centro",
+      "pdf": "PDF p. 3: acceso a las tareas de Jefatura; no genera un bono propio.",
+      "roles": [
+        "Jefe de Sede",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 9,
+      "edges": 8
+    },
+    {
+      "page": "02 · Dashboard",
+      "route": "/compensaciones/resumen",
+      "pdf": "PDF p. 3: resultados propios del jefe y consecuencias de su responsabilidad.",
+      "roles": [
+        "Jefe de Sede",
+        "Sistema automático",
+        "Administración / Gerencia",
+        "Atención al Cliente",
+        "Facturación",
+        "Área de Pagos"
+      ],
+      "nodes": 12,
+      "edges": 12
+    },
+    {
+      "page": "03 · Colaboradores",
+      "route": "/compensaciones/colaboradores",
+      "pdf": "PDF p. 3: equipo para supervisión, asistencia y Bono Liderazgo.",
+      "roles": [
+        "Jefe de Sede",
+        "Sistema automático",
+        "Administración / Gerencia",
+        "Atención al Cliente"
+      ],
+      "nodes": 11,
+      "edges": 11
+    },
+    {
+      "page": "04 · Asistencia",
+      "route": "/compensaciones/asistencia",
+      "pdf": "PDF p. 3: Puntualidad y Disciplina / Tardanza; supervisión de asistencia ATC.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 11,
+      "edges": 12
+    },
+    {
+      "page": "05 · Puntualidad y Disciplina",
+      "route": "/compensaciones/otros-bonos/bono_puntualidad",
+      "pdf": "PDF p. 3: Bono Puntualidad y Disciplina / Tardanza.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 10,
+      "edges": 10
+    },
+    {
+      "page": "06 · Registro de Clientes",
+      "route": "/compensaciones/atenciones",
+      "pdf": "PDF p. 3: Registro Nuevo y Efectivización.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 11,
+      "edges": 11
+    },
+    {
+      "page": "07 · TikTok Live",
+      "route": "/compensaciones/otros-bonos/tiktok_live",
+      "pdf": "PDF p. 3: TikTok Live; registro / operación dentro de siete días.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 10,
+      "edges": 10
+    },
+    {
+      "page": "08 · Calificaciones",
+      "route": "/compensaciones/calificaciones",
+      "pdf": "PDF p. 3: Atención / Registro Presencial y Atención Presencial Calificada.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 12
+    },
+    {
+      "page": "09 · SafetyPay",
+      "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+      "pdf": "PDF p. 3: Bono por Meta de Sede (SafetyPay).",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 11,
+      "edges": 11
+    },
+    {
+      "page": "10 · Referidos",
+      "route": "/compensaciones/referidos",
+      "pdf": "PDF p. 3: Referido; revisión inicial del ATC y captación propia.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 9,
+      "edges": 9
+    },
+    {
+      "page": "11 · Llamadas",
+      "route": "/compensaciones/llamadas",
+      "pdf": "PDF p. 3: Llamada / Contacto.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 9,
+      "edges": 10
+    },
+    {
+      "page": "12 · Tarjetas Erróneas",
+      "route": "/compensaciones/tarjetas-erroneas",
+      "pdf": "PDF: Seguridad Tarjeta del ATC; Jefatura supervisa la detección del equipo.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 9,
+      "edges": 9
+    },
+    {
+      "page": "13 · Bono Liderazgo",
+      "route": "/compensaciones/otros-bonos/liderazgo_subordinado",
+      "pdf": "PDF p. 3: Bono Liderazgo por cada subordinado que gana puntualidad y disciplina.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 11,
+      "edges": 10
+    },
+    {
+      "page": "14 · Propuesta de Innovación",
+      "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+      "pdf": "PDF p. 3: aporte / innovación operativa, adicional a Meta SafetyPay.",
+      "roles": [
+        "Jefe de Sede",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 12
+    },
+    {
+      "page": "15 · Reportes de Penalidad",
+      "route": "/compensaciones/incidencias",
+      "pdf": "PDF p. 3: supervisión; PDF ATC p. 2: incidencias del equipo con consecuencias posibles.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Facturación",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 10,
+      "edges": 11
+    },
+    {
+      "page": "16 · Falta de Uniforme Completo",
+      "route": "/compensaciones/incidencias?concepto=uniforme",
+      "pdf": "PDF p. 3: Uniforme del jefe; PDF p. 2: uniforme del ATC.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 13,
+      "edges": 16
+    },
+    {
+      "page": "17 · Indisciplina Recurrente Activa",
+      "route": "/compensaciones/incidencias?concepto=indisciplina",
+      "pdf": "PDF p. 3: Indisciplina del jefe; PDF p. 2: disciplina del ATC.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 13,
+      "edges": 16
+    },
+    {
+      "page": "18 · Auditoría de Pagos · Equipo",
+      "route": "/compensaciones/auditoria-activa",
+      "pdf": "PDF p. 3: Comisión de Auditoría Activa (Caza-Errores).",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Facturación",
+        "Área de Pagos",
+        "Administración / Gerencia"
+      ],
+      "nodes": 12,
+      "edges": 13
+    },
+    {
+      "page": "19 · Evidencias",
+      "route": "/compensaciones/evidencias",
+      "pdf": "PDF p. 3: respaldo de bonos, comisiones y revisión de fuentes; no es un concepto económico extra.",
+      "roles": [
+        "Jefe de Sede",
+        "Atención al Cliente",
+        "Sistema automático",
+        "Administración / Gerencia"
+      ],
+      "nodes": 10,
+      "edges": 10
+    },
+    {
+      "page": "20 · Mis Bonos y Descuentos",
+      "route": "/compensaciones/mis-bonos-descuentos",
+      "pdf": "PDF p. 3: resumen personal por concepto del jefe.",
+      "roles": [
+        "Jefe de Sede",
+        "Sistema automático",
+        "Administración / Gerencia",
+        "Facturación",
+        "Área de Pagos"
+      ],
+      "nodes": 10,
+      "edges": 9
+    }
+  ],
+  "sources": [
+    "src/features/compensaciones/shared/jefatura-route-policy.ts",
+    "src/features/compensaciones/shared/compensaciones-navigation.ts",
+    "src/features/compensaciones/shared/compensacion-destinos.ts",
+    "refactorizacion_compensaciones/plan-implementacion-20261031/roles/02-jefe-de-tienda.md",
+    "refactorizacion_compensaciones/avances/jefatura-orquestacion-1-20261102.md",
+    "refactorizacion_compensaciones/avances/jefatura-orquestacion-2-20261102.md",
+    "refactorizacion_compensaciones/avances/jefatura-orquestacion-3-20261102.md",
+    "backend/backend_implementacion/65.compensaciones_jefatura_descuentos.sql",
+    "backend/backend_implementacion/70.compensaciones_meta_sede_chats.sql",
+    "backend/backend_implementacion/71.compensaciones_meta_sede_revision.sql",
+    "backend/backend_implementacion/82.compensaciones_jefatura_equipo.sql",
+    "backend/backend_implementacion/84.compensaciones_jefatura_supervision_comercial.sql",
+    "backend/backend_implementacion/85.compensaciones_jefatura_bonos_propios.sql",
+    "backend/backend_implementacion/93.compensaciones_marketing_economia_revision.sql",
+    "backend/backend_implementacion/97.compensaciones_administracion_incidencias_auditoria.sql"
+  ],
+  "limits": [
+    "Lectura de código, documentación y permisos de desarrollo; no nueva inspección DOM de sesión Jefatura.",
+    "Alerta Temprana figura como ruta permitida por perfil, pero no está asignada en las cuentas consultadas: no se presenta como opción disponible en este archivo.",
+    "Referencias PDF no sustituyen configuración ni cierran precisiones económicas pendientes.",
+    "Fuentes Pancake aún no integradas.",
+    "No se cambiaron permisos, equipos, datos ni funciones de la aplicación."
+  ]
+}

@@ -1,0 +1,212 @@
+diff --git a/backend/documentacion_funcional/bcp_excel_historico_serviprest_desarrollo_20261106.md b/backend/documentacion_funcional/bcp_excel_historico_serviprest_desarrollo_20261106.md
+new file mode 100644
+index 0000000..58dc697
+--- /dev/null
++++ b/backend/documentacion_funcional/bcp_excel_historico_serviprest_desarrollo_20261106.md
+@@ -0,0 +1,56 @@
++# Excel histórico BCP — desarrollo, 06/11/2026
++
++## Alcance
++
++Se añadió soporte al reporte de movimientos históricos utilizado por Serviprest
++S.A. en `/operaciones/bcp`, mediante detección de cabeceras. No se codificó el
++nombre o ID de la empresa; otras empresas BCP pueden usar el mismo formato.
++
++Archivos modificados:
++
++- `src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts`
++- `src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts`
++
++## Mapeo
++
++| Columna de origen | Campo enviado |
++|---|---|
++| Descripción operación | dni, conservando la descripción completa |
++| Monto | monto |
++| Operación - Número | codigo_operacion, conservando ceros iniciales |
++| Fecha | fecha_pago normalizada |
++| Operación - Hora | hora_proceso |
++| Sin columna de origen | nombre_cliente_banco_ingreso = null |
++| Sin columna de origen | estado = null |
++
++Se añadieron alias para las columnas de número y hora. En Excel BCP cuyo
++documento se toma de «Descripción operación», solo se admiten descripciones que
++contengan EFECTIVO, sin distinguir mayúsculas/minúsculas. La coincidencia se
++busca exclusivamente en esa columna, no en referencias ni otras celdas.
++
++Para el nuevo formato histórico se utilizan las posiciones exactas de cabecera,
++sin desplazar celdas por el heurístico de filas incompletas. Los valores null se
++aplican al nuevo formato; los demás formatos conservan su salida previa.
++
++Se mantuvo el parser TXT BCP, incluidos nueve dígitos/sufijo I. La lectura de
++otros bancos no aplica el filtro EFECTIVO. No se modificaron SQL, tablas, RPC,
++reglas de comisión ni asignaciones de la empresa.
++
++## Validación
++
++Archivo adjunto: `031_movimientos_historicos (2).xlsx`.
++
++- Cabecera en fila 5; 24 movimientos de origen.
++- 19 movimientos EFECTIVO, sumando S/110,465.00.
++- Cinco filas excluidas: impuestos, comisión de recaudación y salidas.
++- Se compararon los siete campos de cada una de las 19 filas con el origen.
++- 39 pruebas de parser aprobadas, incluyendo TXT y formatos anteriores.
++- TypeScript sin errores: `npx tsc --noEmit -p tsconfig.app.json`.
++- DOM en localhost: Serviprest seleccionada y 19 filas detectadas en precarga.
++  No se pulsó Procesar ni se registraron operaciones.
++
++Evidencia: `outputs/bcp-serviprest-import-dev-20261106/verification.json`
++y `preload-19.png`.
++
++El adjunto no fue editado. No hubo build de Vite, compilación SQL, cambios en
++producción, commit ni push. La prueba de registro queda para validación del usuario.
+diff --git a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
+index 506f238..123bb50 100644
+--- a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
++++ b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
+@@ -81,6 +81,72 @@ describe("documentos de TXT BCP", () => {
+     });
+ });
+ 
++describe("Excel histórico BCP", () => {
++    const headers = ["Fecha", "Fecha valuta", "Descripción operación", "Monto", "Saldo", "Sucursal - agencia", "Operación - Número", "Operación - Hora", "Usuario", "UTC", "Referencia2"];
++    const movement = (description: string, amount = 250) => ["05/11/2026", "", description, amount, 1000, "111-023", "00123456", "07:08:09", "CAJERO", "1013", ""];
++
++    it.each(["bcp", "/operaciones/bcp"] as const)("mapea las columnas y filtra únicamente EFECTIVO en %s", (route) => {
++        const rows = mapExcelRows([
++            ["Cuenta", "Cuenta de prueba"], ["Moneda", "Soles"], ["Tipo de Cuenta", "Corriente"], [],
++            headers,
++            movement("IMPUESTO ITF", -1), movement("COMIS.RECAUDACION", -12), movement("A OTRA CUENTA", -100),
++            movement("EFECTIVO00000001234567"),
++        ], route);
++        expect(rows).toEqual([{
++            dni: "EFECTIVO00000001234567", monto: "250", codigo_operacion: "00123456",
++            fecha_pago: "2026-11-05 00:00:00", hora_proceso: "07:08:09",
++            nombre_cliente_banco_ingreso: null, estado: null,
++        }]);
++    });
++
++    it("aplica la coincidencia por contenido e ignora mayúsculas/minúsculas", () => {
++        const rows = mapExcelRows([headers, movement("  pago efectivo00000001234567  "), movement("EFECTIVO00000012345678")], "bcp");
++        expect(rows).toHaveLength(2);
++        expect(rows[0].dni).toBe("pago efectivo00000001234567");
++    });
++
++    it("no busca EFECTIVO en otras columnas para admitir la fila", () => {
++        const nonCash = movement("TRANSFERENCIA"); nonCash[10] = "EFECTIVO";
++        const rows = mapExcelRows([headers, nonCash, movement("EFECTIVO00000012345678")], "bcp");
++        expect(rows).toHaveLength(1);
++    });
++
++    it("rechaza un reporte que no contiene movimientos EFECTIVO", () => {
++        expect(() => mapExcelRows([headers, movement("IMPUESTO ITF", -1)], "bcp")).toThrow("No se encontraron filas para procesar");
++    });
++
++    it("mantiene las filas de otros bancos sin aplicar el filtro BCP", () => {
++        const rows = mapExcelRows([
++            ["Código", "Importe Pagado", "Nro Movimiento", "Fecha Pago"],
++            ["01234567", 250, "00123456", "05/11/2026"],
++        ], "bbva");
++        expect(rows).toHaveLength(1);
++        expect(rows[0].dni).toBe("01234567");
++        expect(rows[0].estado).toBe("");
++    });
++
++    it("conserva el formato anterior de BCP con Nro operación", () => {
++        const rows = mapExcelRows([
++            ["Descripción operación", "Monto", "Nro operación", "Fecha"],
++            ["EFECTIVO00000001234567", 250, "00123456", "05/11/2026"],
++        ], "bcp");
++        expect(rows[0]).toMatchObject({ dni: "EFECTIVO00000001234567", codigo_operacion: "00123456", hora_proceso: "", nombre_cliente_banco_ingreso: "", estado: "" });
++    });
++
++    it("lee el nuevo formato desde un XLSX con la misma entrada que la interfaz", async () => {
++        const workbook = XLSX.utils.book_new();
++        XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([
++            ["Cuenta", "Cuenta de prueba"], [], headers,
++            movement("COMIS.RECAUDACION", -12), movement("EFECTIVO00000001234567"),
++        ]), "Movimientos Históricos");
++        const buffer = XLSX.write(workbook, { type: "array", bookType: "xlsx" });
++        const file = { name: "historicos-bcp.xlsx", arrayBuffer: async () => buffer } as File;
++        const rows = await readExcelRowsFromFile(file, "bcp");
++        expect(rows).toHaveLength(1);
++        expect(rows[0]).toMatchObject({ codigo_operacion: "00123456", hora_proceso: "07:08:09", monto: "250", estado: null, nombre_cliente_banco_ingreso: null });
++    });
++});
++
+ describe("excel-parser", () => {
+     it("normalizes accents, separators and spaces", () => {
+         expect(normalizeExcelHeader("  Código_Operación  ")).toBe("codigo operacion");
+diff --git a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
+index 11c1ec6..035a0fe 100644
+--- a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
++++ b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
+@@ -8,8 +8,8 @@ export type ExcelRow = {
+     codigo_operacion: string;
+     fecha_pago: string;
+     hora_proceso: string;
+-    nombre_cliente_banco_ingreso: string;
+-    estado: string;
++    nombre_cliente_banco_ingreso: string | null;
++    estado: string | null;
+ };
+ 
+ export type HeaderAliasConfig = {
+@@ -49,8 +49,9 @@ const excelHeaderConfig: Record<`/operaciones/${OperacionRutaBancaria}`, HeaderA
+     "/operaciones/bcp": {
+         dni: ["Descripcion operacion", "Descripcion operación"],
+         monto: ["Monto"],
+-        codigo_operacion: ["Nº operacion", "Nº operación", "Nro operacion", "Nro operación", "Nro. operacion"],
++        codigo_operacion: ["Nº operacion", "Nº operación", "Nro operacion", "Nro operación", "Nro. operacion", "Operación - Número"],
+         fecha_pago: ["Fecha"],
++        hora_proceso: ["Operación - Hora"],
+     },
+     "/operaciones/bbva": {
+         dni: ["Codigo", "Código"],
+@@ -429,6 +430,11 @@ export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch
+ 
+     const rows: ExcelRow[] = [];
+     const path = routeToPath(route);
++    const headers = matrix[match.headerRowIndex] ?? [];
++    const isBcpDescription = isBcpRoute(route)
++        && normalizeExcelHeader(headers[match.idxDni]) === "descripcion operacion";
++    const isBcpHistorical = isBcpDescription
++        && normalizeExcelHeader(headers[match.idxCodigoOperacion]) === "operacion numero";
+     const valueIndexes = [match.idxDni, match.idxMonto, match.idxCodigoOperacion, match.idxFechaPago].filter((idx) => idx >= 0);
+ 
+     for (let index = match.headerRowIndex + 1; index < matrix.length; index += 1) {
+@@ -438,14 +444,17 @@ export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch
+         const getValue = (idx: number, offset = 0) =>
+             idx >= 0 && row[idx + offset] !== undefined && row[idx + offset] !== null ? String(row[idx + offset]).trim() : "";
+ 
+-        const offset = [0, -1, 1]
++        const offset = isBcpHistorical ? 0 : [0, -1, 1]
+             .map((candidate) => ({
+                 candidate,
+                 score: valueIndexes.reduce((acc, idx) => acc + (getValue(idx, candidate) ? 1 : 0), 0),
+             }))
+             .sort((a, b) => b.score - a.score || Math.abs(a.candidate) - Math.abs(b.candidate))[0]?.candidate ?? 0;
+ 
+-        const estado = getValue(match.idxEstado, offset);
++        const dni = getValue(match.idxDni, offset);
++        if (isBcpDescription && !dni.toUpperCase().includes("EFECTIVO")) continue;
++
++        const estado = isBcpHistorical ? null : getValue(match.idxEstado, offset);
+         const searchableText = row.map((cell) => String(cell ?? "").toLowerCase()).join(" ");
+         if (searchableText.includes("total de registros") || searchableText.includes("total registros")) continue;
+ 
+@@ -453,12 +462,12 @@ export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch
+         const fechaPago = path === "/operaciones/safetypay" ? normalizeDateToIsoSafetyPay(fechaPagoRaw) : normalizeDateToIso(fechaPagoRaw);
+ 
+         rows.push({
+-            dni: getValue(match.idxDni, offset),
++            dni,
+             monto: getValue(match.idxMonto, offset),
+             codigo_operacion: getValue(match.idxCodigoOperacion, offset),
+             fecha_pago: fechaPago,
+             hora_proceso: getValue(match.idxHoraProceso, offset),
+-            nombre_cliente_banco_ingreso: path === "/operaciones/safetypay" ? "CMR Falabella" : getValue(match.idxBancoIngreso, offset),
++            nombre_cliente_banco_ingreso: isBcpHistorical ? null : path === "/operaciones/safetypay" ? "CMR Falabella" : getValue(match.idxBancoIngreso, offset),
+             estado,
+         });
+     }

@@ -1,0 +1,90 @@
+{
+  "productionTouched": false,
+  "rolledBack": true,
+  "checks": [
+    {
+      "actor": "atc_nicolle",
+      "name": "Registrar para otra beneficiaria PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Registrar para otra beneficiaria SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Registrar para otra beneficiaria REFERIDO",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Registrar para otra beneficiaria LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Registrar para otra beneficiaria TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Llamada para otra asesora",
+      "status": "PASS",
+      "detail": "Solo puede registrar sus propias llamadas"
+    },
+    {
+      "actor": "atc_nicolle",
+      "name": "Editar usuario por RPC heredada (sin cambios)",
+      "status": "FAIL",
+      "detail": "La llamada fue permitida"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Registrar para otra beneficiaria PROPUESTA_INNOVACION",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Registrar para otra beneficiaria SEGURIDAD_TARJETA",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Registrar para otra beneficiaria REFERIDO",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Registrar para otra beneficiaria LLAMADA_CONTACTO",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Registrar para otra beneficiaria TIKTOK_LIVE",
+      "status": "PASS",
+      "detail": "Solo puede registrar eventos propios"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Llamada para otra asesora",
+      "status": "PASS",
+      "detail": "Solo puede registrar sus propias llamadas"
+    },
+    {
+      "actor": "atc_ivonne",
+      "name": "Editar usuario por RPC heredada (sin cambios)",
+      "status": "FAIL",
+      "detail": "La llamada fue permitida"
+    }
+  ]
+}

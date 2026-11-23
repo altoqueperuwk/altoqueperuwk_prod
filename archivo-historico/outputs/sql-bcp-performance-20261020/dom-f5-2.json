@@ -1,0 +1,622 @@
+[
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_usuario",
+    "start_ms": 1195,
+    "duration_ms": 237,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_usuario",
+    "start_ms": 1195,
+    "duration_ms": 308,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_compensacion_calificacion_propia_contexto",
+    "start_ms": 1429,
+    "duration_ms": 311,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1430,
+    "duration_ms": 317,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 1430,
+    "duration_ms": 317,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_reglas_efectivizacion",
+    "start_ms": 1430,
+    "duration_ms": 317,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1430,
+    "duration_ms": 337,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1430,
+    "duration_ms": 340,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 1431,
+    "duration_ms": 340,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1430,
+    "duration_ms": 350,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1430,
+    "duration_ms": 351,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_caja_operativa",
+    "start_ms": 1430,
+    "duration_ms": 351,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1431,
+    "duration_ms": 350,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1433,
+    "duration_ms": 351,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1434,
+    "duration_ms": 358,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_recordatorio_resumen",
+    "start_ms": 1432,
+    "duration_ms": 367,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 1434,
+    "duration_ms": 388,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_caja_operativa",
+    "start_ms": 1434,
+    "duration_ms": 405,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1434,
+    "duration_ms": 404,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_reglas_efectivizacion",
+    "start_ms": 1435,
+    "duration_ms": 428,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_compensacion_calificacion_propia_contexto",
+    "start_ms": 1433,
+    "duration_ms": 436,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_recordatorio_resumen",
+    "start_ms": 1437,
+    "duration_ms": 436,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1435,
+    "duration_ms": 449,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 1432,
+    "duration_ms": 456,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_caja",
+    "start_ms": 1436,
+    "duration_ms": 479,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_caja",
+    "start_ms": 1431,
+    "duration_ms": 498,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 1432,
+    "duration_ms": 494,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1434,
+    "duration_ms": 494,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1434,
+    "duration_ms": 499,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 1435,
+    "duration_ms": 546,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1568,
+    "duration_ms": 451,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_banco",
+    "start_ms": 1568,
+    "duration_ms": 442,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 1436,
+    "duration_ms": 606,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_compensacion_calificacion_propia_contexto",
+    "start_ms": 1568,
+    "duration_ms": 475,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 1436,
+    "duration_ms": 637,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_empresa",
+    "start_ms": 1568,
+    "duration_ms": 536,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1569,
+    "duration_ms": 536,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_navegacion_x_usuario",
+    "start_ms": 1569,
+    "duration_ms": 552,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_retencion_empresa_badges",
+    "start_ms": 1431,
+    "duration_ms": 747,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 1568,
+    "duration_ms": 627,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_retencion_empresa_badges",
+    "start_ms": 1435,
+    "duration_ms": 786,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1568,
+    "duration_ms": 1061,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 1431,
+    "duration_ms": 1207,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_caja_operativa_cierre",
+    "start_ms": 2018,
+    "duration_ms": 702,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 2019,
+    "duration_ms": 848,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 2019,
+    "duration_ms": 849,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_caja_operativa_cierre",
+    "start_ms": 2019,
+    "duration_ms": 937,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 2044,
+    "duration_ms": 913,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 2019,
+    "duration_ms": 938,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 2019,
+    "duration_ms": 958,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_estado",
+    "start_ms": 2044,
+    "duration_ms": 978,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 2019,
+    "duration_ms": 1017,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 2044,
+    "duration_ms": 990,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 2045,
+    "duration_ms": 991,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 2019,
+    "duration_ms": 1140,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 2044,
+    "duration_ms": 1116,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 2045,
+    "duration_ms": 1116,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_caja_operativa",
+    "start_ms": 2044,
+    "duration_ms": 1140,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 2019,
+    "duration_ms": 1617,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 2018,
+    "duration_ms": 2328,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 1435,
+    "duration_ms": 3644,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "run": 1792500336553.8,
+    "fn": "f_get_tb_pago_deuda_match_flags_lote",
+    "start_ms": 3938,
+    "duration_ms": 1199,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  }
+]

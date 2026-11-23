@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "conceptos": 44,
+    "roles": 8,
+    "compartidos": 21,
+    "exclusivos": 23,
+    "porRol": [
+      21,
+      19,
+      11,
+      18,
+      18,
+      18,
+      17,
+      10
+    ]
+  },
+  "errors": {
+    "recordCount": 1,
+    "truncated": false,
+    "metadata": {
+      "revision": "u2wmjl",
+      "target": {
+        "id": "wb/kkjahm",
+        "beforeLines": 0,
+        "afterLines": 0
+      },
+      "kind": {
+        "requested": "match",
+        "tokens": [
+          "match"
+        ]
+      },
+      "include": {
+        "tokens": []
+      },
+      "exclude": {
+        "tokens": []
+      },
+      "notices": []
+    }
+  }
+}

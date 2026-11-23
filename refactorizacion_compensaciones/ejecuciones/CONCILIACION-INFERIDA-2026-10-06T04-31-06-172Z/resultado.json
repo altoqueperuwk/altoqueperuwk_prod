@@ -1,0 +1,503 @@
+{
+  "environment": "development",
+  "synthetic": true,
+  "productionCompared": false,
+  "reference": {
+    "label": "FICTICIO — referencia independiente para beta",
+    "month": "2028-02",
+    "assumptions": [
+      "Jefe ficticio con sueldo mensual S/ 1,500 y asistencia completa de lunes a sábado.",
+      "Meta ficticia S/ 1,000; una operación SafetyPay pagada, atribuida al usuario del colaborador.",
+      "Bono mensual fijo de jefatura S/ 200, con revisión independiente y sustento.",
+      "Sin otras comisiones, bonos ni descuentos en este caso aislado.",
+      "Pago ficticio completo; el cierre conserva la configuración e importes aprobados."
+    ],
+    "expected": {
+      "total_sueldo": 1500,
+      "total_bonos": 200,
+      "total_comisiones": 0,
+      "total_descuentos": 0,
+      "total_pagar": 1700,
+      "total_pagado": 1700,
+      "total_pendiente": 0
+    }
+  },
+  "checks": [
+    "abierto_independiente_fila_presente",
+    "abierto_independiente_total_sueldo",
+    "abierto_independiente_total_bonos",
+    "abierto_independiente_total_comisiones",
+    "abierto_independiente_total_descuentos",
+    "abierto_independiente_total_pagar",
+    "abierto_independiente_total_pagado",
+    "abierto_independiente_total_pendiente",
+    "resumen_independiente_fila_presente",
+    "resumen_independiente_total_sueldo",
+    "resumen_independiente_total_bonos",
+    "resumen_independiente_total_comisiones",
+    "resumen_independiente_total_descuentos",
+    "resumen_independiente_total_pagar",
+    "resumen_independiente_total_pagado",
+    "resumen_independiente_total_pendiente",
+    "detalle_neto_independiente",
+    "reporte_abierto_contiene_bono",
+    "reporte_abierto_concilia_pago",
+    "cierre_crea_snapshot",
+    "periodo_queda_cerrado",
+    "cierre_snapshot_integro",
+    "reporte_cerrado_usa_cierre",
+    "reporte_cerrado_concilia_total",
+    "reporte_cerrado_no_cambia_con_meta",
+    "cierre_impide_recalcular",
+    "fuente_cierre",
+    "cerrado_independiente_fila_presente",
+    "cerrado_independiente_total_sueldo",
+    "cerrado_independiente_total_bonos",
+    "cerrado_independiente_total_comisiones",
+    "cerrado_independiente_total_descuentos",
+    "cerrado_independiente_total_pagar",
+    "cerrado_independiente_total_pagado",
+    "cerrado_independiente_total_pendiente",
+    "preparar_copia_sin_publicar",
+    "preparar_idempotente",
+    "copia_reglas_condiciones",
+    "copia_metas",
+    "preparar_no_activa_tarifas",
+    "preparacion_permite_guardado_simple",
+    "jefatura_no_autoaprueba",
+    "jefatura_no_meta_99_9",
+    "jefatura_no_omite_confirmaciones",
+    "jefatura_no_omite_comentario",
+    "rpc_general_no_evade_revision",
+    "jefatura_requiere_sustento",
+    "jefatura_meta_cumplida_paga_fijo",
+    "jefatura_captura_meta_aprobada",
+    "jefatura_captura_revisor",
+    "jefatura_conserva_cuotas_registradas",
+    "jefatura_un_bono_por_mes",
+    "jefatura_no_multiplica_cantidad",
+    "integral_liquidacion_persiste_bono",
+    "integral_detalle_monetario",
+    "integral_meta_capturada_no_cambia",
+    "integral_maker_checker_liquidacion",
+    "integral_pago_registrado",
+    "preparar_sin_identidad_denegado",
+    "captura_al_registrar",
+    "nuevo_registro_nueva_tarifa",
+    "no_autoaprobacion",
+    "tarifa_anterior_conservada",
+    "tarifa_nueva_conservada",
+    "snapshot_no_se_pierde",
+    "sin_tarifa_no_registra",
+    "fecha_lima_independiente_sesion",
+    "catalogo_sin_matriz_publicada",
+    "captura_completa_al_registrar",
+    "catalogo_efectivo_no_lee_mutacion_origen",
+    "no_autoaprobacion_incidencia",
+    "descargo_capturado_sigue_obligatorio",
+    "descuento_original_conservado",
+    "nuevo_reporte_toma_nueva_captura",
+    "lectura_coincide_con_aprobacion",
+    "fecha_evento_lima_en_limite_mes",
+    "snapshot_antiguo_parcial_conserva_importes",
+    "bono_nulo_capturado_no_se_reemplaza",
+    "helper_penalidades_privado_anon",
+    "helper_incidencia_privado_anon",
+    "helper_penalidades_privado_authenticated",
+    "helper_incidencia_privado_authenticated",
+    {
+      "name": "ficha_tarifa_efectiva_sin_publicar",
+      "actual": 1750,
+      "expected": 1750
+    },
+    {
+      "name": "ficha_horario_por_fecha",
+      "actual": "10:00:00",
+      "expected": "10:00:00"
+    },
+    {
+      "name": "ficha_tolerancia_por_fecha",
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "name": "ficha_no_lee_tarifa_editable",
+      "actual": 1750,
+      "expected": 1750
+    },
+    {
+      "name": "meta_mes_abierto_editable",
+      "actual": 120,
+      "expected": 120
+    },
+    {
+      "name": "meta_alta_protegida_APROBADO",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "meta_edicion_protegida_APROBADO",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "meta_no_evade_cierre_moviendo_mes_APROBADO",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "meta_alta_protegida_CERRADO",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "meta_edicion_protegida_CERRADO",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "meta_no_evade_cierre_moviendo_mes_CERRADO",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "meta_importe_conservado_tras_rechazo",
+      "actual": 120,
+      "expected": 120
+    },
+    {
+      "name": "febrero_completo",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "medio_mes",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "name": "solo_domingo",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_dias",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "rango_inverso",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "inicio_null",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_calendario",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "independiente_timezone",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "sin_huellero_bloquea_presencial",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "mes_completo_importe",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "mes_completo_sin_bloqueos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ausencia_descuenta_dia",
+      "actual": 1150,
+      "expected": 1150
+    },
+    {
+      "name": "justificado_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_infla_sueldo",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_oculta_dia_faltante",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "alta_medio_mes",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "cese_tramo",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "name": "part_am_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "part_pm_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "virtual_sin_huellero_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "virtual_sin_bloqueo_asistencia",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "virtual_no_recibe_penalidad_minutos",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_genera_ausencias_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_actualiza_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "compatibilidad_calendario_virtual",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "meta_79_9_no_bono",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "meta_80_bolsa_completa",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "name": "motor_integra_meta",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "meta_snapshot_fuente",
+      "actual": "OPERACIONES_PAGADAS_SAFETYPAY_V1",
+      "expected": "OPERACIONES_PAGADAS_SAFETYPAY_V1"
+    },
+    {
+      "name": "poblacion_pendiente_bloquea",
+      "actual": "META_POBLACION_PENDIENTE",
+      "expected": "META_POBLACION_PENDIENTE"
+    },
+    {
+      "name": "reparto_dos_asesores",
+      "actual": 150,
+      "expected": 150
+    },
+    {
+      "name": "reparto_centavos_suma_exacta",
+      "actual": 30001,
+      "expected": 30001
+    },
+    {
+      "name": "menos_15_dias_no_participa",
+      "actual": 300.01,
+      "expected": 300.01
+    },
+    {
+      "name": "bolsa_respeta_tope",
+      "actual": 250,
+      "expected": 250
+    },
+    {
+      "name": "fuente_excluye_pos_otro_banco_pendiente_otro_mes",
+      "actual": 800,
+      "expected": 800
+    },
+    {
+      "name": "familia_padre_hijo_sin_duplicar",
+      "actual": 850,
+      "expected": 850
+    },
+    {
+      "name": "familia_una_operacion",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "operacion_eliminada_no_aporta",
+      "actual": 800,
+      "expected": 800
+    },
+    {
+      "name": "gestor_prevalece_sobre_registrador",
+      "actual": 850,
+      "expected": 850
+    },
+    {
+      "name": "gestor_sin_asignacion_en_fecha_no_aporta",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "virtual_no_participa_bolsa",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "fuente_mes_lima_independiente_timezone",
+      "actual": 850,
+      "expected": 850
+    },
+    {
+      "name": "meta_mes_sin_dato_hereda",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "meta_heredada_tiene_origen",
+      "actual": "2027-02-01",
+      "expected": "2027-02-01"
+    },
+    {
+      "name": "meta_cero_bloquea",
+      "actual": "META_SEDE_PENDIENTE",
+      "expected": "META_SEDE_PENDIENTE"
+    },
+    {
+      "name": "helper_privado_f_private_compensacion_meta_evaluar(bigint,bigint,date)",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "helper_privado_f_private_compensacion_meta_area_calcular(bigint,bigint)",
+      "actual": true,
+      "expected": true
+    },
+    "conteos_restaurados"
+  ],
+  "snapshots": {
+    "open": {
+      "items": [
+        {
+          "fuente": "VIGENTE",
+          "id_cierre": null,
+          "id_sucursal": 1,
+          "total_bonos": 200,
+          "total_pagar": 1700,
+          "total_pagado": 1700,
+          "total_sueldo": 1500,
+          "id_colaborador": -204005,
+          "id_liquidacion": 14,
+          "sucursal_nombre": "Sede Lince",
+          "total_pendiente": 0,
+          "total_comisiones": 0,
+          "total_descuentos": 0,
+          "colaborador_nombre": "Jefe ficticio 08",
+          "estado_liquidacion": "PAGADA",
+          "colaborador_documento": "TEST_CONFIG08"
+        }
+      ],
+      "fuente": "VIGENTE",
+      "filtros": {
+        "id_sucursal": null,
+        "id_colaborador": null
+      },
+      "periodo": "2028-02-01",
+      "resumen": {
+        "total_bonos": 200,
+        "total_pagar": 1700,
+        "total_pagado": 1700,
+        "total_ingresos": 1700,
+        "total_pendiente": 0,
+        "total_comisiones": 0,
+        "total_descuentos": 0,
+        "total_sueldo_bruto": 1500,
+        "total_colaboradores": 1
+      },
+      "id_cierre": null,
+      "estado_periodo": "EN_REVISION"
+    },
+    "details": [
+      {
+        "concepto": "BONO_META_SEDE",
+        "naturaleza": "INGRESO",
+        "importe": "200.00"
+      },
+      {
+        "concepto": "SUELDO_BASE",
+        "naturaleza": "INGRESO",
+        "importe": "1500.00"
+      }
+    ],
+    "closed": {
+      "items": [
+        {
+          "fuente": "CIERRE",
+          "id_cierre": 4,
+          "id_sucursal": 1,
+          "total_bonos": 200,
+          "total_pagar": 1700,
+          "total_pagado": 1700,
+          "total_sueldo": 1500,
+          "id_colaborador": -204005,
+          "id_liquidacion": 14,
+          "sucursal_nombre": "Sede Lince",
+          "total_pendiente": 0,
+          "total_comisiones": 0,
+          "total_descuentos": 0,
+          "colaborador_nombre": "Jefe ficticio 08",
+          "estado_liquidacion": "PAGADA",
+          "colaborador_documento": "TEST_CONFIG08"
+        }
+      ],
+      "fuente": "CIERRE",
+      "filtros": {
+        "id_sucursal": null,
+        "id_colaborador": null
+      },
+      "periodo": "2028-02-01",
+      "resumen": {
+        "total_bonos": 200,
+        "total_pagar": 1700,
+        "total_pagado": 1700,
+        "total_ingresos": 1700,
+        "total_pendiente": 0,
+        "total_comisiones": 0,
+        "total_descuentos": 0,
+        "total_sueldo_bruto": 1500,
+        "total_colaboradores": 1
+      },
+      "id_cierre": 4,
+      "estado_periodo": "CERRADO"
+    }
+  },
+  "rollback": true,
+  "status": "synthetic_reconciled_rolled_back"
+}

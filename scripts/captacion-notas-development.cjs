@@ -1,0 +1,30 @@
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const {connection,artifactDir}=require('../refactorizacion_compensaciones/scripts/db-development.cjs');
+const c=connection(path.join(os.tmpdir(),'codex-compensacion-pg-5b9fbd7dcd6041278643b580fc8ae5c2/node_modules/pg'));
+const source=fs.readFileSync('backend/backend_implementacion/99.compensaciones_captacion_revision.sql','utf8');
+const start=source.indexOf('-- Las notas son comentarios independientes:');
+const ddl=source.slice(start,source.indexOf('CREATE OR REPLACE FUNCTION public.f_private_compensacion_captacion_fuente'));
+const functions=source.slice(source.indexOf('CREATE OR REPLACE FUNCTION public.f_get_compensacion_captacion_revision'),source.indexOf('CREATE OR REPLACE FUNCTION public.f_post_compensacion_captacion_resolver'));
+const patch=ddl+functions+"\nNOTIFY pgrst,'reload schema';";
+const value=async(q,p=[])=>(await c.query(q,p)).rows[0]?.v;
+const claim=async(u)=>c.query("select set_config('request.jwt.claim.sub',$1,true)",[u.auth_user_id]);
+const rpc=async(q,p=[])=>{await c.query('set local role authenticated');try{return await value(q,p);}finally{await c.query('reset role').catch(()=>{});}};
+const denied=async(q,p)=>{await c.query('savepoint denial');let error;try{await rpc(q,p);}catch(e){error=e;}finally{await c.query('rollback to savepoint denial');}assert.ok(error);};
+(async()=>{await c.connect();try{
+ await c.query('begin');await c.query(patch);
+ const users=(await c.query("select auth_user_id,username from tb_usuario where username in('administrador','atc_ivonne')")).rows;
+ await claim(users.find(u=>u.username==='administrador'));
+ const rows=await rpc("select f_get_compensacion_clientes_nuevos('2026-11-01',1,100) v");const row=rows.items.find(r=>r.id_colaborador);assert.ok(row);
+ const get=()=>rpc('select f_get_compensacion_captacion_revision($1,$2) v',[row.id,row.id_colaborador]);
+ const before=await get();const after=await rpc('select f_post_compensacion_captacion_nota($1,$2,$3) v',[row.id,row.id_colaborador,'Nota de prueba reversible']);
+ assert.equal(after.notas.length,before.notas.length+1);assert.equal(after.notas[0].nota,'Nota de prueba reversible');
+ for(const key of ['revision_version','estado_aprobacion','ganancia','puede_resolver'])assert.deepEqual(after[key],before[key],key+' must not change');
+ assert.deepEqual(after.historial,before.historial);
+ await denied('select f_post_compensacion_captacion_nota($1,$2,$3) v',[row.id,row.id_colaborador,'  ']);
+ await denied('select f_post_compensacion_captacion_nota($1,$2,$3) v',[row.id,row.id_colaborador,'x'.repeat(2001)]);
+ await denied('select count(*) v from tb_compensacion_captacion_nota',[]);
+ await claim(users.find(u=>u.username==='atc_ivonne'));await denied('select f_post_compensacion_captacion_nota($1,$2,$3) v',[row.id,row.id_colaborador,'Nota no autorizada']);
+ await c.query('rollback');
+ if(process.argv.includes('--apply')){await c.query('begin');await c.query(patch);await c.query('commit');}
+ const dir=artifactDir('captacion-notas');fs.writeFileSync(path.join(dir,'resultado.json'),JSON.stringify({passed:true,notesPersist:false,approvalUnchanged:true,checks:['nota auditada','decision e importe intactos','version intacta','longitud','RLS','ATC denegado'],applied:process.argv.includes('--apply')},null,2));console.log(JSON.stringify({passed:true,applied:process.argv.includes('--apply'),dir}));
+}catch(e){await c.query('rollback').catch(()=>{});throw e;}finally{await c.end();}})().catch(e=>{console.error(e.message,e.where||'');process.exitCode=1;});

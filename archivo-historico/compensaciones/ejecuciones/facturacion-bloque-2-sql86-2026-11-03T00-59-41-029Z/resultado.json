@@ -1,0 +1,14 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "7e5b7d78fb76ea26b85591cc261b39c5ceb81d990efd305650ec61e822e85345",
+  "fixturesRolledBack": true,
+  "debtRouteVerified": false,
+  "tests": [
+    "Fuentes respetan rutas bancarias asignadas; Pago Deuda excluye solicitud/retorno y no declara pago sin comision",
+    "Deteccion atomica con clave estable, sin doble expediente por operacion, sin autoaprobacion ni acceso a fuentes ajenas",
+    "Listado muestra pago y reversa actuales conservando la evidencia declarada antes del pago",
+    "Operacion Extra rechaza codigos existentes incluso en ruta oculta; regularizacion conserva reporte y revision administrativa independiente",
+    "Catalogo operativo excluye supervision laboral y sanciones gerenciales; requiere fuente, conserva un expediente y no autoriza descuentos propios"
+  ]
+}

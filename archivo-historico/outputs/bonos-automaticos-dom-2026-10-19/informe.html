@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bonos automáticos · Evidencias DOM</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#111217;color:#f5f5f6}body{max-width:1180px;margin:0 auto;padding:32px 24px 64px}h1{font-size:28px;margin:8px 0 16px}h2{font-size:20px;margin-top:32px}p,li{line-height:1.6;color:#c7c7d0}a{color:#c1aaff}a:hover{color:#fff}.badge{display:inline-block;background:#512126;color:#ffbcc0;padding:6px 12px;border-radius:30px;font-weight:650}.box{border:1px solid #373942;background:#1c1e27;padding:20px;border-radius:14px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}figure{margin:0;border:1px solid #373942;border-radius:14px;overflow:hidden;background:#1c1e27}figure img{display:block;width:100%;height:270px;object-fit:cover;object-position:top}figcaption{padding:16px;line-height:1.5;color:#d8d8df}strong{color:#fff}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #373942;vertical-align:top}th{color:#c1aaff}.ok{color:#98e4bd}.warn{color:#ffd596}small{color:#a8a8b4}code{font-size:13px;overflow-wrap:anywhere}
+</style></head><body>
+<small>PRUEBAS LOCALES · 18 OCT 2026 (LIMA) · EVIDENCIA CONSERVADA</small>
+<h1>Bonos automáticos: verificación DOM</h1><span class="badge">NO FINALIZADO</span>
+<p>Se comprobó la aplicación real con ATC y administrador. La sesión original de ATC quedó restaurada. Las capturas son reales; las pruebas sintéticas se identifican por separado. No se registraron premios ni pagos reales.</p>
+<div class="box"><strong>Bloqueos para cerrar</strong><ol>
+<li><strong>Selección mensual:</strong> las funciones de preselección y validación no están instaladas. La pantalla administrativa devuelve error de API.</li>
+<li><strong>Calificaciones:</strong> la ruta administrativa devuelve 403 y no existe en el catálogo de menú.</li>
+<li><strong>Reintento de validación:</strong> la respuesta SQL omite el importe; se reprodujo “S/ NaN” en el componente con un contrato simulado equivalente al código fuente.</li>
+<li><strong>Aceptación económica integral:</strong> falta el período de sueldo en la vista ATC. Al probar temporalmente el código de selección, la asistencia bloquea ambas variantes.</li>
+</ol></div>
+<h2>Qué se pudo verificar</h2><table><thead><tr><th>Prueba</th><th>Resultado y alcance</th></tr></thead><tbody>
+<tr><td>SafetyPay ATC y modal</td><td class="ok">DOM real: carga, botón, campos y rechazo vacío correctos.</td></tr>
+<tr><td>Vista mensual ATC</td><td class="ok">DOM real: contador propio y sin acciones de aprobación.</td></tr>
+<tr><td>Puntualidad, disciplina y motivo de empate</td><td>Componentes con datos sintéticos: los bloqueos y el motivo obligatorio funcionan. La API administrativa real sigue bloqueada.</td></tr>
+<tr><td>Reparto de centavos</td><td class="ok">La fórmula instalada conserva S/ 300 para 3 y 7 personas y S/ 100.01 para 3. El motor usa una fórmula en línea; no depende del helper nuevo para estos cálculos.</td></tr>
+<tr><td>Pruebas de componentes</td><td>14 existentes aprobadas + 4 diagnósticas. Una diagnóstica confirma el defecto NaN; no representa aceptación del flujo.</td></tr>
+<tr><td>Selección en PostgreSQL aislado</td><td class="warn">Código fuente instalado solo en una transacción revertida: ASISTENCIA_PENDIENTE. Sin ganador ni premio emitido.</td></tr>
+</tbody></table>
+<h2>Capturas de la aplicación real</h2><p>Abre cada imagen para verla completa.</p><div class="grid">
+<figure><a href="01-meta-safetypay-atc.jpg"><img src="01-meta-safetypay-atc.jpg" alt="Meta SafetyPay ATC con período de sueldo pendiente"></a><figcaption><strong>1 · Meta SafetyPay / ATC</strong><br>Registro disponible; período de sueldo pendiente e importe sin calcular.</figcaption></figure>
+<figure><a href="02-safetypay-validacion-vacio.jpg"><img src="02-safetypay-validacion-vacio.jpg" alt="Modal SafetyPay rechaza formulario vacío"></a><figcaption><strong>2 · Validación vacía</strong><br>Rechazo antes de enviar un registro de operación.</figcaption></figure>
+<figure><a href="03-colaborador-mes-atc.jpg"><img src="03-colaborador-mes-atc.jpg" alt="ATC consulta su contador de atenciones"></a><figcaption><strong>3 · Colaborador del mes / ATC</strong><br>Contador propio y ausencia de aprobación administrativa.</figcaption></figure>
+<figure><a href="04-colaborador-mes-admin-error.jpg"><img src="04-colaborador-mes-admin-error.jpg" alt="Error administrativo por función mensual no instalada"></a><figcaption><strong>4 · Selección / administrador</strong><br>Bloqueo real: la función no existe en la base de desarrollo.</figcaption></figure>
+<figure><a href="05-colaborador-calificaciones-admin-error.jpg"><img src="05-colaborador-calificaciones-admin-error.jpg" alt="Error 403 en reconocimiento por calificaciones"></a><figcaption><strong>5 · Calificaciones / administrador</strong><br>Error 403; la ruta no está en el catálogo.</figcaption></figure>
+<figure><a href="06-meta-safetypay-admin.jpg"><img src="06-meta-safetypay-admin.jpg" alt="Bandeja administrativa de evidencias SafetyPay"></a><figcaption><strong>6 · Meta SafetyPay / administrador</strong><br>La vista actual es una bandeja de evidencias manuales.</figcaption></figure>
+</div>
+<h2>Resultados y reproducción</h2><div class="box"><p><a href="README.md">Informe detallado</a> · <a href="backend-resultados.json">Resultados PostgreSQL</a> · <a href="06-reintento-defecto-sintetico.dom.txt">DOM sintético del defecto NaN</a> · <a href="escenarios-dom.test.tsx">Pruebas diagnósticas</a></p><p>La base fue restaurada por ROLLBACK tras las pruebas. No se aplicó ninguna corrección ni despliegue permanente durante este diagnóstico.</p></div>
+</body></html>

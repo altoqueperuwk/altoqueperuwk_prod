@@ -1,0 +1,1021 @@
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_liquidacion_simular(p_id_periodo bigint, p_id_colaborador bigint)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'auth'
+AS $function$
+WITH periodo AS (
+  SELECT *
+  FROM public.tb_compensacion_periodo
+  WHERE id = p_id_periodo
+), colaborador AS (
+  SELECT *
+  FROM public.tb_compensacion_colaborador
+  WHERE id = p_id_colaborador
+), tramos_base AS (
+  SELECT
+    a.id AS id_asignacion,
+    a.id_cargo,
+    a.id_sucursal,
+    a.id_jornada,
+    a.id_plan,
+    pv.id AS id_plan_version,
+    GREATEST(a.fecha_inicio, pv.fecha_inicio, hv.fecha_inicio, ip.fecha_inicio, pe.fecha_inicio, c.fecha_ingreso) AS fecha_inicio,
+    LEAST(
+      COALESCE(a.fecha_fin, pe.fecha_fin),
+      COALESCE(pv.fecha_fin, pe.fecha_fin),
+      COALESCE(hv.fecha_fin, pe.fecha_fin),
+      ip.fecha_fin,
+      pe.fecha_fin,
+      COALESCE(c.fecha_cese, pe.fecha_fin)
+    ) AS fecha_fin,
+    ca.codigo AS cargo_codigo,
+    ca.nombre AS cargo_nombre,
+    s.nombre AS sucursal_nombre,
+    j.codigo AS jornada_codigo,
+    j.nombre AS jornada_nombre,
+    j.dias_semana AS jornada_dias_semana,
+    public.f_private_compensacion_calendario_asignacion(
+      a.id, GREATEST(a.fecha_inicio, pv.fecha_inicio, hv.fecha_inicio, pe.fecha_inicio, c.fecha_ingreso)
+    ) AS fechas_no_laborables,
+    GREATEST(FLOOR(EXTRACT(EPOCH FROM (
+      (DATE '2000-01-01' + CASE WHEN j.cruza_medianoche THEN 1 ELSE 0 END + j.hora_salida)
+      - (DATE '2000-01-01' + j.hora_entrada)
+    )) / 60)::integer - j.minutos_descanso, 0) AS minutos_ordinarios,
+    pl.codigo AS plan_codigo,
+    pl.nombre AS plan_nombre,
+    pv.numero_version
+  FROM periodo pe
+  JOIN colaborador c ON true
+  JOIN public.tb_compensacion_asignacion a
+    ON a.id_colaborador = c.id
+   AND a.fecha_inicio <= pe.fecha_fin
+   AND (a.fecha_fin IS NULL OR a.fecha_fin >= pe.fecha_inicio)
+  JOIN LATERAL public.f_private_compensacion_configuracion_tramos(a.id_plan) pv
+    ON true
+   AND pv.fecha_inicio <= pe.fecha_fin
+   AND (pv.fecha_fin IS NULL OR pv.fecha_fin >= pe.fecha_inicio)
+  JOIN public.tb_compensacion_cargo ca ON ca.id = a.id_cargo
+  JOIN public.tb_sucursal s ON s.id = a.id_sucursal
+  JOIN LATERAL public.f_private_compensacion_jornada_tramos(a.id_jornada) hv
+    ON hv.fecha_inicio <= pe.fecha_fin AND (hv.fecha_fin IS NULL OR hv.fecha_fin >= pe.fecha_inicio)
+  CROSS JOIN LATERAL public.f_private_compensacion_jornada_fecha(a.id_jornada,
+    GREATEST(a.fecha_inicio,pv.fecha_inicio,hv.fecha_inicio,pe.fecha_inicio,c.fecha_ingreso)) j
+  JOIN public.tb_compensacion_plan pl ON pl.id = a.id_plan
+  CROSS JOIN LATERAL public.f_private_compensacion_importes_tramos(p_id_colaborador,pe.fecha_inicio,pe.fecha_fin) ip
+), tramos AS (
+  SELECT
+    tb.*,
+    (tb.fecha_fin - tb.fecha_inicio + 1)::integer AS dias_calendario,
+    public.f_private_compensacion_dias_programados(
+      pe.fecha_inicio, pe.fecha_fin, tb.jornada_dias_semana, tb.fechas_no_laborables
+    ) AS dias_laborables_periodo,
+    public.f_private_compensacion_dias_programados(
+      tb.fecha_inicio, tb.fecha_fin, tb.jornada_dias_semana, tb.fechas_no_laborables
+    ) AS dias_laborables_tramo,
+    CASE WHEN tb.cargo_codigo = 'ASISTENTE_VIRTUAL_PAGOS' THEN
+      public.f_private_compensacion_dias_programados(
+        tb.fecha_inicio, tb.fecha_fin, tb.jornada_dias_semana, tb.fechas_no_laborables
+      )::numeric
+    ELSE (
+      SELECT COUNT(*)::numeric
+      FROM public.tb_asistencia_jornada aj
+      WHERE aj.id_colaborador = p_id_colaborador
+        AND aj.id_asignacion = tb.id_asignacion
+        AND aj.fecha BETWEEN tb.fecha_inicio AND tb.fecha_fin
+        AND EXTRACT(isodow FROM aj.fecha)::smallint = ANY(tb.jornada_dias_semana)
+        AND NOT (aj.fecha = ANY(tb.fechas_no_laborables))
+        AND aj.estado_dia IN ('COMPLETO', 'JUSTIFICADO', 'VACACIONES', 'LICENCIA')
+    ) END AS dias_pagables_laborables,
+    CASE WHEN tb.cargo_codigo = 'ASISTENTE_VIRTUAL_PAGOS' THEN
+      public.f_private_compensacion_dias_programados(
+        tb.fecha_inicio, tb.fecha_fin, tb.jornada_dias_semana, tb.fechas_no_laborables
+      )::numeric
+    ELSE COALESCE((
+      SELECT COUNT(*)::numeric
+      FROM public.tb_asistencia_jornada aj
+      WHERE aj.id_colaborador = p_id_colaborador
+        AND aj.id_asignacion = tb.id_asignacion
+        AND aj.fecha BETWEEN tb.fecha_inicio AND tb.fecha_fin
+        AND aj.estado_dia IN (
+          'COMPLETO', 'JUSTIFICADO', 'VACACIONES', 'LICENCIA'
+        )
+    ), 0) END AS dias_pagables
+  FROM tramos_base tb
+  CROSS JOIN periodo pe
+  WHERE tb.fecha_fin >= tb.fecha_inicio
+), reglas_sueldo AS (
+  SELECT
+    t.*,
+    r.id AS id_regla,
+    r.id_concepto,
+    r.tipo_calculo,
+    r.monto,
+    r.configuracion AS regla_configuracion,
+    co.codigo AS concepto_codigo,
+    co.nombre AS concepto_nombre,
+    co.categoria,
+    co.naturaleza
+  FROM tramos t
+  LEFT JOIN LATERAL (
+    SELECT regla.*
+    FROM public.f_private_compensacion_reglas_colaborador_fecha(t.id_plan, t.fecha_inicio, p_id_colaborador) regla
+    JOIN public.tb_compensacion_concepto concepto
+      ON concepto.id = regla.id_concepto
+    JOIN public.tb_estado es ON es.id = regla.id_estado
+    WHERE concepto.categoria = 'SUELDO'
+      AND (regla.id_cargo IS NULL OR regla.id_cargo = t.id_cargo)
+      AND (regla.id_sucursal IS NULL OR regla.id_sucursal = t.id_sucursal)
+      AND UPPER(es.nombre) = 'ACTIVO'
+    ORDER BY
+      ((regla.id_cargo IS NOT NULL)::integer +
+       (regla.id_sucursal IS NOT NULL)::integer) DESC,
+      regla.prioridad DESC,
+      regla.id DESC
+    LIMIT 1
+  ) r ON true
+  LEFT JOIN public.tb_compensacion_concepto co ON co.id = r.id_concepto
+), detalle_sueldo AS (
+  SELECT jsonb_build_object(
+    'id_asignacion', rs.id_asignacion,
+    'id_plan_version', rs.id_plan_version,
+    'fecha_inicio_tramo', rs.fecha_inicio,
+    'fecha_fin_tramo', rs.fecha_fin,
+    'id_concepto', rs.id_concepto,
+    'id_regla', rs.id_regla,
+    'tipo_origen', 'ASIGNACION',
+    'clave_origen', 'SUELDO:' || rs.id_asignacion || ':' || rs.id_plan_version || ':' || rs.fecha_inicio,
+    'id_evento', NULL,
+    'id_jornada', NULL,
+    'id_operacion', NULL,
+    'id_excepcion', NULL,
+    'concepto_codigo', rs.concepto_codigo,
+    'concepto_nombre', rs.concepto_nombre,
+    'categoria', rs.categoria,
+    'naturaleza', rs.naturaleza,
+    'regla_snapshot', jsonb_build_object(
+      'tipo_calculo', rs.tipo_calculo,
+      'monto', rs.monto,
+      'configuracion', rs.regla_configuracion,
+      'id_plan_version', rs.id_plan_version
+    ),
+    'formula_snapshot', CASE
+      WHEN rs.tipo_calculo = 'POR_DIA' THEN 'monto * dias_pagables'
+      WHEN rs.regla_configuracion ->> 'metodo_prorrateo' = 'DIAS_LABORABLES'
+        THEN 'monto / dias_laborables_periodo * dias_pagables_laborables'
+      WHEN COALESCE(rs.regla_configuracion ->> 'metodo_prorrateo', 'DIAS_CALENDARIO') = 'DIAS_PAGABLES'
+        THEN 'monto / divisor_dias * dias_pagables'
+      ELSE 'monto * dias_calendario_tramo / dias_calendario_periodo'
+    END,
+    'base_calculo', rs.monto,
+    'cantidad', CASE
+      WHEN rs.tipo_calculo = 'POR_DIA' THEN rs.dias_pagables
+      WHEN rs.regla_configuracion ->> 'metodo_prorrateo' = 'DIAS_LABORABLES'
+        THEN rs.dias_pagables_laborables
+      WHEN COALESCE(rs.regla_configuracion ->> 'metodo_prorrateo', 'DIAS_CALENDARIO') = 'DIAS_PAGABLES'
+        THEN rs.dias_pagables
+      ELSE rs.dias_calendario
+    END,
+    'tarifa', CASE
+      WHEN rs.tipo_calculo = 'POR_DIA' THEN rs.monto
+      WHEN rs.regla_configuracion ->> 'metodo_prorrateo' = 'DIAS_LABORABLES'
+        THEN rs.monto / NULLIF(rs.dias_laborables_periodo, 0)
+      WHEN COALESCE(rs.regla_configuracion ->> 'metodo_prorrateo', 'DIAS_CALENDARIO') = 'DIAS_PAGABLES'
+        THEN rs.monto / NULLIF(COALESCE(
+          CASE
+            WHEN rs.regla_configuracion ->> 'divisor_dias' ~ '^[0-9]+([.][0-9]+)?$'
+              THEN (rs.regla_configuracion ->> 'divisor_dias')::numeric
+            ELSE NULL
+          END,
+          EXTRACT(day FROM pe.fecha_fin)::numeric
+        ), 0)
+      ELSE rs.monto / EXTRACT(day FROM pe.fecha_fin)::numeric
+    END,
+    'importe', ROUND(CASE
+      WHEN rs.tipo_calculo = 'POR_DIA' THEN rs.monto * rs.dias_pagables
+      WHEN rs.regla_configuracion ->> 'metodo_prorrateo' = 'DIAS_LABORABLES'
+        THEN rs.monto / NULLIF(rs.dias_laborables_periodo, 0) * rs.dias_pagables_laborables
+      WHEN COALESCE(rs.regla_configuracion ->> 'metodo_prorrateo', 'DIAS_CALENDARIO') = 'DIAS_PAGABLES'
+        THEN rs.monto / NULLIF(COALESCE(
+          CASE
+            WHEN rs.regla_configuracion ->> 'divisor_dias' ~ '^[0-9]+([.][0-9]+)?$'
+              THEN (rs.regla_configuracion ->> 'divisor_dias')::numeric
+            ELSE NULL
+          END,
+          EXTRACT(day FROM pe.fecha_fin)::numeric
+        ), 0) * rs.dias_pagables
+      ELSE rs.monto * rs.dias_calendario / EXTRACT(day FROM pe.fecha_fin)::numeric
+    END, 2),
+    'datos_origen', jsonb_build_object(
+      'dias_calendario', rs.dias_calendario,
+      'dias_pagables', rs.dias_pagables,
+      'dias_laborables_periodo', rs.dias_laborables_periodo,
+      'dias_laborables_tramo', rs.dias_laborables_tramo,
+      'dias_pagables_laborables', rs.dias_pagables_laborables,
+      'requiere_huellero', rs.cargo_codigo <> 'ASISTENTE_VIRTUAL_PAGOS',
+      'fechas_no_laborables', rs.fechas_no_laborables,
+      'cargo', rs.cargo_nombre,
+      'sucursal', rs.sucursal_nombre,
+      'plan', rs.plan_nombre
+    )
+  ) AS linea
+  FROM reglas_sueldo rs
+  CROSS JOIN periodo pe
+  WHERE rs.id_regla IS NOT NULL
+    AND rs.tipo_calculo IN ('FIJO', 'POR_DIA')
+    AND COALESCE(
+      rs.regla_configuracion ->> 'metodo_prorrateo',
+      'DIAS_CALENDARIO'
+    ) IN ('DIAS_CALENDARIO', 'DIAS_PAGABLES', 'DIAS_LABORABLES')
+), reglas_asistencia AS (
+  SELECT DISTINCT ON (aj.id, co.id, fuente.codigo)
+    t.id_asignacion,
+    t.id_plan_version,
+    t.fecha_inicio,
+    t.fecha_fin,
+    aj.id AS id_jornada_asistencia,
+    aj.fecha,
+    aj.minutos_tardanza,
+    aj.minutos_extra,
+    aj.estado_dia,
+    fuente.codigo AS fuente_asistencia,
+    rs.monto AS sueldo_mensual,
+    rs.tipo_calculo AS sueldo_tipo_calculo,
+    t.dias_laborables_periodo,
+    CASE WHEN aj.horario_snapshot IS NOT NULL THEN
+      GREATEST(COALESCE(FLOOR(EXTRACT(EPOCH FROM (aj.salida_programada-aj.entrada_programada))/60)::integer
+        - (aj.horario_snapshot->>'minutos_descanso')::integer,t.minutos_ordinarios),0)
+      ELSE t.minutos_ordinarios END AS minutos_ordinarios,
+    r.id,
+    r.id_concepto,
+    r.id_cargo,
+    r.id_sucursal,
+    r.tipo_calculo,
+    r.monto,
+    r.porcentaje,
+    r.valor_minimo,
+    r.valor_maximo,
+    r.tope_importe,
+    r.prioridad,
+    r.configuracion,
+    r.id_estado,
+    co.codigo AS concepto_codigo,
+    co.nombre AS concepto_nombre,
+    co.categoria,
+    co.naturaleza,
+    fuente.cantidad AS cantidad_origen
+  FROM tramos t
+  JOIN reglas_sueldo rs ON rs.id_asignacion = t.id_asignacion
+    AND rs.id_plan_version = t.id_plan_version AND rs.fecha_inicio = t.fecha_inicio
+  JOIN public.tb_asistencia_jornada aj
+    ON aj.id_asignacion = t.id_asignacion
+   AND aj.id_colaborador = p_id_colaborador
+   AND aj.fecha BETWEEN t.fecha_inicio AND t.fecha_fin
+  CROSS JOIN LATERAL public.f_private_compensacion_reglas_colaborador_fecha(t.id_plan, aj.fecha, p_id_colaborador) r
+  JOIN public.tb_compensacion_concepto co ON co.id = r.id_concepto
+  JOIN public.tb_estado es ON es.id = r.id_estado
+  CROSS JOIN LATERAL (
+    SELECT 'MINUTOS_TARDANZA'::text codigo,
+      public.f_private_asistencia_minutos_tardanza(aj.entrada_programada,aj.entrada_real,5)::numeric cantidad
+    WHERE r.configuracion->>'fuente_asistencia'='MINUTOS_TARDANZA'
+    UNION ALL
+    SELECT 'MINUTOS_SALIDA_ANTICIPADA',
+      GREATEST(FLOOR(EXTRACT(EPOCH FROM (aj.salida_programada-aj.salida_real))/60),0)
+    WHERE r.configuracion->>'fuente_asistencia'='MINUTOS_TARDANZA'
+      AND r.tipo_calculo='POR_MINUTO' AND aj.salida_programada IS NOT NULL AND aj.salida_real IS NOT NULL
+    UNION ALL
+    SELECT 'MINUTOS_EXTRA',CASE WHEN aj.estado_dia='COMPLETO' THEN aj.minutos_extra::numeric ELSE 0 END
+    WHERE r.configuracion->>'fuente_asistencia'='MINUTOS_EXTRA'
+  ) fuente
+  WHERE r.configuracion ->> 'fuente_asistencia' IN (
+      'MINUTOS_TARDANZA', 'MINUTOS_EXTRA'
+    )
+    AND (r.id_cargo IS NULL OR r.id_cargo = t.id_cargo)
+    AND (r.id_sucursal IS NULL OR r.id_sucursal = t.id_sucursal)
+    AND UPPER(es.nombre) = 'ACTIVO'
+    AND t.cargo_codigo <> 'ASISTENTE_VIRTUAL_PAGOS'
+    AND EXTRACT(isodow FROM aj.fecha)::smallint = ANY(t.jornada_dias_semana)
+    AND NOT (aj.fecha = ANY(t.fechas_no_laborables))
+  ORDER BY aj.id, co.id, fuente.codigo,
+    ((r.id_cargo IS NOT NULL)::integer + (r.id_sucursal IS NOT NULL)::integer) DESC,
+    r.prioridad DESC, r.id DESC
+), detalle_asistencia AS (
+  SELECT jsonb_build_object(
+    'id_asignacion', ra.id_asignacion,
+    'id_plan_version', ra.id_plan_version,
+    'fecha_inicio_tramo', ra.fecha_inicio,
+    'fecha_fin_tramo', ra.fecha_fin,
+    'id_concepto', ra.id_concepto,
+    'id_regla', ra.id,
+    'tipo_origen', 'ASISTENCIA',
+    'clave_origen', 'ASISTENCIA:' || ra.id_jornada_asistencia || ':' || ra.id_concepto ||
+      CASE WHEN ra.fuente_asistencia='MINUTOS_SALIDA_ANTICIPADA' THEN ':SALIDA_ANTICIPADA' ELSE '' END,
+    'id_evento', NULL,
+    'id_jornada', ra.id_jornada_asistencia,
+    'id_operacion', NULL,
+    'id_excepcion', NULL,
+    'concepto_codigo', ra.concepto_codigo,
+    'concepto_nombre', CASE WHEN ra.fuente_asistencia='MINUTOS_SALIDA_ANTICIPADA'
+      THEN 'Descuento por salida anticipada' ELSE ra.concepto_nombre END,
+    'categoria', ra.categoria,
+    'naturaleza', ra.naturaleza,
+    'regla_snapshot', jsonb_build_object(
+      'tipo_calculo', ra.tipo_calculo,
+      'monto', ra.monto,
+      'configuracion', ra.configuracion
+    ),
+    'formula_snapshot', CASE WHEN ra.configuracion ->> 'metodo_extra' = 'RECARGO_TRAMOS'
+      THEN 'valor_minuto_ordinario * (minutos_primer_tramo * (1+recargo_primero/100) + minutos_siguientes * (1+recargo_siguiente/100))'
+      ELSE 'monto * cantidad_asistencia' END,
+    'base_calculo', ra.cantidad_origen,
+    'cantidad', ra.cantidad_origen,
+    'tarifa', CASE WHEN ra.configuracion ->> 'metodo_extra' = 'RECARGO_TRAMOS'
+      THEN ra.sueldo_mensual / NULLIF(ra.dias_laborables_periodo * ra.minutos_ordinarios, 0)
+      ELSE ra.monto END,
+    'importe', ROUND(CASE
+      WHEN ra.configuracion ->> 'metodo_extra' = 'RECARGO_TRAMOS' THEN
+        public.f_private_compensacion_importe_extra(ra.cantidad_origen::integer,
+          ra.sueldo_mensual / NULLIF(ra.dias_laborables_periodo * ra.minutos_ordinarios, 0), ra.configuracion)
+      WHEN ra.tipo_calculo = 'FIJO' THEN ra.monto
+      ELSE ra.monto * ra.cantidad_origen
+    END, 2),
+    'datos_origen', jsonb_build_object(
+      'fecha', ra.fecha,
+      'estado_dia', ra.estado_dia,
+      'minutos_tardanza', ra.minutos_tardanza,
+      'minutos_extra', ra.minutos_extra,
+      'fuente_asistencia', ra.fuente_asistencia,
+      'minutos_salida_anticipada', CASE WHEN ra.fuente_asistencia='MINUTOS_SALIDA_ANTICIPADA' THEN ra.cantidad_origen ELSE 0 END,
+      'sueldo_mensual', ra.sueldo_mensual,
+      'dias_laborables_periodo', ra.dias_laborables_periodo,
+      'minutos_ordinarios', ra.minutos_ordinarios
+    )
+  ) AS linea
+  FROM reglas_asistencia ra
+  WHERE ra.cantidad_origen > 0
+    AND ra.tipo_calculo IN ('FIJO', 'POR_MINUTO', 'POR_UNIDAD')
+    AND (ra.configuracion ->> 'metodo_extra' IS DISTINCT FROM 'RECARGO_TRAMOS'
+      OR (ra.sueldo_tipo_calculo = 'FIJO' AND ra.sueldo_mensual > 0
+        AND ra.dias_laborables_periodo > 0 AND ra.minutos_ordinarios > 0))
+), operaciones_pagadas AS (
+  SELECT
+    op.*,
+    COALESCE(op.fecha_pagado, op.fecha_deposito_cliente, op.fecha_registro)
+      AS fecha_atribucion,
+    GREATEST(COALESCE(op.monto_deposito_cliente, 0), 0)::numeric
+      AS base_operacion
+  FROM periodo pe
+  JOIN public.tb_operacion_proceso op
+    ON UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
+   AND (
+     COALESCE(op.fecha_pagado, op.fecha_deposito_cliente, op.fecha_registro)
+     AT TIME ZONE pe.zona_horaria
+   )::date BETWEEN pe.fecha_inicio AND pe.fecha_fin
+  WHERE NOT EXISTS (
+    SELECT 1
+    FROM public.tb_operacion_proceso_eliminada oe
+    WHERE oe.id_operacion_proceso = op.id
+  )
+), fuentes_operacion AS (
+  SELECT
+    op.id AS id_operacion,
+    op.fecha_atribucion,
+    op.base_operacion,
+    op.codigo_operacion_deposito_cliente,
+    op.id_cliente,
+    op.dni_cliente,
+    op.nombre_cliente,
+    op.tipo_servicio,
+    'OPERACION_PAGADA_GESTOR'::text AS fuente_operacion
+  FROM operaciones_pagadas op
+  JOIN colaborador c
+    ON COALESCE(op.id_usuario_gestor, op.id_usuario) = c.id_usuario
+
+  UNION ALL
+
+  SELECT
+    primera.id AS id_operacion,
+    primera.fecha_atribucion,
+    GREATEST(COALESCE(primera.monto_deposito_cliente, 0), 0)::numeric,
+    primera.codigo_operacion_deposito_cliente,
+    primera.id_cliente,
+    primera.dni_cliente,
+    primera.nombre_cliente,
+    primera.tipo_servicio,
+    'CLIENTE_NUEVO_EFECTIVIZADO_7_DIAS'::text
+  FROM periodo pe
+  JOIN colaborador c ON c.id_usuario IS NOT NULL
+  JOIN public.tb_cliente cli ON cli.id_usuario = c.id_usuario
+  JOIN LATERAL (
+    SELECT
+      op.*,
+      (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz
+        AS fecha_atribucion
+    FROM public.tb_operacion_proceso op
+    WHERE op.id_cliente = cli.id
+      AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'pagada')::boolean
+      AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
+      AND NOT EXISTS (
+        SELECT 1
+        FROM public.tb_operacion_proceso_eliminada oe
+        WHERE oe.id_operacion_proceso = op.id
+      )
+      AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz
+        >= cli.fecha_registro
+      AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz
+        <= cli.fecha_registro + INTERVAL '7 days'
+    ORDER BY
+      (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz,
+      op.id
+    LIMIT 1
+  ) primera ON true
+  WHERE (
+    primera.fecha_atribucion AT TIME ZONE pe.zona_horaria
+  )::date BETWEEN pe.fecha_inicio AND pe.fecha_fin
+), reglas_operacion AS (
+  SELECT DISTINCT ON (fo.id_operacion, r.id_concepto)
+    t.id_asignacion,
+    t.id_plan_version,
+    t.fecha_inicio,
+    t.fecha_fin,
+    fo.*,
+    r.id AS id_regla,
+    r.id_concepto,
+    r.tipo_calculo,
+    r.monto,
+    r.porcentaje,
+    r.tope_importe,
+    r.configuracion,
+    co.codigo AS concepto_codigo,
+    co.nombre AS concepto_nombre,
+    co.categoria,
+    co.naturaleza
+  FROM fuentes_operacion fo
+  JOIN tramos t
+    ON (fo.fecha_atribucion AT TIME ZONE (
+      SELECT zona_horaria FROM periodo LIMIT 1
+    ))::date BETWEEN t.fecha_inicio AND t.fecha_fin
+  JOIN LATERAL public.f_private_compensacion_reglas_colaborador_fecha(t.id_plan, t.fecha_inicio, p_id_colaborador) r
+    ON r.configuracion ->> 'fuente_operacion' = fo.fuente_operacion
+   AND (r.id_cargo IS NULL OR r.id_cargo = t.id_cargo)
+   AND (r.id_sucursal IS NULL OR r.id_sucursal = t.id_sucursal)
+  JOIN public.tb_compensacion_concepto co ON co.id = r.id_concepto
+  JOIN public.tb_estado es ON es.id = r.id_estado
+  WHERE UPPER(BTRIM(es.nombre)) = 'ACTIVO'
+    AND co.naturaleza = 'INGRESO'
+    AND (co.codigo NOT IN('COMISION_REGISTRO_EFECTIVIZACION','COMISION_AUDITAR_NUEVOS') OR t.cargo_codigo NOT IN('JEFE_SUPERIOR_PAGOS','OPERADOR_ALTA_DEMANDA','ENCARGADO_CARTERA_MEDIA','ASISTENTE_VIRTUAL_PAGOS') OR EXISTS(
+      SELECT 1 FROM public.tb_cliente cn WHERE cn.id=fo.id_cliente
+      AND fo.fecha_atribucion BETWEEN cn.fecha_registro AND cn.fecha_registro+interval '168 hours'
+      AND fo.id_operacion=(SELECT first_op.id FROM public.tb_operacion_proceso first_op
+        CROSS JOIN LATERAL public.f_private_compensacion_cliente_nuevo_operacion_estado(first_op.id) st
+        WHERE first_op.id_cliente=cn.id AND st->>'pagada'='true'
+          AND (st->>'fecha_pago')::timestamptz BETWEEN cn.fecha_registro AND cn.fecha_registro+interval '168 hours'
+        ORDER BY (st->>'fecha_pago')::timestamptz,first_op.id LIMIT 1)))
+    AND co.categoria IN ('BONO', 'COMISION')
+    AND r.tipo_calculo IN ('FIJO', 'POR_UNIDAD', 'PORCENTAJE')
+    AND (r.valor_minimo IS NULL OR fo.base_operacion >= r.valor_minimo)
+    AND (r.valor_maximo IS NULL OR fo.base_operacion <= r.valor_maximo)
+  ORDER BY
+    fo.id_operacion,
+    r.id_concepto,
+    ((r.id_cargo IS NOT NULL)::integer +
+     (r.id_sucursal IS NOT NULL)::integer) DESC,
+    r.prioridad DESC,
+    r.id DESC
+), detalle_operaciones AS (
+  SELECT jsonb_build_object(
+    'id_asignacion', ro.id_asignacion,
+    'id_plan_version', ro.id_plan_version,
+    'fecha_inicio_tramo', ro.fecha_inicio,
+    'fecha_fin_tramo', ro.fecha_fin,
+    'id_concepto', ro.id_concepto,
+    'id_regla', ro.id_regla,
+    'tipo_origen', 'OPERACION',
+    'clave_origen', 'OPERACION:' || ro.id_operacion || ':REGLA:' || ro.id_regla,
+    'id_evento', NULL,
+    'id_jornada', NULL,
+    'id_operacion', ro.id_operacion,
+    'id_excepcion', NULL,
+    'concepto_codigo', ro.concepto_codigo,
+    'concepto_nombre', ro.concepto_nombre,
+    'categoria', ro.categoria,
+    'naturaleza', ro.naturaleza,
+    'regla_snapshot', jsonb_build_object(
+      'tipo_calculo', ro.tipo_calculo,
+      'monto', ro.monto,
+      'porcentaje', ro.porcentaje,
+      'tope_importe', ro.tope_importe,
+      'configuracion', ro.configuracion
+    ),
+    'formula_snapshot', CASE ro.tipo_calculo
+      WHEN 'PORCENTAJE' THEN 'monto_deposito_cliente * porcentaje / 100'
+      ELSE 'monto fijo por operacion elegible'
+    END,
+    'base_calculo', ro.base_operacion,
+    'cantidad', 1,
+    'tarifa', CASE
+      WHEN ro.tipo_calculo = 'PORCENTAJE' THEN ro.porcentaje
+      ELSE ro.monto
+    END,
+    'importe', ROUND(LEAST(
+      calculo.importe_calculado,
+      COALESCE(ro.tope_importe, calculo.importe_calculado)
+    ), 2),
+    'datos_origen', jsonb_build_object(
+      'fuente_operacion', ro.fuente_operacion,
+      'fecha_atribucion', ro.fecha_atribucion,
+      'codigo_operacion', ro.codigo_operacion_deposito_cliente,
+      'id_cliente', ro.id_cliente,
+      'dni_cliente', ro.dni_cliente,
+      'nombre_cliente', ro.nombre_cliente,
+      'tipo_servicio', ro.tipo_servicio,
+      'monto_deposito_cliente', ro.base_operacion
+    )
+  ) AS linea
+  FROM reglas_operacion ro
+  CROSS JOIN LATERAL (
+    SELECT CASE
+      WHEN ro.tipo_calculo = 'PORCENTAJE'
+        THEN ro.base_operacion * COALESCE(ro.porcentaje, 0) / 100
+      ELSE COALESCE(ro.monto, 0)
+    END AS importe_calculado
+  ) calculo
+  WHERE calculo.importe_calculado > 0
+), detalle_eventos AS (
+  SELECT jsonb_build_object(
+    'id_asignacion', NULL,
+    'id_plan_version', NULL,
+    'fecha_inicio_tramo', NULL,
+    'fecha_fin_tramo', NULL,
+    'id_concepto', co.id,
+    'id_regla', ev.id_regla_aplicada,
+    'tipo_origen', 'EVENTO',
+    'clave_origen', 'EVENTO:' || ev.id,
+    'id_evento', ev.id,
+    'id_jornada', NULL,
+    'id_operacion', CASE WHEN ev.datos->>'flujo'='MARKETING_CAPTURA_V1' OR EXISTS(SELECT 1 FROM public.tb_compensacion_asignacion ma JOIN public.tb_compensacion_cargo mc ON mc.id=ma.id_cargo AND mc.codigo='DISENO_MARKETING'
+      WHERE ma.id_colaborador=ev.id_colaborador_beneficiario AND (ev.fecha_evento AT TIME ZONE 'America/Lima')::date BETWEEN ma.fecha_inicio AND coalesce(ma.fecha_fin,'infinity'::date))
+      THEN (SELECT min(mr.id_operacion) FROM public.tb_compensacion_evento_referencia mr WHERE mr.id_evento=ev.id AND mr.id_operacion IS NOT NULL) END,
+    'id_excepcion', NULL,
+    'concepto_codigo', co.codigo,
+    'concepto_nombre', co.nombre,
+    'categoria', co.categoria,
+    'naturaleza', co.naturaleza,
+    'regla_snapshot', ev.criterios_validacion_snapshot,
+    'formula_snapshot', 'importe aprobado del evento',
+    'base_calculo', COALESCE(ev.base_calculo, 0),
+    'cantidad', COALESCE(ev.cantidad, 1),
+    'tarifa', COALESCE(ev.tarifa_aplicada, ev.importe_aprobado, 0),
+    'importe', ev.importe_aprobado,
+    'datos_origen', jsonb_build_object(
+      'tipo_evento', te.codigo,
+      'categoria_evento', te.categoria,
+      'fecha_evento', ev.fecha_evento,
+      'evidencia', ev.evidencia,
+      'referencias_marketing',CASE WHEN ev.datos->>'flujo'='MARKETING_CAPTURA_V1' THEN ev.datos->'fuente_operacion' ELSE NULL END
+    )
+  ) AS linea
+  FROM periodo pe
+  JOIN public.tb_compensacion_evento ev
+    ON ev.periodo_imputacion = pe.periodo
+   AND ev.id_colaborador_beneficiario = p_id_colaborador
+   AND ev.estado_evento = 'APROBADO'
+  JOIN public.tb_compensacion_evento_tipo te ON te.id = ev.id_tipo_evento
+  JOIN public.tb_compensacion_concepto co ON co.id = te.id_concepto
+  WHERE te.categoria NOT IN ('PENALIDAD', 'AUDITORIA_PAGO')
+    AND public.f_private_compensacion_marketing_evento_vigente(ev.id)
+    AND (NOT EXISTS(SELECT 1 FROM public.tb_compensacion_colaborador cp JOIN public.tb_usuario up ON up.id=cp.id_usuario WHERE cp.id=p_id_colaborador AND up.id_rol=2)
+      OR public.f_private_compensacion_pagos_evento_vigente(ev.id))
+    AND ev.datos->>'flujo' IS DISTINCT FROM 'TIKTOK_CLIENTE_NUEVO_7_DIAS'
+    AND co.codigo NOT IN ('BONO_PUNTUALIDAD','BONO_LIDERAZGO')
+    -- Una incidencia posterior a la revision afecta el bono todavia no liquidado.
+    -- Pendiente: retener para revisar; confirmado: no aplica. Sin alterar pagos historicos.
+    AND (te.codigo<>'META_SEDE_SAFETYPAY' OR NOT EXISTS(
+      SELECT 1 FROM public.tb_compensacion_asignacion a
+      CROSS JOIN LATERAL public.f_private_compensacion_meta_sede_chats(a.id_sucursal,ev.periodo_imputacion) ch
+      WHERE a.id=(ev.criterios_validacion_snapshot->>'id_asignacion')::bigint
+        AND ((ch->>'pendientes')::bigint>0 OR (ch->>'confirmados')::bigint>0)))
+), detalle_incidencia_descuento AS (
+  SELECT jsonb_build_object(
+    'id_asignacion', NULL, 'id_plan_version', NULL,
+    'fecha_inicio_tramo', NULL, 'fecha_fin_tramo', NULL,
+    'id_concepto', (ev.criterios_validacion_snapshot ->> 'id_concepto_descuento')::bigint,
+    'id_regla', NULL, 'tipo_origen', 'EVENTO',
+    'clave_origen', 'INCIDENCIA_DESCUENTO:' || ev.id,
+    'id_evento', ev.id, 'id_jornada', NULL, 'id_operacion', NULL, 'id_excepcion', NULL,
+    'concepto_codigo', co.codigo, 'concepto_nombre', co.nombre,
+    'categoria', co.categoria, 'naturaleza', co.naturaleza,
+    'regla_snapshot', ev.criterios_validacion_snapshot,
+    'formula_snapshot', CASE WHEN efectivo.cronologico THEN 'Incidencia confirmada posterior a perdida de puntualidad; orden cronologico del hecho' ELSE 'descuento aprobado de incidencia' END,
+    'base_calculo', 1, 'cantidad', 1,
+    'tarifa', efectivo.importe, 'importe', efectivo.importe,
+    'datos_origen', jsonb_build_object('id_penalidad_tipo', ev.id_penalidad_tipo,
+      'importe_snapshot_original',ev.importe_aprobado,'evaluacion_cronologica',efectivo.cronologico)
+  ) AS linea
+  FROM periodo pe
+  JOIN public.tb_compensacion_evento ev
+    ON ev.periodo_imputacion = pe.periodo
+   AND ev.id_colaborador_responsable = p_id_colaborador
+   AND ev.estado_evento = 'APROBADO'
+  JOIN public.tb_compensacion_evento_tipo te ON te.id = ev.id_tipo_evento
+  JOIN public.tb_compensacion_concepto co
+    ON co.id = (ev.criterios_validacion_snapshot ->> 'id_concepto_descuento')::bigint
+  CROSS JOIN LATERAL (
+    SELECT coalesce(ev.criterios_validacion_snapshot->>'codigo_penalidad',
+      (SELECT pt.codigo FROM public.tb_compensacion_penalidad_tipo pt WHERE pt.id=ev.id_penalidad_tipo),'') AS codigo
+  ) penalidad
+  CROSS JOIN LATERAL (
+    SELECT CASE WHEN penalidad.codigo IN('JEFE_UNIFORME','JEFE_INDISCIPLINA')
+      THEN public.f_private_compensacion_jefatura_descuento_incidente(ev.id)
+      WHEN penalidad.codigo ~ '^PAG_[A-Z_]+_(UNIFORME|INDISCIPLINA)$' THEN public.f_private_compensacion_pagos_descuento_incidente(ev.id)
+      WHEN penalidad.codigo IN('MKT_UNIFORME','MKT_INDISCIPLINA') THEN public.f_private_compensacion_marketing_descuento_incidente(ev.id)
+      WHEN penalidad.codigo IN('ATC_UNIFORME','ATC_INDISCIPLINA') THEN public.f_private_compensacion_atc_descuento_incidente(ev.id)
+      WHEN penalidad.codigo IN('FAC_UNIFORME','FAC_INDISCIPLINA')
+      THEN public.f_private_compensacion_facturacion_descuento_incidente(ev.id)
+      ELSE ev.importe_aprobado END AS importe,
+      penalidad.codigo IN('ATC_UNIFORME','ATC_INDISCIPLINA','JEFE_UNIFORME','JEFE_INDISCIPLINA','FAC_UNIFORME','FAC_INDISCIPLINA','MKT_UNIFORME','MKT_INDISCIPLINA') AS cronologico
+  ) efectivo
+  WHERE te.categoria IN ('PENALIDAD', 'AUDITORIA_PAGO')
+    AND penalidad.codigo <> 'JEFE_ERROR_CUADRO' AND penalidad.codigo !~ '^PAG_[A-Z_]+_ERROR_CUADRO$'
+), detalle_incidencia_bono AS (
+  SELECT jsonb_build_object(
+    'id_asignacion', NULL, 'id_plan_version', NULL,
+    'fecha_inicio_tramo', NULL, 'fecha_fin_tramo', NULL,
+    'id_concepto', (ev.criterios_validacion_snapshot ->> 'id_concepto_bono_reportante')::bigint,
+    'id_regla', NULL, 'tipo_origen', 'EVENTO',
+    'clave_origen', 'INCIDENCIA_BONO:' || ev.id,
+    'id_evento', ev.id, 'id_jornada', NULL, 'id_operacion', NULL, 'id_excepcion', NULL,
+    'concepto_codigo', co.codigo, 'concepto_nombre', co.nombre,
+    'categoria', co.categoria, 'naturaleza', co.naturaleza,
+    'regla_snapshot', ev.criterios_validacion_snapshot,
+    'formula_snapshot', 'bono aprobado al reportante',
+    'base_calculo', 1, 'cantidad', 1,
+    'tarifa', (ev.criterios_validacion_snapshot ->> 'importe_bono_reportante')::numeric,
+    'importe', (ev.criterios_validacion_snapshot ->> 'importe_bono_reportante')::numeric,
+    'datos_origen', jsonb_build_object('id_penalidad_tipo', ev.id_penalidad_tipo)
+  ) AS linea
+  FROM periodo pe
+  JOIN public.tb_compensacion_evento ev
+    ON ev.periodo_imputacion = pe.periodo
+   AND ev.id_colaborador_beneficiario = p_id_colaborador
+   AND ev.estado_evento = 'APROBADO'
+  JOIN public.tb_compensacion_evento_tipo te ON te.id = ev.id_tipo_evento
+  JOIN public.tb_compensacion_concepto co
+    ON co.id = (ev.criterios_validacion_snapshot ->> 'id_concepto_bono_reportante')::bigint
+  WHERE te.categoria IN ('PENALIDAD', 'AUDITORIA_PAGO')
+    AND COALESCE(
+      NULLIF(ev.criterios_validacion_snapshot ->> 'importe_bono_reportante', '')::numeric,
+      0
+    ) > 0
+    AND ev.datos->>'rol_reportante_registro' IS DISTINCT FROM '5'
+), detalle_ajustes AS (
+  SELECT jsonb_build_object(
+    'id_asignacion', NULL, 'id_plan_version', NULL,
+    'fecha_inicio_tramo', NULL, 'fecha_fin_tramo', NULL,
+    'id_concepto', aj.id_concepto, 'id_regla', NULL,
+    'tipo_origen', 'AJUSTE', 'clave_origen', 'AJUSTE:' || aj.id,
+    'id_evento', NULL, 'id_jornada', NULL, 'id_operacion', NULL, 'id_excepcion', NULL,
+    'concepto_codigo', co.codigo, 'concepto_nombre', co.nombre,
+    'categoria', co.categoria, 'naturaleza', aj.naturaleza,
+    'regla_snapshot', '{}'::jsonb, 'formula_snapshot', 'ajuste aprobado',
+    'base_calculo', aj.monto, 'cantidad', 1, 'tarifa', aj.monto, 'importe', aj.monto,
+    'datos_origen', jsonb_build_object('motivo', aj.motivo, 'evidencia', aj.evidencia)
+  ) AS linea
+  FROM public.tb_compensacion_ajuste aj
+  JOIN public.tb_compensacion_concepto co ON co.id = aj.id_concepto
+  WHERE aj.id_periodo_destino = p_id_periodo
+    AND aj.id_colaborador = p_id_colaborador
+    AND aj.estado_ajuste = 'APROBADO'
+), metas_auto AS (
+  SELECT public.f_private_compensacion_meta_area_calcular(p_id_periodo,p_id_colaborador) AS datos
+), puntualidad_auto AS (
+  SELECT public.f_private_compensacion_puntualidad_mes(pe.periodo,p_id_colaborador) AS datos FROM periodo pe
+), liderazgo_auto AS (
+  SELECT public.f_private_compensacion_liderazgo_mes(pe.periodo,p_id_colaborador) AS datos FROM periodo pe
+  ), detalles_base AS (
+  SELECT linea FROM detalle_sueldo
+  UNION ALL SELECT linea FROM detalle_asistencia
+  UNION ALL SELECT linea FROM detalle_operaciones WHERE public.f_private_compensacion_captacion_linea_aprobada(linea,p_id_colaborador)
+  UNION ALL SELECT linea FROM detalle_eventos
+  UNION ALL SELECT j FROM public.f_private_compensacion_marketing_descuentos(p_id_periodo,p_id_colaborador) j
+  UNION ALL SELECT j FROM public.f_private_compensacion_pagos_detalles(p_id_periodo,p_id_colaborador) j
+  UNION ALL SELECT j FROM public.f_private_compensacion_jefatura_registro_presencial(p_id_periodo,p_id_colaborador) j
+    UNION ALL SELECT j FROM public.f_private_compensacion_facturacion_auditoria_detalles(p_id_periodo,p_id_colaborador) j
+  UNION ALL SELECT j FROM public.f_private_compensacion_tiktok_detalles(p_id_periodo,p_id_colaborador) j WHERE public.f_private_compensacion_captacion_linea_aprobada(j,p_id_colaborador)
+  UNION ALL SELECT linea FROM detalle_incidencia_descuento
+  UNION ALL SELECT linea FROM detalle_incidencia_bono
+  UNION ALL SELECT linea FROM detalle_ajustes
+  UNION ALL SELECT x FROM metas_auto m CROSS JOIN LATERAL jsonb_array_elements(m.datos->'detalles') x
+  UNION ALL SELECT x || jsonb_build_object('id_asignacion',t.id_asignacion,'id_plan_version',t.id_plan_version,
+    'fecha_inicio_tramo',t.fecha_inicio,'fecha_fin_tramo',t.fecha_fin)
+    FROM liderazgo_auto m CROSS JOIN LATERAL jsonb_array_elements(m.datos->'detalles') x
+    CROSS JOIN LATERAL (SELECT tx.* FROM tramos tx WHERE tx.id_asignacion=(x->>'id_asignacion')::bigint
+      ORDER BY tx.fecha_fin DESC,tx.fecha_inicio DESC LIMIT 1) t
+  UNION ALL SELECT jsonb_build_object(
+    'id_asignacion',t.id_asignacion,'id_plan_version',t.id_plan_version,
+    'fecha_inicio_tramo',t.fecha_inicio,'fecha_fin_tramo',t.fecha_fin,
+    'id_concepto',(b.datos->>'id_concepto')::bigint,'id_regla',(b.datos->>'id_regla')::bigint,
+    'tipo_origen','ASISTENCIA','clave_origen','PUNTUALIDAD:'||(b.datos->>'periodo')||':'||p_id_colaborador,
+    'id_evento',NULL,'id_jornada',(b.datos->>'id_jornada')::bigint,'id_operacion',NULL,'id_excepcion',NULL,
+    'concepto_codigo','BONO_PUNTUALIDAD','concepto_nombre','Bono puntualidad y disciplina',
+    'categoria','BONO','naturaleza','INGRESO','regla_snapshot',b.datos->'regla_snapshot',
+    'formula_snapshot','Bono mensual automático: sin tardanzas mayores a 5 minutos',
+    'base_calculo',1,'cantidad',1,'tarifa',(b.datos->>'importe')::numeric,
+    'importe',(b.datos->>'importe')::numeric,'datos_origen',b.datos)
+    FROM puntualidad_auto b
+    JOIN public.tb_asistencia_jornada j ON j.id=(b.datos->>'id_jornada')::bigint
+    JOIN tramos t ON t.id_asignacion=(b.datos->>'id_asignacion')::bigint
+      AND j.fecha BETWEEN t.fecha_inicio AND t.fecha_fin
+    WHERE b.datos->>'estado'='CONSERVA' AND (b.datos->>'importe')::numeric>0
+  ), detalles AS (
+    SELECT linea FROM detalles_base
+    UNION ALL SELECT x FROM public.f_private_compensacion_pagos_cuadro(p_id_periodo,p_id_colaborador,
+      coalesce((SELECT sum((linea->>'importe')::numeric) FROM detalles_base WHERE linea->>'categoria'='COMISION' AND linea->>'naturaleza'='INGRESO'),0)) x
+    UNION ALL
+    SELECT x FROM public.f_private_compensacion_jefatura_cuadro(p_id_periodo,p_id_colaborador,
+      coalesce((SELECT sum((linea->>'importe')::numeric) FROM detalles_base
+        WHERE linea->>'categoria'='COMISION' AND linea->>'naturaleza'='INGRESO'),0)) x
+  ), bloqueos AS (
+  SELECT jsonb_build_object('codigo','MARKETING_FUENTE_EN_REVISION','mensaje','Fuente de Marketing aprobada requiere revision o ajuste autorizado','id_evento',e.id) bloqueo
+  FROM public.tb_compensacion_evento e JOIN periodo pe ON pe.periodo=e.periodo_imputacion
+  WHERE (e.id_colaborador_beneficiario=p_id_colaborador OR e.id_colaborador_responsable=p_id_colaborador) AND e.estado_evento='APROBADO' AND NOT public.f_private_compensacion_marketing_evento_vigente(e.id)
+  UNION ALL
+  SELECT jsonb_build_object('codigo','PAGOS_FUENTE_EN_REVISION','mensaje','Una fuente aprobada de Pagos requiere nueva revision','id_evento',e.id) bloqueo
+  FROM public.tb_compensacion_evento e JOIN periodo pe ON pe.periodo=e.periodo_imputacion
+  JOIN public.tb_compensacion_colaborador c ON c.id=e.id_colaborador_beneficiario JOIN public.tb_usuario u ON u.id=c.id_usuario AND u.id_rol=2
+  WHERE c.id=p_id_colaborador AND e.estado_evento='APROBADO' AND e.id_penalidad_tipo IS NULL AND NOT public.f_private_compensacion_pagos_evento_vigente(e.id)
+  UNION ALL
+  SELECT jsonb_build_object('codigo','FACTURACION_AUDITORIA_EN_REVISION','mensaje','Una fuente de auditoria aprobada requiere nueva revision antes de consolidar','id_evento',e.id) AS bloqueo
+  FROM public.tb_compensacion_evento e JOIN periodo pe ON pe.periodo=e.periodo_imputacion
+  WHERE e.id_colaborador_beneficiario=p_id_colaborador AND e.estado_evento='APROBADO' AND e.datos->>'flujo'='FACTURACION_AUDITORIA_V1'
+    AND NOT public.f_private_compensacion_facturacion_auditoria_vigente(e.id)
+  UNION ALL
+  SELECT jsonb_build_object('codigo','FACTURACION_INNOVACION_EN_IMPLEMENTACION','mensaje','La propuesta requiere implementacion comprobada antes de consolidar','id_evento',e.id)
+  FROM public.tb_compensacion_evento e JOIN periodo pe ON pe.periodo=e.periodo_imputacion
+  JOIN public.tb_compensacion_evento_tipo t ON t.id=e.id_tipo_evento AND t.codigo='PROPUESTA_INNOVACION'
+  JOIN public.tb_compensacion_colaborador c ON c.id=e.id_colaborador_beneficiario
+  JOIN public.tb_usuario u ON u.id=c.id_usuario AND u.id_rol=5
+  WHERE c.id=p_id_colaborador AND e.estado_evento='APROBADO' AND NOT public.f_private_compensacion_innovacion_comprobada(e.id)
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'SIN_ASIGNACION',
+    'mensaje', 'El colaborador no tiene tramos de asignacion con matriz publicada'
+  ) AS bloqueo
+  WHERE NOT EXISTS (SELECT 1 FROM tramos)
+
+  UNION ALL
+  SELECT jsonb_build_object('codigo', 'CALENDARIO_ANIO_PENDIENTE',
+    'mensaje', 'El calendario de feriados de la regla no cubre el anio del periodo', 'id_regla', rs.id_regla)
+  FROM reglas_sueldo rs CROSS JOIN periodo pe
+  WHERE rs.regla_configuracion ? 'calendario_anio'
+    AND rs.regla_configuracion ->> 'calendario_anio' IS DISTINCT FROM EXTRACT(year FROM pe.periodo)::integer::text
+
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'SIN_REGLA_SUELDO',
+    'mensaje', 'Un tramo no tiene regla de sueldo FIJO o POR_DIA',
+    'id_asignacion', id_asignacion,
+    'id_plan_version', id_plan_version
+  )
+  FROM reglas_sueldo
+  WHERE id_regla IS NULL
+     OR tipo_calculo NOT IN ('FIJO', 'POR_DIA')
+     OR COALESCE(
+       regla_configuracion ->> 'metodo_prorrateo',
+       'DIAS_CALENDARIO'
+     ) NOT IN ('DIAS_CALENDARIO', 'DIAS_PAGABLES', 'DIAS_LABORABLES')
+     OR (
+       regla_configuracion ->> 'metodo_prorrateo' = 'DIAS_LABORABLES'
+       AND (tipo_calculo <> 'FIJO' OR dias_laborables_periodo <= 0)
+     )
+     OR (
+       COALESCE(
+         regla_configuracion ->> 'metodo_prorrateo',
+         'DIAS_CALENDARIO'
+       ) = 'DIAS_PAGABLES'
+       AND regla_configuracion ? 'divisor_dias'
+       AND (
+         regla_configuracion ->> 'divisor_dias' !~ '^[0-9]+([.][0-9]+)?$'
+         OR CASE
+           WHEN regla_configuracion ->> 'divisor_dias' ~ '^[0-9]+([.][0-9]+)?$'
+             THEN (regla_configuracion ->> 'divisor_dias')::numeric <= 0
+           ELSE true
+         END
+       )
+     )
+
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'ASISTENCIA_INCOMPLETA',
+    'mensaje', 'Faltan jornadas consolidadas para un tramo con prorrateo por asistencia',
+    'id_asignacion', rs.id_asignacion,
+    'jornadas_esperadas', esperado.jornadas_esperadas,
+    'jornadas_registradas', esperado.jornadas_registradas
+  )
+  FROM reglas_sueldo rs
+  JOIN LATERAL (
+    SELECT
+      (
+        SELECT COUNT(*)
+        FROM generate_series(rs.fecha_inicio, rs.fecha_fin, INTERVAL '1 day') gs
+        JOIN public.tb_compensacion_jornada jo ON jo.id = rs.id_jornada
+        WHERE EXTRACT(isodow FROM gs)::smallint = ANY(jo.dias_semana)
+          AND NOT (gs::date = ANY(rs.fechas_no_laborables))
+      ) AS jornadas_esperadas,
+      (
+        SELECT COUNT(*)
+        FROM public.tb_asistencia_jornada aj
+        WHERE aj.id_asignacion = rs.id_asignacion
+          AND aj.id_colaborador = p_id_colaborador
+          AND aj.fecha BETWEEN rs.fecha_inicio AND rs.fecha_fin
+          AND EXTRACT(isodow FROM aj.fecha)::smallint = ANY(rs.jornada_dias_semana)
+          AND NOT (aj.fecha = ANY(rs.fechas_no_laborables))
+      ) AS jornadas_registradas
+  ) esperado ON true
+  WHERE COALESCE(
+      rs.regla_configuracion ->> 'metodo_prorrateo',
+      'DIAS_CALENDARIO'
+    ) IN ('DIAS_PAGABLES', 'DIAS_LABORABLES')
+    AND rs.cargo_codigo <> 'ASISTENTE_VIRTUAL_PAGOS'
+    AND esperado.jornadas_registradas < esperado.jornadas_esperadas
+
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'ASISTENCIA_MARCACION_INCOMPLETA',
+    'mensaje', 'Una marcacion incompleta requiere resolucion antes de liquidar',
+    'id_asignacion', rs.id_asignacion,
+    'id_jornada', aj.id,
+    'fecha', aj.fecha,
+    'estado_dia', aj.estado_dia
+  )
+  FROM reglas_sueldo rs
+  JOIN public.tb_asistencia_jornada aj ON aj.id_asignacion = rs.id_asignacion
+    AND aj.id_colaborador = p_id_colaborador
+    AND aj.fecha BETWEEN rs.fecha_inicio AND rs.fecha_fin
+  WHERE rs.cargo_codigo <> 'ASISTENTE_VIRTUAL_PAGOS'
+    AND (rs.tipo_calculo = 'POR_DIA'
+      OR COALESCE(rs.regla_configuracion ->> 'metodo_prorrateo', 'DIAS_CALENDARIO')
+        IN ('DIAS_PAGABLES', 'DIAS_LABORABLES'))
+    AND EXTRACT(isodow FROM aj.fecha)::smallint = ANY(rs.jornada_dias_semana)
+    AND NOT (aj.fecha = ANY(rs.fechas_no_laborables))
+    AND aj.estado_dia IN ('FALTA_ENTRADA', 'FALTA_SALIDA', 'PENDIENTE')
+
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'REGLA_ASISTENCIA_NO_SOPORTADA',
+    'mensaje', 'Una regla automatica de asistencia usa un tipo de calculo no soportado',
+    'id_regla', id,
+    'tipo_calculo', tipo_calculo
+  )
+  FROM reglas_asistencia
+  WHERE tipo_calculo NOT IN ('FIJO', 'POR_MINUTO', 'POR_UNIDAD')
+     OR (configuracion ->> 'metodo_extra' = 'RECARGO_TRAMOS'
+       AND (sueldo_tipo_calculo IS DISTINCT FROM 'FIJO' OR sueldo_mensual IS NULL
+         OR sueldo_mensual <= 0 OR dias_laborables_periodo <= 0 OR minutos_ordinarios <= 0))
+
+  UNION ALL
+  SELECT jsonb_build_object('codigo', 'TRABAJO_NO_LABORABLE_PENDIENTE',
+    'mensaje', 'Hay trabajo registrado fuera del calendario; requiere evaluar compensacion o descanso',
+    'id_jornada', aj.id, 'fecha', aj.fecha)
+  FROM tramos t JOIN public.tb_asistencia_jornada aj ON aj.id_asignacion = t.id_asignacion
+    AND aj.id_colaborador = p_id_colaborador AND aj.fecha BETWEEN t.fecha_inicio AND t.fecha_fin
+  WHERE t.cargo_codigo <> 'ASISTENTE_VIRTUAL_PAGOS' AND aj.estado_dia = 'COMPLETO'
+    AND (aj.fecha = ANY(t.fechas_no_laborables)
+      OR EXTRACT(isodow FROM aj.fecha)::smallint <> ALL(t.jornada_dias_semana))
+
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'ASISTENCIA_PENDIENTE',
+    'mensaje', 'Existen solicitudes de asistencia pendientes'
+  )
+  WHERE EXISTS (
+    SELECT 1
+    FROM public.tb_asistencia_solicitud so
+    JOIN public.tb_asistencia_jornada aj ON aj.id = so.id_jornada
+    JOIN periodo pe ON true
+    WHERE so.id_colaborador = p_id_colaborador
+      AND so.estado_solicitud = 'PENDIENTE'
+      AND aj.fecha BETWEEN pe.fecha_inicio AND pe.fecha_fin
+  )
+
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'EVENTO_PENDIENTE',
+    'mensaje', 'Existen eventos monetarios pendientes de decision'
+  )
+  WHERE EXISTS (
+    SELECT 1
+    FROM public.tb_compensacion_evento ev
+    JOIN public.tb_compensacion_evento_tipo te ON te.id = ev.id_tipo_evento
+    JOIN periodo pe ON true
+    WHERE ev.periodo_imputacion = pe.periodo
+      AND te.codigo <> 'BONO_PUNTUALIDAD'
+      -- El evento de captura TikTok sigue pendiente: la conversion se calcula
+      -- desde operaciones finales y la cuota de jefatura tiene revision propia.
+      AND NOT (te.codigo='TIKTOK_LIVE' AND ev.fuente='CLIENTE'
+        AND ev.datos->>'flujo'='TIKTOK_CLIENTE_NUEVO_7_DIAS')
+      AND ev.estado_evento IN ('BORRADOR', 'PENDIENTE')
+      AND p_id_colaborador IN (
+        ev.id_colaborador_beneficiario,
+        ev.id_colaborador_responsable
+      )
+      AND (
+        te.id_concepto IS NOT NULL
+        OR te.categoria IN ('PENALIDAD', 'AUDITORIA_PAGO')
+      )
+  )
+
+  UNION ALL
+  SELECT jsonb_build_object('codigo','META_SEDE_CHATS_EN_REVISION',
+    'mensaje','El bono de meta de sede requiere revisar reportes de chats; un pendiente no lo anula')
+  WHERE EXISTS (
+    SELECT 1 FROM public.tb_compensacion_evento ev
+    JOIN public.tb_compensacion_evento_tipo te ON te.id=ev.id_tipo_evento AND te.codigo='META_SEDE_SAFETYPAY'
+    JOIN periodo pe ON pe.periodo=ev.periodo_imputacion
+    JOIN public.tb_compensacion_asignacion a ON a.id=(ev.criterios_validacion_snapshot->>'id_asignacion')::bigint
+    CROSS JOIN LATERAL public.f_private_compensacion_meta_sede_chats(a.id_sucursal,ev.periodo_imputacion) ch
+    WHERE ev.id_colaborador_beneficiario=p_id_colaborador AND ev.estado_evento='APROBADO'
+      AND (ch->>'pendientes')::bigint>0)
+
+  UNION ALL
+  SELECT jsonb_build_object('codigo','CUOTA_TIKTOK_PENDIENTE',
+    'mensaje','Hay conversiones TikTok de Jefatura pagadas cuya cuota de sede aun no tiene revision administrativa')
+  WHERE EXISTS (
+    SELECT 1 FROM public.f_private_compensacion_tiktok_clientes(p_id_colaborador) j
+    JOIN periodo pe ON ((j->>'fecha_efectiva')::timestamptz AT TIME ZONE pe.zona_horaria)::date BETWEEN pe.fecha_inicio AND pe.fecha_fin
+    WHERE j->'requiere_cuota'='true'::jsonb AND j->>'estado_operacion'='Pagado'
+      AND j#>'{revision_cuota,cuota_cumplida}' IS NULL
+  )
+  UNION ALL
+  SELECT jsonb_build_object(
+    'codigo', 'EXCEPCION_NO_IMPLEMENTADA',
+    'mensaje', 'Existe una excepcion aprobada que requiere definir modo ADICION o REEMPLAZO',
+    'id_excepcion', ex.id
+  )
+  FROM public.tb_compensacion_excepcion ex
+  JOIN periodo pe ON true
+  WHERE ex.id_colaborador = p_id_colaborador
+    AND ex.estado_aprobacion = 'APROBADA'
+    AND ex.fecha_inicio <= pe.fecha_fin
+    AND (ex.fecha_fin IS NULL OR ex.fecha_fin >= pe.fecha_inicio)
+  UNION ALL
+  SELECT x FROM metas_auto m CROSS JOIN LATERAL jsonb_array_elements(m.datos->'bloqueos') x
+  UNION ALL
+  SELECT x FROM liderazgo_auto m CROSS JOIN LATERAL jsonb_array_elements(m.datos->'bloqueos') x
+), totales AS (
+  SELECT
+    COALESCE(SUM((linea ->> 'importe')::numeric) FILTER (
+      WHERE linea ->> 'categoria' = 'SUELDO' AND linea ->> 'naturaleza' = 'INGRESO'
+    ), 0) AS total_sueldo,
+    COALESCE(SUM((linea ->> 'importe')::numeric) FILTER (
+      WHERE linea ->> 'categoria' = 'BONO' AND linea ->> 'naturaleza' = 'INGRESO'
+    ), 0) AS total_bonos,
+    COALESCE(SUM((linea ->> 'importe')::numeric) FILTER (
+      WHERE linea ->> 'categoria' = 'COMISION' AND linea ->> 'naturaleza' = 'INGRESO'
+    ), 0) AS total_comisiones,
+    COALESCE(SUM((linea ->> 'importe')::numeric) FILTER (
+      WHERE linea ->> 'naturaleza' = 'DESCUENTO'
+    ), 0) AS total_descuentos
+  FROM detalles
+)
+SELECT jsonb_build_object(
+  'periodo', (SELECT to_jsonb(pe) FROM periodo pe),
+  'colaborador', (SELECT jsonb_build_object(
+    'id', c.id,
+    'tipo_documento', c.tipo_documento,
+    'numero_documento', c.numero_documento,
+    'nombre_completo', c.nombre_completo
+  ) FROM colaborador c),
+  'tramos', COALESCE((SELECT jsonb_agg(jsonb_build_object(
+    'id_asignacion', t.id_asignacion,
+    'id_plan_version', t.id_plan_version,
+    'fecha_inicio', t.fecha_inicio,
+    'fecha_fin', t.fecha_fin,
+    'dias_calendario', t.dias_calendario,
+    'dias_pagables', t.dias_pagables,
+    'dias_laborables_periodo', t.dias_laborables_periodo,
+    'dias_laborables_tramo', t.dias_laborables_tramo,
+    'dias_pagables_laborables', t.dias_pagables_laborables,
+    'asignacion_snapshot', jsonb_build_object(
+      'id_cargo', t.id_cargo, 'cargo_codigo', t.cargo_codigo, 'cargo_nombre', t.cargo_nombre,
+      'id_sucursal', t.id_sucursal, 'sucursal_nombre', t.sucursal_nombre,
+      'id_jornada', t.id_jornada, 'jornada_codigo', t.jornada_codigo,
+      'jornada_nombre', t.jornada_nombre, 'id_plan', t.id_plan,
+      'plan_codigo', t.plan_codigo, 'plan_nombre', t.plan_nombre,
+      'numero_version', t.numero_version
+    )
+  ) ORDER BY t.fecha_inicio, t.id_asignacion) FROM tramos t), '[]'::jsonb),
+  'detalles', COALESCE((SELECT jsonb_agg(linea ORDER BY linea ->> 'clave_origen') FROM detalles), '[]'::jsonb),
+  'bloqueos', COALESCE((SELECT jsonb_agg(bloqueo) FROM bloqueos), '[]'::jsonb),
+  'puede_calcular', NOT EXISTS (SELECT 1 FROM bloqueos),
+  'total_sueldo', ROUND(t.total_sueldo, 2),
+  'total_bonos', ROUND(t.total_bonos, 2),
+  'total_comisiones', ROUND(t.total_comisiones, 2),
+  'total_descuentos', ROUND(t.total_descuentos, 2),
+  'total_pagar', ROUND(
+    t.total_sueldo + t.total_bonos + t.total_comisiones - t.total_descuentos,
+    2
+  )
+)
+FROM totales t;
+$function$

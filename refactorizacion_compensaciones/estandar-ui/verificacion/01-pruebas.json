@@ -1,0 +1,25 @@
+{
+    "date": "2026-11-17",
+    "fullRun": {
+        "passed": 1461,
+        "failed": 2,
+        "skipped": 14,
+        "suites": 170
+    },
+    "correctionRun": {
+        "passed": 35,
+        "failed": 0,
+        "skipped": 0,
+        "suites": 2
+    },
+    "correctionScope": [
+        "src/features/compensaciones/bonos-descuentos/bonos-descuentos-page.test.tsx",
+        "src/features/compensaciones/evidencias/liderazgo-page.test.tsx"
+    ],
+    "remainingFailedSuites": [],
+    "typescript": {
+        "root": true,
+        "application": true
+    },
+    "databaseIntegrationEnabled": false
+}

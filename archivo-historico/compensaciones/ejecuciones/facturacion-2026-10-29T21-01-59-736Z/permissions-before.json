@@ -1,0 +1,3152 @@
+{
+  "tb_permiso_usuario": [
+    {
+      "id": "61",
+      "id_usuario": "14",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:08.574Z"
+    },
+    {
+      "id": "62",
+      "id_usuario": "14",
+      "id_permiso_menu": "25",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:08.574Z"
+    },
+    {
+      "id": "63",
+      "id_usuario": "14",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:08.574Z"
+    },
+    {
+      "id": "64",
+      "id_usuario": "14",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:08.574Z"
+    },
+    {
+      "id": "65",
+      "id_usuario": "14",
+      "id_permiso_menu": "34",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:08.574Z"
+    },
+    {
+      "id": "66",
+      "id_usuario": "14",
+      "id_permiso_menu": "35",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:08.574Z"
+    },
+    {
+      "id": "73",
+      "id_usuario": "16",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:26.384Z"
+    },
+    {
+      "id": "74",
+      "id_usuario": "16",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:26.384Z"
+    },
+    {
+      "id": "77",
+      "id_usuario": "18",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:52.775Z"
+    },
+    {
+      "id": "78",
+      "id_usuario": "18",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:52.775Z"
+    },
+    {
+      "id": "79",
+      "id_usuario": "17",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:58.634Z"
+    },
+    {
+      "id": "80",
+      "id_usuario": "17",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-03T14:08:58.634Z"
+    },
+    {
+      "id": "107",
+      "id_usuario": "11",
+      "id_permiso_menu": "18",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:11.506Z"
+    },
+    {
+      "id": "108",
+      "id_usuario": "11",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:11.506Z"
+    },
+    {
+      "id": "109",
+      "id_usuario": "11",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:11.506Z"
+    },
+    {
+      "id": "117",
+      "id_usuario": "9",
+      "id_permiso_menu": "20",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:37.904Z"
+    },
+    {
+      "id": "118",
+      "id_usuario": "9",
+      "id_permiso_menu": "21",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:37.904Z"
+    },
+    {
+      "id": "119",
+      "id_usuario": "9",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:37.904Z"
+    },
+    {
+      "id": "120",
+      "id_usuario": "9",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:37.904Z"
+    },
+    {
+      "id": "121",
+      "id_usuario": "10",
+      "id_permiso_menu": "19",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:49.993Z"
+    },
+    {
+      "id": "122",
+      "id_usuario": "10",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:49.993Z"
+    },
+    {
+      "id": "123",
+      "id_usuario": "10",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-07T05:16:49.993Z"
+    },
+    {
+      "id": "162",
+      "id_usuario": "12",
+      "id_permiso_menu": "18",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T15:20:48.956Z"
+    },
+    {
+      "id": "163",
+      "id_usuario": "12",
+      "id_permiso_menu": "19",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T15:20:48.956Z"
+    },
+    {
+      "id": "164",
+      "id_usuario": "12",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T15:20:48.956Z"
+    },
+    {
+      "id": "165",
+      "id_usuario": "12",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T15:20:48.956Z"
+    },
+    {
+      "id": "166",
+      "id_usuario": "21",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T16:50:53.349Z"
+    },
+    {
+      "id": "167",
+      "id_usuario": "21",
+      "id_permiso_menu": "25",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T16:50:53.349Z"
+    },
+    {
+      "id": "168",
+      "id_usuario": "21",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T16:50:53.349Z"
+    },
+    {
+      "id": "169",
+      "id_usuario": "21",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T16:50:53.349Z"
+    },
+    {
+      "id": "170",
+      "id_usuario": "21",
+      "id_permiso_menu": "34",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T16:50:53.349Z"
+    },
+    {
+      "id": "171",
+      "id_usuario": "22",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T17:33:34.122Z"
+    },
+    {
+      "id": "172",
+      "id_usuario": "22",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T17:33:34.122Z"
+    },
+    {
+      "id": "173",
+      "id_usuario": "23",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T17:33:45.063Z"
+    },
+    {
+      "id": "174",
+      "id_usuario": "23",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T17:33:45.063Z"
+    },
+    {
+      "id": "177",
+      "id_usuario": "25",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T17:39:36.397Z"
+    },
+    {
+      "id": "178",
+      "id_usuario": "25",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T17:39:36.397Z"
+    },
+    {
+      "id": "179",
+      "id_usuario": "26",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:21:38.740Z"
+    },
+    {
+      "id": "180",
+      "id_usuario": "26",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:21:38.740Z"
+    },
+    {
+      "id": "181",
+      "id_usuario": "27",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:21:46.290Z"
+    },
+    {
+      "id": "182",
+      "id_usuario": "27",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:21:46.290Z"
+    },
+    {
+      "id": "183",
+      "id_usuario": "28",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:21:53.341Z"
+    },
+    {
+      "id": "184",
+      "id_usuario": "28",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:21:53.341Z"
+    },
+    {
+      "id": "185",
+      "id_usuario": "29",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:22:00.079Z"
+    },
+    {
+      "id": "186",
+      "id_usuario": "29",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T19:22:00.079Z"
+    },
+    {
+      "id": "187",
+      "id_usuario": "33",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T21:14:50.006Z"
+    },
+    {
+      "id": "188",
+      "id_usuario": "33",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T21:14:50.006Z"
+    },
+    {
+      "id": "189",
+      "id_usuario": "32",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T21:14:56.539Z"
+    },
+    {
+      "id": "190",
+      "id_usuario": "32",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T21:14:56.539Z"
+    },
+    {
+      "id": "191",
+      "id_usuario": "31",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T21:15:01.966Z"
+    },
+    {
+      "id": "192",
+      "id_usuario": "31",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-08T21:15:01.966Z"
+    },
+    {
+      "id": "202",
+      "id_usuario": "34",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-14T16:19:14.534Z"
+    },
+    {
+      "id": "203",
+      "id_usuario": "34",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-14T16:19:14.534Z"
+    },
+    {
+      "id": "204",
+      "id_usuario": "8",
+      "id_permiso_menu": "19",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-17T13:34:51.076Z"
+    },
+    {
+      "id": "205",
+      "id_usuario": "8",
+      "id_permiso_menu": "22",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-17T13:34:51.076Z"
+    },
+    {
+      "id": "206",
+      "id_usuario": "8",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-17T13:34:51.076Z"
+    },
+    {
+      "id": "207",
+      "id_usuario": "8",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-08-17T13:34:51.076Z"
+    },
+    {
+      "id": "262",
+      "id_usuario": "35",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "15",
+      "fecha_registro": "2026-09-13T17:12:46.717Z"
+    },
+    {
+      "id": "263",
+      "id_usuario": "35",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "15",
+      "fecha_registro": "2026-09-13T17:12:46.717Z"
+    },
+    {
+      "id": "264",
+      "id_usuario": "1",
+      "id_permiso_menu": "6",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "265",
+      "id_usuario": "1",
+      "id_permiso_menu": "7",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "266",
+      "id_usuario": "1",
+      "id_permiso_menu": "8",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "267",
+      "id_usuario": "1",
+      "id_permiso_menu": "9",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "268",
+      "id_usuario": "1",
+      "id_permiso_menu": "10",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "269",
+      "id_usuario": "1",
+      "id_permiso_menu": "11",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "270",
+      "id_usuario": "1",
+      "id_permiso_menu": "12",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "271",
+      "id_usuario": "1",
+      "id_permiso_menu": "13",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "272",
+      "id_usuario": "1",
+      "id_permiso_menu": "14",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "273",
+      "id_usuario": "1",
+      "id_permiso_menu": "15",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "274",
+      "id_usuario": "1",
+      "id_permiso_menu": "16",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "275",
+      "id_usuario": "1",
+      "id_permiso_menu": "17",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "276",
+      "id_usuario": "1",
+      "id_permiso_menu": "18",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "277",
+      "id_usuario": "1",
+      "id_permiso_menu": "19",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "278",
+      "id_usuario": "1",
+      "id_permiso_menu": "20",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "279",
+      "id_usuario": "1",
+      "id_permiso_menu": "21",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "280",
+      "id_usuario": "1",
+      "id_permiso_menu": "22",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "281",
+      "id_usuario": "1",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "282",
+      "id_usuario": "1",
+      "id_permiso_menu": "25",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "283",
+      "id_usuario": "1",
+      "id_permiso_menu": "28",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "284",
+      "id_usuario": "1",
+      "id_permiso_menu": "29",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "285",
+      "id_usuario": "1",
+      "id_permiso_menu": "30",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "286",
+      "id_usuario": "1",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "287",
+      "id_usuario": "1",
+      "id_permiso_menu": "34",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "288",
+      "id_usuario": "1",
+      "id_permiso_menu": "39",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "289",
+      "id_usuario": "1",
+      "id_permiso_menu": "40",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "290",
+      "id_usuario": "1",
+      "id_permiso_menu": "41",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "291",
+      "id_usuario": "1",
+      "id_permiso_menu": "42",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "292",
+      "id_usuario": "1",
+      "id_permiso_menu": "43",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "293",
+      "id_usuario": "1",
+      "id_permiso_menu": "44",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "294",
+      "id_usuario": "1",
+      "id_permiso_menu": "45",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "295",
+      "id_usuario": "1",
+      "id_permiso_menu": "46",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "296",
+      "id_usuario": "1",
+      "id_permiso_menu": "47",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-09-22T01:19:48.980Z"
+    },
+    {
+      "id": "297",
+      "id_usuario": "13",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "298",
+      "id_usuario": "13",
+      "id_permiso_menu": "25",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "299",
+      "id_usuario": "13",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "300",
+      "id_usuario": "13",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "301",
+      "id_usuario": "13",
+      "id_permiso_menu": "34",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "302",
+      "id_usuario": "13",
+      "id_permiso_menu": "39",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "303",
+      "id_usuario": "13",
+      "id_permiso_menu": "40",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "304",
+      "id_usuario": "13",
+      "id_permiso_menu": "41",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "305",
+      "id_usuario": "13",
+      "id_permiso_menu": "42",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "306",
+      "id_usuario": "13",
+      "id_permiso_menu": "43",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "307",
+      "id_usuario": "13",
+      "id_permiso_menu": "44",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "308",
+      "id_usuario": "13",
+      "id_permiso_menu": "45",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "309",
+      "id_usuario": "13",
+      "id_permiso_menu": "46",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "310",
+      "id_usuario": "13",
+      "id_permiso_menu": "47",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:48.746Z"
+    },
+    {
+      "id": "311",
+      "id_usuario": "15",
+      "id_permiso_menu": "10",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "312",
+      "id_usuario": "15",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "313",
+      "id_usuario": "15",
+      "id_permiso_menu": "25",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "314",
+      "id_usuario": "15",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "315",
+      "id_usuario": "15",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "316",
+      "id_usuario": "15",
+      "id_permiso_menu": "34",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "317",
+      "id_usuario": "15",
+      "id_permiso_menu": "39",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "318",
+      "id_usuario": "15",
+      "id_permiso_menu": "40",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "319",
+      "id_usuario": "15",
+      "id_permiso_menu": "41",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "320",
+      "id_usuario": "15",
+      "id_permiso_menu": "42",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "321",
+      "id_usuario": "15",
+      "id_permiso_menu": "43",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "322",
+      "id_usuario": "15",
+      "id_permiso_menu": "44",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "323",
+      "id_usuario": "15",
+      "id_permiso_menu": "45",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "324",
+      "id_usuario": "15",
+      "id_permiso_menu": "46",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "325",
+      "id_usuario": "15",
+      "id_permiso_menu": "47",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:57:55.609Z"
+    },
+    {
+      "id": "326",
+      "id_usuario": "24",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "327",
+      "id_usuario": "24",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "328",
+      "id_usuario": "24",
+      "id_permiso_menu": "39",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "329",
+      "id_usuario": "24",
+      "id_permiso_menu": "40",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "330",
+      "id_usuario": "24",
+      "id_permiso_menu": "41",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "331",
+      "id_usuario": "24",
+      "id_permiso_menu": "42",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "332",
+      "id_usuario": "24",
+      "id_permiso_menu": "43",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "333",
+      "id_usuario": "24",
+      "id_permiso_menu": "44",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "334",
+      "id_usuario": "24",
+      "id_permiso_menu": "45",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "335",
+      "id_usuario": "24",
+      "id_permiso_menu": "46",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "336",
+      "id_usuario": "24",
+      "id_permiso_menu": "47",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:29.168Z"
+    },
+    {
+      "id": "337",
+      "id_usuario": "30",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "338",
+      "id_usuario": "30",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "339",
+      "id_usuario": "30",
+      "id_permiso_menu": "39",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "340",
+      "id_usuario": "30",
+      "id_permiso_menu": "40",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "341",
+      "id_usuario": "30",
+      "id_permiso_menu": "41",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "342",
+      "id_usuario": "30",
+      "id_permiso_menu": "42",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "343",
+      "id_usuario": "30",
+      "id_permiso_menu": "43",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "344",
+      "id_usuario": "30",
+      "id_permiso_menu": "44",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "345",
+      "id_usuario": "30",
+      "id_permiso_menu": "45",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "346",
+      "id_usuario": "30",
+      "id_permiso_menu": "46",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "347",
+      "id_usuario": "30",
+      "id_permiso_menu": "47",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T03:59:45.389Z"
+    },
+    {
+      "id": "348",
+      "id_usuario": "20",
+      "id_permiso_menu": "8",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "349",
+      "id_usuario": "20",
+      "id_permiso_menu": "9",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "350",
+      "id_usuario": "20",
+      "id_permiso_menu": "12",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "351",
+      "id_usuario": "20",
+      "id_permiso_menu": "14",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "352",
+      "id_usuario": "20",
+      "id_permiso_menu": "17",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "353",
+      "id_usuario": "20",
+      "id_permiso_menu": "18",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "354",
+      "id_usuario": "20",
+      "id_permiso_menu": "19",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "355",
+      "id_usuario": "20",
+      "id_permiso_menu": "20",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "356",
+      "id_usuario": "20",
+      "id_permiso_menu": "21",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "357",
+      "id_usuario": "20",
+      "id_permiso_menu": "22",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "358",
+      "id_usuario": "20",
+      "id_permiso_menu": "23",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "359",
+      "id_usuario": "20",
+      "id_permiso_menu": "24",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "360",
+      "id_usuario": "20",
+      "id_permiso_menu": "25",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "361",
+      "id_usuario": "20",
+      "id_permiso_menu": "33",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "362",
+      "id_usuario": "20",
+      "id_permiso_menu": "26",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "363",
+      "id_usuario": "20",
+      "id_permiso_menu": "36",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "364",
+      "id_usuario": "20",
+      "id_permiso_menu": "34",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "365",
+      "id_usuario": "20",
+      "id_permiso_menu": "39",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "366",
+      "id_usuario": "20",
+      "id_permiso_menu": "40",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "367",
+      "id_usuario": "20",
+      "id_permiso_menu": "41",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "368",
+      "id_usuario": "20",
+      "id_permiso_menu": "42",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "369",
+      "id_usuario": "20",
+      "id_permiso_menu": "43",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "370",
+      "id_usuario": "20",
+      "id_permiso_menu": "44",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "371",
+      "id_usuario": "20",
+      "id_permiso_menu": "45",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "372",
+      "id_usuario": "20",
+      "id_permiso_menu": "46",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "373",
+      "id_usuario": "20",
+      "id_permiso_menu": "47",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-09T14:40:50.874Z"
+    },
+    {
+      "id": "715",
+      "id_usuario": "1",
+      "id_permiso_menu": "139",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "716",
+      "id_usuario": "1",
+      "id_permiso_menu": "140",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "717",
+      "id_usuario": "1",
+      "id_permiso_menu": "141",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "718",
+      "id_usuario": "1",
+      "id_permiso_menu": "142",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "719",
+      "id_usuario": "1",
+      "id_permiso_menu": "143",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "720",
+      "id_usuario": "1",
+      "id_permiso_menu": "144",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "721",
+      "id_usuario": "1",
+      "id_permiso_menu": "145",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "722",
+      "id_usuario": "1",
+      "id_permiso_menu": "146",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "723",
+      "id_usuario": "1",
+      "id_permiso_menu": "147",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "724",
+      "id_usuario": "1",
+      "id_permiso_menu": "148",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "725",
+      "id_usuario": "1",
+      "id_permiso_menu": "149",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "726",
+      "id_usuario": "1",
+      "id_permiso_menu": "150",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "727",
+      "id_usuario": "1",
+      "id_permiso_menu": "151",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "728",
+      "id_usuario": "1",
+      "id_permiso_menu": "152",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "729",
+      "id_usuario": "13",
+      "id_permiso_menu": "139",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "730",
+      "id_usuario": "13",
+      "id_permiso_menu": "140",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "731",
+      "id_usuario": "13",
+      "id_permiso_menu": "141",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "732",
+      "id_usuario": "13",
+      "id_permiso_menu": "142",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "733",
+      "id_usuario": "13",
+      "id_permiso_menu": "143",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "734",
+      "id_usuario": "13",
+      "id_permiso_menu": "144",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "735",
+      "id_usuario": "13",
+      "id_permiso_menu": "145",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "736",
+      "id_usuario": "13",
+      "id_permiso_menu": "146",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "737",
+      "id_usuario": "13",
+      "id_permiso_menu": "147",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "738",
+      "id_usuario": "13",
+      "id_permiso_menu": "148",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "739",
+      "id_usuario": "13",
+      "id_permiso_menu": "149",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "740",
+      "id_usuario": "13",
+      "id_permiso_menu": "150",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "741",
+      "id_usuario": "13",
+      "id_permiso_menu": "151",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "742",
+      "id_usuario": "13",
+      "id_permiso_menu": "152",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "743",
+      "id_usuario": "15",
+      "id_permiso_menu": "139",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "744",
+      "id_usuario": "15",
+      "id_permiso_menu": "140",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "745",
+      "id_usuario": "15",
+      "id_permiso_menu": "141",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "746",
+      "id_usuario": "15",
+      "id_permiso_menu": "142",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "747",
+      "id_usuario": "15",
+      "id_permiso_menu": "143",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "748",
+      "id_usuario": "15",
+      "id_permiso_menu": "144",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "749",
+      "id_usuario": "15",
+      "id_permiso_menu": "145",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "750",
+      "id_usuario": "15",
+      "id_permiso_menu": "146",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "751",
+      "id_usuario": "15",
+      "id_permiso_menu": "147",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "752",
+      "id_usuario": "15",
+      "id_permiso_menu": "148",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "753",
+      "id_usuario": "15",
+      "id_permiso_menu": "149",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "754",
+      "id_usuario": "15",
+      "id_permiso_menu": "150",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "755",
+      "id_usuario": "15",
+      "id_permiso_menu": "151",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "756",
+      "id_usuario": "15",
+      "id_permiso_menu": "152",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "757",
+      "id_usuario": "20",
+      "id_permiso_menu": "139",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "758",
+      "id_usuario": "20",
+      "id_permiso_menu": "140",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "759",
+      "id_usuario": "20",
+      "id_permiso_menu": "141",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "760",
+      "id_usuario": "20",
+      "id_permiso_menu": "142",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "761",
+      "id_usuario": "20",
+      "id_permiso_menu": "143",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "762",
+      "id_usuario": "20",
+      "id_permiso_menu": "144",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "763",
+      "id_usuario": "20",
+      "id_permiso_menu": "145",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "764",
+      "id_usuario": "20",
+      "id_permiso_menu": "146",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "765",
+      "id_usuario": "20",
+      "id_permiso_menu": "147",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "766",
+      "id_usuario": "20",
+      "id_permiso_menu": "148",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "767",
+      "id_usuario": "20",
+      "id_permiso_menu": "149",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "768",
+      "id_usuario": "20",
+      "id_permiso_menu": "150",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "769",
+      "id_usuario": "20",
+      "id_permiso_menu": "151",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "770",
+      "id_usuario": "20",
+      "id_permiso_menu": "152",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "771",
+      "id_usuario": "24",
+      "id_permiso_menu": "139",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "772",
+      "id_usuario": "24",
+      "id_permiso_menu": "140",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "773",
+      "id_usuario": "24",
+      "id_permiso_menu": "141",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "774",
+      "id_usuario": "24",
+      "id_permiso_menu": "142",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "775",
+      "id_usuario": "24",
+      "id_permiso_menu": "143",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "776",
+      "id_usuario": "24",
+      "id_permiso_menu": "144",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "777",
+      "id_usuario": "24",
+      "id_permiso_menu": "145",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "778",
+      "id_usuario": "24",
+      "id_permiso_menu": "146",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "779",
+      "id_usuario": "24",
+      "id_permiso_menu": "147",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "780",
+      "id_usuario": "24",
+      "id_permiso_menu": "148",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "781",
+      "id_usuario": "24",
+      "id_permiso_menu": "149",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "782",
+      "id_usuario": "24",
+      "id_permiso_menu": "150",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "783",
+      "id_usuario": "24",
+      "id_permiso_menu": "151",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "784",
+      "id_usuario": "24",
+      "id_permiso_menu": "152",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "785",
+      "id_usuario": "30",
+      "id_permiso_menu": "139",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "786",
+      "id_usuario": "30",
+      "id_permiso_menu": "140",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "787",
+      "id_usuario": "30",
+      "id_permiso_menu": "141",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "788",
+      "id_usuario": "30",
+      "id_permiso_menu": "142",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "789",
+      "id_usuario": "30",
+      "id_permiso_menu": "143",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "790",
+      "id_usuario": "30",
+      "id_permiso_menu": "144",
+      "id_estado": "2",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "791",
+      "id_usuario": "30",
+      "id_permiso_menu": "145",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "792",
+      "id_usuario": "30",
+      "id_permiso_menu": "146",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "793",
+      "id_usuario": "30",
+      "id_permiso_menu": "147",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "794",
+      "id_usuario": "30",
+      "id_permiso_menu": "148",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "795",
+      "id_usuario": "30",
+      "id_permiso_menu": "149",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "796",
+      "id_usuario": "30",
+      "id_permiso_menu": "150",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "797",
+      "id_usuario": "30",
+      "id_permiso_menu": "151",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "798",
+      "id_usuario": "30",
+      "id_permiso_menu": "152",
+      "id_estado": "2",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "818",
+      "id_usuario": "20",
+      "id_permiso_menu": "156",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-18T23:47:39.391Z"
+    },
+    {
+      "id": "819",
+      "id_usuario": "24",
+      "id_permiso_menu": "156",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-18T23:47:39.391Z"
+    },
+    {
+      "id": "820",
+      "id_usuario": "30",
+      "id_permiso_menu": "156",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-18T23:47:39.391Z"
+    },
+    {
+      "id": "866",
+      "id_usuario": "24",
+      "id_permiso_menu": "157",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T01:42:43.345Z"
+    },
+    {
+      "id": "867",
+      "id_usuario": "30",
+      "id_permiso_menu": "157",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T01:42:43.345Z"
+    },
+    {
+      "id": "922",
+      "id_usuario": "13",
+      "id_permiso_menu": "156",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T16:04:04.989Z"
+    },
+    {
+      "id": "923",
+      "id_usuario": "13",
+      "id_permiso_menu": "157",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T16:04:04.989Z"
+    },
+    {
+      "id": "924",
+      "id_usuario": "13",
+      "id_permiso_menu": "167",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T16:04:04.989Z"
+    },
+    {
+      "id": "925",
+      "id_usuario": "15",
+      "id_permiso_menu": "156",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T16:04:04.989Z"
+    },
+    {
+      "id": "926",
+      "id_usuario": "15",
+      "id_permiso_menu": "157",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T16:04:04.989Z"
+    },
+    {
+      "id": "927",
+      "id_usuario": "15",
+      "id_permiso_menu": "167",
+      "id_estado": "1",
+      "id_usuario_registra": "1",
+      "fecha_registro": "2026-10-29T16:04:04.989Z"
+    },
+    {
+      "id": "928",
+      "id_usuario": "19",
+      "id_permiso_menu": "42",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "929",
+      "id_usuario": "19",
+      "id_permiso_menu": "142",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "930",
+      "id_usuario": "19",
+      "id_permiso_menu": "41",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "931",
+      "id_usuario": "19",
+      "id_permiso_menu": "152",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "932",
+      "id_usuario": "19",
+      "id_permiso_menu": "40",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "933",
+      "id_usuario": "19",
+      "id_permiso_menu": "46",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "934",
+      "id_usuario": "19",
+      "id_permiso_menu": "43",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "935",
+      "id_usuario": "19",
+      "id_permiso_menu": "146",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "936",
+      "id_usuario": "19",
+      "id_permiso_menu": "157",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "937",
+      "id_usuario": "19",
+      "id_permiso_menu": "147",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "938",
+      "id_usuario": "19",
+      "id_permiso_menu": "45",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "939",
+      "id_usuario": "19",
+      "id_permiso_menu": "150",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "940",
+      "id_usuario": "19",
+      "id_permiso_menu": "140",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "941",
+      "id_usuario": "19",
+      "id_permiso_menu": "139",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "942",
+      "id_usuario": "19",
+      "id_permiso_menu": "144",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "943",
+      "id_usuario": "19",
+      "id_permiso_menu": "39",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "944",
+      "id_usuario": "19",
+      "id_permiso_menu": "19",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "945",
+      "id_usuario": "19",
+      "id_permiso_menu": "36",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "946",
+      "id_usuario": "19",
+      "id_permiso_menu": "141",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "947",
+      "id_usuario": "19",
+      "id_permiso_menu": "21",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "948",
+      "id_usuario": "19",
+      "id_permiso_menu": "47",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "949",
+      "id_usuario": "19",
+      "id_permiso_menu": "167",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "950",
+      "id_usuario": "19",
+      "id_permiso_menu": "22",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "951",
+      "id_usuario": "19",
+      "id_permiso_menu": "20",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "952",
+      "id_usuario": "19",
+      "id_permiso_menu": "156",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "953",
+      "id_usuario": "19",
+      "id_permiso_menu": "18",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "954",
+      "id_usuario": "19",
+      "id_permiso_menu": "145",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "955",
+      "id_usuario": "19",
+      "id_permiso_menu": "148",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "956",
+      "id_usuario": "19",
+      "id_permiso_menu": "23",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "957",
+      "id_usuario": "19",
+      "id_permiso_menu": "143",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "958",
+      "id_usuario": "19",
+      "id_permiso_menu": "149",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "959",
+      "id_usuario": "19",
+      "id_permiso_menu": "151",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    },
+    {
+      "id": "960",
+      "id_usuario": "19",
+      "id_permiso_menu": "44",
+      "id_estado": "1",
+      "id_usuario_registra": "20",
+      "fecha_registro": "2026-10-29T16:59:06.153Z"
+    }
+  ],
+  "tb_permiso_menu": [
+    {
+      "id": "1",
+      "nombre": "Sistema",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "settings",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "2",
+      "nombre": "Operaciones",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "credit-card",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "3",
+      "nombre": "Seguimientos",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "activity",
+      "orden": 30,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "4",
+      "nombre": "Dashboard",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "bar-chart",
+      "orden": 40,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "5",
+      "nombre": "Reportes",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "file-text",
+      "orden": 50,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "6",
+      "nombre": "Estado",
+      "id_padre": "1",
+      "ruta": "/sistema/estado",
+      "icono": "circle",
+      "orden": 11,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "7",
+      "nombre": "Rol",
+      "id_padre": "1",
+      "ruta": "/sistema/rol",
+      "icono": "shield",
+      "orden": 12,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "8",
+      "nombre": "Sucursal",
+      "id_padre": "1",
+      "ruta": "/sistema/sucursal",
+      "icono": "building",
+      "orden": 13,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "9",
+      "nombre": "Comunidad",
+      "id_padre": "1",
+      "ruta": "/sistema/comunidad",
+      "icono": "users",
+      "orden": 14,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "10",
+      "nombre": "Usuario",
+      "id_padre": "1",
+      "ruta": "/sistema/usuario",
+      "icono": "user",
+      "orden": 15,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "11",
+      "nombre": "Permiso Menu",
+      "id_padre": "1",
+      "ruta": "/sistema/permiso-menu",
+      "icono": "menu",
+      "orden": 16,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "12",
+      "nombre": "Permiso Usuario",
+      "id_padre": "1",
+      "ruta": "/sistema/permiso-usuario",
+      "icono": "key",
+      "orden": 17,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "13",
+      "nombre": "Cliente",
+      "id_padre": "1",
+      "ruta": "/sistema/cliente",
+      "icono": "user-square",
+      "orden": 18,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "14",
+      "nombre": "Codigo Servicio",
+      "id_padre": "1",
+      "ruta": "/sistema/codigo-servicio",
+      "icono": "hash",
+      "orden": 19,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "15",
+      "nombre": "Banco",
+      "id_padre": "1",
+      "ruta": "/sistema/banco",
+      "icono": "bank",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "16",
+      "nombre": "Empresa",
+      "id_padre": "1",
+      "ruta": "/sistema/empresa",
+      "icono": "briefcase",
+      "orden": 21,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "17",
+      "nombre": "Reglas Efectivizacion",
+      "id_padre": "1",
+      "ruta": "/sistema/reglas-efectivizacion",
+      "icono": "sliders",
+      "orden": 22,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "18",
+      "nombre": "BCP",
+      "id_padre": "2",
+      "ruta": "/operaciones/bcp",
+      "icono": "credit-card-bcp",
+      "orden": 21,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "19",
+      "nombre": "BBVA",
+      "id_padre": "2",
+      "ruta": "/operaciones/bbva",
+      "icono": "credit-card-bbva",
+      "orden": 22,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "20",
+      "nombre": "Scotiabank",
+      "id_padre": "2",
+      "ruta": "/operaciones/scotiabank",
+      "icono": "credit-card-scotiabank",
+      "orden": 23,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "21",
+      "nombre": "BanBif",
+      "id_padre": "2",
+      "ruta": "/operaciones/banbif",
+      "icono": "credit-card-banbif",
+      "orden": 24,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "22",
+      "nombre": "Interbank",
+      "id_padre": "2",
+      "ruta": "/operaciones/interbank",
+      "icono": "credit-card-interbank",
+      "orden": 25,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "23",
+      "nombre": "SafetyPay",
+      "id_padre": "2",
+      "ruta": "/operaciones/safetypay",
+      "icono": "credit-card-safetypay",
+      "orden": 26,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "24",
+      "nombre": "POS",
+      "id_padre": "2",
+      "ruta": "/operaciones/pos",
+      "icono": "credit-card-pos",
+      "orden": 27,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "25",
+      "nombre": "Link Pago",
+      "id_padre": "2",
+      "ruta": "/operaciones/linkpago",
+      "icono": "credit-card-linkpago",
+      "orden": 28,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "26",
+      "nombre": "Pago Deuda",
+      "id_padre": "2",
+      "ruta": "/operaciones/pagodeuda",
+      "icono": "credit-card-deuda",
+      "orden": 29,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "27",
+      "nombre": "Seguimientos",
+      "id_padre": "3",
+      "ruta": "/seguimientos",
+      "icono": "activity",
+      "orden": 31,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "28",
+      "nombre": "Dashboard",
+      "id_padre": "4",
+      "ruta": "/dashboard",
+      "icono": "bar-chart",
+      "orden": 41,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "29",
+      "nombre": "Reportes",
+      "id_padre": "5",
+      "ruta": "/reportes",
+      "icono": "file-text",
+      "orden": 51,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-11T08:43:43.561Z"
+    },
+    {
+      "id": "30",
+      "nombre": "Caja Operativa",
+      "id_padre": "1",
+      "ruta": "/sistema/caja-operativa",
+      "icono": "bank",
+      "orden": 23,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-07-13T05:16:17.799Z"
+    },
+    {
+      "id": "31",
+      "nombre": "Atencion al Cliente",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "users",
+      "orden": 30,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-08-01T13:06:11.130Z"
+    },
+    {
+      "id": "33",
+      "nombre": "Clientes",
+      "id_padre": "31",
+      "ruta": "/atencion/cliente",
+      "icono": "user-square",
+      "orden": 31,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-08-01T13:06:11.130Z"
+    },
+    {
+      "id": "34",
+      "nombre": "Operaciones",
+      "id_padre": "3",
+      "ruta": "/seguimientos/operaciones",
+      "icono": "credit-card",
+      "orden": 32,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-08-03T13:56:32.185Z"
+    },
+    {
+      "id": "35",
+      "nombre": "Pago Deuda",
+      "id_padre": "3",
+      "ruta": "/seguimientos/pago-deuda",
+      "icono": "refresh-cw",
+      "orden": 33,
+      "id_estado": "2",
+      "id_usuario": "1",
+      "fecha_registro": "2026-08-03T13:56:32.185Z"
+    },
+    {
+      "id": "36",
+      "nombre": "Cierre de Caja",
+      "id_padre": "5",
+      "ruta": "/reportes/cierre-caja",
+      "icono": "file-text",
+      "orden": 52,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-08-04T13:25:05.543Z"
+    },
+    {
+      "id": "37",
+      "nombre": "Metricas Bancarias",
+      "id_padre": "5",
+      "ruta": "/reportes/metricas-bancarias",
+      "icono": "bar-chart",
+      "orden": 53,
+      "id_estado": "1",
+      "id_usuario": "2",
+      "fecha_registro": "2026-09-15T00:32:01.786Z"
+    },
+    {
+      "id": "38",
+      "nombre": "Compensaciones",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "coins-stacked",
+      "orden": 60,
+      "id_estado": "2",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "39",
+      "nombre": "Resumen",
+      "id_padre": "132",
+      "ruta": "/compensaciones/resumen",
+      "icono": "bar-chart",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "40",
+      "nombre": "Colaboradores",
+      "id_padre": "133",
+      "ruta": "/compensaciones/colaboradores",
+      "icono": "users",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "41",
+      "nombre": "Asistencia",
+      "id_padre": "133",
+      "ruta": "/compensaciones/asistencia",
+      "icono": "activity",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "42",
+      "nombre": "Todos los registros",
+      "id_padre": "136",
+      "ruta": "/compensaciones/evidencias",
+      "icono": "file-text",
+      "orden": 30,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "43",
+      "nombre": "Incidencias",
+      "id_padre": "136",
+      "ruta": "/compensaciones/incidencias",
+      "icono": "alert-circle",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "44",
+      "nombre": "Liquidaciones",
+      "id_padre": "137",
+      "ruta": "/compensaciones/liquidaciones",
+      "icono": "coins-stacked",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "45",
+      "nombre": "Cierres",
+      "id_padre": "137",
+      "ruta": "/compensaciones/cierres",
+      "icono": "shield",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "46",
+      "nombre": "Configuración",
+      "id_padre": "138",
+      "ruta": "/compensaciones/configuracion",
+      "icono": "settings",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "47",
+      "nombre": "Reportes",
+      "id_padre": "138",
+      "ruta": "/compensaciones/reportes",
+      "icono": "bar-chart",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-09-22T01:10:34.197Z"
+    },
+    {
+      "id": "132",
+      "nombre": "Vista general",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "bar-chart",
+      "orden": 60,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "133",
+      "nombre": "Personal",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "users",
+      "orden": 61,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "134",
+      "nombre": "Gestión comercial",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "briefcase",
+      "orden": 62,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "135",
+      "nombre": "Innovación y redes",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "star",
+      "orden": 63,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "136",
+      "nombre": "Control",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "shield",
+      "orden": 64,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "137",
+      "nombre": "Liquidaciones",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "coins-stacked",
+      "orden": 65,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "138",
+      "nombre": "Gestión de bonos",
+      "id_padre": null,
+      "ruta": null,
+      "icono": "sliders",
+      "orden": 66,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "139",
+      "nombre": "Calificaciones",
+      "id_padre": "133",
+      "ruta": "/compensaciones/calificaciones",
+      "icono": "star",
+      "orden": 30,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "140",
+      "nombre": "Llamadas",
+      "id_padre": "134",
+      "ruta": "/compensaciones/llamadas",
+      "icono": "phone",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "141",
+      "nombre": "Referidos",
+      "id_padre": "134",
+      "ruta": "/compensaciones/referidos",
+      "icono": "users",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "142",
+      "nombre": "Tarjetas erróneas",
+      "id_padre": "134",
+      "ruta": "/compensaciones/tarjetas-erroneas",
+      "icono": "credit-card",
+      "orden": 30,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "143",
+      "nombre": "Alertas tempranas",
+      "id_padre": "136",
+      "ruta": "/compensaciones/otros-bonos/alerta_temprana",
+      "icono": "coins-stacked",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "144",
+      "nombre": "Colaborador del mes",
+      "id_padre": "133",
+      "ruta": "/compensaciones/otros-bonos/colaborador_mes_atenciones",
+      "icono": "coins-stacked",
+      "orden": 50,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "145",
+      "nombre": "Meta SafetyPay",
+      "id_padre": "134",
+      "ruta": "/compensaciones/otros-bonos/meta_sede_safetypay",
+      "icono": "coins-stacked",
+      "orden": 60,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "146",
+      "nombre": "Ideas de mejora",
+      "id_padre": "135",
+      "ruta": "/compensaciones/otros-bonos/propuesta_innovacion",
+      "icono": "coins-stacked",
+      "orden": 10,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "147",
+      "nombre": "Puntualidad",
+      "id_padre": "133",
+      "ruta": "/compensaciones/otros-bonos/bono_puntualidad",
+      "icono": "coins-stacked",
+      "orden": 40,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "148",
+      "nombre": "Clientes recuperados",
+      "id_padre": "134",
+      "ruta": "/compensaciones/otros-bonos/recuperacion_cliente",
+      "icono": "coins-stacked",
+      "orden": 40,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "149",
+      "nombre": "TikTok Live",
+      "id_padre": "135",
+      "ruta": "/compensaciones/otros-bonos/tiktok_live",
+      "icono": "coins-stacked",
+      "orden": 20,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "150",
+      "nombre": "Abandono comercial",
+      "id_padre": "134",
+      "ruta": "/compensaciones/otros-bonos/reporte_abandono",
+      "icono": "coins-stacked",
+      "orden": 50,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "151",
+      "nombre": "Equipo puntual",
+      "id_padre": "133",
+      "ruta": "/compensaciones/otros-bonos/liderazgo_subordinado",
+      "icono": "coins-stacked",
+      "orden": 60,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "152",
+      "nombre": "Videos virales",
+      "id_padre": "135",
+      "ruta": "/compensaciones/otros-bonos/video_viral",
+      "icono": "coins-stacked",
+      "orden": 30,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-16T20:38:48.297Z"
+    },
+    {
+      "id": "156",
+      "nombre": "Mis atenciones",
+      "id_padre": "134",
+      "ruta": "/compensaciones/atenciones",
+      "icono": "users",
+      "orden": 5,
+      "id_estado": "1",
+      "id_usuario": null,
+      "fecha_registro": "2026-10-18T23:47:39.391Z"
+    },
+    {
+      "id": "157",
+      "nombre": "Mis Bonos y Descuentos",
+      "id_padre": "137",
+      "ruta": "/compensaciones/mis-bonos-descuentos",
+      "icono": "coins-stacked",
+      "orden": 11,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-10-29T01:42:43.345Z"
+    },
+    {
+      "id": "167",
+      "nombre": "Auditoria Activa",
+      "id_padre": "132",
+      "ruta": "/compensaciones/auditoria-activa",
+      "icono": "shield",
+      "orden": 65,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_registro": "2026-10-29T16:04:04.989Z"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "base": "5169f31ca7fc03db1de5e681b077f6254883f93e",
+  "commit": "1cf9074a9d782e94724804cb96b52a5d5772f7b4",
+  "files": [
+    "src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx",
+    "src/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial.tsx",
+    "src/features/reportes/services/reporte-cierre-caja-download.tsx",
+    "src/features/reportes/services/reporte-cierre-caja.service.test.ts",
+    "src/features/reportes/services/reporte-pos-export.test.tsx",
+    "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql"
+  ]
+}

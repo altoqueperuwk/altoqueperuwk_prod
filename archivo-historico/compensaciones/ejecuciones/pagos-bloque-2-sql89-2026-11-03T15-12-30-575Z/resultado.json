@@ -1,0 +1,16 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "438e041a78f8c5bfdc8cd4c068a28446572bfcf35866d83cfa5f5d18890631e7",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Menu exacto de capturas asignadas; sin supervision laboral",
+    "Cliente nuevo propio, duplicado rechazado, innovacion idempotente sin autoaprobar, referido y QR con concepto/tarifa presencial propios",
+    "TikTok exige evidencia propia y gestor operativo real; respeta tarifa de Pagos y retira elegibilidad al revertir el pago",
+    "Deteccion: cartera exacta, originales conservados, idempotencia y duplicados por hecho, sin importe pendiente ni bypass generico/privado",
+    "Abandono exige mas de 20 minutos; error posterior al pago rechazado; atribucion del cliente queda en revision, calificacion enlaza fuente",
+    "Lectura ajena denegada, revision independiente reconoce una unidad por deteccion y S/0.30 por calificacion de Pagos",
+    "Los cuatro cargos registran innovacion propia; asignacion vencida impide nuevas capturas y lecturas operativas"
+  ]
+}

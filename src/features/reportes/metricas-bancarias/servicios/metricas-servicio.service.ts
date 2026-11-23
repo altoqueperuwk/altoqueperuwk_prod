@@ -256,7 +256,11 @@ export const metricasServicioService = {
                 montoPendiente: numberValue(summary.monto_pendiente),
             },
             serie: arrayValue(raw.serie).map((row) => ({ periodo: textValue(row.periodo, ""), operaciones: numberValue(row.operaciones), ganancias: numberValue(row.ganancias) })),
-            comisiones: arrayValue(raw.comisiones).map(mapFinancials),
+            comisiones: arrayValue(raw.comisiones).map((row) => ({
+                ...mapFinancials(row),
+                idCuentaComision: nullableNumber(row.id_cuenta_comision),
+                cuentaComision: textValue(row.cuenta_comision, "Sin cuenta"),
+            })),
             comunidades: arrayValue(raw.comunidades).map((row) => ({
                 ...mapFinancials(row),
                 idComunidad: nullableNumber(row.id_comunidad),

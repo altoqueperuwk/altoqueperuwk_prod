@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "Mi Dashboard": 24,
+    "Conservar Opción": 8,
+    "Reutilizar Módulo": 6,
+    "Unificar Capturas": 6
+  },
+  "errors": {
+    "recordCount": 1,
+    "truncated": false,
+    "metadata": {
+      "revision": "awuw4o",
+      "target": {
+        "id": "wb/4ws88z",
+        "beforeLines": 0,
+        "afterLines": 0
+      },
+      "kind": {
+        "requested": "match",
+        "tokens": [
+          "match"
+        ]
+      },
+      "include": {
+        "tokens": []
+      },
+      "exclude": {
+        "tokens": []
+      },
+      "notices": []
+    }
+  }
+}

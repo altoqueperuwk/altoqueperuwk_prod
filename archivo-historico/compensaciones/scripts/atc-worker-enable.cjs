@@ -1,0 +1,22 @@
+const fs=require('node:fs'),path=require('node:path');
+const {connection,artifactDir}=require('./db-development.cjs');
+const c=connection(process.env.ATC_PG_MODULE||'C:/Users/Lenovo/AppData/Local/Temp/codex-compensacion-pg-5b9fbd7dcd6041278643b580fc8ae5c2/node_modules/pg');
+(async()=>{await c.connect();const dir=artifactDir('ATC-WORKER');try{
+ await c.query("BEGIN; SET LOCAL lock_timeout='3s'; SET LOCAL statement_timeout='90s'");
+ const admin=(await c.query("SELECT u.auth_user_id FROM tb_usuario u JOIN tb_estado e ON e.id=u.id_estado WHERE u.id_rol=1 AND u.auth_user_id IS NOT NULL AND upper(btrim(e.nombre))='ACTIVO' ORDER BY u.id LIMIT 1")).rows[0];
+ await c.query("SELECT set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[admin.auth_user_id,JSON.stringify({sub:admin.auth_user_id,role:'authenticated'})]);
+ const period=(await c.query("SELECT public.f_post_tb_compensacion_periodo_abrir(date_trunc('month',now() AT TIME ZONE 'America/Lima')::date,NULL,'America/Lima') resultado")).rows[0];
+ await c.query("SELECT public.f_private_compensacion_seguimiento_encolar(periodo,'INSTALACION_ATC_MOTOR') FROM public.tb_compensacion_periodo WHERE estado_periodo NOT IN ('APROBADO','CERRADO')");
+ const cycle=(await c.query('SELECT public.f_private_compensacion_seguimiento_ciclo(25) resultado')).rows[0];
+ if(cycle.resultado.errores)throw Error('Worker reported '+cycle.resultado.errores+' failures; rolled back');
+ const existing=(await c.query("SELECT jobid,schedule,command,active FROM cron.job WHERE jobname='compensaciones-atc-seguimiento'")).rows;
+ if(existing.length>1)throw Error('Duplicate scheduler jobs');
+ if(existing.length && (existing[0].schedule!=='* * * * *'||existing[0].command!=='SELECT public.f_private_compensacion_seguimiento_ciclo(25);'))throw Error('Existing job differs; review required');
+ let jobId=existing[0]?.jobid;
+ if(!jobId)jobId=(await c.query("SELECT cron.schedule('compensaciones-atc-seguimiento','* * * * *','SELECT public.f_private_compensacion_seguimiento_ciclo(25);') jobid")).rows[0].jobid;
+ if(existing.length&&!existing[0].active)await c.query('SELECT cron.alter_job($1,active:=true)',[jobId]);
+ await c.query('COMMIT');
+ const stats=(await c.query("SELECT count(*)::int snapshots,count(*) FILTER(WHERE requiere_revision)::int revision FROM public.tb_compensacion_seguimiento_resultado")).rows[0];
+ fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify({environment:'development',committed:true,period,cycle,jobId,stats},null,2));
+ console.log(JSON.stringify({dir,environment:'development',committed:true,period,cycle,jobId,stats},null,2));
+}catch(e){await c.query('ROLLBACK').catch(()=>{});fs.writeFileSync(path.join(dir,'failure.json'),JSON.stringify({error:e.message,code:e.code,committed:false}));throw e;}finally{await c.end()}})().catch(e=>{console.error(e.message);process.exitCode=1});

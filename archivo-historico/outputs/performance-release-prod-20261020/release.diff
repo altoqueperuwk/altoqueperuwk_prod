@@ -1,0 +1,2504 @@
+diff --git a/backend/backend_implementacion/03.operacion_proceso_y_excel.sql b/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
+index afe6449..e400e4b 100644
+--- a/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
++++ b/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
+@@ -189,6 +189,10 @@ ALTER TABLE public.tb_operacion_proceso
+   ADD COLUMN IF NOT EXISTS id_pos bigint,
+   ADD COLUMN IF NOT EXISTS nombre_pos character varying;
+ 
++-- Indices de relaciones ya existentes en produccion. Ejecutar fuera de BEGIN/COMMIT.
++CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_tb_operacion_proceso_match ON public.tb_operacion_proceso USING btree (id_operacion_match);
++CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_tb_operacion_proceso_padre ON public.tb_operacion_proceso USING btree (id_operacion_padre);
++
+ CREATE INDEX IF NOT EXISTS idx_tb_operacion_proceso_pos
+   ON public.tb_operacion_proceso (id_pos, id_empresa_pos);
+ 
+@@ -3435,17 +3439,11 @@ Reglas:
+   - si una operacion entra en conflicto, rechaza el lote completo;
+   - reutiliza la logica de pago individual para conservar los movimientos actuales.
+ */
+-CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_pagado_lote(
+-  p_ids_operaciones jsonb,
+-  p_id_estado bigint,
+-  p_nombre_estado character varying,
+-  p_id_usuario_gestor bigint DEFAULT NULL,
+-  p_nombre_usuario_gestor character varying DEFAULT NULL
+-)
+-RETURNS jsonb
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_pagado_lote(p_ids_operaciones jsonb, p_id_estado bigint, p_nombre_estado character varying, p_id_usuario_gestor bigint DEFAULT NULL::bigint, p_nombre_usuario_gestor character varying DEFAULT NULL::character varying)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $function$
+ DECLARE
+   v_ids bigint[];
+   v_id bigint;
+@@ -3456,6 +3454,7 @@ DECLARE
+   v_ruta character varying;
+   v_rutas character varying[];
+   v_ruta_sync character varying;
++  v_id_caja_sync bigint;
+ BEGIN
+   IF p_ids_operaciones IS NULL OR jsonb_typeof(p_ids_operaciones) <> 'array' THEN
+     RETURN jsonb_build_object(
+@@ -3567,7 +3566,17 @@ BEGIN
+   PERFORM set_config('app.defer_kpi_sync', 'off', true);
+ 
+   FOREACH v_ruta_sync IN ARRAY COALESCE(v_rutas, ARRAY[]::character varying[]) LOOP
+-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(v_ruta_sync, p_id_usuario_gestor);
++    IF v_ruta_sync IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif') THEN
++      FOR v_id_caja_sync IN
++        SELECT DISTINCT oc.id_caja FROM public.tb_operacion_caja oc
++        WHERE oc.id_operacion_proceso = ANY(v_ids) AND oc.id_caja_cierre IS NULL
++        ORDER BY oc.id_caja
++      LOOP
++        PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_id_caja_sync, p_id_usuario_gestor);
++      END LOOP;
++    ELSE
++      PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(v_ruta_sync, p_id_usuario_gestor);
++    END IF;
+     PERFORM public.f_sync_tb_ruta_operacion_kpi_operacion(v_ruta_sync, p_id_usuario_gestor);
+   END LOOP;
+ 
+@@ -3577,7 +3586,7 @@ BEGIN
+     'detalle', '[]'::jsonb
+   );
+ END;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_patch_tb_operacion_proceso_directo_caja
+@@ -6491,48 +6500,8 @@ BEGIN
+ END;
+ $$;
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN (
+-  'f_get_tb_operacion_retencion_hardcodeada',
+-  'f_get_tb_operacion_calculo_comision_servicio',
+-  'f_get_tb_operacion_proceso',
+-  'f_post_tb_operacion_proceso',
+-  'f_post_tb_operacion_proceso_excel',
+-  'f_post_tb_operacion_proceso_excel_ganancia',
+-  'f_patch_tb_operacion_proceso_derivacion',
+-  'f_patch_tb_operacion_proceso_devolver_derivacion',
+-  'f_patch_tb_operacion_proceso_retencion',
+-  'f_patch_tb_operacion_proceso_reanudar',
+-  'f_patch_tb_operacion_proceso_pagado',
+-  'f_patch_tb_operacion_proceso_pagado_lote',
+-  'f_patch_tb_operacion_proceso_directo_caja',
+-  'f_patch_tb_operacion_proceso_directo_caja_lote',
+-  'f_patch_tb_operacion_proceso_revertir_directo_caja',
+-  'f_patch_tb_operacion_proceso_reanudar_lote',
+-  'f_patch_tb_operacion_proceso_reanudar_post_cierre'
+-)
+-ORDER BY n.nspname, p.proname;
+-
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN ('f_patch_tb_operacion_proceso_pagado')
+-ORDER BY n.nspname, p.proname;
+-
+--- Entrega puntual: eliminacion de Link Pago (sin cambios de retencion BCP).
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN ('f_patch_tb_operacion_proceso_eliminar')
+-ORDER BY n.nspname, p.proname;
++
++SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
++WHERE p.proname IN ('f_patch_tb_operacion_proceso_pagado_lote')
++ORDER BY n.nspname,p.proname;
+diff --git a/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql b/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
+index 1d79bbd..9ec1eab 100644
+--- a/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
++++ b/backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
+@@ -574,6 +574,10 @@ CREATE TABLE IF NOT EXISTS public.tb_ruta_operacion_kpi (
+ ALTER TABLE public.tb_ruta_operacion_kpi
+   ADD COLUMN IF NOT EXISTS fuera_horario numeric NOT NULL DEFAULT 0;
+ 
++CREATE OR REPLACE VIEW public.v_ruta_operacion_metadata AS
++SELECT id, ruta, id_estado, id_usuario, fecha_registro FROM public.tb_ruta_operacion_kpi;
++REVOKE ALL ON public.v_ruta_operacion_metadata FROM PUBLIC, anon, authenticated;
++
+ /*
+ Funcion: f_get_tb_ruta_operacion_kpi
+ Objetivo:
+@@ -582,38 +586,43 @@ Objetivo:
+   movimientos no comerciales se leen desde tb_operacion_caja. Caja inicial y
+   caja actual se mantienen en tb_caja_operativa.
+ */
+-CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi(
+-  p_id bigint DEFAULT NULL,
+-  p_ruta character varying DEFAULT NULL,
+-  p_id_empresa bigint DEFAULT NULL,
+-  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,
+-  p_id_estado bigint DEFAULT NULL
+-)
+-RETURNS TABLE (
+-  id bigint,
+-  ruta character varying,
+-  caja_inicial numeric,
+-  caja_actual numeric,
+-  total_recaudado numeric,
+-  ingresos numeric,
+-  salidas numeric,
+-  gastos_operacionales numeric,
+-  ganancias numeric,
+-  ingresos_retenidos numeric,
+-  fuera_horario numeric,
+-  pendiente_depositar numeric,
+-  total_efectivizacion integer,
+-  total_pago_deuda integer,
+-  id_estado bigint,
+-  nombre_estado character varying,
+-  id_usuario bigint,
+-  nombre_usuario character varying,
+-  fecha_registro timestamp with time zone
+-)
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi(p_id bigint DEFAULT NULL::bigint, p_ruta character varying DEFAULT NULL::character varying, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_id_estado bigint DEFAULT NULL::bigint)
++ RETURNS TABLE(id bigint, ruta character varying, caja_inicial numeric, caja_actual numeric, total_recaudado numeric, ingresos numeric, salidas numeric, gastos_operacionales numeric, ganancias numeric, ingresos_retenidos numeric, fuera_horario numeric, pendiente_depositar numeric, total_efectivizacion integer, total_pago_deuda integer, id_estado bigint, nombre_estado character varying, id_usuario bigint, nombre_usuario character varying, fecha_registro timestamp with time zone)
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $function$
+ BEGIN
++  -- Compatibilidad: los lectores antiguos de bancos no consumen el cache
++  -- comercial, que ya no se recalcula en cada movimiento.
++  IF p_ruta IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif')
++     AND (p_id_estado IS NULL OR p_id_estado = 1)
++     AND EXISTS (SELECT 1 FROM public.v_ruta_operacion_metadata m WHERE m.ruta = p_ruta AND m.id_estado = 1) THEN
++    RETURN QUERY
++    SELECT v.id, v.ruta, v.caja_inicial, v.caja_actual, v.total_recaudado,
++      v.ingresos, v.salidas, v.gastos_operacionales, v.ganancias,
++      v.ingresos_retenidos, v.fuera_horario, v.pendiente_depositar,
++      v.total_efectivizacion, v.total_pago_deuda, v.id_estado,
++      v.nombre_estado, v.id_usuario, v.nombre_usuario, v.fecha_registro
++    FROM public.f_get_tb_ruta_operacion_kpi_operaciones_v2(
++      p_ruta, p_id_empresa, p_id_empresa_cuenta_bancaria
++    ) v
++    WHERE (p_id IS NULL OR v.id = p_id)
++      AND (p_id_estado IS NULL OR v.id_estado = p_id_estado);
++    RETURN;
++  ELSIF p_ruta IS NULL THEN
++    RETURN QUERY
++    SELECT v.*
++    FROM public.v_ruta_operacion_metadata m
++    CROSS JOIN LATERAL public.f_get_tb_ruta_operacion_kpi(
++      p_id := m.id, p_ruta := m.ruta, p_id_empresa := p_id_empresa,
++      p_id_empresa_cuenta_bancaria := p_id_empresa_cuenta_bancaria,
++      p_id_estado := p_id_estado
++    ) v
++    WHERE (p_id IS NULL OR m.id = p_id)
++    ORDER BY v.ruta, v.id;
++    RETURN;
++  END IF;
++
+   IF p_id_empresa IS NOT NULL OR p_id_empresa_cuenta_bancaria IS NOT NULL THEN
+     RETURN QUERY
+     WITH base AS (
+@@ -1387,7 +1396,7 @@ BEGIN
+     AND (p_id_estado IS NULL OR k.id_estado = p_id_estado)
+   ORDER BY k.ruta, k.id;
+ END;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_get_tb_ruta_operacion_ganancias_efectivizacion
+@@ -1667,15 +1676,11 @@ Uso:
+   - retenciones
+   - flujo Pago Deuda
+ */
+-CREATE OR REPLACE FUNCTION public.f_sync_tb_ruta_operacion_kpi_operacion(
+-  p_ruta character varying,
+-  p_id_usuario bigint,
+-  p_incluir_resultado boolean
+-)
+-RETURNS jsonb
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_sync_tb_ruta_operacion_kpi_operacion(p_ruta character varying, p_id_usuario bigint, p_incluir_resultado boolean)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $function$
+ DECLARE
+   v_estado_activo_id bigint;
+   v_result jsonb;
+@@ -1684,6 +1689,18 @@ BEGIN
+     RETURN NULL;
+   END IF;
+ 
++  -- Los importes de estos bancos se consultan en vivo. Mantener el camino
++  -- antiguo solo para inicializar una ruta sin metadatos y rutas no migradas.
++  IF p_ruta IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif')
++     AND EXISTS (SELECT 1 FROM public.v_ruta_operacion_metadata m WHERE m.ruta = p_ruta) THEN
++    IF p_incluir_resultado THEN
++      SELECT to_jsonb(x) INTO v_result
++      FROM public.f_get_tb_ruta_operacion_kpi(p_ruta := p_ruta) x LIMIT 1;
++      RETURN v_result;
++    END IF;
++    RETURN NULL;
++  END IF;
++
+   -- HOTFIX 2026-10-20: coordinacion transaccional sin espera, compartida por ambos KPI.
+   -- Si hay conflicto se aborta; nunca se omite la sincronizacion contable.
+   IF NOT pg_catalog.pg_try_advisory_xact_lock(
+@@ -1785,18 +1802,18 @@ BEGIN
+ 
+   RETURN v_result;
+ END;
+-$$;
+-
+-CREATE OR REPLACE FUNCTION public.f_sync_tb_ruta_operacion_kpi_operacion(
+-  p_ruta character varying,
+-  p_id_usuario bigint DEFAULT NULL
+-)
+-RETURNS jsonb
+-LANGUAGE sql
+-SECURITY DEFINER
+-AS $$
+-  SELECT public.f_sync_tb_ruta_operacion_kpi_operacion(p_ruta, p_id_usuario, true);
+-$$;
++$function$
++
++CREATE OR REPLACE FUNCTION public.f_sync_tb_ruta_operacion_kpi_operacion(p_ruta character varying, p_id_usuario bigint DEFAULT NULL::bigint)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++ SET statement_timeout TO '10min'
++AS $function$
++BEGIN
++  RETURN public.f_sync_tb_ruta_operacion_kpi_operacion(p_ruta, p_id_usuario, true);
++END;
++$function$
+ 
+ /*
+ Funcion: f_get_tb_operacion_bandeja_badges
+@@ -5591,36 +5608,69 @@ Reglas compactas:
+   - monto_ganancia queda congelado como dato de reporte, sin alterar por si solo
+     el saldo porque ya esta implÃ­cito en la combinacion ingreso/gasto.
+ */
+-CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja(
++CREATE OR REPLACE FUNCTION public.f_sync_tb_caja_operativa_despues_movimiento(
+   p_id_caja bigint,
+-  p_tipo_origen character varying,
+-  p_tipo_movimiento character varying,
+-  p_id_operacion_caja_relacionada bigint DEFAULT NULL,
+-  p_id_operacion_proceso bigint DEFAULT NULL,
+-  p_id_codigo_servicio bigint DEFAULT NULL,
+-  p_nombre_codigo_servicio character varying DEFAULT NULL,
+-  p_dni_cliente character varying DEFAULT NULL,
+-  p_nombre_cliente character varying DEFAULT NULL,
+-  p_codigo_operacion character varying DEFAULT NULL,
+-  p_id_categoria_movimiento bigint DEFAULT NULL,
+-  p_nombre_categoria_movimiento character varying DEFAULT NULL,
+-  p_detalle character varying DEFAULT NULL,
+-  p_id_banco_tercero bigint DEFAULT NULL,
+-  p_nombre_banco_tercero character varying DEFAULT NULL,
+-  p_monto_ingreso numeric DEFAULT 0,
+-  p_monto_gasto numeric DEFAULT 0,
+-  p_monto_ganancia numeric DEFAULT 0,
+-  p_monto_salida numeric DEFAULT 0,
+-  p_flag_contabiliza_operacion boolean DEFAULT true,
+-  p_id_estado bigint DEFAULT NULL,
+-  p_id_usuario bigint DEFAULT NULL,
+-  p_nombre_usuario character varying DEFAULT NULL,
+-  p_tipo_facturacion character varying DEFAULT 'Boleta'
++  p_id_usuario bigint DEFAULT NULL
+ )
+-RETURNS jsonb
++RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
++SET search_path = public
+ AS $$
++DECLARE
++  v_caja public.tb_caja_operativa%ROWTYPE;
++  v_ruta character varying;
++BEGIN
++  SELECT c.* INTO v_caja FROM public.tb_caja_operativa c
++  WHERE c.id = p_id_caja FOR UPDATE OF c NOWAIT;
++  IF NOT FOUND THEN RAISE EXCEPTION 'La caja no existe.'; END IF;
++
++  FOR v_ruta IN
++    SELECT rc.ruta FROM public.tb_ruta_operacion_caja rc
++    WHERE rc.id_empresa = v_caja.id_empresa
++      AND rc.id_empresa_cuenta_bancaria = v_caja.id_empresa_cuenta_bancaria
++      AND rc.id_estado = 1 ORDER BY rc.ruta
++  LOOP
++    IF v_ruta IN ('bcp', 'interbank', 'scotiabank', 'bbva', 'banbif') THEN
++      UPDATE public.tb_caja_operativa c
++      SET ingresos_retenido = COALESCE((
++        SELECT SUM(op.monto_deposito_cliente)
++        FROM public.tb_operacion_proceso op
++        WHERE op.flag_retenido = true
++          AND COALESCE(op.flag_fuera_horario, false) = false
++          AND op.id_empresa_ingreso = c.id_empresa
++          AND op.id_empresa_cuenta_ingreso = c.id_empresa_cuenta_bancaria
++          AND COALESCE(op.ruta_destino, op.ruta_origen) = v_ruta
++          AND op.id_caja_cierre IS NULL
++          AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
++          AND NOT EXISTS (
++            SELECT 1 FROM public.tb_operacion_caja oc
++            WHERE oc.id_operacion_proceso = op.id
++              AND oc.id_caja_cierre IS NOT NULL
++              AND UPPER(BTRIM(COALESCE(oc.tipo_movimiento, ''))) = 'INGRESO'
++          )
++          AND NOT EXISTS (
++            SELECT 1 FROM public.tb_ruta_operacion_caja rc
++            WHERE rc.ruta = v_ruta AND rc.id_estado = 1
++              AND rc.id_empresa = c.id_empresa
++              AND rc.id_empresa_cuenta_bancaria = c.id_empresa_cuenta_bancaria
++              AND op.fecha_registro < c.fecha_apertura
++          )
++      ), 0)
++      WHERE c.id = p_id_caja AND c.id_estado = 1;
++    ELSE
++      PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(v_ruta, p_id_usuario);
++    END IF;
++  END LOOP;
++END;
++$$;
++REVOKE ALL ON FUNCTION public.f_sync_tb_caja_operativa_despues_movimiento(bigint,bigint) FROM PUBLIC, anon, authenticated;
++
++CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja(p_id_caja bigint, p_tipo_origen character varying, p_tipo_movimiento character varying, p_id_operacion_caja_relacionada bigint DEFAULT NULL::bigint, p_id_operacion_proceso bigint DEFAULT NULL::bigint, p_id_codigo_servicio bigint DEFAULT NULL::bigint, p_nombre_codigo_servicio character varying DEFAULT NULL::character varying, p_dni_cliente character varying DEFAULT NULL::character varying, p_nombre_cliente character varying DEFAULT NULL::character varying, p_codigo_operacion character varying DEFAULT NULL::character varying, p_id_categoria_movimiento bigint DEFAULT NULL::bigint, p_nombre_categoria_movimiento character varying DEFAULT NULL::character varying, p_detalle character varying DEFAULT NULL::character varying, p_id_banco_tercero bigint DEFAULT NULL::bigint, p_nombre_banco_tercero character varying DEFAULT NULL::character varying, p_monto_ingreso numeric DEFAULT 0, p_monto_gasto numeric DEFAULT 0, p_monto_ganancia numeric DEFAULT 0, p_monto_salida numeric DEFAULT 0, p_flag_contabiliza_operacion boolean DEFAULT true, p_id_estado bigint DEFAULT NULL::bigint, p_id_usuario bigint DEFAULT NULL::bigint, p_nombre_usuario character varying DEFAULT NULL::character varying, p_tipo_facturacion character varying DEFAULT 'Boleta'::character varying)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $function$
+ DECLARE
+   v_caja record;
+   v_estado_id bigint;
+@@ -5838,11 +5888,7 @@ BEGIN
+ 
+   -- Las cargas Excel difieren esta sincronizacion y la ejecutan una vez al final.
+   IF current_setting('app.defer_kpi_sync', true) IS DISTINCT FROM 'on' THEN
+-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario)
+-    FROM public.tb_ruta_operacion_caja rc
+-    WHERE rc.id_empresa = v_caja.id_empresa
+-      AND rc.id_empresa_cuenta_bancaria = v_caja.id_empresa_cuenta_bancaria
+-      AND rc.id_estado = 1;
++    PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_caja.id, p_id_usuario);
+   END IF;
+ 
+   RETURN (
+@@ -5851,7 +5897,7 @@ BEGIN
+     LIMIT 1
+   );
+ END;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_post_tb_operacion_caja_contraparte
+@@ -5968,22 +6014,11 @@ Objetivo:
+   Aplicar o revertir en tb_caja_operativa el impacto financiero de un movimiento
+   de caja, usando la misma semantica de f_post_tb_operacion_caja.
+ */
+-CREATE OR REPLACE FUNCTION public.f_apply_tb_operacion_caja_delta(
+-  p_id_caja bigint,
+-  p_tipo_movimiento character varying,
+-  p_nombre_estado character varying DEFAULT NULL,
+-  p_monto_ingreso numeric DEFAULT 0,
+-  p_monto_gasto numeric DEFAULT 0,
+-  p_monto_ganancia numeric DEFAULT 0,
+-  p_monto_salida numeric DEFAULT 0,
+-  p_flag_contabiliza_operacion boolean DEFAULT true,
+-  p_factor integer DEFAULT 1,
+-  p_id_usuario bigint DEFAULT NULL
+-)
+-RETURNS numeric
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_apply_tb_operacion_caja_delta(p_id_caja bigint, p_tipo_movimiento character varying, p_nombre_estado character varying DEFAULT NULL::character varying, p_monto_ingreso numeric DEFAULT 0, p_monto_gasto numeric DEFAULT 0, p_monto_ganancia numeric DEFAULT 0, p_monto_salida numeric DEFAULT 0, p_flag_contabiliza_operacion boolean DEFAULT true, p_factor integer DEFAULT 1, p_id_usuario bigint DEFAULT NULL::bigint)
++ RETURNS numeric
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $function$
+ DECLARE
+   v_caja record;
+   v_tipo_movimiento character varying;
+@@ -6057,16 +6092,12 @@ BEGIN
+ 
+   -- Los lotes de pago sincronizan el KPI una sola vez al finalizar.
+   IF current_setting('app.defer_kpi_sync', true) IS DISTINCT FROM 'on' THEN
+-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario)
+-    FROM public.tb_ruta_operacion_caja rc
+-    WHERE rc.id_empresa = v_caja.id_empresa
+-      AND rc.id_empresa_cuenta_bancaria = v_caja.id_empresa_cuenta_bancaria
+-      AND rc.id_estado = 1;
++    PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_caja.id, p_id_usuario);
+   END IF;
+ 
+   RETURN v_saldo_nuevo;
+ END;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_patch_tb_operacion_caja_revertir_informativa
+@@ -6171,18 +6202,11 @@ AS $$
+   ), 0);
+ $$;
+ 
+-CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja_desde_proceso(
+-  p_id_operacion_proceso bigint,
+-  p_tipo_origen character varying DEFAULT 'EFECTIVIZACION',
+-  p_tipo_movimiento character varying DEFAULT NULL,
+-  p_id_usuario bigint DEFAULT NULL,
+-  p_nombre_usuario character varying DEFAULT NULL,
+-  p_id_estado bigint DEFAULT NULL
+-)
+-RETURNS jsonb
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja_desde_proceso(p_id_operacion_proceso bigint, p_tipo_origen character varying DEFAULT 'EFECTIVIZACION'::character varying, p_tipo_movimiento character varying DEFAULT NULL::character varying, p_id_usuario bigint DEFAULT NULL::bigint, p_nombre_usuario character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $function$
+ DECLARE
+   v_op record;
+   v_mov record;
+@@ -6616,11 +6640,7 @@ BEGIN
+       WHERE id = v_id_caja;
+ 
+       IF current_setting('app.defer_kpi_sync', true) IS DISTINCT FROM 'on' THEN
+-        PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario)
+-        FROM public.tb_ruta_operacion_caja rc
+-        WHERE rc.id_empresa = v_caja_destino.id_empresa
+-          AND rc.id_empresa_cuenta_bancaria = v_caja_destino.id_empresa_cuenta_bancaria
+-          AND rc.id_estado = 1;
++        PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(v_id_caja, p_id_usuario);
+       END IF;
+     ELSE
+       PERFORM public.f_apply_tb_operacion_caja_delta(
+@@ -6773,7 +6793,7 @@ BEGIN
+ 
+   RETURN v_result;
+ END;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_patch_tb_operacion_caja
+@@ -7722,38 +7742,11 @@ Objetivo:
+   las salidas manuales se leen desde los movimientos OTROS del formulario
+   Ingreso y Salidas. Las funciones KPI anteriores se conservan para rollback.
+ */
+-CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi_operaciones_v2(
+-  p_ruta character varying,
+-  p_id_empresa bigint DEFAULT NULL,
+-  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,
+-  p_id_caja bigint DEFAULT NULL
+-)
+-RETURNS TABLE (
+-  id bigint,
+-  ruta character varying,
+-  caja_inicial numeric,
+-  caja_actual numeric,
+-  total_recaudado numeric,
+-  ingresos numeric,
+-  salidas numeric,
+-  gastos_operacionales numeric,
+-  ganancias numeric,
+-  ingresos_retenidos numeric,
+-  fuera_horario numeric,
+-  pendiente_depositar numeric,
+-  total_efectivizacion integer,
+-  total_pago_deuda integer,
+-  id_estado bigint,
+-  nombre_estado character varying,
+-  id_usuario bigint,
+-  nombre_usuario character varying,
+-  fecha_registro timestamp with time zone,
+-  caja_recaudacion numeric,
+-  pendiente_transferencia numeric
+-)
+-LANGUAGE sql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi_operaciones_v2(p_ruta character varying, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_id_caja bigint DEFAULT NULL::bigint)
++ RETURNS TABLE(id bigint, ruta character varying, caja_inicial numeric, caja_actual numeric, total_recaudado numeric, ingresos numeric, salidas numeric, gastos_operacionales numeric, ganancias numeric, ingresos_retenidos numeric, fuera_horario numeric, pendiente_depositar numeric, total_efectivizacion integer, total_pago_deuda integer, id_estado bigint, nombre_estado character varying, id_usuario bigint, nombre_usuario character varying, fecha_registro timestamp with time zone, caja_recaudacion numeric, pendiente_transferencia numeric)
++ LANGUAGE sql
++ SECURITY DEFINER
++AS $function$
+ WITH cuentas_pago_deuda_salida(
+   id_empresa,
+   id_empresa_cuenta_bancaria,
+@@ -7841,6 +7834,9 @@ por_caja AS (
+                (op.id_empresa_ingreso = 7 AND op.id_empresa_cuenta_ingreso = 16 AND op.id_banco_empresa_cuenta_ingreso = 4)
+                OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
+                OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
++               OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
++               OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
++               OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
+                OR (op.id_empresa_ingreso = 8 AND op.id_empresa_cuenta_ingreso = 7 AND op.id_banco_empresa_cuenta_ingreso = 3)
+                OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 33 AND op.id_banco_empresa_cuenta_ingreso = 3)
+              )
+@@ -7856,6 +7852,9 @@ por_caja AS (
+                  (op.id_empresa_ingreso = 7 AND op.id_empresa_cuenta_ingreso = 16 AND op.id_banco_empresa_cuenta_ingreso = 4)
+                  OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
+                  OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
++                 OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
++                 OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
++                 OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
+                  OR (op.id_empresa_ingreso = 8 AND op.id_empresa_cuenta_ingreso = 7 AND op.id_banco_empresa_cuenta_ingreso = 3)
+                  OR (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 33 AND op.id_banco_empresa_cuenta_ingreso = 3)
+                )
+@@ -8030,6 +8029,9 @@ por_caja AS (
+         WHEN (
+           (op.id_empresa_ingreso = 5 AND op.id_empresa_cuenta_ingreso = 4 AND op.id_banco_empresa_cuenta_ingreso = 2)
+           OR (op.id_empresa_ingreso = 6 AND op.id_empresa_cuenta_ingreso = 5 AND op.id_banco_empresa_cuenta_ingreso = 2)
++          OR (op.id_empresa_ingreso = 4 AND op.id_empresa_cuenta_ingreso = 3 AND op.id_banco_empresa_cuenta_ingreso = 2)
++          OR (op.id_empresa_ingreso = 11 AND op.id_empresa_cuenta_ingreso = 12 AND op.id_banco_empresa_cuenta_ingreso = 2)
++          OR (op.id_empresa_ingreso = 12 AND op.id_empresa_cuenta_ingreso = 14 AND op.id_banco_empresa_cuenta_ingreso = 2)
+         ) THEN
+           (op.fecha_deposito_cliente AT TIME ZONE 'America/Lima')::date =
+           (CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima')::date
+@@ -8053,7 +8055,13 @@ por_caja AS (
+         ELSE false
+       END AS retenido_hardcodeado
+     ) retencion ON true
+-    WHERE UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
++    -- Efectivizacion: 3 Pendiente / 4 Pagado; no altera estados de Pago Deuda.
++    WHERE op.id_estado <> 10
++      AND (
++        UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) <> 'EFECTIVIZACION'
++        OR op.id_estado IN (3, 4)
++      )
++      AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
+       AND (
+         (op.id_empresa_ingreso = c.id_empresa AND op.id_empresa_cuenta_ingreso = c.id_empresa_cuenta_bancaria)
+         OR
+@@ -8115,7 +8123,7 @@ ruta_kpi AS (
+     k.id_usuario,
+     u.nombre AS nombre_usuario,
+     k.fecha_registro
+-  FROM public.tb_ruta_operacion_kpi k
++  FROM public.v_ruta_operacion_metadata k
+   LEFT JOIN public.tb_estado est ON est.id = k.id_estado
+   LEFT JOIN public.tb_usuario u ON u.id = k.id_usuario
+   WHERE k.ruta = p_ruta
+@@ -8158,7 +8166,7 @@ SELECT
+ FROM por_caja pc
+ FULL JOIN ruta_kpi rk ON true
+ GROUP BY rk.id, rk.ruta, rk.id_estado, rk.nombre_estado, rk.id_usuario, rk.nombre_usuario, rk.fecha_registro;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2
+@@ -8495,20 +8503,14 @@ Objetivo:
+   ciclo vivo o de un cierre. Se utiliza para conciliar el Saldo Banco sin
+   descontar las comisiones bancarias de ingreso.
+ */
+-CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_gastos_salida_v2(
+-  p_ruta character varying,
+-  p_id_empresa bigint DEFAULT NULL,
+-  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,
+-  p_id_caja bigint DEFAULT NULL,
+-  p_id_caja_cierre bigint DEFAULT NULL
+-)
+-RETURNS numeric
+-LANGUAGE sql
+-STABLE
+-SECURITY DEFINER
+-SET search_path = public
+-AS $$
+-  WITH caja AS (
++CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_gastos_salida_v2(p_ruta character varying, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_id_caja bigint DEFAULT NULL::bigint, p_id_caja_cierre bigint DEFAULT NULL::bigint)
++ RETURNS numeric
++ LANGUAGE sql
++ STABLE SECURITY DEFINER
++ SET search_path TO 'public'
++AS $function$
++  -- Una sola lectura del contexto de cajas, no una por operación candidata.
++  WITH caja AS MATERIALIZED (
+     SELECT
+       c.id,
+       c.fecha_apertura
+@@ -8527,7 +8529,13 @@ AS $$
+   )
+   SELECT COALESCE(SUM(COALESCE(op.resultado_comision_banco_salida, 0)), 0)
+   FROM public.tb_operacion_proceso op
+-  WHERE UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
++  -- Efectivizacion: 3 Pendiente / 4 Pagado; no altera estados de Pago Deuda.
++  WHERE op.id_estado <> 10
++    AND (
++      UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) <> 'EFECTIVIZACION'
++      OR op.id_estado IN (3, 4)
++    )
++    AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'
+     AND UPPER(BTRIM(COALESCE(op.tipo_flujo_pago_deuda, ''))) NOT IN (
+       'DIRECTO_CAJA', 'RETORNO', 'RETORNO_DIRECTO'
+     )
+@@ -8547,7 +8555,7 @@ AS $$
+           WHERE c.id = COALESCE(p_id_caja, c.id)
+             AND (
+               (
+-                UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
++                op.id_estado = 4
+                 AND op.fecha_pagado IS NOT NULL
+                 AND op.fecha_pagado >= COALESCE(c.fecha_apertura, '-infinity'::timestamp with time zone)
+               )
+@@ -8576,7 +8584,7 @@ AS $$
+           )
+         )
+         AND (
+-          UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
++          op.id_estado = 4
+           OR (
+             UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) = 'PAGO DEUDA'
+             AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PROCESADO'
+@@ -8584,44 +8592,11 @@ AS $$
+         )
+       )
+     );
+-$$;
++$function$
+ 
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN (
+-  'f_sync_tb_operacion_cierre_atribucion_v2',
+-  'f_post_tb_caja_operativa_cierre',
+-  'f_get_tb_ruta_operacion_kpi_safetypay',
+-  'f_get_tb_ruta_operacion_kpi_operaciones_v2',
+-  'f_get_reporte_cierre'
+-)
+-ORDER BY n.nspname, p.proname;
+-
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN ('f_sync_tb_ruta_operacion_kpi_operacion')
+-ORDER BY n.nspname, p.proname;
+-
+--- Hotfix de bloqueos: generador de DROP; no ejecutar DROP para este parche.
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN (
+-  'f_post_tb_operacion_caja',
+-  'f_apply_tb_operacion_caja_delta',
+-  'f_sync_tb_ruta_operacion_kpi_caja',
+-  'f_sync_tb_ruta_operacion_kpi_operacion'
+-)
+-ORDER BY n.nspname, p.proname;
++
++SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
++WHERE p.proname IN ('f_apply_tb_operacion_caja_delta', 'f_get_tb_ruta_operacion_gastos_salida_v2', 'f_get_tb_ruta_operacion_kpi', 'f_get_tb_ruta_operacion_kpi_operaciones_v2', 'f_post_tb_operacion_caja', 'f_post_tb_operacion_caja_desde_proceso', 'f_sync_tb_ruta_operacion_kpi_operacion', 'f_sync_tb_caja_operativa_despues_movimiento')
++ORDER BY n.nspname,p.proname;
+diff --git a/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql b/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql
+index d2da21d..0cd5db1 100644
+--- a/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql
++++ b/backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql
+@@ -267,31 +267,21 @@ DROP FUNCTION IF EXISTS public.f_get_tb_operacion_bandeja_unificada(
+   timestamp with time zone
+ );
+ 
+-CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_bandeja_unificada(
+-  p_tab character varying,
+-  p_ruta character varying,
+-  p_id_empresa bigint DEFAULT NULL,
+-  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,
+-  p_filtro_estado character varying DEFAULT NULL,
+-  p_codigo_operacion character varying DEFAULT NULL,
+-  p_dni_cliente character varying DEFAULT NULL,
+-  p_fecha_deposito_desde timestamp with time zone DEFAULT NULL,
+-  p_fecha_deposito_hasta timestamp with time zone DEFAULT NULL,
+-  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,
+-  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL
+-)
+-RETURNS SETOF jsonb
+-LANGUAGE sql
+-STABLE
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_bandeja_unificada(p_tab character varying, p_ruta character varying, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_filtro_estado character varying DEFAULT NULL::character varying, p_codigo_operacion character varying DEFAULT NULL::character varying, p_dni_cliente character varying DEFAULT NULL::character varying, p_fecha_deposito_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_deposito_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone)
++ RETURNS SETOF jsonb
++ LANGUAGE sql
++ STABLE SECURITY DEFINER
++AS $function$
+   WITH args AS (
+     SELECT
+       LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta,
+       UPPER(BTRIM(COALESCE(p_filtro_estado, 'TODOS'))) AS filtro_estado,
+       (p_fecha_caja_cierre_desde IS NOT NULL OR p_fecha_caja_cierre_hasta IS NOT NULL) AS historico
+   )
+-  SELECT to_jsonb(op)
++  -- Ordenar filas antes de expandirlas a JSON evita ordenar el payload JSON completo.
++  SELECT to_jsonb(ordered_op)
++  FROM (
++  SELECT op.*
+   FROM public.tb_operacion_proceso op
+   CROSS JOIN args a
+   WHERE
+@@ -362,8 +352,10 @@ AS $$
+   ORDER BY
+     COALESCE(op.fecha_deposito_cliente, op.fecha_registro) ASC,
+     op.fecha_registro ASC,
+-    op.id ASC;
+-$$;
++    op.id ASC
++  OFFSET 0
++  ) ordered_op;
++$function$
+ 
+ /*
+ Funcion: f_get_tb_operacion_retencion_bandeja_badges
+@@ -371,31 +363,29 @@ Objetivo:
+   Contar tabs operativos para rutas con retencion, manteniendo retenidos como
+   flujo paralelo al estado comercial.
+ */
+-CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_bandeja_badges(
+-  p_ruta character varying,
+-  p_id_empresa bigint DEFAULT NULL,
+-  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,
+-  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,
+-  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL
+-)
+-RETURNS TABLE (
+-  tab character varying,
+-  cantidad integer
+-)
+-LANGUAGE sql
+-STABLE
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_bandeja_badges(p_ruta character varying, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone)
++ RETURNS TABLE(tab character varying, cantidad integer)
++ LANGUAGE sql
++ STABLE SECURITY DEFINER
++ SET statement_timeout TO '10min'
++AS $function$
+   WITH args AS (
+     SELECT LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta
+   ),
+   base AS (
+-    SELECT op.*
++    SELECT op.tipo_servicio, op.flag_derivado, op.id_estado,
++      op.id_empresa_salida, op.id_empresa_cuenta_salida, op.nombre_estado,
++      op.ruta_origen, op.id_empresa_ingreso, op.id_empresa_cuenta_ingreso,
++      op.flag_retenido, op.flag_fuera_horario, op.id_caja_cierre, op.fecha_caja_cierre
+     FROM public.tb_operacion_proceso op
+     CROSS JOIN args a
+     WHERE a.ruta IN ('bcp', 'scotiabank', 'banbif', 'safetypay')
+       AND LOWER(COALESCE(op.ruta_destino, '')) = a.ruta
+-      AND COALESCE(op.id_estado, 0) <> 10
++      AND op.id_estado <> 10
++      AND (
++        UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) <> 'EFECTIVIZACION'
++        OR op.id_estado IN (3, 4)
++      )
+       AND (
+         (p_fecha_caja_cierre_desde IS NULL AND p_fecha_caja_cierre_hasta IS NULL)
+         OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) NOT IN (
+@@ -464,7 +454,7 @@ AS $$
+       COUNT(*) FILTER (
+         WHERE UPPER(COALESCE(tipo_servicio, '')) = 'EFECTIVIZACION'
+           AND COALESCE(flag_derivado, false) = false
+-          AND UPPER(BTRIM(COALESCE(nombre_estado, ''))) IN ('PENDIENTE', 'SOLICITADO', 'RECHAZADO')
++          AND id_estado = 3
+           AND (p_id_empresa IS NULL OR id_empresa_salida = p_id_empresa)
+           AND (p_id_empresa_cuenta_bancaria IS NULL OR id_empresa_cuenta_salida = p_id_empresa_cuenta_bancaria)
+       )::integer AS efectivizacion,
+@@ -516,7 +506,7 @@ AS $$
+   SELECT 'POS'::character varying, pos FROM conteos
+   UNION ALL
+   SELECT 'Retenidos'::character varying, retenidos FROM conteos;
+-$$;
++$function$
+ 
+ /*
+ Funcion: f_get_tb_operacion_retencion_empresa_badges
+@@ -526,26 +516,20 @@ Objetivo:
+   Pago Deuda reutiliza la fila BANCO de f_get_tb_pago_deuda_bandeja para
+   mantener el mismo universo que la bandeja operativa.
+ */
+-CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_empresa_badges(
+-  p_ruta character varying,
+-  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,
+-  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,
+-  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL
+-)
+-RETURNS TABLE (
+-  tab character varying,
+-  id_empresa bigint,
+-  cantidad integer
+-)
+-LANGUAGE sql
+-STABLE
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_empresa_badges(p_ruta character varying, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone)
++ RETURNS TABLE(tab character varying, id_empresa bigint, cantidad integer)
++ LANGUAGE sql
++ STABLE SECURITY DEFINER
++AS $function$
+   WITH args AS (
+     SELECT LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta
+   ),
+   base AS (
+-    SELECT op.*
++    -- Esta CTE se reutiliza: no materializar columnas ajenas a los conteos.
++    SELECT op.tipo_servicio, op.flag_derivado, op.nombre_estado,
++      op.id_empresa_salida, op.id_empresa_cuenta_salida, op.ruta_origen,
++      op.id_empresa_ingreso, op.id_empresa_cuenta_ingreso, op.flag_retenido,
++      op.flag_fuera_horario, op.id_caja_cierre, op.fecha_caja_cierre
+     FROM public.tb_operacion_proceso op
+     CROSS JOIN args a
+     WHERE a.ruta IN ('bcp', 'scotiabank', 'banbif', 'safetypay')
+@@ -684,16 +668,10 @@ AS $$
+   GROUP BY empresa_rows.tab, empresa_rows.id_empresa
+   HAVING COUNT(*) > 0
+   ORDER BY empresa_rows.tab, empresa_rows.id_empresa;
+-$$;
++$function$
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' ||
+-       n.nspname || '.' ||
+-       p.proname || '(' ||
+-       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p
+-JOIN pg_namespace n ON n.oid = p.pronamespace
+-WHERE p.proname IN (
+-  'f_get_tb_operacion_bandeja_unificada',
+-  'f_get_tb_operacion_retencion_empresa_badges'
+-)
+-ORDER BY n.nspname, p.proname;
++
++SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
++WHERE p.proname IN ('f_get_tb_operacion_bandeja_unificada', 'f_get_tb_operacion_retencion_bandeja_badges', 'f_get_tb_operacion_retencion_empresa_badges')
++ORDER BY n.nspname,p.proname;
+diff --git a/backend/documentacion_funcional/66_plan_rendimiento_rutas_bancarias.md b/backend/documentacion_funcional/66_plan_rendimiento_rutas_bancarias.md
+new file mode 100644
+index 0000000..ed94c79
+--- /dev/null
++++ b/backend/documentacion_funcional/66_plan_rendimiento_rutas_bancarias.md
+@@ -0,0 +1,426 @@
++# Plan de rendimiento: BCP, Interbank, Scotiabank, BBVA y BanBif
++
++Fecha inicial: 19/10/2026. Estado del plan de rendimiento: análisis estático y planificación; implementación integral no iniciada. Actualización de concurrencia: sección 14. La mitigación urgente de bloqueos y los reintentos posteriores son intervenciones separadas, no el cierre de este plan.
++
++## 1. Objetivo y límites
++
++Reducir tiempo de carga, llamadas repetidas y trabajo de PostgreSQL en las cinco rutas bancarias, conservando los flujos actuales. Tomar como escenario de prueba el pico informado por el usuario de 1.500 operaciones. No equiparar ese número a las filas que PostgreSQL debe examinar ni al tamaño histórico de la base.
++
++El levantamiento y su actualización utilizan exclusivamente código local, documentación oficial y logs entregados. En estas etapas de documentación no se realizó DOM, conexión a producción/desarrollo, ejecución de RPC, compilación, build ni modificación de SQL o frontend. Las intervenciones previas autorizadas se describen por separado en los documentos 67 y 68.
++
++### Invariantes obligatorios
++
++- Mismas operaciones, sin omisiones ni duplicados, y mismo orden estable.
++- Mismos montos, redondeos, comisiones, saldo banco, recaudación, gastos y ganancias.
++- Mismas reglas por empresa/cuenta, retenciones, fuera de horario y cajas abiertas/cerradas.
++- Mismos estados y permisos vigentes. No extender indiscriminadamente `IN (3,4)` a todos los servicios: Pago Deuda, derivados y POS pueden tener otras reglas.
++- Mismas derivaciones y visibilidad desde origen/destino. No eliminar ramas OR sin demostrar equivalencia.
++- Mismos resultados de matching y regla temporal de 86.400 segundos.
++- Mismas acciones por fila/lote, selecciones, exportaciones, búsquedas e históricos.
++- Mantener la integración de Interbank con SafetyPay y sus KPI específicos; no ocultarla para reducir llamadas.
++- No borrar/archivar operaciones, restaurar respaldos, cambiar lógica contable, conceder permisos ni aumentar timeouts globales como solución de rendimiento.
++
++## 2. Qué está confirmado y qué falta medir
++
++**Confirmado en código:** hooks compartidos, familias de RPC por ruta, carga inicial sin contexto listo, limpieza mediante `ignore` sin cancelación HTTP, agregaciones laterales, construcción de JSON para contadores, matching por lote, consultas por fila de clientes y sondeo global de recordatorios.
++
++**Evidencia histórica:** los logs previos al establecimiento de una línea base estable en Micro muestran demoras importantes. No representan un benchmark actual ni permiten ordenar consumo de CPU/I/O por función. Una consulta lenta puede estar afectada por competencia de recursos.
++
++**Pendiente para una ventana posterior:** inventario real de índices válidos, tamaño/distribución de tablas, configuración de límite de filas de la API, frecuencia real por RPC/usuario, planes internos, bytes devueltos, concurrencia y métricas actuales de I/O. Que un índice exista en un `.sql` local no demuestra que esté instalado o válido en producción.
++
++El pico de 1.500 operaciones no prueba que una consulta deba tardar decenas de segundos. El costo depende de filas históricas examinadas, número de cajas, subconsultas, respuesta JSON, caché, concurrencia y patrón de llamadas.
++
++## 3. Mapa por ruta
++
++Las cinco rutas usan `bancaria-page.tsx`, `BancariaOperationalTabs` y los hooks compartidos.
++
++| Ruta | Empresas/contexto | Bandeja Efectivización actual | Contadores | Particularidad a conservar |
++| --- | --- | --- | --- | --- |
++| BCP | `f_get_tb_ruta_operacion_caja('bcp')` | `f_get_tb_operacion_bandeja_unificada` | `f_get_tb_operacion_retencion_bandeja_badges` y `f_get_tb_operacion_retencion_empresa_badges` | Retenciones y cuentas configuradas |
++| Scotiabank | contexto de Scotiabank | unificada | familia retención | Ganancia especial en cuentas 5/33 y 8/7 |
++| BanBif | contexto de BanBif | unificada | familia retención | Ganancia especial en cuenta 7/16 |
++| BBVA | contexto de BBVA | unificada | `f_get_tb_operacion_bandeja_badges` y `f_get_tb_operacion_empresa_badges` | No imponer reglas de retención de BCP |
++| Interbank | consulta contextos `interbank` y `safetypay` | combinación de rutas con deduplicación por ID | familia normal para Interbank y retención para SafetyPay, según contexto activo | Doble ruta, cuenta secundaria sin el mismo alcance de cuenta y KPI específico al seleccionar SafetyPay |
++
++### Familias adicionales según pestaña o acción
++
++- KPI actual: `f_get_tb_ruta_operacion_kpi_operaciones_v2` + `f_get_tb_ruta_operacion_gastos_salida_v2`.
++- Ganancia especial: `f_get_tb_ruta_operacion_ganancias_efectivizacion_v2`, solo en las cuentas configuradas.
++- Histórico: `f_get_tb_caja_operativa_cierre`, KPI de cierre `f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2` y gastos por cierre. Se generan dos familias de consultas por cada cierre seleccionado, más la ganancia especial si aplica.
++- SafetyPay dentro de Interbank: `use-bancaria-safetypay-kpi.ts` activa su vía específica únicamente cuando tiene empresa/cuenta/caja válidas. No asumir que siempre ejecuta las mismas llamadas que Interbank convencional.
++- Pestañas no unificadas: `f_get_tb_operacion_retencion_bandeja` en rutas de retención; `f_get_tb_operacion_proceso` en otras. En Efectivización no retenida puede existir una segunda consulta para derivados por ruta origen.
++- Pago Deuda: `f_get_tb_pago_deuda_bandeja`, cuando se abre su pestaña; además aparece como dependencia interna de contadores por empresa incluso sin abrir esa pestaña.
++- Retenidos: enriquecimiento adicional mediante `f_get_tb_recaudacion_operacion_info` después de obtener las filas.
++- Movimientos: `f_get_tb_operacion_caja`.
++- Matching de Efectivización: flags por `f_get_tb_pago_deuda_match_flags_lote`; detalles bajo demanda mediante `f_get_tb_pago_deuda_match_lote`. No es necesario optimizar toda la pantalla independiente de Pago Deuda para abordar estas dependencias.
++- Catálogos: `f_get_tb_estado`, `f_get_tb_cliente`, reglas de efectivización y catálogos de sesión.
++- Global: `f_get_tb_operacion_recordatorio_resumen`, ejecutado inicialmente, cada 30 segundos y al recuperar foco de ventana.
++
++## 4. Priorización inicial de funciones
++
++Los máximos siguientes son muestras del incidente en logs aportados, no valores actuales, p95 ni tiempos garantizados después del cambio de compute.
++
++| Prioridad | Función/familia | Evidencia o riesgo | Trabajo propuesto |
++| --- | --- | --- | --- |
++| P0 | `f_get_tb_operacion_bandeja_unificada` | Log posterior al parche de estados: 48,17 s; es la tabla inicial compartida | Medir ramas de ruta/origen/destino, filtros, orden y serialización; reducir alcance transitorio de llamadas |
++| P0 | `f_get_tb_ruta_operacion_kpi_operaciones_v2` | Hasta 54,03 s en log anterior; 34,47 s en el siguiente; agregaciones LATERAL por caja | Medir lecturas por caja y comprobar índices de entrada/salida; evaluar preagregación equivalente dentro de la consulta |
++| P0 | `f_get_tb_ruta_operacion_gastos_salida_v2` | Hasta 51,03 s en el log posterior; otra lectura de operaciones para las mismas tarjetas | Índices y filtros por cuenta/cierre; compartir trabajo solo si no mezcla definiciones de gasto |
++| P0 | `f_get_tb_operacion_retencion_bandeja_badges` | 48,89 s en log posterior | Universo mínimo para COUNT; índices compatibles y menos solicitudes repetidas |
++| P0 | `f_get_tb_operacion_retencion_empresa_badges` / `f_get_tb_operacion_empresa_badges` | Obtienen filas JSON de una bandeja compleja de Pago Deuda para agrupar contadores | Contar con columnas mínimas y predicados equivalentes; no construir retorno/comprobantes innecesarios |
++| P1 | `f_get_tb_operacion_bandeja_badges` | 48,57 s en log posterior; comparte escaneo de operaciones | Índice sobre expresión/predicado realmente utilizados; simplificar trabajo de agregación |
++| P1 | `f_get_tb_pago_deuda_match_flags_lote` | EXISTS correlacionado por operación y ventana con ABS(EXTRACT(epoch...)) | Índice por DNI/flujo/fecha y rango temporal equivalente; controlar tamaño y repetición de lotes |
++| P1 | `f_get_tb_pago_deuda_match_lote` | Log posterior: 48,32 s; detalle se pide al abrir candidatos | Mantener carga bajo demanda, índice y caché coherente por operación |
++| P1 | ganancia especial, KPI de cierre y `f_get_tb_operacion_caja` | Costo potencial en rutas/cierres concretos, sin ranking nuevo confirmado | Medición separada para no asumir costo a partir del nombre |
++| P2 | contexto de cajas, reglas, `f_get_tb_estado`, `f_get_tb_cliente` | Muchas llamadas pequeñas pueden multiplicar la carga | Reutilizar catálogos y agrupar clientes únicos |
++| P2 | resumen de recordatorios | Frecuencia global y reconciliación con escritura interna | Evitar solapamientos; medir sin alterar frecuencia ni reglas visibles |
++
++Una función con menor duración por llamada puede consumir más recursos totales si se invoca cientos de veces. Ordenar posteriormente por tiempo total, cantidad de llamadas, lecturas de bloques y tamaño de respuesta, no solo por máximo.
++
++## 5. Hallazgos concretos en frontend
++
++### F1. Arranque sin empresa/cuenta resueltas — prioridad P0
++
++`useBancariaKpis` recibe IDs nulos al comienzo y no dispone de una condición de contexto listo para la consulta actual. La página monta las bandejas sin pasar una habilitación condicionada a `isLoadingCompanies`. Cuando `useRouteCompanies` resuelve las cajas, la selección cambia y dispara solicitudes con parámetros nuevos.
++
++Mejora propuesta: separar explícitamente contexto «cargando», «vacío», «selección concreta» y «todas las empresas» si esta última es una opción válida. No usar simplemente `if (!idEmpresa) return`, porque anularía consultas globales legítimas. Arrancar consultas dependientes una vez que el alcance real esté estabilizado.
++
++Criterio: una petición por clave final en un montaje estable; ninguna lectura global accidental que solo corresponda al estado transitorio de carga.
++
++### F2. `ignore` evita pintar respuestas, pero no cancela la solicitud — P0
++
++Los hooks de empresas, KPI, bandejas y badges usan `ignore = true` en cleanup. El helper RPC llama a `supabase.rpc(fn, params)` sin soporte de señal de aborto ni deduplicación de solicitudes pendientes.
++
++Mejora propuesta: single-flight por función + parámetros normalizados + identidad/permisos de sesión; señal de aborto cuando no existan consumidores, descarte de respuestas antiguas y controles de carrera. Abortar HTTP no garantiza que PostgreSQL detenga instantáneamente una consulta; reducir solicitudes innecesarias antes de iniciarlas es la medida principal. No compartir caché de datos entre usuarios o roles.
++
++### F3. Contadores por empresa vuelven a pedir datos iguales al cambiar pestaña — P0
++
++`useBancariaEmpresaBadges` depende de `activeTab`, pero no envía la pestaña a la RPC. El backend devuelve conteos de todas las pestañas y el frontend selecciona el grupo correspondiente.
++
++Mejora propuesta: conservar el resultado bruto por ruta/cuenta/histórico y derivar la pestaña localmente. Compartir la solicitud cuando haya varios consumidores de la misma clave. Invalidar tras una modificación real o una actualización explícita, no por cambiar únicamente la proyección visual.
++
++Los contadores de todas las empresas no deben restringirse a la empresa seleccionada si eso cambia lo que el usuario ve.
++
++### F4. Matching ya está optimizado parcialmente — P1
++
++Ya hay flags por lote, caché por fingerprint y detalle bajo demanda; no proponer reemplazarlos como si se hiciera una petición de detalle por cada fila al cargar.
++
++Sin embargo, `showPagination = !hidePagination && mode !== 'unificado'`; en unificado, `visibleRows` contiene todas las filas cargadas. La virtualización limita el renderizado, pero no este conjunto usado por el efecto de flags. Un lote puede abarcar una parte grande de las 1.500 operaciones.
++
++Mejora propuesta: deduplicar lotes pendientes, conservar fingerprints, agrupar trabajo por DNI/fecha en backend y evaluar bloques acotados con concurrencia limitada. Si se carga por viewport, garantizar que cada fila tenga su indicador antes de habilitar su acción; no cambiar candidatos ni introducir falsos negativos por datos todavía pendientes.
++
++### F5. Consulta de cliente por fila en modo Efectivización — P1
++
++El efecto de comisiones recurrentes recorre `visibleRows`, llama a `clienteService.getById` y puede hacer fallback a búsqueda por documento. Ambas vías utilizan `f_get_tb_cliente`. En modo Efectivización paginado son las filas de la página; no aplica de igual manera al modo unificado porque el efecto lo excluye.
++
++Mejora propuesta: agrupar IDs/documentos únicos y resolver por lote con igual política de permisos y prioridad ID→documento. Mantener valores individuales y manejo de «sin cliente». Como alternativa inicial, caché y deduplicación por cliente con invalidación al editar sus comisiones.
++
++### F6. Catálogos y destinos solicitados desde varios componentes — P2
++
++Existe un `SessionCacheProvider` que ya deduplica los seis catálogos iniciales; aprovecharlo, no crear una segunda caché global sin control de sesión. La tabla solicita reglas al montarse; las pestañas solicitan estados por su cuenta. Destinos POS/Pago Deuda y la acción Derivar vuelven a consultar varias rutas de cajas.
++
++Mejora propuesta: caché compartida por ruta con actualización al cambiar configuración, reutilización de estados/reglas y solicitudes solo al necesitar destinos. Evitar una optimización que vuelva obsoletas cuentas recién habilitadas.
++
++### F7. Refrescos posteriores a acciones y dependencias amplias — P1
++
++Auditar `refreshKey`, `actionRefreshKey`, `metricsRefreshKey` y efectos que reinician filtros. Evitar repetir bandeja completa si la respuesta de escritura ya trae las filas actualizadas; agrupar invalidaciones de una misma acción. Mantener actualización de KPI, saldos, contadores y empresas afectadas por derivaciones/matches, incluido origen y destino.
++
++### F8. GET no siempre significa lectura pura — P2
++
++`f_get_tb_operacion_recordatorio_resumen` llama a `f_private_operacion_recordatorio_reconciliar`, que ejecuta UPDATE. Su proveedor global puede iniciar solicitudes por intervalo y foco sin guardia de ejecución pendiente.
++
++Mejora inicial: single-flight y prevención de solapamientos, manteniendo el intervalo de 30 segundos y el comportamiento actual. Separar la reconciliación de la lectura requeriría un diseño adicional y no se considera un cambio automático permitido por este plan. No ejecutar esta RPC como prueba inocua en producción.
++
++## 6. Backend: oportunidades de consulta sin cambios de negocio
++
++### B1. Seleccionar el universo pequeño antes de agregar
++
++- KPI actual: el LATERAL por cada caja vuelve a consultar `tb_operacion_proceso`. Medir número de loops y filas leídas. Probar agregados separados por lado ingreso/salida y agrupación por empresa/cuenta/caja, con el mismo resultado final.
++- No aplicar una fecha global nueva «para acelerar»: algunas operaciones abiertas, retenidas o derivadas pueden ser anteriores a la apertura usada en una de las métricas.
++- Gastos salida: mantener distinción entre caja actual e histórico, lado de cierre y excepción PROCESADO de Pago Deuda. El KPI y el gasto bancario adicional no son automáticamente el mismo concepto.
++- Contadores: no usar `to_jsonb(op)` ni la bandeja enriquecida de Pago Deuda si basta contar claves. Primero demostrar que los joins y condiciones de esa bandeja no multiplican ni descartan filas de forma significativa para el conteo.
++- Considerar un resultado agregado reutilizable dentro de una petición; no introducir saldos cacheados persistentes o una vista materializada financiera sin un diseño de consistencia adicional.
++
++### B2. Predicados indexables, conservando semántica
++
++- Revisar `LOWER`, `UPPER`, `BTRIM` y `COALESCE` sobre columnas filtradas. Un índice simple sobre la columna no equivale a uno sobre su expresión normalizada.
++- No quitar normalizaciones ni reemplazar estados por ID en todos los flujos sin comprobar equivalencia de datos. Este plan no pretende redefinir reglas.
++- En matching, evaluar transformar `ABS(EXTRACT(epoch FROM (fecha_candidata - fecha_origen))) <= 86400` a límites inclusivos `fecha_origen ± interval '24 hours'`, preservando `COALESCE(fecha_pendiente,fecha_registro)`, valores nulos y zona horaria.
++- Unificada: evaluar separar las ramas de rutas y derivados para facilitar índices. No sustituir OR por UNION ALL directamente: una operación puede satisfacer varias ramas y duplicarse; mantener unicidad y prioridad de datos.
++- Mantener la búsqueda de subcadena de DNI/código si hoy existe. No convertirla en igualdad o prefijo para aprovechar un B-tree. Evaluar `pg_trgm` únicamente si volumen/frecuencia justifican extensión, tamaño y costo de mantenimiento.
++- Mantener exactamente el orden cronológico, con desempate por fecha de registro/ID según contrato actual.
++
++### B3. Histórico y carga útil
++
++- Hoy se descargan cierres y se filtra su fecha en cliente, seguido de llamadas de KPI y gastos por cierre. Evaluar filtros de fecha del lado servidor y una consulta agrupada por los mismos cierres, sin eliminar snapshots ni reinterpretar fechas Lima.
++- `SETOF jsonb` y `to_jsonb(op)` pueden enviar columnas que la tabla no usa. Medir bytes y contratos de acciones/exportaciones antes de proponer una proyección más estrecha.
++- Investigar límite API: los logs incluyen `LIMIT 1000`. No significa que hoy se pierdan siempre filas, pero obliga a validar el caso 1.001/1.500 frente al total de backend.
++- La paginación/virtualización visual no acredita paginación SQL. No limitar a 20/50/100 por rendimiento si se cambia la selección global o una exportación completa. El streaming o paginación interna requieren conservar orden, total, selección entre bloques y exportación íntegra; tratarlo como trabajo posterior, no primer parche.
++
++## 7. Índices candidatos: hipótesis, no DDL autorizado
++
++Instalar solo los que un plan y una prueba comparativa justifiquen. No crear todos los índices de esta lista. El orden final de columnas depende de selectividad, filtros obligatorios y orden real. Considerar costo de escritura, importaciones, WAL, tamaño y mantenimiento.
++
++| Familia candidata | Tablas/columnas a estudiar | Consulta objetivo | Precaución |
++| --- | --- | --- | --- |
++| Operaciones abiertas por destino | `tb_operacion_proceso`: expresión real de ruta destino, empresa/cuenta salida, fecha de orden e ID; predicado de cierre/estado compatible | Unificada y retención | El predicado parcial debe coincidir o ser implicado por la consulta; `<>10` no es siempre intercambiable con COALESCE en presencia de nulos |
++| Derivados por origen | ruta origen, flag derivado, empresa/cuenta origen y fechas | Rama de origen de unificada | Preservar los campos congelados de origen y el fallback actual |
++| KPI ingreso/salida | empresa, cuenta, campos de cierre de cada lado, fechas usadas por cada CASE | KPI y gastos | Ya hay índices de cierre/empresa/cuenta locales; probar si sirven antes de añadir otros |
++| Expresión ruta global | `COALESCE(ruta_destino,ruta_origen)` más filtro abierto/no eliminado | Badges normales de BBVA/Interbank | Existe `idx_tb_operacion_proceso_kpi_ruta_abierta` en el código; instalación/validez actuales sin verificar |
++| Relaciones | `id_operacion_padre`, `id_operacion_match` | Subconsultas relacionadas y cierre | Índice padre creado en la intervención anterior. Estado final del índice match no verificado; un intento concurrente falló. No asumir que IF NOT EXISTS garantiza validez |
++| Matching candidato | DNI + clasificación/flujo + expresión fecha candidata, con filtro compatible con PROCESADO y caja abierta | flags y detalle de matching | Un índice sobre estado 3/4 eliminaría el candidato PROCESADO legítimo |
++| Movimiento de caja | `tb_operacion_caja`: caja/cierre/fecha; operación/cierre/tipo origen | Movimientos, gastos y comprobación de cierre | Existen índices locales por operación y caja/cierre: evaluar redundancia y longitud de prefijos |
++| Catálogo de clientes | documento/tipo/estado o PK por ID según búsqueda efectiva | Lecturas de comisión recurrente | Deduplicar llamadas suele ser anterior a añadir un índice; respetar búsqueda parcial |
++| Histórico especial | empresa/cuenta ingreso, tipo de depósito, fechas depositado/pagado y cierre | Ganancia especial Scotiabank/BanBif | Comparaciones por día Lima no equivalen sin más a fecha UTC |
++
++Antes de desplegar: consultar catálogo de índices y `indisvalid`/`indisready`, planes y uso; verificar que no haya duplicados o construcciones incompletas. No se realizó esa consulta en esta etapa.
++
++## 8. Plan de trabajo por fases
++
++| Fase | Trabajo | Entregable y puerta de salida |
++| --- | --- | --- |
++| 0 — este levantamiento | Inventario estático, dependencias, evidencias previas, hipótesis y límites | Este documento. Completada sin acceso a producción |
++| 1 — línea base | En desarrollo aislado con datos sintéticos/anónimos: 100/500/1.000/1.001/1.500 operaciones, historial representativo y distribución por empresa/cuenta; inventariar índices y contratos | Medidas por ruta/acción, equivalencia esperada y lista corta de índices. No usar credenciales o datos de clientes en logs |
++| 2 — reducir solicitudes | Contexto inicial listo, single-flight, invalidación precisa, reutilización de contadores/catálogos, guardia de recordatorios; mantener UI y frecuencia funcional | Comparativa de cantidad de RPC por acción y pruebas unitarias. No solicitudes transitorias globales por IDs nulos |
++| 3 — índices medidos | Evaluar candidatos en desarrollo con EXPLAIN y consultas internas; elegir un conjunto mínimo | Antes/después en tiempo y buffers, costo de escritura y migración/rollback puntuales. Índices bajo la creación de su tabla en su archivo original |
++| 4 — consultas equivalentes | Optimizar KPI/gastos, contadores sin bandeja enriquecida, ramas de unificada y rango de matching | Igualdad de conjuntos/orden/montos/candidatos, perfiles y escenarios de cierre. Preservar firmas de RPC cuando sea posible |
++| 5 — carga y regresión | Matriz por ruta, perfiles, 1/3/5 sesiones sintéticas y variación de pendientes/pagados/retenciones; exportaciones y selección integral | Comparativa p50/p95 y ausencia de regresiones de escritura o saturación. Pruebas solo fuera de producción |
++| 6 — despliegue controlado | Con autorización posterior y ventana sin operación: inventario real, backup de definiciones y comparación de cambios; primero frontend medido, índices y luego funciones según resultados de desarrollo | Migración revisada por unidades, verificación, caché de API si corresponde y rollback separado por capa. No ejecutar SQL completos con cambios ajenos |
++
++Fases 3 y 4 pueden alternarse: un cambio de predicado puede exigir otro índice; medir después de cada unidad. No prometer un porcentaje de mejora antes de establecer línea base.
++
++### Método de medición futuro
++
++- Frontend/desarrollo: duración hasta empresas, tabla útil y KPI; RPC por función/clave, duplicados simultáneos, bytes y renderizado. Separar render de red/SQL.
++- PostgreSQL/desarrollo: tiempo total y por llamada, filas examinadas/devueltas, loops, bloques hit/read, ordenaciones temporales y planes genéricos frente a parámetros selectivos.
++- Para funciones SQL/PLpgSQL complejas, el EXPLAIN exterior puede mostrar solo Function Scan. Analizar sus SELECT internos con los mismos parámetros/rol; no confundir ese plan envoltorio con prueba de que no hay escaneos repetidos.
++- EXPLAIN sin ANALYZE no ejecuta la consulta, pero su coste estimado no es tiempo real. EXPLAIN ANALYZE sí ejecuta: no utilizarlo en producción en esta fase ni sobre un supuesto GET que pueda escribir.
++- Comparar antes/después en el mismo compute, dataset, concurrencia y estado de caché. No mezclar las muestras del incidente Nano con una medición nueva de Micro.
++- Registrar deltas de estadísticas, sin resetear contadores globales en producción. Preferir frecuencia acotada para no convertir el monitoreo en carga adicional.
++
++## 9. Criterios de aceptación
++
++1. Cero diferencias no autorizadas en IDs, orden, montos a precisión monetaria, badges y candidatos con el dataset congelado.
++2. Cero truncamientos silenciosos a 1.000 filas: búsqueda, selección y exportación incluyen las 1.500 cuando corresponda.
++3. Al estabilizar una selección, máximo una solicitud simultánea por función + parámetros + ámbito de seguridad, salvo refresco explícito posterior.
++4. Cambiar pestaña no repite un contador por empresa idéntico todavía vigente; cambiar empresa no usa datos de otro contexto.
++5. KPIs, tabla y badges se invalidan correctamente tras pagar, derivar, reiniciar, editar, eliminar/restaurar y cambiar una caja, sin modificar esas acciones.
++6. Resultados idénticos en cada ruta y en la combinación Interbank/SafetyPay, con casos de origen/destino y retenciones cruzadas.
++7. Sin nuevos timeouts/esperas de bloqueo en el escenario acordado de desarrollo; validación de p95 frente a línea base por RPC. Objetivo inicial a validar, no compromiso: tabla útil p95 <= 3 s, KPI/badges <= 2 s con 1.500 operaciones y concurrencia acordada.
++8. Medir también guardar/importar y revisar I/O: un índice que mejora lectura pero degrada materialmente el guardado no se acepta sin ajuste.
++9. No aumentar privilegios, introducir caché cruzada entre sesiones ni modificar el tratamiento actual de estados por una optimización técnica.
++
++### Casos mínimos de regresión
++
++- Estados 3, 4, 10 y estados adicionales usados por otros flujos; datos con nombres nulos/desincronizados para identificar comportamientos ya existentes sin corregirlos silenciosamente.
++- Empresa con 0/1/múltiples cuentas; contexto sin cajas y opción global si existe.
++- Recaudación retenida/no retenida, fuera de horario, límites de corte y cambio de día Lima.
++- Caja abierta, cierre por ingreso/salida y operación derivada con origen congelado.
++- Coincidencia de dos ramas de unificada: una sola operación, sin doble conteo.
++- Match con mismo DNI, diferencia de exactamente ±86.400 segundos, fecha nula, retorno parcial, candidato PROCESADO y operación eliminada.
++- Vista histórica con 0/1/múltiples cierres y cuentas especiales de Scotiabank/BanBif.
++- Cambio rápido de filtros/pestañas/cuentas, escritura durante refresco y respuesta tardía de una solicitud anterior.
++- Administrador, jefe de tienda y perfil con alcance restringido, sin ampliar lo visible por cachear.
++
++## 10. Archivos previstos para una implementación posterior
++
++No fueron modificados en este levantamiento.
++
++### Frontend
++
++- `src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx`
++- `src/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs.tsx`
++- `src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx`
++- `src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-kpis.ts`
++- `src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts`
++- `src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts`
++- `src/features/operaciones/efectivizacion/shared/hooks/use-route-companies.ts`
++- `src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts`
++- `src/features/operaciones/pago-deuda/services/pago-deuda.service.ts`, solo soporte compartido de matching si lo exige la medición.
++- `src/services/cliente.service.ts`, si se agrupa la lectura de clientes.
++- `src/providers/session-cache-provider.tsx` y `src/providers/operational-reminders-provider.tsx`, cambios globales solo con pruebas del resto de consumidores.
++
++### Backend
++
++- `03.operacion_proceso_y_excel.sql`: índices de `tb_operacion_proceso`; GET genérico solo si la medición lo exige.
++- `04.pago_deuda.sql`: consultas de matching y dependencia de bandeja usadas desde Efectivización/contadores, no rediseño del flujo Pago Deuda.
++- `05.ruta_operacion_y_cajas.sql`: KPI, gastos, ganancia especial, contadores normales, contexto y movimientos; índices de las tablas creadas en este archivo.
++- `10.retenciones_scotiabank_banbif.sql`: unificada, bandeja y contadores de retención.
++- `12.recaudacion_cortes_abonos.sql`: solo si el enriquecimiento de Retenidos resulta costoso.
++- `36.recordatorios_operaciones_pendientes.sql`: únicamente si una optimización equivalente de su consulta se justifica; no separar escrituras automáticamente.
++
++`11.operaciones_asistidas_pos_linkpago.sql` y los módulos independientes POS/Link Pago no son un frente principal de estas cinco rutas. Los logs contienen demoras allí, pero no autorizan ampliar el alcance del presente plan.
++
++Las futuras modificaciones SQL deberán incluir el generador de DROP al final para las funciones efectivamente afectadas. Generarlo no implica ejecutarlo. No publicar todos los cambios del árbol de trabajo: seleccionar un conjunto de archivos/hunks por fase.
++
++## 11. Despliegue y reversión futuros
++
++- No ejecutar nada mientras el usuario mantenga producción en uso, salvo una nueva autorización explícita y delimitada.
++- Capturar definiciones/firmas/ACL reales antes de reemplazar funciones. Los archivos locales pueden contener cambios aún no desplegados.
++- Índices concurrentes individualmente y fuera de BEGIN/COMMIT; pueden esperar transacciones y consumir I/O. Revisar validez tras cualquier timeout y limpiar únicamente el índice incompleto de ese intento, con autorización.
++- Funciones mediante reemplazo puntual compatible, sin DROP CASCADE. Si cambia firma/contrato, diseñar compatibilidad antes de desplegar.
++- Rollback frontend separado del SQL; rollback de función restaura su definición previa; retiro de índices nuevos solo si hay evidencia de regresión y alcance exacto.
++- Validar por ruta primero con uso acotado y después con carga normal; no dar recuperación por confirmada solo por un COMMIT o un NOTIFY.
++
++## 12. Fuentes y trazabilidad
++
++### Código local revisado
++
++- [Página bancaria](../../src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx).
++- [Hook KPI](../../src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-kpis.ts).
++- [Hook bandejas](../../src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts).
++- [Hook contadores](../../src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts).
++- [Tabla y matching](../../src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx).
++- [SQL ruta/cajas](../backend_implementacion/05.ruta_operacion_y_cajas.sql).
++- [SQL retención y unificada](../backend_implementacion/10.retenciones_scotiabank_banbif.sql).
++- [Intervención de estados previa](43_filtros_estados_operaciones_2026_10_19.md).
++- [Incidente previo e índices pendientes de verificación](42_incidente_produccion_2026_10_19.md).
++
++### Documentación oficial de apoyo
++
++- [Supabase: optimización de consultas](https://supabase.com/docs/guides/database/query-optimization).
++- [Supabase: índices](https://supabase.com/docs/guides/database/postgres/indexes).
++- [Supabase: Index Advisor](https://supabase.com/docs/guides/database/extensions/index_advisor).
++- [Supabase: inspect y significado de EXPLAIN ANALYZE](https://supabase.com/docs/guides/database/inspect).
++
++## 13. Orden recomendado para comenzar después
++
++Antes de continuar con la optimización de GET, priorizar el protocolo de escrituras y las pruebas de concurrencia de la sección 14. Para medir e implementar en desarrollo se requiere autorización posterior: esta actualización no accede a ese ambiente. Después reducir solicitudes de arranque/cambio de pestaña y contadores por empresa; a continuación elegir índices medidos para unificada/KPI/gastos. Luego optimizar sus SELECT y matching, y validar las cinco rutas antes de cualquier ventana de producción. La mejora de compute es una mitigación de capacidad, no sustituye esta secuencia.
++
++## 14. Ampliación prioritaria: concurrencia y escrituras financieras
++
++Actualización: 19/10/2026 Lima, después del hotfix y del commit `3fbcd30`. Solo análisis/documentación; no autoriza nuevos cambios de producción ni acceso a desarrollo. El alcance de diagnóstico incluye Pago Deuda porque comparte cajas y sincronizaciones con Efectivización; excluirlo impediría resolver el ciclo observado, aunque el plan de lecturas se concentra en las cinco rutas bancarias.
++
++### 14.1. Trazabilidad: el adjunto no es un incidente nuevo
++
++Archivo recibido: `C:/Users/Lenovo/.codex/attachments/34aa4637-0db5-4695-b5f0-ff8b9a56f589/Texto pegado.txt`.
++
++- JSON válido con 117 eventos: 103 `55P03`, nueve `40P01` y cinco `57014`.
++- Intervalo UTC: `2026-10-19 23:51:00.240000` a `2026-10-20 00:19:54.446000`; en Lima: 19/10, 18:51:00 a 19:19:54. Es anterior al hotfix y sus pruebas de aproximadamente 19:35–19:36 Lima.
++- SHA-256 del archivo: `69d0adf44ca2f22a7dccba00608bc14112b82ff9c00cfc9b3a52a7a3b8168893`.
++- Comparación de contenido: idéntico al adjunto `516a8ade-8413-4855-bbe4-5fa1c089ed8f/Texto pegado.txt`, utilizado antes del hotfix. No sumar ambos como incidentes distintos ni usar este archivo como prueba de fallos posteriores.
++- Son registros de error, no operaciones únicas, ni llamadas exitosas, ni mediciones de duración. No permiten calcular tasa de fallo/éxito o p95, ni atribuir todos los errores a BCP: los parámetros reales están sustituidos por variables PostgREST.
++
++| RPC externa identificada | 55P03 | 40P01 | 57014 |
++| --- | ---: | ---: | ---: |
++| `f_patch_tb_pago_deuda_pagado` | 82 | 8 | 5 |
++| `f_patch_tb_operacion_proceso_pagado_lote` | 10 | 1 | 0 |
++| `f_post_tb_operacion_proceso_excel` | 3 | 0 | 0 |
++| `f_patch_tb_operacion_proceso_pagado` | 1 | 0 | 0 |
++| `f_patch_tb_pago_deuda_match` | 3 | 0 | 0 |
++| `f_patch_tb_pago_deuda_salida` | 2 | 0 | 0 |
++| `f_patch_tb_operacion_proceso_derivacion` | 2 | 0 | 0 |
++
++Los nueve registros de deadlock muestran ciclos entre procesos. Ejemplo verificable: a `00:17:22.132 UTC`, PID 7474 espera a 7530 y 7530 espera a 7474; los participantes son pago por lote y Pago Deuda pagado. Cuatro contextos de deadlock señalan `tb_empresa`; otros muestran `tb_caja_operativa`. Las coordenadas de tupla del log no son IDs de negocio y no deben utilizarse para seleccionar operaciones a corregir.
++
++### 14.2. Diagnóstico: paralelismo sobre recursos comunes
++
++No es necesario que dos usuarios paguen la misma operación para competir. Dos operaciones distintas pueden tocar la misma caja de salida/comisión, varias cajas relacionadas o la misma fila `tb_ruta_operacion_kpi` (única por ruta).
++
++Cadena verificada en los contextos históricos y contrastada con código local:
++
++```text
++Pago Deuda pagado
++  → movimiento de salida desde proceso
++    → aplicar/revertir delta de caja
++      → sincronizar cajas/KPI de ruta
++  → sincronizar comisión
++    → insertar movimiento o revertir delta anterior y aplicar nuevo
++      → sincronizar cajas/KPI de ruta
++  → sincronizar KPI de operaciones
++
++Pago de Efectivización/lote
++  → movimientos y cajas
++  → sincronizaciones compartidas con la cadena anterior
++```
++
++**C1 — Orden de adquisición no unificado (P0, evidencia histórica + riesgo actual).** El hotfix evita esperar en ciertos puntos, pero la coordinación de ruta se toma dentro de las sincronizaciones, cuando el llamador puede tener ya bloqueadas operaciones, movimientos y una caja. No constituye una reserva temprana de todos los recursos de la transacción. Las derivaciones pueden involucrar dos rutas y cuentas compartidas; ordenar solo las cajas dentro de un helper no ordena toda la RPC.
++
++**C2 — Granularidad amplia y fila de KPI disputada (P0, confirmado).** `f_sync_tb_ruta_operacion_kpi_caja` recalcula `ingresos_retenido` para las cajas activas vinculadas a la ruta y actualiza su KPI. Una escritura local puede entrar en competencia con cajas que no eran su destino directo. El `INSERT ... ON CONFLICT (ruta) DO NOTHING` también aparece esperando en el log: no es una instrucción libre de esperas. El gate actual reduce el ciclo entre participantes protegidos, pero serializa por ruta; no elimina este punto común ni protege escritores que no adopten el protocolo.
++
++**C3 — Reversión/reaplicación con sincronizaciones intermedias (P0, confirmado en código y cadena histórica).** La actualización de una comisión existente llama a `f_apply_tb_operacion_caja_delta` con factor -1 y luego +1; ambas llamadas pueden sincronizar la ruta. La salida puede repetir un patrón parecido y la RPC raíz vuelve a sincronizar el KPI de operaciones. No asignar un número fijo de recálculos sin medir la rama real. El objetivo es conservar los deltas contables, pero evitar recalcular resúmenes varias veces dentro de la misma transacción.
++
++**C4 — Orden padre/hijo dependiente de la entrada (P0, riesgo estático, no deadlock nuevo demostrado).** `f_patch_tb_pago_deuda_pagado` bloquea primero `p_id_operacion`; si recibe la SOLICITUD, bloquea después el hijo BANCO; si recibe el hijo, bloquea después la raíz. Dos entradas equivalentes pueden adquirir padre/hijo en orden inverso. Hay contextos de espera sobre `tb_operacion_proceso`, pero este archivo no demuestra que ese patrón concreto haya causado uno de los nueve deadlocks. Requiere reproducción controlada y revisión de todos los consumidores.
++
++**C5 — Lotes/importaciones prolongan la tenencia de locks (P1, riesgo a medir).** El lote local ya ordena IDs y dispone de `app.defer_kpi_sync`, con sincronización final ordenada por ruta: preservar lo existente, no proponerlo como si faltara por completo. Los helpers también consultan esa configuración en varias ramas. Aun así, los locks se conservan hasta terminar la transacción y la reserva de rutas no se hace al comienzo del lote. Auditar cobertura de la bandera, restauración del valor anterior y diferencias con definiciones reales antes de desplegar; no asumir paridad local/producción.
++
++**C6 — Doble envío e idempotencia incompleta por demostrar (P1).** El frontend protege varias acciones con estados de carga por fila, pero eso no coordina dos filas que comparten caja, dos pestañas ni dos usuarios. Los reintentos actuales están acotados a tres RPC y `55P03`; no reemplazan la coordinación del backend. Revisar además la repetición de un pago ya confirmado, movimiento de comisión, inversión/reaplicación y saldos: no se ha demostrado duplicación de dinero en este log.
++
++**C7 — Atomicidad de errores de negocio (P0, riesgo estático distinto de 55P03).** La RPC local de Pago Deuda actualiza estados antes de invocar helpers que pueden devolver JSON con `error`; después retorna ese JSON. Un retorno normal no equivale a una excepción que provoque rollback. Verificar que ninguna rama pueda confirmar cambios anteriores junto con ese error. Los `55P03` no capturados sí abortan la transacción; no confundir ambos contratos ni habilitar reintentos basados en texto JSON. Este hallazgo exige pruebas, no acredita que haya pagos incoherentes actuales.
++
++**C8 — Carga de lecturas y saturación son un frente diferente (P1).** Refrescos y agregaciones repetidas pueden competir por CPU/I/O/conexiones y alargar transacciones. Los bloqueos de filas no demuestran por sí solos que un SELECT normal esté bloqueado; la pantalla completa puede esperar una dependencia, recursos o una RPC que también escriba. El log no permite atribuir toda la caída a un único lock, a 1.500 operaciones o al plan contratado.
++
++### 14.3. Diseño de corrección propuesto, sin cambiar flujos ni firmas
++
++1. **Inventariar escritores y dependencias antes de agregar locks.** Para cada RPC raíz: operaciones padre/hijo/match, movimientos existentes, cajas de salida/ingreso/comisión, rutas origen/destino, cierre y punto de sincronización. Incluir pagos, match/salida, derivaciones, reinicio/eliminación, Excel y cierre. Identificar triggers y escritores directos que pudieran saltarse los helpers. Contrastar posteriormente con definiciones/ACL reales bajo autorización; no desplegar SQL local completo.
++2. **Diseñar un protocolo único de adquisición temprana.** Descubrir tentativamente el conjunto de recursos sin bloquear catálogos; reservar todas las claves de coordinación en orden estable antes de tomar locks de filas; luego bloquear filas por clase e ID siguiendo el mismo orden en todos los escritores. Releer y validar relaciones, cuenta, estado y cierre después de reservar: si cambiaron, abortar/reintentar la transacción completa, no extender el conjunto de locks fuera de orden.
++3. **Cubrir rutas cruzadas y cajas compartidas.** Un gate de una sola ruta no basta si una caja participa en varias. Diseñar el conjunto completo de claves y su orden (incluidos origen/destino), deduplicarlo y evitar conflictos innecesarios por normalización/hash. Empezar con granularidad segura; reducirla solo cuando esté probado que no existe un recurso común. No imponer un mutex global de toda la base. Advisory locks solo coordinan participantes que los respetan.
++4. **Reducir la sección crítica sin debilitar contabilidad.** Mantener movimientos y saldo protegidos en la misma transacción. Revertir/aplicar deltas según reglas actuales, reunir las cajas/rutas afectadas y sincronizar resúmenes una vez por ruta al final. Evaluar el mecanismo local de diferimiento existente, su restauración bajo errores/savepoints y llamadas anidadas. Si la respuesta requiere datos finales, construirla después del flush. No cambiar todavía a KPI asíncronos ni permitir resúmenes silenciosamente obsoletos.
++5. **Acotar escrituras y recálculos medidos.** Evaluar recalcular solo cajas afectadas y agrupar operaciones en una lectura equivalente; probar casos en los que otras cajas también dependen del cambio. Evitar UPDATE sin cambios con comparación segura de campos cuando sea equivalente. Medir primero loops, buffers, duración y locks; un índice puede reducir tiempo de retención, pero no corrige un orden circular.
++6. **Garantizar atomicidad e idempotencia.** Resolver C7 sin cambiar request/response de negocio: validaciones antes de modificar o bloque transaccional que revierta antes de devolver el error existente. Definir la identidad de cada movimiento antes de proponer una restricción única; no agregar una unicidad indiscriminada sobre operación, porque hay movimientos legítimos múltiples. Pagar dos veces debe tener un resultado definido y nunca duplicar salida/comisión.
++7. **Controlar el emisor frontend, sin convertirlo en garantía contable.** Conservar botones ocupados durante la promesa completa, bloquear doble envío inmediato mediante guardia síncrona cuando corresponda y evaluar cola local por recurso compartido, no un bloqueo global de navegación. Evitar superponer una nueva acción manual con su reintento. Agrupar refrescos solo al finalizar la acción y no después de cada intento fallido. Dos sesiones distintas siempre deben quedar protegidas por backend.
++8. **Observar y decidir con resultados reales.** Mantener los tres reintentos de `rpc-lock-retry.ts` solo para `55P03`; no extender a red, timeouts, imports con éxito parcial o errores JSON. Medir agotamiento y latencia de la acción completa, distinguiendo solicitudes HTTP de acciones del usuario. No registrar claves, contraseñas, documentos de clientes ni cuerpos completos de pagos. Confirmar versión web desplegada antes de interpretar sus reintentos.
++
++No usar `SKIP LOCKED` para omitir pagos/cajas de un lote financiero, eliminar `FOR UPDATE` de saldos, aumentar timeouts globales o cambiar estados artificialmente para esconder la competencia. Una cola persistente/asíncrona sería otro diseño y requeriría autorización y contrato de procesamiento; no forma parte de la primera corrección propuesta.
++
++### 14.4. Fases de ejecución y salida verificable
++
++Base de desarrollo actualizada posteriormente: las cinco firmas del hotfix ya están homologadas, con nueve verificaciones backend y preservación de los datos preparados. Detalle en el [documento 69](69_homologacion_hotfix_desarrollo_2026_10_20.md). Esto establece la base de C1; no marca completadas C1/C2 ni las pruebas de estrés.
++
++| Fase | Trabajo | Condición de salida |
++| --- | --- | --- |
++| C0 — análisis actual | Clasificar adjunto, distinguir histórico/actual y actualizar plan | Esta sección; sin ejecutar escrituras ni conectarse a BD |
++| C1 — reproducción autorizada | Entorno aislado, inventario de versiones/escritores y pruebas de padre/hijo, cajas y rutas cruzadas | Grafo de recursos y carreras reproducibles, no inferidas solo por frecuencia de errores |
++| C2 — consistencia | Orden temprano uniforme, atomicidad de errores de negocio e idempotencia | Cero doble movimiento, estados/saldos reconciliados y rollback completo en conflicto |
++| C3 — duración crítica | Diferir sincronizaciones redundantes y acotar agregaciones equivalentes | Medición de recálculos por acción y reducción de tiempo de locks sin diferencias monetarias |
++| C4 — frontend y carga | Guardia/cola local donde corresponda, invalidación agrupada y 1/3/5 sesiones | Sin duplicados de envío, reintentos limitados y latencias/agotamiento medidos |
++| C5 — migración autorizada | Respaldo de definiciones, unidades SQL revisadas y publicación web si aplica | Verificación por ruta, rollback separado, conciliación y seguimiento posterior; no cerrar por un COMMIT exitoso |
++
++Prioridad: C1/C2 antes que agregar índices o ampliar paralelismo. C3 y el plan de GET pueden ejecutarse después de asegurar consistencia, sin cambiar las opciones o pasos habituales del usuario. No se solicita resolver dudas de negocio al cliente: los casos se derivan del código/reglas vigentes y se verifican técnicamente.
++
++### 14.5. Pruebas mínimas para cerrar este frente
++
++- Dos pagos distintos con una misma caja; salida y comisión en la misma caja y en cajas distintas; dos cajas de una ruta.
++- Mismo Pago Deuda llamado por padre y por hijo simultáneamente; dos llamadas sobre el mismo pago y repetición después de éxito confirmado.
++- Pago individual contra lote con operaciones compartidas y no compartidas; lotes con IDs en orden inverso; importación concurrente con pago preservando la atomicidad actual de cada contrato.
++- Derivaciones A→B y B→A; caja compartida entre rutas; Interbank/SafetyPay; cambio de empresa/cuenta mientras se descubre el conjunto de recursos.
++- Pago contra cierre, reinicio, eliminación/restauración y modificación del movimiento de comisión. El cierre congelado no debe alterarse.
++- Rechazo `55P03` en cada etapa y agotamiento de cuatro llamadas máximas; error de negocio de helper después de iniciar la escritura; transporte interrumpido sin reenvío automático.
++- Comparar estados, movimientos por identidad, comisión, saldo banco, recaudación, ganancias y snapshots de cierre con resultado secuencial de referencia. Rollback no debe dejar un estado pagado ni deltas parciales.
++- Concurrencia sintética 1/3/5 sesiones y volumen hasta 1.500 operaciones con histórico representativo: medir éxito por acción, rechazos iniciales/finales, deadlocks, latencia total y máxima tenencia de locks. Los 15 tests frontend con mocks no reemplazan estas pruebas de BD.
++
++Criterio de cierre: invariantes financieras y contratos conservados, ninguna carrera/deadlock en la matriz acordada, contención acotada con resultado explícito y comparación de rendimiento antes/después. Cero errores en una muestra vacía o varios `55P03` seguidos de éxito no acreditan por sí solos ese cierre.
++
++### 14.6. Archivos y fuentes a revisar durante la implementación
++
++- `03.operacion_proceso_y_excel.sql`: pago individual/lote, derivación, importación y llamadas a sincronización.
++- `04.pago_deuda.sql`: `f_patch_tb_pago_deuda_pagado`, `f_sync_tb_pago_deuda_comision_caja`, match/salida y orden padre/hijo.
++- `05.ruta_operacion_y_cajas.sql`: `f_post_tb_operacion_caja`, `f_apply_tb_operacion_caja_delta`, `f_post_tb_operacion_caja_desde_proceso`, ambas firmas de `f_sync_tb_ruta_operacion_kpi_operacion`, sincronización de cajas, cierre y restricciones de movimientos.
++- [Mitigación desplegada y límites](67_hotfix_bloqueos_cajas_2026_10_20.md) y [reintentos frontend](68_reintento_automatico_pagos_55p03.md). Commit compartido de entrega: `3fbcd30`; despliegue web funcional no acreditado por este análisis.
++- `src/lib/rpc-lock-retry.ts`, servicios de operaciones/Pago Deuda y componentes que inician pagos/refrescos. No ampliar este trabajo a la refactorización de Compensaciones.
++- [PostgreSQL: bloqueos explícitos, deadlocks y advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html): locks de fila conservados hasta fin de transacción, orden consistente y coordinación cooperativa. Respalda el criterio de diseño, no demuestra que la solución propuesta ya esté implementada.
++- [Supabase: timeouts](https://supabase.com/docs/guides/database/postgres/timeouts): distinguir las capas de timeout y su alcance. Aumentar límites no elimina una espera circular.
++
++### 14.7. Aclaración funcional: varios usuarios y velocidad de consulta
++
++**Requisito:** dos o más personas deben poder trabajar al mismo tiempo sobre operaciones distintas de una misma tabla, sin cambiar el flujo del usuario ni bloquear globalmente la pantalla. PostgreSQL admite esa concurrencia. Compartir tabla no implica que todas las escrituras deban ejecutarse de una en una.
++
++La diferencia está entre la fila que el usuario ve y el conjunto de filas que la función realmente modifica. En este sistema, pagar una operación puede modificar su estado, movimientos, saldo de caja, comisión y KPI por ruta. Operaciones visibles distintas pueden compartir esos últimos recursos.
++
++| Situación | Comportamiento esperado |
++| --- | --- |
++| Operaciones distintas sin recursos financieros comunes | Procesamiento concurrente, sin serialización global innecesaria |
++| Operaciones distintas con la misma caja o KPI | Coordinación breve del recurso común, actualización íntegra de ambos pagos y sin pérdida de saldo |
++| Recursos múltiples adquiridos en orden inverso | Corregir el protocolo; no aceptar deadlocks recurrentes como funcionamiento normal |
++| Mismo pago recibido dos veces | Validación/idempotencia en backend; nunca dos cargos por el mismo hecho contable |
++
++Ejemplo: usuario A paga la operación 100 y usuario B la 200. Aunque las filas 100/200 sean distintas, si ambas actualizan la caja X y el KPI BCP, existe contención sobre X/BCP. Esa contención puede ser legítima; que termine habitualmente en espera prolongada, deadlock o rechazo al usuario es lo que se debe corregir. El objetivo no es eliminar todos los locks, sino reducir su alcance/duración y mantener un orden consistente. Si una transacción modifica el recurso común, la otra debe coordinarse antes de consumir un saldo que podría estar cambiando.
++
++**Frente A — consistencia y concurrencia (backend prioritario).** Resolver C1–C7: orden uniforme de recursos, alcance de sincronización, atomicidad y repetición segura. Los reintentos son una mitigación acotada y no acreditan la corrección estructural. No depende de que el frontend evite todas las coincidencias: deben soportarse dos clientes distintos y llamadas directas válidas a la API.
++
++**Frente B — velocidad y volumen de llamadas (backend + frontend).** Backend: optimizar las agregaciones y consultas internas con índices justificados, evitando recálculos redundantes. Frontend: no consultar antes de tener contexto, deduplicar solicitudes idénticas, reutilizar contadores y agrupar refrescos tras una acción. No serializar indiscriminadamente todos los GET ni todos los pagos para simular estabilidad.
++
++Las mejoras de backend pueden conservar los contratos y desplegarse sin modificar el frontend por ese motivo. Las mejoras de emisión/caché/refrescos sí requieren publicar los archivos frontend correspondientes. No es necesario cambiar todas las funciones o toda la interfaz, y todavía no existe una lista definitiva de índices a instalar sin medición.
++
++**Orden de resolución:** reproducción controlada e inventario → consistencia de escrituras → reducir tiempo de la sección crítica → eliminar lecturas repetidas y medir índices → pruebas concurrentes y conciliación → despliegue autorizado. No considerar completo el sistema por tolerar dos pruebas aisladas: usar la matriz de la sección 14.5 y medir p95, éxito por acción, reintentos agotados y saldos.
++
++Fundamento oficial: [PostgreSQL y concurrencia MVCC](https://www.postgresql.org/docs/current/mvcc-intro.html) y [bloqueos de filas/deadlocks](https://www.postgresql.org/docs/current/explicit-locking.html). La concurrencia es una capacidad de la base; el protocolo de las funciones debe aprovecharla correctamente. Esta aclaración no implica ejecución de cambios de SQL/frontend, compilaciones, conexiones a BD ni publicación Git.
+diff --git a/backend/documentacion_funcional/69_homologacion_hotfix_desarrollo_2026_10_20.md b/backend/documentacion_funcional/69_homologacion_hotfix_desarrollo_2026_10_20.md
+new file mode 100644
+index 0000000..fc94bef
+--- /dev/null
++++ b/backend/documentacion_funcional/69_homologacion_hotfix_desarrollo_2026_10_20.md
+@@ -0,0 +1,94 @@
++# Homologación del hotfix de cajas en desarrollo
++
++## Resultado
++
++Aplicado y verificado exclusivamente en `ouehhtlrcvcixurgonrb` (desarrollo). COMMIT confirmado. No se conectó a producción durante esta intervención. Referencia del hotfix: commit `3fbcd30` y documento 67.
++
++Esta entrega homologa la mitigación urgente, no implementa todavía la corrección estructural completa de la sección 14 del plan 66. NOWAIT y reintentos pueden seguir rechazando una acción si persiste la contención. No se afirma que cualquier deadlock futuro sea imposible.
++
++## Auditoría previa
++
++Las cinco firmas auditadas en desarrollo carecían de las protecciones del hotfix:
++
++| Función | Firmas intervenidas | Cambio puntual |
++| --- | --- | --- |
++| `f_post_tb_operacion_caja` | 24 argumentos | Bloqueo inicial `FOR UPDATE OF c NOWAIT`, sin bloquear catálogos del JOIN |
++| `f_apply_tb_operacion_caja_delta` | 10 argumentos | Rechazo inmediato si la caja ya está bloqueada |
++| `f_sync_tb_ruta_operacion_kpi_caja` | 2 argumentos | Advisory lock transaccional por ruta y reserva ordenada NOWAIT de las cajas que su UPDATE ya alcanza |
++| `f_sync_tb_ruta_operacion_kpi_operacion` | 2 y 3 argumentos | Misma coordinación por ruta antes de las escrituras del KPI |
++
++Cuatro definiciones coincidían con las copias anteriores al hotfix de producción. La sobrecarga de dos argumentos del KPI tenía una diferencia previa. Se parcheó la definición propia de desarrollo, conservando esa diferencia; no se copió indiscriminadamente el cuerpo productivo ni se sustituyó por el wrapper SQL local.
++
++Las comparaciones con producción usaron los respaldos de la intervención anterior, sin nueva conexión al proyecto productivo. No constituyen una auditoría de toda la configuración actual de ambos proyectos ni homologan automáticamente otros cambios históricos de estados/retenciones.
++
++## Migración reproducible
++
++Archivo: [20261020_homologar_hotfix_bloqueos_desarrollo.sql](../backend_migraciones/20261020_homologar_hotfix_bloqueos_desarrollo.sql).
++
++- Reemplaza solo las instrucciones de bloqueo/coordinación sobre cada definición auditada.
++- Comprueba la huella de las definiciones antes y después; rechaza versiones inesperadas en lugar de sobrescribirlas.
++- Idempotente: una segunda aplicación reconoce las cinco firmas ya homologadas y no las modifica.
++- Conserva OID, argumentos, retornos, permisos, configuraciones propias y expresiones financieras.
++- Sin CREATE/ALTER TABLE, índices, DROP ni modificaciones de filas de negocio.
++- Incluye NOTIFY de caché y el generador informativo de DROP exigido por la convención; no se ejecutó ningún DROP.
++- La conexión del ejecutor tuvo guardas explícitas de host/usuario del proyecto de desarrollo y certificado SSL verificado. Las huellas del SQL protegen versiones; no identifican por sí solas el ambiente. No ejecutar este archivo en producción.
++
++Se ejecutó el archivo en una transacción con `check_function_bodies`, límite de sentencia y espera de lock acotados, comparación optimista de definiciones, verificaciones y COMMIT solo después de pasar las pruebas previas. No se compiló el archivo 05 completo porque contiene trabajo adicional.
++
++## Pruebas y preservación de datos
++
++Nueve comprobaciones de backend aprobadas:
++
++1. Caja inexistente en registro de movimiento conserva su JSON de error.
++2. Caja inexistente en delta conserva su excepción P0001.
++3. Ruta vacía en sincronización de caja devuelve NULL.
++4. Ruta vacía en KPI de dos argumentos devuelve NULL.
++5. Ruta vacía en KPI de tres argumentos devuelve NULL.
++6. Segunda aplicación de la migración sin cambios de definiciones.
++7. Conflicto controlado entre dos sesiones en sincronización de caja devuelve 55P03.
++8. Mismo conflicto en KPI de dos argumentos devuelve 55P03.
++9. Mismo conflicto en KPI de tres argumentos devuelve 55P03.
++
++Las pruebas básicas usaron savepoints; la prueba de conflicto usó la ruta sintética `__codex_dev_hotfix_probe_20261020__` con dos conexiones y rollback. Se verificó que no quedó KPI para esa ruta. No se usaron operaciones financieras reales para provocar el conflicto.
++
++Se compararon huellas completas de las 700 filas preparadas (600 efectivizaciones + 50 solicitudes + 50 hijas), todas las cajas/KPI y los movimientos relacionados con la preparación. Las huellas anteriores y posteriores coinciden. No hubo pagos, matches, derivaciones ni modificaciones de saldos por esta intervención.
++
++Frontend: `npx vitest run src/lib/rpc-lock-retry.test.ts` aprobó 15 pruebas. El helper y sus integraciones ya estaban presentes en el árbol local; no requirieron otro cambio. Un intento inicial más tres reintentos solo ante 55P03 en las tres RPC permitidas. No se ejecutó `npm run build`.
++
++Los tests de concurrencia anteriores verifican rechazo y rollback del hotfix, no rendimiento, equidad entre usuarios ni que cuatro intentos sean suficientes bajo carga.
++
++## Evidencia y reversión
++
++En `outputs/homologacion-desarrollo-20261020/`:
++
++- `before-functions.json`: definiciones/firmas/ACL anteriores de desarrollo.
++- `rollback-functions.sql`: cinco definiciones anteriores, generadas como respaldo; no ejecutado.
++- `after-functions.json`: definiciones verificadas después del COMMIT.
++- `verification.json`: nueve pruebas, proyecto objetivo y huellas de datos anteriores/posteriores.
++
++Conservar estos respaldos fuera de la carpeta de temporales. Para una reversión futura, comprobar primero que no haya cambios posteriores y restaurar únicamente estas definiciones bajo autorización. No restaurar la base ni borrar las operaciones de prueba.
++
++## Qué falta para resolver el problema de fondo
++
++Continuar con C1/C2 del plan 66 sobre esta base: reproducir las carreras con operaciones distintas que comparten caja/KPI, inventariar todos los escritores, unificar la adquisición temprana de recursos, revisar orden padre/hijo y atomicidad de errores JSON. Después reducir recálculos intermedios y solicitudes duplicadas, medir y conciliar.
++
++La matriz deberá incluir usuarios/sesiones independientes, rutas cruzadas, pagos individuales/lotes y cierres; no atribuir una mejora de velocidad a una prueba que solo demuestra fallo rápido. Las 600 efectivizaciones y 50 solicitudes quedan disponibles sin avanzar su flujo. No se hizo commit/push de esta homologación.
++
++## Ampliación: homologación de las dos consultas _v2 del incidente
++
++Aplicada y confirmada posteriormente, solo en desarrollo:
++
++- `f_get_tb_ruta_operacion_kpi_operaciones_v2`: excluye ID 10 y admite Efectivización con IDs 3/4, manteniendo reglas de otros servicios.
++- `f_get_tb_ruta_operacion_gastos_salida_v2`: mismo filtro de elegibilidad, Pagado por ID 4 y conservación de la excepción PROCESADO de Pago Deuda.
++
++Referencia: [despliegue de estados del incidente](43_filtros_estados_operaciones_2026_10_19.md). No pertenecían al commit `3fbcd30`, que recogió el hotfix de bloqueos y el reintento frontend. Sus copias productivas posteriores al parche estaban disponibles en el respaldo local `codex-estados-prod-20261019-patch.json`; no fue necesario conectar a producción.
++
++Las dos definiciones de desarrollo coincidían exactamente con esas copias previas al parche. Se verificó estáticamente que revertir exclusivamente los filtros añadidos y las comparaciones Pagado por ID reconstruye las definiciones anteriores. No se trasladaron cambios ajenos ni se modificaron retenciones, firmas, retornos, OID, ACL o reglas monetarias.
++
++Migración puntual: [20261020_homologar_v2_estados_desarrollo.sql](../backend_migraciones/20261020_homologar_v2_estados_desarrollo.sql). Comprueba huellas antes/después, rechaza definiciones inesperadas y es idempotente. Se ejecutó en una transacción con verificaciones antes de COMMIT y recarga de caché de API. No hay cambios de tablas/índices ni DROP ejecutados; el generador final solo informa.
++
++Siete verificaciones aprobadas: ruta inexistente en cada función, comparación de KPI y gastos antes/después para Hueso y Capital Nova (cuatro comprobaciones), y segunda aplicación sin cambios. Los valores actuales de las empresas preparadas coinciden con la línea base; no se ejecutaron pagos ni mutaciones de estados para probar esos casos. La matriz de estados y el estrés siguen pendientes, por lo que estos resultados no constituyen un benchmark ni una validación completa de los cálculos.
++
++Las huellas de las 700 filas preparadas, cajas, KPI y movimientos relacionados permanecieron iguales. Respaldo previo, reversión de funciones no ejecutada, definiciones posteriores e informe están en `outputs/homologacion-v2-desarrollo-20261020/`.
++
++Alcance explícito: estas dos `_v2`. Las funciones `_v2` de histórico de cierre y ganancias especiales no formaron parte del parche de estados original y no se reemplazaron por esta ampliación. Sin build, commit ni push.
+diff --git a/backend/documentacion_funcional/70_linea_base_f5_bcp_800_operaciones.md b/backend/documentacion_funcional/70_linea_base_f5_bcp_800_operaciones.md
+new file mode 100644
+index 0000000..4428b1b
+--- /dev/null
++++ b/backend/documentacion_funcional/70_linea_base_f5_bcp_800_operaciones.md
+@@ -0,0 +1,48 @@
++# Línea base F5: BCP en desarrollo
++
++Dos recargas de `http://127.0.0.1:5173/operaciones/bcp`, con 800 operaciones pendientes preparadas de Hueso y 300 de Capital Nova. Se midieron RPC iniciadas durante los primeros 20 segundos mediante Resource Timing. Las duraciones incluyen red, servidor y recepción; **no son tiempos exclusivos de SQL**.
++
++Evidencia: `outputs/performance-bcp-20261019/f5-1.json`, `f5-2.json` y `resumen.json`. Se registraron nombres y tiempos, no parámetros, DNIs, claves ni tokens. Los tamaños no estuvieron disponibles por restricciones entre orígenes.
++
++## Resultados
++
++Cada recarga registró **62 RPC** en la ventana inicial. Máximos por función, no percentiles:
++
++| Función | Llamadas por recarga | Máximo F5 1 | Máximo F5 2 |
++| --- | ---: | ---: | ---: |
++| f_get_tb_operacion_bandeja_unificada | 4 | 5489 ms | 1389 ms |
++| f_get_tb_pago_deuda_match_flags_lote | 1 | 1487 ms | 1041 ms |
++| f_get_tb_banco | 1 | 223 ms | 1177 ms |
++| f_get_tb_ruta_operacion_gastos_salida_v2 | 4 | 957 ms | 1022 ms |
++| f_get_tb_operacion_retencion_empresa_badges | 2 | 958 ms | 1000 ms |
++| f_get_tb_operacion_retencion_bandeja_badges | 4 | 341 ms | 709 ms |
++| f_get_tb_ruta_operacion_kpi_operaciones_v2 | 4 | 532 ms | 709 ms |
++| f_get_tb_empresa_cuenta_bancaria | 4 | 573 ms | 559 ms |
++
++También hubo 7 llamadas a comunidad, 7 a código de servicio y 6 a estado por recarga. Repetir el nombre no demuestra igualdad de parámetros: no se capturaron cuerpos.
++
++Tareas largas del hilo principal: 68 en la primera muestra (máximo 581 ms) y 11 en la segunda (máximo 869 ms). Justifican perfilar la interfaz, pero no atribuyen la causa a un componente concreto; el entorno de desarrollo y la medición introducen ruido.
++
++## Orden de mejora propuesto
++
++1. Frontend: revisar contexto listo y solicitudes idénticas compartidas en `use-bancaria-bandeja.ts`, `use-bancaria-kpis.ts` y `use-bancaria-tab-badges.ts`. Agrupar refrescos sin perder invalidaciones ni mezclar usuarios. La raíz usa StrictMode: parte de las ejecuciones extra puede ser exclusiva de desarrollo; no desactivarlo para ocultarlas.
++2. Backend: medir planes representativos de la bandeja unificada; revisar filtros, joins, proyección y volumen devuelto. Justificar índices con planes y revisar los existentes. Conservar permisos, estados, contratos y exportaciones.
++3. Matching: medir accesos por cliente/operación/rango y evitar recalcular lotes sin cambios; conservar el procesamiento por lote, sin consultas por fila.
++4. Badges, gastos y KPI: evitar reconstruir bandejas completas para contar y trabajo repetido. El pico aislado de bancos no demuestra que sea el cuello principal.
++5. Interfaz: perfilar transformación y renderizado con filas pobladas; reducir recalculados y actualizaciones completas, revisando la virtualización existente.
++
++No sumar solicitudes paralelas como tiempo de carga. Dos muestras no permiten establecer p95 ni extrapolar a producción. Tampoco prueban ausencia de bloqueos: eso requiere observar PostgreSQL durante concurrencia.
++
++## Alcance de cambios y verificación
++
++Se agregó `src/lib/rpc-performance-diagnostics.ts`, limitado a host local, desarrollo y proyecto Supabase de desarrollo. La integración temporal en `src/lib/supabase.ts` fue retirada tras medir: no queda activa por defecto. Se conservan el módulo y cuatro pruebas para repetir el diagnóstico.
++
++`npx vitest run src/lib/rpc-performance-diagnostics.test.ts src/lib/rpc-lock-retry.test.ts`: **19 pruebas aprobadas**. No se ejecutaron pagos, modificaciones SQL, build, despliegue, commit ni push para esta medición.
++
++Continúa el [plan de rendimiento](66_plan_rendimiento_rutas_bancarias.md). Referencias: [StrictMode](https://react.dev/reference/react/StrictMode), [Resource Timing](https://www.w3.org/TR/resource-timing/).
++
++## Primera mejora implementada: contadores por empresa
++
++`use-bancaria-tab-badges.ts`: la respuesta por empresa contiene todas las pestañas. Ahora se conserva dentro del hook y se deriva el contador localmente al cambiar de pestaña, sin volver a consultar por ese único motivo. No hay caché global ni cambios de contratos. Se mantiene la recarga por cuenta, ruta, fecha y `refreshKey`; Movimientos continúa sin consultar y al volver se recarga. Una respuesta pendiente se filtra con la pestaña actual, no con una captura anterior.
++
++Pruebas automatizadas: cambio de pestaña sin otra solicitud, suma de Unificado, refresco por mutación, cambio de pestaña durante respuesta pendiente, exclusión de Movimientos y cambio de cuenta. Junto con las pruebas de reintento: **18 pruebas aprobadas**. Pendiente validar DOM y repetir mediciones; no atribuir todavía una reducción del F5 inicial a este cambio. Sigue pendiente optimizar la bandeja, KPI y SQL con planes medidos. Sin compilación SQL ni publicación.
+diff --git a/backend/documentacion_funcional/71_sql_rendimiento_y_dom_desarrollo.md b/backend/documentacion_funcional/71_sql_rendimiento_y_dom_desarrollo.md
+new file mode 100644
+index 0000000..a4cbe62
+--- /dev/null
++++ b/backend/documentacion_funcional/71_sql_rendimiento_y_dom_desarrollo.md
+@@ -0,0 +1,65 @@
++# SQL de lecturas bancarias y validación DOM — 20/10/2026
++
++## Entorno y alcance
++
++Solo desarrollo: proyecto `ouehhtlrcvcixurgonrb`, frontend `http://127.0.0.1:5173/operaciones/bcp`. Sin acceso a producción, pagos, derivaciones, cambios de estados, build, commit ni push durante esta intervención. Las definiciones anteriores y rollback sin ejecutar están en `outputs/sql-bcp-performance-20261020/`.
++
++Se actualizaron cuatro funciones mediante CREATE OR REPLACE en una transacción con `lock_timeout=1s`, comparando las definiciones con el respaldo antes de reemplazarlas. No se ejecutaron DROP, ALTER TABLE ni cambios de índices. Se conservaron firmas y formatos de respuesta.
++
++## Cambios SQL
++
++- `f_get_tb_operacion_bandeja_unificada`: ordenar filas antes de convertir a JSON, con barrera OFFSET 0 para evitar adelantar esa expansión al ordenamiento.
++- `f_get_tb_operacion_retencion_bandeja_badges`: seleccionar solamente las columnas utilizadas por los conteos y sus ramas.
++- `f_get_tb_operacion_retencion_empresa_badges`: reducir las columnas de la CTE reutilizada por los conteos, conservando el universo de Pago Deuda y las reglas de retención.
++- `f_get_tb_ruta_operacion_gastos_salida_v2`: materializar el contexto de cajas una vez para evitar lecturas repetidas dentro de la condición correlacionada.
++
++No se modificó `f_get_tb_ruta_operacion_kpi_operaciones_v2`; únicamente se midió. No se instalaron índices especulativos: el coste observado en gastos mejoró reduciendo la repetición de lecturas.
++
++## Comparación SQL
++
++EXPLAIN (ANALYZE, BUFFERS), muestras puntuales sobre la misma conexión de desarrollo, no percentiles ni benchmark controlado de producción:
++
++| Función | Antes | Después | Observación |
++| --- | ---: | ---: | --- |
++| Bandeja unificada, Hueso | 92,097 ms | 85,951 ms | Bloques temporales escritos: 649 → 322 |
++| Badges de bandeja | 11,253 ms | 11,094 ms | Diferencia pequeña; no afirmar mejora significativa |
++| Badges por empresa | 101,882 ms | 92,878 ms | Sigue consultando Pago Deuda; 5087 bloques compartidos consultados |
++| Gastos de salida | 70,027 ms | 6,458 ms | Bloques compartidos consultados: 12485 → 110 |
++
++Los bloques compartidos consultados aquí son hits de caché, no lecturas físicas de disco. La bandeja sigue usando espacio temporal; no se eliminó todo el trabajo de serialización/recepción.
++
++**29 comparaciones de resultado idénticas**, mediante cantidad y hash del agregado de filas antes/después dentro de una misma transacción REPEATABLE READ. Casos: cinco rutas bancarias, empresa/cuenta Hueso y Capital Nova donde aplica, consulta global e histórico. Algunos casos de otras rutas/histórico pueden estar vacíos: esto no sustituye fixtures históricos completos ni aceptación funcional financiera.
++
++Evidencias: `before-functions.json`, `indexes.json`, `baseline.json`, `deployment.json`, `rollback-functions.sql`. Los hashes comparan resultados sin guardar DNIs ni payloads de operaciones.
++
++## Prueba DOM y tiempos de cliente
++
++Dos F5, recursos RPC iniciados en los primeros 20 segundos. Duración de cliente = servidor + red + recepción; no confundir con EXPLAIN.
++
++| Función | Máximo F5 1 | Máximo F5 2 | Llamadas por F5 |
++| --- | ---: | ---: | ---: |
++| Bandeja unificada | 1463 ms | 3644 ms | 4 |
++| Matching por lote | 912 ms | 1199 ms | 1 |
++| Gastos salida v2 | 767 ms | 958 ms | 4 |
++| KPI operaciones v2 | 648 ms | 1140 ms | 4 |
++| Badges por empresa | 1099 ms | 786 ms | 2 |
++
++**62 RPC por F5**, todas las capturadas con estado 200. No hay evidencia suficiente para afirmar que la página completa ya carga más rápido: persisten variación de red y solicitudes repetidas. La prueba anterior tenía máximos de bandeja de 5489 y 1389 ms; no son condiciones controladas para atribuir diferencias exclusivamente a SQL.
++
++DOM validado: Hueso 800 operaciones, Capital Nova 300; cambio a Pago Deuda muestra Hueso 26 y Capital Nova 24. En el mismo `performance.timeOrigin`, el contador de llamadas a badges por empresa permaneció **2 → 2** al cambiar a Pago Deuda, confirmando la reutilización frontend implementada antes. Se regresó a Efectivización y se verificaron filas pobladas. Sin errores en el registro de consola consultado.
++
++Evidencia: `dom-f5-1.json`, `dom-f5-2.json`, `dom-summary.json`, `dom-tab-switch.json`, `bcp-validado.jpg`. La instrumentación temporal se desconectó otra vez de `supabase.ts` al finalizar.
++
++## Bloqueos y concurrencia de lectura
++
++Observación de 45 segundos con 63 muestras de pg_stat_activity / pg_blocking_pids; simultáneamente se ejecutaron 12 consultas GET repartidas en tres conexiones. **0 muestras con sesiones bloqueadas, 0 esperas Lock, 12 GET completadas sin errores.** La ventana incluyó la primera recarga DOM; no toda la sesión de navegador.
++
++Esto demuestra únicamente el resultado de esa ventana de lecturas. No prueba ausencia permanente de bloqueos ni corrige/valida la concurrencia de pagos que actualizan cajas/KPI compartidos. No se cancelaron ni terminaron sesiones. Evidencia: `lock-observation.json`.
++
++## Verificación y trabajo restante
++
++22 pruebas automatizadas aprobadas: badges, reintentos 55P03 e instrumentación local. No se hizo build. Scripts de diagnóstico/despliegue local: `scripts/dev-bcp-sql-performance.cjs`, `scripts/dev-bcp-sql-deploy.cjs`, `scripts/dev-bcp-lock-observe.cjs`; requieren las dependencias locales descritas en su código y verifican el proyecto de desarrollo. No son un desplegador genérico de producción.
++
++Pendientes: deduplicación de solicitudes iniciales con contexto estable, perfil de renderizado/JSON y volumen de bandeja, evitar reconstrucción de Pago Deuda para conteos donde se demuestre equivalente, pruebas concurrentes de escrituras con conciliación, fixtures históricos y medición con usuarios representativos antes de desplegar a producción.
++
++Fundamento: [PostgreSQL: materialización de CTE](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION) y [estadísticas de actividad y esperas](https://www.postgresql.org/docs/current/monitoring-stats.html). Continúa los documentos 66 y 70.
+diff --git a/backend/documentacion_funcional/72_desacoplamiento_pagos_resumen_kpi.md b/backend/documentacion_funcional/72_desacoplamiento_pagos_resumen_kpi.md
+new file mode 100644
+index 0000000..3669c9b
+--- /dev/null
++++ b/backend/documentacion_funcional/72_desacoplamiento_pagos_resumen_kpi.md
+@@ -0,0 +1,66 @@
++# Desacoplamiento del pago y el resumen KPI — desarrollo
++
++Fecha: 20/10/2026. Entorno exclusivo: `ouehhtlrcvcixurgonrb`. No se modificó producción ni el frontend en esta intervención. Sin build, commit o push.
++
++## Decisión e implementación
++
++Para BCP, Interbank, Scotiabank, BBVA y BanBif, los importes de las tarjetas ya se consultan desde operaciones/cajas/movimientos mediante KPI v2. El pago deja de recalcular y escribir el resumen global antiguo. No se elimina ninguna tabla ni movimiento.
++
++La separación de metadatos es **lógica**, mediante `v_ruta_operacion_metadata`, una vista restringida sobre las columnas id/ruta/estado/usuario/fecha de la tabla existente. No se duplican datos ni se cambian los identificadores históricos. `tb_ruta_operacion_kpi` permanece para compatibilidad, inicialización y rutas no migradas. Sus importes acumulados no deben considerarse el saldo vigente de los cinco bancos: usar los lectores migrados. La identidad del gestor de cada pago sigue en la operación; los metadatos de ruta no se actualizan por cada pago.
++
++### Funciones
++
++- `f_get_tb_ruta_operacion_kpi`: lector compatible que consulta v2 en las cinco rutas activas. Conserva el formato de 21 campos, filtros por id/estado y el recorrido antiguo para rutas no migradas o metadatos inactivos. La consulta sin ruta recorre las rutas con metadatos, sin devolver los acumulados obsoletos de los bancos.
++- `f_get_tb_ruta_operacion_kpi_operaciones_v2`: obtiene los metadatos de la vista, sin modificar su cálculo comercial.
++- `f_sync_tb_ruta_operacion_kpi_operacion`, **ambas firmas**: para los cinco bancos con metadatos existentes devuelve el cálculo vigente si se solicitó respuesta, o NULL si no; no adquiere el advisory lock global ni escribe los acumulados. La sobrecarga de dos argumentos delega en la de tres. Se conserva el camino de inicialización si no existe la ruta y el camino de rutas no migradas.
++- `f_sync_tb_caja_operativa_despues_movimiento`: helper interno nuevo; conserva la normalización de ingresos retenidos, pero limita el bloqueo y actualización a la caja afectada. Para rutas no migradas mantiene la sincronización anterior. EXECUTE revocado a PUBLIC/anon/authenticated; lo invocan funciones SECURITY DEFINER existentes.
++- `f_post_tb_operacion_caja`, `f_apply_tb_operacion_caja_delta`, `f_post_tb_operacion_caja_desde_proceso`: conservan los movimientos, deltas, saldos, protecciones e idempotencia existentes; sustituyen la sincronización global posterior por el helper de la caja afectada, respetando el diferimiento en lotes.
++- `f_patch_tb_operacion_proceso_pagado_lote`: al terminar, normaliza las cajas con movimientos afectados en orden de id, sin sincronizar todas las cajas de la ruta migrada. Mantiene el camino anterior para otras rutas y la respuesta existente.
++
++**Hallazgo importante de la línea base:** la definición que ya estaba compilada de `f_post_tb_operacion_caja_desde_proceso` contenía un corte comercial que no genera movimientos nuevos para determinadas operaciones bancarias EF/POS sin movimiento legacy. Esta intervención no lo introdujo ni lo retiró. Por ello se agregó un caso con movimiento legacy sembrado dentro de la transacción para comprobar también el recorrido financiero real, además de Pago Deuda, que sí creó movimientos en la prueba. No atribuir los cero movimientos de los casos comerciales nuevos a esta intervención.
++
++No se cambió `f_sync_tb_ruta_operacion_kpi_caja`: continúa disponible para cierres, configuración y flujos no migrados. Tampoco se retiraron globalmente recálculos de devoluciones, eliminación, reclasificación ni cierres. El alcance no equivale a eliminar todos los bloqueos legítimos ni todo recálculo del sistema.
++
++## Despliegue
++
++Se compilaron ocho nombres de función / nueve firmas en desarrollo y se creó la vista de metadatos. Se respaldaron las definiciones originales, incluida la implementación distinta de la sobrecarga de dos argumentos que existía en desarrollo. Es necesario compilar **las dos firmas** para que lote y Pago Deuda no sigan ejecutando la implementación antigua de dos argumentos.
++
++Los archivos SQL contienen al final la consulta generadora de DROP de las funciones afectadas. Esa consulta no ejecuta DROP; no se ejecutó DROP ni ALTER TABLE en este cambio. Las restricciones de acceso al helper/vista son nuevas, no amplían permisos del cliente.
++
++## Regresión financiera (todo con ROLLBACK)
++
++Siete escenarios comparados contra las definiciones originales: efectivización, POS, retenida, fuera de horario, movimiento legacy, lote de dos operaciones y Pago Deuda con raíz/BANCO/retorno/comisión preparados dentro de la transacción.
++
++Se compararon estados, importes de movimientos, saldos/acumulados físicos de cajas y KPI v2. **Siete comparaciones idénticas**, resumen global sin cambios y cero advisory locks de BCP en todos los recorridos nuevos. No se considera id/fecha del movimiento una medida de equivalencia; las secuencias de identidad pueden avanzar aun con ROLLBACK.
++
++La financiación y las operaciones de prueba fueron transaccionales y no se guardaron. El caso fuera de horario comprueba una operación marcada así; no sustituye una matriz completa de movimientos informativos históricos ni las pruebas de cierre/reapertura.
++
++Tiempos de cliente SQL puntuales, no p95 ni benchmark controlado: lote 282 → 209 ms; Pago Deuda 338 → 246 ms; movimiento legacy 405 → 249 ms. La evidencia principal es la eliminación del recurso global sin cambios financieros, no un porcentaje general de velocidad.
++
++## Concurrencia
++
++Cinco pruebas de dos conexiones, también revertidas:
++
++1. Pago de una operación con otra conexión reteniendo deliberadamente el advisory lock global BCP: completó sin adquirir ese lock.
++2. Operaciones distintas de Hueso y Capital Nova pagadas en transacciones concurrentes: ambas completaron.
++3. Misma operación bloqueada: el segundo intento conservó el rechazo 55P03 por lock_timeout.
++4. Misma caja bloqueada: el delta conservó el rechazo 55P03 con NOWAIT.
++5. Una caja bloqueada y delta en otra caja BCP: completó sin reservar todas las cajas de BCP.
++
++Fingerprint de todas las operaciones, movimientos y cajas idéntico antes/después. Los pagos de operaciones existentes en desarrollo fueron revertidos; no quedaron operaciones pagadas por las pruebas. No es una prueba de estrés prolongada ni una garantía de ausencia de deadlocks en todos los recursos/escenarios.
++
++## Consumidores, interfaz y compatibilidad
++
++- Lectores antiguo/v2 equivalentes en las cinco rutas; consulta global devuelve las nueve rutas actuales.
++- Comparación de respuesta y estado físico después de sincronizar las rutas no migradas `deuda`, `linkpago`, `pos` y `safetypay`: idéntica a la sobrecarga original de desarrollo, todo revertido.
++- Inventario de SQL con referencias directas a la tabla: lector antiguo, delta KPI y sincronizadores de operación/caja. La única vista encontrada fue la nueva proyección; no se encontraron vistas materializadas dependientes. No cubre integraciones externas o SQL dinámico arbitrario.
++- BCP recargado en DOM: Hueso 800 y filas visibles, sin errores en el registro de consola consultado. No se efectuaron pagos por DOM.
++- Dieciocho pruebas frontend de reintento y badges aprobadas. No hay archivos frontend nuevos para este cambio ni se modificaron request/response de los RPC existentes.
++
++## Evidencia y rollback
++
++Directorio `outputs/payment-decouple-20261020/`: `before-functions.json`, siete comparaciones, `regression.json`, `concurrency.json`, `reader-verification.json`, `deployed.json`, `rollback.sql` (preparado, **no ejecutado**) y `bcp-despues.jpg`. El rollback restaura las funciones originales y retira únicamente el helper/vista nuevos; no borra tablas ni operaciones.
++
++Scripts locales protegidos por proyecto: `scripts/dev-payment-decouple.cjs`, `scripts/dev-payment-concurrency.cjs` y `scripts/dev-payment-readers-verify.cjs`. Los dos primeros hacen pruebas financieras con rollback; no son scripts de producción. No publicar fixtures ni credenciales.
++
++Pendientes antes de producción: estrés sostenido con usuarios/operaciones representativos, escenarios históricos de retención y cierre/reapertura, comisión existente/reversa, conciliación completa y autorización de despliegue. El conflicto sobre una misma caja u operación sigue siendo legítimo y conserva los reintentos existentes.
+diff --git a/backend/documentacion_funcional/73_scroll_virtualizado_bcp.md b/backend/documentacion_funcional/73_scroll_virtualizado_bcp.md
+new file mode 100644
+index 0000000..cc9eb1d
+--- /dev/null
++++ b/backend/documentacion_funcional/73_scroll_virtualizado_bcp.md
+@@ -0,0 +1,33 @@
++# Scroll virtualizado BCP — 20/10/2026
++
++Alcance: frontend de desarrollo, sin SQL, cambios de datos financieros, build ni publicación. Se conserva la virtualización y el desplazamiento continuo, sin imponer paginación.
++
++## Cambios
++
++- `use-virtual-table-rows.ts`: callbacks de claves, estimación, elemento de scroll y observación de offset estables. Se elimina la medición/reinyección del offset en cada render; la posición de la tabla se mide al montar/cambiar datos y ante cambios de tamaño observados en tbody/ancestros/ventana. Se liberan observadores al desmontar.
++- Margen adicional de unas dos pantallas, limitado a **12–32 filas por extremo** (24 por defecto antes de conocer la altura). Para viewport de 805 px y estimación de 64 px resultan 26 filas extra por extremo.
++- Nuevo `VirtualTableBody`: aloja las actualizaciones de rango/medición. El scroll no fuerza por ese motivo la reconstrucción del componente padre con reglas, formularios y modales.
++- Filas con React.memo y comparación estándar de props: filas solapadas conservan su render al cambiar el rango. Cambios de fila, índice o callback del padre invalidan la memoización, conservando datos/acciones actualizados. No se usa un comparador que ignore selección, permisos o cambios de controles.
++- Integración en `bancaria-efectivizacion-table.tsx` y `operation-table.tsx`; se mantienen las ramas de carga, vacío, animación/paginación no virtualizadas y las celdas/acciones existentes.
++
++## Pruebas automatizadas
++
++24 pruebas dirigidas aprobadas: cuerpo virtualizado, hook, badges y reintentos. Casos nuevos: reutilización de filas solapadas, actualización de datos/callbacks sin cierres obsoletos, ramas no virtualizada/carga/vacío, límites del margen, estabilidad de callbacks, medición de layout no repetida por render y limpieza de observadores.
++
++TypeScript `npx tsc --noEmit -p tsconfig.app.json` sin errores. No se ejecutó npm run build.
++
++La batería ampliada del directorio shared y badges devolvió **39 aprobadas y 1 fallida**: `action-rules.test.ts:34`, expectativa de deshabilitación de “Emp. Salida” en POS. Este test importa únicamente `action-rules.ts`; ni la regla ni su test fueron modificados en esta tarea y no presentan diff respecto de HEAD. No se cambió esa regla de negocio para hacer pasar la batería.
++
++## DOM de desarrollo
++
++BCP con 800 operaciones Hueso, después de esperar a que cargaran las filas:
++
++- 8 puntos muestreados tras desplazamientos PageDown/PageUp y saltos al final/inicio; 0 px de hueco detectado en la intersección visible del cuerpo y las filas reales en esas muestras.
++- En la zona de datos se observaron entre 50 y 66 filas montadas en varias muestras, no 800. Al inicio, fuera de la zona visible de datos, 27 filas preparadas. Al final se confirmó el último índice 799.
++- Se seleccionó la operación 22802, se comprobó que su fila se desmontara al ir al final y que regresara seleccionada al volver. Se desmarcó después. No se pagó, editó ni eliminó ninguna operación.
++- No aparecieron consultas adicionales de operaciones durante el intervalo observado de scroll. Las dos RPC adicionales capturadas fueron las consultas periódicas de `f_get_tb_operacion_recordatorio_resumen`.
++- Sin errores en el registro de consola consultado. La instrumentación temporal local fue retirada de `supabase.ts` al terminar.
++
++Evidencias: `outputs/scroll-bcp-20261020/dom-checks.json` y captura `bcp-scroll.jpg`.
++
++Límite de la prueba: son puntos DOM muestreados, no un registro de cada frame ni una medición de FPS/latencia de producción. Los saltos del navegador pueden ser animados y completarse después de la tecla; por eso el caso extremo también esperó el desmontaje de la primera fila y su reaparición. No se afirma que sea imposible cualquier hueco transitorio bajo todas las velocidades/dispositivos. Queda validación manual continua con rueda/trackpad y perfiles de dispositivos representativos.
+diff --git a/backend/documentacion_funcional/74_release_rendimiento_produccion_20261020.md b/backend/documentacion_funcional/74_release_rendimiento_produccion_20261020.md
+new file mode 100644
+index 0000000..0b11388
+--- /dev/null
++++ b/backend/documentacion_funcional/74_release_rendimiento_produccion_20261020.md
+@@ -0,0 +1,56 @@
++# Release de rendimiento — producción — 20/10/2026
++
++## Resultado SQL
++
++Proyecto: `hyckmismfektoypudzar`, conexión PostgreSQL con certificado validado. COMMIT confirmado: doce firmas existentes actualizadas y un helper nuevo (trece firmas, doce nombres), más `v_ruta_operacion_metadata`. NOTIFY de recarga de esquema PostgREST enviado. No se ejecutaron pagos, cambios de estados, eliminaciones, ALTER TABLE, índices ni DROP durante el despliegue.
++
++Se respaldaron las definiciones de producción antes de preparar el paquete. El despliegue usó esas definiciones como base y sustituyó solamente los cuerpos correspondientes a las mejoras probadas. Se verificaron OID, argumentos, tipo de retorno, ACL, SECURITY DEFINER y proconfig. Se conservaron los filtros de estados existentes; esta entrega no implementa su retirada ni un nuevo mapa de estados.
++
++La sobrecarga de dos argumentos de `f_sync_tb_ruta_operacion_kpi_operacion` era PL/pgSQL en producción, no SQL como el wrapper local. Se adaptó el wrapper preservando su lenguaje y configuración de producción. Los primeros ensayos detectaron esa diferencia y se revirtieron; el paquete final pasó todas las comprobaciones antes del COMMIT. Se conservaron los statement_timeout específicos existentes, incluidos los de diez minutos: no se estableció un timeout global nuevo.
++
++## Funciones publicadas
++
++`03.operacion_proceso_y_excel.sql`:
++
++- `f_patch_tb_operacion_proceso_pagado_lote`: normalización de las cajas afectadas, sin sincronización global bancaria al finalizar el lote.
++
++También se publica, debajo de la definición de su tabla, el DDL de los índices de relaciones `idx_tb_operacion_proceso_padre` y `idx_tb_operacion_proceso_match`, cuya existencia se confirmó en producción. No se crearon durante esta entrega. Sus CREATE INDEX CONCURRENTLY IF NOT EXISTS se ejecutan fuera de una transacción si se necesita reproducirlos en otro entorno.
++
++`05.ruta_operacion_y_cajas.sql`:
++
++- `f_get_tb_ruta_operacion_kpi`: compatibilidad con lectura v2 para bancos migrados.
++- `f_get_tb_ruta_operacion_kpi_operaciones_v2`: metadatos mediante la vista dedicada.
++- `f_get_tb_ruta_operacion_gastos_salida_v2`: materialización del contexto de cajas.
++- `f_sync_tb_ruta_operacion_kpi_operacion`: ambas firmas; sin escritura del resumen global en bancos con metadatos existentes.
++- `f_sync_tb_caja_operativa_despues_movimiento`: helper interno, caja afectada únicamente; ejecución revocada a PUBLIC/anon/authenticated.
++- `f_post_tb_operacion_caja`, `f_apply_tb_operacion_caja_delta`, `f_post_tb_operacion_caja_desde_proceso`: conservan los saldos/movimientos y llaman al helper acotado.
++
++`10.retenciones_scotiabank_banbif.sql`:
++
++- `f_get_tb_operacion_bandeja_unificada`: ordenamiento antes de expandir a JSON.
++- `f_get_tb_operacion_retencion_bandeja_badges`: proyección reducida de columnas.
++- `f_get_tb_operacion_retencion_empresa_badges`: proyección reducida de columnas.
++
++Los SQL publicados se construyeron a partir de origin/main y las definiciones de este despliegue, sin copiar cambios adicionales de los archivos sucios del checkout. Las consultas generadoras de DROP al final solo enumeran las funciones afectadas; no ejecutan DROP.
++
++## Verificación
++
++- Treinta comprobaciones en una misma transacción REPEATABLE READ de producción: veinte lecturas de bandejas/contadores/gastos, cinco KPI v2 antes/después y cinco comprobaciones de compatibilidad lector antiguo/v2. Todas iguales en cantidad/hash. Se revirtieron los ensayos; no hubo pagos de prueba en producción.
++- Tras el COMMIT: definiciones/contratos/permisos/configuración comprobados y captura de pg_stat_activity con cero sesiones bloqueadas. Es una captura, no una garantía de ausencia futura de contención.
++- Comprobación posterior al COMMIT: lectores antiguo/v2 equivalentes en los cinco bancos y nueva captura sin sesiones bloqueadas.
++- Copia limpia del commit preparado: veintiocho pruebas dirigidas aprobadas y `tsc --noEmit` sin errores. No se ejecutó npm run build.
++- El fallo ya documentado de la batería ampliada en `action-rules.test.ts:34` no forma parte de esta modificación; no se cambió su regla de negocio.
++
++El estrés de pagos y las regresiones financieras descritas en 72 se ejecutaron solo en desarrollo y con ROLLBACK. No se repitieron contra operaciones de clientes en producción.
++
++## Frontend y Git
++
++Se incluyen el cuerpo virtualizado aislado/memorizado, callbacks y mediciones estables, margen adicional acotado, reutilización de badges y sus pruebas. El módulo de diagnóstico se conserva desactivado por defecto y restringido a desarrollo/localhost/proyecto de desarrollo. No se publican credenciales, configuración de entorno, logs con datos, capturas, fixtures, scripts locales de carga, dependencias modificadas ni cambios ajenos de compensaciones/permisos/reportes.
++
++La publicación se prepara con un índice Git separado para conservar el checkout y su staging. Las dos ramas remotas se actualizan juntas con push atómico y sin force. El manifiesto local de release identifica el commit exacto y sus archivos. La confirmación de push no equivale a confirmar que Cloudflare terminó de desplegar el frontend.
++
++## Evidencias y recuperación
++
++Carpeta local no publicada: `outputs/performance-release-prod-20261020/`. Contiene respaldo previo, SQL aplicado, rollback sin ejecutar, comprobaciones, manifiesto y resultados de validación. El rollback restaura las doce firmas existentes y retira únicamente el helper y la vista nuevos; no elimina tablas ni operaciones. Las credenciales no se guardan en esos artefactos.
++
++Para cualquier cambio adicional de estados, cierres o contratos, preparar otra entrega con pruebas específicas. Los bloqueos legítimos de la misma operación/caja y los reintentos 55P03 se mantienen.
+diff --git a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+index 0f44dfc..850ba43 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
++++ b/src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+@@ -1,5 +1,5 @@
+-import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+-import { AnimatePresence, motion } from "motion/react";
++import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
++import { motion } from "motion/react";
+ import { ChevronLeft, ChevronRight, Coins01, Copy01, CreditCardCheck, Edit03, Percent01, RefreshCcw02, Send01, Trash01 } from "@untitledui/icons";
+ import { Dialog, Modal, ModalOverlay } from "@/components/application/modals/modal";
+ import { Button } from "@/components/base/buttons/button";
+@@ -29,7 +29,7 @@ import { isInteractiveElement } from "@/features/operaciones/efectivizacion/shar
+ import { buildOperacionPagadoPayload, buildOperacionReanudarPayload } from "@/features/operaciones/efectivizacion/shared/utils/rpc-payloads";
+ import { cx } from "@/utils/cx";
+ import { getUnifiedFlowLabel } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja";
+-import { useVirtualTableRows } from "@/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows";
++import { VirtualTableBody } from "@/features/operaciones/efectivizacion/shared/components/virtual-table-body";
+ 
+ interface EstadoRef {
+     id: number;
+@@ -441,11 +441,6 @@ export const BancariaEfectivizacionTable = ({
+         [page, pageSize, rows, showPagination],
+     );
+     const isVirtualized = virtualizeRows && !showPagination && visibleRows.length > 60;
+-    const { scrollRef, virtualizer, items, paddingTop, paddingBottom } = useVirtualTableRows(visibleRows, isVirtualized, 64);
+-    const RowsWrapper = isVirtualized ? Fragment : AnimatePresence;
+-    const renderedRows = isVirtualized
+-        ? items.map((item) => ({ row: visibleRows[item.index], index: item.index }))
+-        : visibleRows.map((row, index) => ({ row, index }));
+     const RowComponent = virtualizeRows ? "tr" : motion.tr;
+     const visibleIds = visibleRows
+         .filter((row) => !isFrozenOriginOperation(row, mode, activeCompanyId, activeAccountId))
+@@ -1316,7 +1311,7 @@ export const BancariaEfectivizacionTable = ({
+ 
+     return (
+         <div className="overflow-hidden border-t border-secondary" data-copy-table="cierre-caja" aria-busy={isLoading || isRefreshing}>
+-            <div ref={scrollRef} className="overflow-x-auto">
++            <div className="overflow-x-auto">
+                 <table
+                     className={cx("w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
+                     style={isVirtualized ? { minWidth: virtualTableWidth } : undefined}
+@@ -1342,8 +1337,12 @@ export const BancariaEfectivizacionTable = ({
+                             ))}
+                         </tr>
+                     </thead>
+-                    <tbody className="divide-y divide-secondary bg-primary">
+-                        {isLoading ? (
++                    <VirtualTableBody
++                        rows={visibleRows}
++                        enabled={isVirtualized}
++                        columnCount={tableColSpan}
++                        isLoading={isLoading}
++                        loading={(
+                             Array.from({ length: 5 }).map((_, index) => (
+                                 <tr key={index}>
+                                     <td colSpan={tableColSpan} className="px-2 py-3">
+@@ -1351,12 +1350,8 @@ export const BancariaEfectivizacionTable = ({
+                                     </td>
+                                 </tr>
+                             ))
+-                        ) : visibleRows.length ? (
+-                            <RowsWrapper {...(!isVirtualized ? { initial: false } : {})}>
+-                            {isVirtualized && paddingTop > 0 && (
+-                                <tr key="virtual-spacer-top" aria-hidden="true"><td colSpan={tableColSpan} className="border-0 p-0" style={{ height: paddingTop }} /></tr>
+-                            )}
+-                            {renderedRows.map(({ row, index }) => {
++                        )}
++                        renderRow={(row, index, measureRow) => {
+                                 const frozenOrigin = isFrozenOriginOperation(row, mode, activeCompanyId, activeAccountId);
+                                 const frozenPaid = isFrozenPaidOperation(row, mode);
+                                 const frozenRow = frozenOrigin || frozenPaid;
+@@ -1396,7 +1391,7 @@ export const BancariaEfectivizacionTable = ({
+                                     <RowComponent
+                                         key={row.id}
+                                         data-index={isVirtualized ? index : undefined}
+-                                        ref={isVirtualized ? virtualizer.measureElement : undefined}
++                                        ref={measureRow}
+                                         className={cx(
+                                             frozenPaid && "bg-secondary grayscale opacity-75",
+                                             hasSelection && !rowSaving && !frozenRow && "cursor-pointer transition-colors hover:bg-primary_hover",
+@@ -1756,17 +1751,13 @@ export const BancariaEfectivizacionTable = ({
+                                                 </td>}
+                                     </RowComponent>
+                                 );
+-                            })}
+-                            {isVirtualized && paddingBottom > 0 && (
+-                                <tr key="virtual-spacer-bottom" aria-hidden="true"><td colSpan={tableColSpan} className="border-0 p-0" style={{ height: paddingBottom }} /></tr>
+-                            )}
+-                            </RowsWrapper>
+-                        ) : (
++                            }}
++                        empty={(
+                             <tr>
+                                 <td colSpan={tableColSpan} className="px-4 py-10 text-center text-sm text-tertiary">{emptyText}</td>
+                             </tr>
+                         )}
+-                    </tbody>
++                    />
+                 </table>
+             </div>
+             {showPagination && <div className="flex flex-wrap items-center justify-center gap-3 border-t border-secondary px-4 py-3">
+diff --git a/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.test.ts b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.test.ts
+new file mode 100644
+index 0000000..deab036
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.test.ts
+@@ -0,0 +1,60 @@
++import { act, renderHook, waitFor } from "@testing-library/react";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { operacionesRpcService } from "@/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service";
++import { useBancariaEmpresaBadges } from "./use-bancaria-tab-badges";
++import type { BancariaTab } from "./use-bancaria-bandeja";
++
++vi.mock("@/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service", () => ({
++    operacionesRpcService: { getOperacionRetencionEmpresaBadges: vi.fn(), getOperacionEmpresaBadges: vi.fn() },
++}));
++const request = vi.mocked(operacionesRpcService.getOperacionRetencionEmpresaBadges);
++const rows = [
++    { tab: "Efectivizacion", id_empresa: 2, cantidad: 800 },
++    { tab: "POS", id_empresa: 2, cantidad: 3 },
++    { tab: "Pago Deuda", id_empresa: 5, cantidad: 25 },
++];
++beforeEach(() => { vi.clearAllMocks(); request.mockResolvedValue(rows); });
++
++describe("company badges reuse", () => {
++    it("filters tabs locally and still refreshes after mutations", async () => {
++        const { result, rerender } = renderHook(
++            ({ tab, refresh }) => useBancariaEmpresaBadges("bcp", tab, null, null, refresh),
++            { initialProps: { tab: "Efectivizacion" as BancariaTab, refresh: 0 } },
++        );
++        await waitFor(() => expect(result.current.data).toEqual({ 2: 800 }));
++        rerender({ tab: "Unificado", refresh: 0 });
++        expect(result.current.data).toEqual({ 2: 803 });
++        rerender({ tab: "Pago Deuda", refresh: 0 });
++        expect(result.current.data).toEqual({ 5: 25 });
++        expect(request).toHaveBeenCalledTimes(1);
++        rerender({ tab: "Pago Deuda", refresh: 1 });
++        await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
++    });
++
++    it("uses the latest tab when a pending response arrives", async () => {
++        let resolve!: (value: typeof rows) => void;
++        request.mockReturnValueOnce(new Promise((done) => { resolve = done; }));
++        const { result, rerender } = renderHook(
++            ({ tab }) => useBancariaEmpresaBadges("bcp", tab),
++            { initialProps: { tab: "Efectivizacion" as BancariaTab } },
++        );
++        rerender({ tab: "Pago Deuda" });
++        await act(async () => { resolve(rows); });
++        expect(result.current.data).toEqual({ 5: 25 });
++        expect(request).toHaveBeenCalledTimes(1);
++    });
++
++    it("skips movements and reloads when returning or changing account", async () => {
++        const { result, rerender } = renderHook(
++            ({ tab, account }) => useBancariaEmpresaBadges("bcp", tab, account),
++            { initialProps: { tab: "Movimientos" as BancariaTab, account: 1 } },
++        );
++        expect(request).not.toHaveBeenCalled();
++        expect(result.current.data).toEqual({});
++        rerender({ tab: "Efectivizacion", account: 1 });
++        await waitFor(() => expect(result.current.data).toEqual({ 2: 800 }));
++        rerender({ tab: "Efectivizacion", account: 4 });
++        await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
++        expect(request.mock.calls[1][0]).toMatchObject({ p_id_empresa_cuenta_bancaria: 4 });
++    });
++});
+diff --git a/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts
+index 8db9706..e49eed5 100644
+--- a/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts
++++ b/src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts
+@@ -1,6 +1,7 @@
+ import { useEffect, useMemo, useState } from "react";
+ import { operacionesRpcService } from "@/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service";
+ import type { OperacionRutaBancaria } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
++import type { OperacionEmpresaBadge } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
+ import type { BancariaTab } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja";
+ 
+ type BadgeMap = Partial<Record<BancariaTab, number>>;
+@@ -95,8 +96,23 @@ export const useBancariaEmpresaBadges = (
+     refreshKey = 0,
+     enabled = true,
+ ) => {
+-    const [data, setData] = useState<CompanyBadgeMap>({});
++    const [rows, setRows] = useState<OperacionEmpresaBadge[]>([]);
+     const [error, setError] = useState<string | null>(null);
++    const needsBadges = enabled && activeTab !== "Movimientos";
++    const data = useMemo(() => {
++        const next: CompanyBadgeMap = {};
++        if (!needsBadges) return next;
++        for (const row of rows) {
++            const matchesTab = activeTab === "Unificado"
++                ? ["Efectivizacion", "Derivados", "POS"].includes(row.tab)
++                : row.tab === activeTab;
++            if (matchesTab && row.id_empresa != null) {
++                const companyId = Number(row.id_empresa);
++                next[companyId] = Number(next[companyId] ?? 0) + Number(row.cantidad ?? 0);
++            }
++        }
++        return next;
++    }, [activeTab, needsBadges, rows]);
+ 
+     const params = useMemo(() => {
+         const payload: Record<string, unknown> = {
+@@ -115,8 +131,8 @@ export const useBancariaEmpresaBadges = (
+     useEffect(() => {
+         let ignore = false;
+ 
+-        if (!enabled) {
+-            setData({});
++        if (!needsBadges) {
++            setRows([]);
+             setError(null);
+             return () => {
+                 ignore = true;
+@@ -125,13 +141,6 @@ export const useBancariaEmpresaBadges = (
+ 
+         setError(null);
+ 
+-        if (activeTab === "Movimientos") {
+-            setData({});
+-            return () => {
+-                ignore = true;
+-            };
+-        }
+-
+         const request = retentionRoutes.has(ruta)
+             ? operacionesRpcService.getOperacionRetencionEmpresaBadges(params)
+             : operacionesRpcService.getOperacionEmpresaBadges(params);
+@@ -140,17 +149,7 @@ export const useBancariaEmpresaBadges = (
+             .then((rows) => {
+                 if (ignore) return;
+ 
+-                const next: CompanyBadgeMap = {};
+-                for (const row of rows ?? []) {
+-                    const matchesTab = activeTab === "Unificado"
+-                        ? ["Efectivizacion", "Derivados", "POS"].includes(row.tab)
+-                        : row.tab === activeTab;
+-                    if (matchesTab && row.id_empresa != null) {
+-                        const companyId = Number(row.id_empresa);
+-                        next[companyId] = Number(next[companyId] ?? 0) + Number(row.cantidad ?? 0);
+-                    }
+-                }
+-                setData(next);
++                setRows(rows ?? []);
+             })
+             .catch((err) => {
+                 if (!ignore) setError(err instanceof Error ? err.message : "No se pudo cargar conteos por empresa.");
+@@ -159,7 +158,7 @@ export const useBancariaEmpresaBadges = (
+         return () => {
+             ignore = true;
+         };
+-    }, [activeTab, enabled, params, refreshKey, ruta]);
++    }, [needsBadges, params, refreshKey, ruta]);
+ 
+     return { data, error };
+ };
+diff --git a/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx b/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx
+index e84c636..bd27f58 100644
+--- a/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx
++++ b/src/features/operaciones/efectivizacion/shared/components/operation-table.tsx
+@@ -1,11 +1,11 @@
+-import { Fragment, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+-import { AnimatePresence, motion } from "motion/react";
++import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
++import { motion } from "motion/react";
+ import { ChevronLeft, ChevronRight } from "@untitledui/icons";
+ import { Button } from "@/components/base/buttons/button";
+ import { Checkbox } from "@/components/base/checkbox/checkbox";
+ import { NativeSelect } from "@/components/base/select/select-native";
+ import { isInteractiveElement } from "@/features/operaciones/efectivizacion/shared/utils/row-selection";
+-import { useVirtualTableRows } from "@/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows";
++import { VirtualTableBody } from "./virtual-table-body";
+ import { cx } from "@/utils/cx";
+ 
+ interface Column<T> {
+@@ -106,12 +106,7 @@ export const OperationTable = <T extends { id: number }>({
+         return data.slice(start, start + activePageSize);
+     }, [activePage, activePageSize, data, hidePagination, serverPagination]);
+     const isVirtualized = virtualizeRows && hidePagination && paginatedData.length > 60;
+-    const { scrollRef, virtualizer, items, paddingTop, paddingBottom } = useVirtualTableRows(paginatedData, isVirtualized, 64);
+-    const renderedRows = isVirtualized
+-        ? items.map((item) => ({ row: paginatedData[item.index], index: item.index }))
+-        : paginatedData.map((row, index) => ({ row, index }));
+     const RowComponent = virtualizeRows ? "tr" : motion.tr;
+-    const RowsWrapper = isVirtualized ? Fragment : AnimatePresence;
+     const virtualTableWidth = columns.reduce((total, column) => total + getVirtualColumnWidth(column), (hasSelection ? 36 : 0) + (renderActions ? 70 : 0));
+     const skeletonRows = Array.from({ length: Math.min(activePageSize, 5) });
+ 
+@@ -151,7 +146,7 @@ export const OperationTable = <T extends { id: number }>({
+ 
+     return (
+         <div className="overflow-hidden border-t border-secondary" data-copy-table="cierre-caja" aria-busy={isLoading || isRefreshing}>
+-            <div ref={scrollRef} className="overflow-x-auto">
++            <div className="overflow-x-auto">
+                 <table
+                     className={cx("w-full divide-y divide-secondary", isVirtualized ? "table-fixed" : "min-w-max table-auto")}
+                     style={isVirtualized ? { minWidth: virtualTableWidth } : undefined}
+@@ -188,8 +183,12 @@ export const OperationTable = <T extends { id: number }>({
+                             {renderActions ? <th className={cx("w-14 px-2 py-2 text-center text-xs font-semibold text-tertiary", isVirtualized && "sticky right-0 z-20 bg-secondary")}>Acciones</th> : null}
+                         </tr>
+                     </thead>
+-                    <tbody className="divide-y divide-secondary bg-primary">
+-                        {isLoading ? (
++                    <VirtualTableBody
++                        rows={paginatedData}
++                        enabled={isVirtualized}
++                        columnCount={columns.length + (hasSelection ? 1 : 0) + (renderActions ? 1 : 0)}
++                        isLoading={isLoading}
++                        loading={(
+                             skeletonRows.map((_, rowIndex) => (
+                                 <tr key={`loading-${rowIndex}`}>
+                                     {hasSelection && (
+@@ -205,16 +204,12 @@ export const OperationTable = <T extends { id: number }>({
+                                     {renderActions ? <td className="px-2 py-2"><div className="mx-auto h-4 w-8 animate-pulse rounded bg-secondary" /></td> : null}
+                                 </tr>
+                             ))
+-                        ) : data.length ? (
+-                            <RowsWrapper {...(!isVirtualized ? { initial: false } : {})}>
+-                                {isVirtualized && paddingTop > 0 && (
+-                                    <tr key="virtual-spacer-top" aria-hidden="true"><td colSpan={columns.length + (hasSelection ? 1 : 0) + (renderActions ? 1 : 0)} className="border-0 p-0" style={{ height: paddingTop }} /></tr>
+-                                )}
+-                                {renderedRows.map(({ row, index }) => (
++                        )}
++                        renderRow={(row, index, measureRow) => (
+                                     <RowComponent
+                                         key={row.id}
+                                         data-index={isVirtualized ? index : undefined}
+-                                        ref={isVirtualized ? virtualizer.measureElement : undefined}
++                                        ref={measureRow}
+                                         className={cx(
+                                             hasSelection && "cursor-pointer transition-colors hover:bg-primary_hover",
+                                             selectedIdSet.has(row.id) && "bg-warning-primary/20 hover:bg-warning-primary/30",
+@@ -249,19 +244,15 @@ export const OperationTable = <T extends { id: number }>({
+                                         })}
+                                         {renderActions ? <td className={cx("w-14 px-2 py-2 text-center", isVirtualized && "sticky right-0 z-10 bg-primary")}>{renderActions(row)}</td> : null}
+                                     </RowComponent>
+-                                ))}
+-                                {isVirtualized && paddingBottom > 0 && (
+-                                    <tr key="virtual-spacer-bottom" aria-hidden="true"><td colSpan={columns.length + (hasSelection ? 1 : 0) + (renderActions ? 1 : 0)} className="border-0 p-0" style={{ height: paddingBottom }} /></tr>
+-                                )}
+-                            </RowsWrapper>
+-                        ) : (
++                        )}
++                        empty={(
+                             <tr>
+                                 <td colSpan={columns.length + (hasSelection ? 1 : 0) + (renderActions ? 1 : 0)} className="px-4 py-10 text-center text-sm text-tertiary">
+                                     {emptyText}
+                                 </td>
+                             </tr>
+                         )}
+-                    </tbody>
++                    />
+                 </table>
+             </div>
+             {!hidePagination && <div className="flex flex-wrap items-center justify-center gap-3 border-t border-secondary px-4 py-3">
+diff --git a/src/features/operaciones/efectivizacion/shared/components/virtual-table-body.test.tsx b/src/features/operaciones/efectivizacion/shared/components/virtual-table-body.test.tsx
+new file mode 100644
+index 0000000..834971c
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/shared/components/virtual-table-body.test.tsx
+@@ -0,0 +1,54 @@
++import { fireEvent, render, screen } from "@testing-library/react";
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import { VirtualTableBody } from "./virtual-table-body";
++
++const virtual = vi.hoisted(() => ({ indices: [0, 1], measure: vi.fn() }));
++vi.mock("../hooks/use-virtual-table-rows", () => ({
++    useVirtualTableRows: () => ({
++        scrollRef: { current: null }, virtualizer: { measureElement: virtual.measure },
++        items: virtual.indices.map((index) => ({ index })), paddingTop: 0, paddingBottom: 0,
++    }),
++}));
++const rows = Array.from({ length: 800 }, (_, index) => ({ id: index + 1, amount: index }));
++beforeEach(() => { virtual.indices = [0, 1]; virtual.measure.mockClear(); });
++
++describe("isolated virtual table body", () => {
++    it("retains overlapping rows without rerendering them when the range moves", () => {
++        const renderRow = vi.fn((row: typeof rows[number], index: number) => <tr data-index={index}><td>{row.id}</td></tr>);
++        const props = { rows, enabled: true, columnCount: 1, isLoading: false, loading: null, empty: null, renderRow };
++        const { rerender } = render(<table><VirtualTableBody {...props} /></table>);
++        expect(renderRow).toHaveBeenCalledTimes(2);
++        virtual.indices = [1, 2];
++        rerender(<table><VirtualTableBody {...props} /></table>);
++        expect(renderRow).toHaveBeenCalledTimes(3);
++        expect(screen.getAllByRole("row")).toHaveLength(2);
++        expect(renderRow.mock.calls[2][0].id).toBe(3);
++    });
++
++    it("does not preserve stale row data or handlers after parent changes", () => {
++        const click = vi.fn();
++        const renderRow = (row: typeof rows[number]) => <tr><td><button onClick={() => click(row.amount)}>{row.amount}</button></td></tr>;
++        const props = { rows, enabled: true, columnCount: 1, isLoading: false, loading: null, empty: null, renderRow };
++        const { rerender } = render(<table><VirtualTableBody {...props} /></table>);
++        const next = [...rows]; next[0] = { ...next[0], amount: 900 };
++        rerender(<table><VirtualTableBody {...props} rows={next} /></table>);
++        fireEvent.click(screen.getByRole("button", { name: "900" }));
++        expect(click).toHaveBeenCalledWith(900);
++        const nextClick = vi.fn();
++        rerender(<table><VirtualTableBody {...props} rows={next} renderRow={(row) => <tr><td><button onClick={() => nextClick(row.id)}>Nueva acción {row.id}</button></td></tr>} /></table>);
++        fireEvent.click(screen.getByRole("button", { name: "Nueva acción 1" }));
++        expect(nextClick).toHaveBeenCalledWith(1);
++    });
++
++    it("supports nonvirtual rows, loading and empty states", () => {
++        const props = { rows: rows.slice(0, 3), enabled: false, columnCount: 1, isLoading: false,
++            loading: <tr><td>Cargando</td></tr>, empty: <tr><td>Sin filas</td></tr>,
++            renderRow: (row: typeof rows[number]) => <tr><td>Fila {row.id}</td></tr> };
++        const { rerender } = render(<table><VirtualTableBody {...props} /></table>);
++        expect(screen.getAllByRole("row")).toHaveLength(3);
++        rerender(<table><VirtualTableBody {...props} isLoading /></table>);
++        expect(screen.getByText("Cargando")).toBeTruthy();
++        rerender(<table><VirtualTableBody {...props} rows={[]} /></table>);
++        expect(screen.getByText("Sin filas")).toBeTruthy();
++    });
++});
+diff --git a/src/features/operaciones/efectivizacion/shared/components/virtual-table-body.tsx b/src/features/operaciones/efectivizacion/shared/components/virtual-table-body.tsx
+new file mode 100644
+index 0000000..38ca93a
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/shared/components/virtual-table-body.tsx
+@@ -0,0 +1,55 @@
++import { Fragment, memo, type ReactNode } from "react";
++import { AnimatePresence } from "motion/react";
++import { useVirtualTableRows } from "../hooks/use-virtual-table-rows";
++
++type MeasureRow = (element: HTMLTableRowElement | null) => void;
++interface RenderedRowProps<T> {
++    row: T;
++    index: number;
++    measureRow?: MeasureRow;
++    renderRow: (row: T, index: number, measureRow?: MeasureRow) => ReactNode;
++}
++
++function RenderedRow<T>({ row, index, measureRow, renderRow }: RenderedRowProps<T>) {
++    return renderRow(row, index, measureRow);
++}
++const MemoRow = memo(RenderedRow) as typeof RenderedRow;
++
++interface VirtualTableBodyProps<T extends { id: number }> {
++    rows: T[];
++    enabled: boolean;
++    columnCount: number;
++    isLoading: boolean;
++    loading: ReactNode;
++    empty: ReactNode;
++    renderRow: RenderedRowProps<T>["renderRow"];
++}
++
++/** Scroll updates stay here, not in the table's forms, rules and modals. */
++export function VirtualTableBody<T extends { id: number }>({
++    rows, enabled, columnCount, isLoading, loading, empty, renderRow,
++}: VirtualTableBodyProps<T>) {
++    const { scrollRef, virtualizer, items, paddingTop, paddingBottom } =
++        useVirtualTableRows<T, HTMLTableSectionElement>(rows, enabled && !isLoading, 64);
++    const Wrapper = enabled ? Fragment : AnimatePresence;
++    const rendered = enabled ? items.map((item) => ({ row: rows[item.index], index: item.index }))
++        : rows.map((row, index) => ({ row, index }));
++    return (
++        <tbody ref={scrollRef} className="divide-y divide-secondary bg-primary">
++            {isLoading ? loading : rows.length ? (
++                <Wrapper {...(!enabled ? { initial: false } : {})}>
++                    {enabled && paddingTop > 0 && (
++                        <tr key="virtual-spacer-top" aria-hidden="true"><td colSpan={columnCount} className="border-0 p-0" style={{ height: paddingTop }} /></tr>
++                    )}
++                    {rendered.map(({ row, index }) => (
++                        <MemoRow key={row.id} row={row} index={index} renderRow={renderRow}
++                            measureRow={enabled ? virtualizer.measureElement : undefined} />
++                    ))}
++                    {enabled && paddingBottom > 0 && (
++                        <tr key="virtual-spacer-bottom" aria-hidden="true"><td colSpan={columnCount} className="border-0 p-0" style={{ height: paddingBottom }} /></tr>
++                    )}
++                </Wrapper>
++            ) : empty}
++        </tbody>
++    );
++}
+diff --git a/src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.test.ts b/src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.test.ts
+new file mode 100644
+index 0000000..a3ab023
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.test.ts
+@@ -0,0 +1,53 @@
++import { createElement } from "react";
++import { fireEvent, render, renderHook } from "@testing-library/react";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { getVirtualRowOverscan, useVirtualTableRows } from "./use-virtual-table-rows";
++
++const capture = vi.hoisted(() => ({ options: {} as Record<string, unknown> }));
++afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
++vi.mock("@tanstack/react-virtual", () => ({
++    observeElementOffset: vi.fn(),
++    useVirtualizer: (options: Record<string, unknown>) => {
++        capture.options = options;
++        return { getVirtualItems: () => [], getTotalSize: () => 0 };
++    },
++}));
++
++describe("virtual table configuration", () => {
++    it("prepares about two screens, bounded to 12–32 rows", () => {
++        expect(getVirtualRowOverscan(805, 64)).toBe(26);
++        expect(getVirtualRowOverscan(200, 64)).toBe(12);
++        expect(getVirtualRowOverscan(4000, 64)).toBe(32);
++        expect(getVirtualRowOverscan(0, 64)).toBe(24);
++    });
++    it("keeps measurement/key callbacks stable unless their inputs change", () => {
++        const rows = [{ id: 1 }, { id: 2 }];
++        const { rerender } = renderHook(({ data }) => useVirtualTableRows(data, true, 64), { initialProps: { data: rows } });
++        const previous = { ...capture.options };
++        rerender({ data: rows });
++        for (const key of ["getItemKey", "getScrollElement", "observeElementOffset", "estimateSize"]) {
++            expect(capture.options[key]).toBe(previous[key]);
++        }
++        rerender({ data: [rows[1], rows[0]] });
++        expect((capture.options.getItemKey as (index: number) => number)(0)).toBe(2);
++    });
++    it("does not remeasure layout on every render and cleans up resize observers", () => {
++        const disconnect = vi.fn();
++        vi.stubGlobal("ResizeObserver", class { observe() {} disconnect = disconnect; });
++        const measure = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
++        const rows = [{ id: 1 }];
++        function Harness() {
++            const { scrollRef } = useVirtualTableRows<typeof rows[number], HTMLTableSectionElement>(rows, true, 64);
++            return createElement("main", null, createElement("table", null, createElement("tbody", { ref: scrollRef })));
++        }
++        const { rerender, unmount } = render(createElement(Harness));
++        const initialMeasurements = measure.mock.calls.length;
++        expect(initialMeasurements).toBeGreaterThan(0);
++        rerender(createElement(Harness));
++        expect(measure).toHaveBeenCalledTimes(initialMeasurements);
++        fireEvent(window, new Event("resize"));
++        expect(measure.mock.calls.length).toBeGreaterThan(initialMeasurements);
++        unmount();
++        expect(disconnect).toHaveBeenCalled();
++    });
++});
+diff --git a/src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.ts b/src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.ts
+index b99f23e..b8d0333 100644
+--- a/src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.ts
++++ b/src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.ts
+@@ -1,32 +1,39 @@
+-import { useLayoutEffect, useRef, useState } from "react";
++import { useCallback, useLayoutEffect, useRef, useState } from "react";
+ import { observeElementOffset, useVirtualizer } from "@tanstack/react-virtual";
+ 
+-export const useVirtualTableRows = <T extends { id: number }>(
++export const getVirtualRowOverscan = (viewportHeight: number, rowHeight: number) =>
++    viewportHeight > 0 && rowHeight > 0
++        ? Math.max(12, Math.min(32, Math.ceil(viewportHeight / rowHeight) * 2))
++        : 24;
++
++const observeTableOffset: typeof observeElementOffset = (instance, onChange) => {
++    if (instance.scrollElement) onChange(instance.scrollElement.scrollTop, false);
++    return observeElementOffset(instance, onChange);
++};
++
++export const useVirtualTableRows = <T extends { id: number }, E extends HTMLElement = HTMLDivElement>(
+     rows: T[],
+     enabled: boolean,
+     estimatedRowHeight: number,
+ ) => {
+-    const scrollRef = useRef<HTMLDivElement>(null);
+-    const offsetObserverRef = useRef<((offset: number, isScrolling: boolean) => void) | null>(null);
++    const scrollRef = useRef<E>(null);
+     const [scrollMargin, setScrollMargin] = useState(0);
+-    const virtualizer = useVirtualizer({
++    const [overscan, setOverscan] = useState(24);
++    const getScrollElement = useCallback(
++        () => enabled ? scrollRef.current?.closest("main") as HTMLElement | null : null,
++        [enabled],
++    );
++    const getItemKey = useCallback((index: number) => rows[index]?.id ?? index, [rows]);
++    const estimateSize = useCallback(() => estimatedRowHeight, [estimatedRowHeight]);
++    const virtualizer = useVirtualizer<HTMLElement, HTMLTableRowElement>({
+         enabled,
+         count: enabled ? rows.length : 0,
+-        getScrollElement: () => enabled ? scrollRef.current?.closest("main") as HTMLElement | null : null,
+-        observeElementOffset: (instance, onChange) => {
+-            offsetObserverRef.current = onChange;
+-            const element = instance.scrollElement;
+-            if (element instanceof HTMLElement) onChange(element.scrollTop, false);
+-            const unsubscribe = observeElementOffset(instance, onChange);
+-            return () => {
+-                offsetObserverRef.current = null;
+-                unsubscribe?.();
+-            };
+-        },
+-        getItemKey: (index) => rows[index]?.id ?? index,
+-        estimateSize: () => estimatedRowHeight,
++        getScrollElement,
++        observeElementOffset: observeTableOffset,
++        getItemKey,
++        estimateSize,
+         scrollMargin,
+-        overscan: 6,
++        overscan,
+     });
+ 
+     useLayoutEffect(() => {
+@@ -34,15 +41,32 @@ export const useVirtualTableRows = <T extends { id: number }>(
+         const scrollElement = scrollRef.current.closest("main");
+         if (!scrollElement) return;
+ 
+-        const tableBody = scrollRef.current.querySelector("tbody");
++        const tableBody = scrollRef.current.tagName === "TBODY"
++            ? scrollRef.current : scrollRef.current.querySelector("tbody");
+         if (!tableBody) return;
+-        const margin = tableBody.getBoundingClientRect().top
+-            - scrollElement.getBoundingClientRect().top
+-            + scrollElement.scrollTop
+-            - scrollElement.clientTop;
+-        setScrollMargin((current) => Math.abs(current - margin) > 1 ? margin : current);
+-        offsetObserverRef.current?.(scrollElement.scrollTop, false);
+-    });
++        const measure = () => {
++            const margin = tableBody.getBoundingClientRect().top
++                - scrollElement.getBoundingClientRect().top
++                + scrollElement.scrollTop - scrollElement.clientTop;
++            setScrollMargin((current) => Math.abs(current - margin) > 1 ? margin : current);
++            setOverscan(getVirtualRowOverscan(scrollElement.clientHeight, estimatedRowHeight));
++        };
++        measure();
++        // Observe layout changes, not every scroll render. Ancestors cover
++        // forms/headers above the table changing height without a window resize.
++        const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
++        let element: HTMLElement | null = tableBody;
++        while (element) {
++            observer?.observe(element);
++            if (element === scrollElement) break;
++            element = element.parentElement;
++        }
++        window.addEventListener("resize", measure);
++        return () => {
++            observer?.disconnect();
++            window.removeEventListener("resize", measure);
++        };
++    }, [enabled, estimatedRowHeight, rows]);
+ 
+     const items = virtualizer.getVirtualItems();
+     const paddingTop = items.length ? Math.max(0, items[0].start - scrollMargin) : 0;
+diff --git a/src/lib/rpc-performance-diagnostics.test.ts b/src/lib/rpc-performance-diagnostics.test.ts
+new file mode 100644
+index 0000000..e2f4ce5
+--- /dev/null
++++ b/src/lib/rpc-performance-diagnostics.test.ts
+@@ -0,0 +1,55 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { installDevelopmentRpcDiagnostics } from "./rpc-performance-diagnostics";
++
++afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
++
++const prepare = (hostname = "127.0.0.1") => {
++    const callbacks: Array<(list: { getEntries: () => unknown[] }) => void> = [];
++    const disconnect = vi.fn();
++    const observe = vi.fn();
++    class Observer {
++        static supportedEntryTypes = ["resource", "longtask"];
++        constructor(callback: (list: { getEntries: () => unknown[] }) => void) { callbacks.push(callback); }
++        observe = observe;
++        disconnect = disconnect;
++    }
++    const addEventListener = vi.fn();
++    vi.stubGlobal("window", { location: { hostname }, addEventListener, removeEventListener: vi.fn() });
++    vi.stubGlobal("PerformanceObserver", Observer);
++    return { callbacks, observe, disconnect, addEventListener };
++};
++
++describe("Diagnóstico RPC limitado a desarrollo local", () => {
++    it("no se instala contra producción", () => {
++        const mock = prepare();
++        installDevelopmentRpcDiagnostics("https://hyckmismfektoypudzar.supabase.co");
++        expect(mock.observe).not.toHaveBeenCalled();
++    });
++
++    it("no se instala fuera de localhost", () => {
++        const mock = prepare("altoqueperuwk-prod.pages.dev");
++        installDevelopmentRpcDiagnostics("https://ouehhtlrcvcixurgonrb.supabase.co");
++        expect(mock.observe).not.toHaveBeenCalled();
++    });
++
++    it("registra solo función y tiempos, sin URL completa o parámetros", () => {
++        const mock = prepare();
++        const log = vi.spyOn(console, "info").mockImplementation(() => {});
++        installDevelopmentRpcDiagnostics("https://ouehhtlrcvcixurgonrb.supabase.co");
++        mock.callbacks[0]({ getEntries: () => [{ name: "https://ouehhtlrcvcixurgonrb.supabase.co/rest/v1/rpc/f_get_example?secret=never-log", startTime: 5.3, duration: 123.7, responseStatus: 200 }] });
++        expect(log).toHaveBeenCalledTimes(1);
++        expect(JSON.parse(log.mock.calls[0][1])).toMatchObject({ fn: "f_get_example", duration_ms: 124, encoded_bytes: null });
++        expect(JSON.stringify(log.mock.calls)).not.toContain("never-log");
++        expect(JSON.stringify(log.mock.calls)).not.toContain("supabase.co");
++    });
++
++    it("ignora catálogos REST que no sean RPC y desconecta al salir", () => {
++        const mock = prepare();
++        const log = vi.spyOn(console, "info").mockImplementation(() => {});
++        installDevelopmentRpcDiagnostics("https://ouehhtlrcvcixurgonrb.supabase.co");
++        mock.callbacks[0]({ getEntries: () => [{ name: "https://ouehhtlrcvcixurgonrb.supabase.co/rest/v1/tb_cliente", startTime: 1, duration: 2 }] });
++        expect(log).not.toHaveBeenCalled();
++        mock.addEventListener.mock.calls[0][1]();
++        expect(mock.disconnect).toHaveBeenCalledTimes(2);
++    });
++});
+diff --git a/src/lib/rpc-performance-diagnostics.ts b/src/lib/rpc-performance-diagnostics.ts
+new file mode 100644
+index 0000000..8efbb2a
+--- /dev/null
++++ b/src/lib/rpc-performance-diagnostics.ts
+@@ -0,0 +1,55 @@
++/** Telemetría local de diagnóstico: no intercepta fetch ni lee cuerpos/parámetros. */
++export const installDevelopmentRpcDiagnostics = (supabaseUrl: string): void => {
++    if (!import.meta.env.DEV || typeof window === "undefined" || typeof PerformanceObserver === "undefined") return;
++    if (!["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) return;
++
++    let host: string;
++    try {
++        host = new URL(supabaseUrl).hostname;
++    } catch {
++        return;
++    }
++    // Nunca instalar este diagnóstico contra producción, aunque el frontend sea local.
++    if (host !== "ouehhtlrcvcixurgonrb.supabase.co") return;
++
++    const run = performance.timeOrigin;
++    const observers: PerformanceObserver[] = [];
++    const resources = new PerformanceObserver((list) => {
++        for (const item of list.getEntries()) {
++            const entry = item as PerformanceResourceTiming & { responseStatus?: number };
++            let url: URL;
++            try { url = new URL(entry.name); } catch { continue; }
++            if (url.hostname !== host || !url.pathname.startsWith("/rest/v1/rpc/")) continue;
++            console.info("ATK_RPC_PERF", JSON.stringify({
++                run,
++                fn: url.pathname.slice("/rest/v1/rpc/".length),
++                start_ms: Math.round(entry.startTime),
++                duration_ms: Math.round(entry.duration),
++                // Resource Timing puede ocultar estos campos si falta Timing-Allow-Origin.
++                encoded_bytes: entry.encodedBodySize || null,
++                decoded_bytes: entry.decodedBodySize || null,
++                transfer_bytes: entry.transferSize || null,
++                status: entry.responseStatus || null,
++            }));
++        }
++    });
++    resources.observe({ type: "resource", buffered: true });
++    observers.push(resources);
++
++    if (PerformanceObserver.supportedEntryTypes.includes("longtask")) {
++        const longTasks = new PerformanceObserver((list) => {
++            for (const entry of list.getEntries()) {
++                console.info("ATK_UI_LONGTASK", JSON.stringify({ run, start_ms: Math.round(entry.startTime), duration_ms: Math.round(entry.duration) }));
++            }
++        });
++        longTasks.observe({ type: "longtask", buffered: true });
++        observers.push(longTasks);
++    }
++
++    const cleanup = () => observers.forEach((observer) => observer.disconnect());
++    window.addEventListener("pagehide", cleanup, { once: true });
++    import.meta.hot?.dispose(() => {
++        cleanup();
++        window.removeEventListener("pagehide", cleanup);
++    });
++};

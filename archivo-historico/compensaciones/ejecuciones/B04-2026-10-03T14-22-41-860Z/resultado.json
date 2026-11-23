@@ -1,0 +1,12 @@
+{
+  "block": "B04",
+  "environment": "development",
+  "applied": false,
+  "checks": [],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\B04-2026-10-03T14-22-41-860Z",
+  "status": "failed_rolled_back",
+  "error": {
+    "code": "42P08",
+    "message": "inconsistent types deduced for parameter $1"
+  }
+}

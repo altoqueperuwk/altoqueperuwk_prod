@@ -1,0 +1,65 @@
+- log
+- log
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Colaboradores"
+- main:
+  - heading "Colaboradores" [level=1]
+  - paragraph: Consulta el equipo y abre una ficha para ver sus datos.
+  - button "Nuevo Colaborador":
+    - generic: Nuevo Colaborador
+  - paragraph: 1 colaborador · Datos según los filtros aplicados
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: Nombre o documento
+    - text: "99000060"
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Sede
+  - button "Todas Sede":
+    - paragraph: Todas
+  - combobox
+  - generic: Cargo
+  - button "Todos Cargo":
+    - paragraph: Todos
+  - combobox
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar":
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "DNI Colaborador Cargo Sede Horario Estado Acciones":
+          - columnheader "DNI"
+          - columnheader "Colaborador"
+          - columnheader "Cargo"
+          - columnheader "Sede"
+          - columnheader "Horario"
+          - columnheader "Estado"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "99000060 MARKETING DEMO marketing Diseno y Marketing Sede Lince 09:00–18:00 Activo Editar colaborador":
+          - cell "99000060"
+          - cell "MARKETING DEMO marketing":
+            - paragraph: MARKETING DEMO
+            - paragraph: marketing
+          - cell "Diseno y Marketing"
+          - cell "Sede Lince"
+          - cell "09:00–18:00"
+          - cell "Activo":
+            - generic: Activo
+          - cell "Editar colaborador":
+            - button "Editar colaborador":
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

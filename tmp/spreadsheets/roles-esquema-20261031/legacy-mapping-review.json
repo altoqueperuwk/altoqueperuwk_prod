@@ -1,0 +1,883 @@
+{
+  "sourceUrl": "https://registros-atk.vercel.app/",
+  "session": "Administrador",
+  "menuOptionsReviewed": 20,
+  "columns": 6,
+  "rows": 124,
+  "statuses": {
+    "Directa": 37,
+    "Parcial": 45,
+    "Sin específica visible": 42
+  },
+  "rowsRequiringReview": 91,
+  "mappings": [
+    {
+      "row": 9,
+      "role": "Atención al Cliente",
+      "concept": "Meta de Área",
+      "status": "Directa",
+      "legacy": "Operaciones > Safetypay\nPersonal > Sueldos"
+    },
+    {
+      "row": 10,
+      "role": "Jefe de Tienda",
+      "concept": "Bono por Meta de Sede (SafetyPay)",
+      "status": "Directa",
+      "legacy": "Operaciones > Safetypay\nPersonal > Sueldos"
+    },
+    {
+      "row": 11,
+      "role": "Atención al Cliente",
+      "concept": "Bono Puntualidad y disciplina",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 12,
+      "role": "Jefe de Tienda",
+      "concept": "Bono Puntualidad y disciplina",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 13,
+      "role": "Facturación",
+      "concept": "Bono Puntualidad y disciplina",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 14,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Bono Puntualidad y disciplina",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 15,
+      "role": "Operador de Alta Demanda",
+      "concept": "Bono Puntualidad y disciplina",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 16,
+      "role": "Encargada de Cartera Media",
+      "concept": "Bono Puntualidad y disciplina",
+      "status": "Parcial",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 17,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Bono por Cumplimiento General y Disciplina",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 18,
+      "role": "Diseño y Marketing",
+      "concept": "Bono Puntualidad y disciplina",
+      "status": "Parcial",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 19,
+      "role": "Atención al Cliente",
+      "concept": "Tardanza",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos"
+    },
+    {
+      "row": 20,
+      "role": "Jefe de Tienda",
+      "concept": "Tardanza",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos"
+    },
+    {
+      "row": 21,
+      "role": "Facturación",
+      "concept": "Tardanza",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos"
+    },
+    {
+      "row": 22,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Tardanza",
+      "status": "Parcial",
+      "legacy": "Personal > Asistencia / Sueldos\nSistema > Administracion"
+    },
+    {
+      "row": 23,
+      "role": "Operador de Alta Demanda",
+      "concept": "Tardanza",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos"
+    },
+    {
+      "row": 24,
+      "role": "Encargada de Cartera Media",
+      "concept": "Tardanza",
+      "status": "Directa",
+      "legacy": "Personal > Asistencia / Sueldos"
+    },
+    {
+      "row": 25,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Tardanza",
+      "status": "Parcial",
+      "legacy": "Personal > Asistencia / Sueldos"
+    },
+    {
+      "row": 26,
+      "role": "Atención al Cliente",
+      "concept": "Falta de Uniforme Completo",
+      "status": "Directa",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 27,
+      "role": "Jefe de Tienda",
+      "concept": "Falta de Uniforme (Jefatura)",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 28,
+      "role": "Facturación",
+      "concept": "Falta de Uniforme Completo",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 29,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Falta de Uniforme Completo",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 30,
+      "role": "Operador de Alta Demanda",
+      "concept": "Falta de Uniforme Completo",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 31,
+      "role": "Encargada de Cartera Media",
+      "concept": "Falta de Uniforme Completo",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 32,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Falta de Uniforme Completo",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 33,
+      "role": "Diseño y Marketing",
+      "concept": "Falta de Uniforme Completo",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 34,
+      "role": "Atención al Cliente",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 35,
+      "role": "Jefe de Tienda",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 36,
+      "role": "Facturación",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 37,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 38,
+      "role": "Operador de Alta Demanda",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 39,
+      "role": "Encargada de Cartera Media",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 40,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 41,
+      "role": "Diseño y Marketing",
+      "concept": "Indisciplina Recurrente Activa",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nDetalle de sueldo"
+    },
+    {
+      "row": 42,
+      "role": "Atención al Cliente",
+      "concept": "Bono Colaborador del mes",
+      "status": "Parcial",
+      "legacy": "General > Estadisticas\nSistema > Reportes"
+    },
+    {
+      "row": 43,
+      "role": "Atención al Cliente",
+      "concept": "Bono Colaborador del mes",
+      "status": "Parcial",
+      "legacy": "General > Estadisticas\nSistema > Reportes"
+    },
+    {
+      "row": 44,
+      "role": "Atención al Cliente",
+      "concept": "Bono por Propuesta de Innovación. (Toda Área)",
+      "status": "Directa",
+      "legacy": "Personal > Sueldos\nAjustes de bonos > Editar bonos"
+    },
+    {
+      "row": 45,
+      "role": "Jefe de Tienda",
+      "concept": "Bono por Aporte e Innovación Operativa (Extra)",
+      "status": "Directa",
+      "legacy": "Personal > Sueldos\nAjustes de bonos > Editar bonos"
+    },
+    {
+      "row": 46,
+      "role": "Facturación",
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 47,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 48,
+      "role": "Operador de Alta Demanda",
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 49,
+      "role": "Encargada de Cartera Media",
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 50,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 51,
+      "role": "Diseño y Marketing",
+      "concept": "Bono por Propuesta de Innovación (Toda Área)",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 52,
+      "role": "Atención al Cliente",
+      "concept": "Registro Nuevo y efectivización",
+      "status": "Directa",
+      "legacy": "Operaciones > Todos los Registros\nControl > Alertas"
+    },
+    {
+      "row": 53,
+      "role": "Jefe de Tienda",
+      "concept": "Registro Nuevo y efectivización",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nPersonal > Sueldos"
+    },
+    {
+      "row": 54,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Auditar los nuevos registros y efectivización.",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nPersonal > Sueldos"
+    },
+    {
+      "row": 55,
+      "role": "Operador de Alta Demanda",
+      "concept": "Registro Nuevo y efectivización",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nControl > Alertas"
+    },
+    {
+      "row": 56,
+      "role": "Encargada de Cartera Media",
+      "concept": "Registro Nuevo y efectivización",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nControl > Alertas"
+    },
+    {
+      "row": 57,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Registro Nuevo y efectivización",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nControl > Alertas"
+    },
+    {
+      "row": 58,
+      "role": "Atención al Cliente",
+      "concept": "Atención Presencial Calificada",
+      "status": "Directa",
+      "legacy": "Personal > Calificaciones\nSistema > Administracion"
+    },
+    {
+      "row": 59,
+      "role": "Jefe de Tienda",
+      "concept": "Atención Presencial Calificada",
+      "status": "Directa",
+      "legacy": "Personal > Calificaciones\nSistema > Administracion"
+    },
+    {
+      "row": 60,
+      "role": "Jefe de Tienda",
+      "concept": "Atención/Registro Presencial",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nComisión por calificaciones aprobadas"
+    },
+    {
+      "row": 61,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Atención/Registro Presencial",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nPersonal > Calificaciones"
+    },
+    {
+      "row": 62,
+      "role": "Operador de Alta Demanda",
+      "concept": "Atención/Registro Presencial",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nPersonal > Calificaciones"
+    },
+    {
+      "row": 63,
+      "role": "Encargada de Cartera Media",
+      "concept": "Atención/Registro Presencial",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nPersonal > Calificaciones"
+    },
+    {
+      "row": 64,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Atención/Registro Presencial",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nPersonal > Calificaciones"
+    },
+    {
+      "row": 65,
+      "role": "Atención al Cliente",
+      "concept": "Referido",
+      "status": "Directa",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 66,
+      "role": "Jefe de Tienda",
+      "concept": "Referido",
+      "status": "Directa",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 67,
+      "role": "Facturación",
+      "concept": "Referido",
+      "status": "Directa",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 68,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Referido",
+      "status": "Directa",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 69,
+      "role": "Operador de Alta Demanda",
+      "concept": "Referido",
+      "status": "Directa",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 70,
+      "role": "Encargada de Cartera Media",
+      "concept": "Referido",
+      "status": "Directa",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 71,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Referido",
+      "status": "Parcial",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 72,
+      "role": "Diseño y Marketing",
+      "concept": "Referido",
+      "status": "Directa",
+      "legacy": "Operaciones > Referidos\nPersonal > Sueldos"
+    },
+    {
+      "row": 73,
+      "role": "Atención al Cliente",
+      "concept": "Llamada / Contacto",
+      "status": "Directa",
+      "legacy": "Operaciones > Llamadas\nPersonal > Sueldos"
+    },
+    {
+      "row": 74,
+      "role": "Jefe de Tienda",
+      "concept": "Llamada / Contacto",
+      "status": "Directa",
+      "legacy": "Operaciones > Llamadas\nPersonal > Sueldos"
+    },
+    {
+      "row": 75,
+      "role": "Atención al Cliente",
+      "concept": "TIKTOK LIVE",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 76,
+      "role": "Jefe de Tienda",
+      "concept": "TIKTOK LIVE",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 77,
+      "role": "Jefe Superior de Pagos",
+      "concept": "TIKTOK LIVE",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 78,
+      "role": "Operador de Alta Demanda",
+      "concept": "TIKTOK LIVE",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 79,
+      "role": "Encargada de Cartera Media",
+      "concept": "TIKTOK LIVE",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 80,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "TIKTOK LIVE",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 81,
+      "role": "Diseño y Marketing",
+      "concept": "TIKTOK LIVE",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 82,
+      "role": "Atención al Cliente",
+      "concept": "Seguridad tarjeta",
+      "status": "Directa",
+      "legacy": "Operaciones > Tarjetas erroneas\nPersonal > Sueldos"
+    },
+    {
+      "row": 83,
+      "role": "Jefe de Tienda",
+      "concept": "Bono Liderazgo",
+      "status": "Directa",
+      "legacy": "Personal > Sueldos\nSistema > Grupos por DNI"
+    },
+    {
+      "row": 84,
+      "role": "Jefe de Tienda",
+      "concept": "Comisión de Auditoría Activa (Caza-Errores)",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nPersonal > Sueldos"
+    },
+    {
+      "row": 85,
+      "role": "Facturación",
+      "concept": "Detección Error Pago",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 86,
+      "role": "Facturación",
+      "concept": "Operación Extra",
+      "status": "Parcial",
+      "legacy": "Operaciones > Todos los Registros\nSistema > Reportes"
+    },
+    {
+      "row": 87,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Bono por Reporte de Abandono Comercial",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 88,
+      "role": "Operador de Alta Demanda",
+      "concept": "Bono por Reporte de Abandono Comercial",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 89,
+      "role": "Encargada de Cartera Media",
+      "concept": "Bono por Reporte de Abandono Comercial",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 90,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Bono por Reporte de Abandono Comercial",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 91,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Detección de Error en Datos Manuales / Códigos",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 92,
+      "role": "Operador de Alta Demanda",
+      "concept": "Detección de Error en Datos Manuales / Códigos",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 93,
+      "role": "Encargada de Cartera Media",
+      "concept": "Detección de Error en Datos Manuales / Códigos",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 94,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Detección de Error en Datos Manuales / Códigos",
+      "status": "Parcial",
+      "legacy": "Control > Auditoría de pagos\nControl > Reportes de penalidad"
+    },
+    {
+      "row": 95,
+      "role": "Diseño y Marketing",
+      "concept": "Bono Co-Fiscalización / Alerta Temprana",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 96,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Cuadre perfecto",
+      "status": "Directa",
+      "legacy": "Personal > Sueldos\nAjustes de bonos > Editar bonos"
+    },
+    {
+      "row": 97,
+      "role": "Operador de Alta Demanda",
+      "concept": "Cuadre perfecto",
+      "status": "Directa",
+      "legacy": "Personal > Sueldos\nAjustes de bonos > Editar bonos"
+    },
+    {
+      "row": 98,
+      "role": "Encargada de Cartera Media",
+      "concept": "Cuadre perfecto",
+      "status": "Directa",
+      "legacy": "Personal > Sueldos\nAjustes de bonos > Editar bonos"
+    },
+    {
+      "row": 99,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Cuadre perfecto",
+      "status": "Parcial",
+      "legacy": "Personal > Sueldos\nAjustes de bonos > Editar bonos"
+    },
+    {
+      "row": 100,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Penalidad por Cierre Diario Incompleto",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 101,
+      "role": "Operador de Alta Demanda",
+      "concept": "Penalidad por Cierre Diario Incompleto",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 102,
+      "role": "Encargada de Cartera Media",
+      "concept": "Penalidad por Cierre Diario Incompleto",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 103,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Penalidad por Cierre Diario Incompleto",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 104,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Retraso Vouchers",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 105,
+      "role": "Operador de Alta Demanda",
+      "concept": "Retraso Vouchers",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 106,
+      "role": "Encargada de Cartera Media",
+      "concept": "Retraso Vouchers",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 107,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Retraso Vouchers",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 108,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Descuadre",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 109,
+      "role": "Operador de Alta Demanda",
+      "concept": "Descuadre",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 110,
+      "role": "Encargada de Cartera Media",
+      "concept": "Descuadre",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 111,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Descuadre",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 112,
+      "role": "Diseño y Marketing",
+      "concept": "Bono por Video Viral",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 113,
+      "role": "Diseño y Marketing",
+      "concept": "Recuperación",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 114,
+      "role": "Atención al Cliente",
+      "concept": "Error de Datos",
+      "status": "Directa",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 115,
+      "role": "Atención al Cliente",
+      "concept": "Abandono Chat",
+      "status": "Directa",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 116,
+      "role": "Jefe de Tienda",
+      "concept": "Abandono Chat (Solidario)",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad"
+    },
+    {
+      "row": 117,
+      "role": "Atención al Cliente",
+      "concept": "Mal Flujo CMR / Safety",
+      "status": "Directa",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 118,
+      "role": "Atención al Cliente",
+      "concept": "Dejar Conversación / Proceso al Aire",
+      "status": "Directa",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 119,
+      "role": "Atención al Cliente",
+      "concept": "Error en Registro Manual o Código",
+      "status": "Directa",
+      "legacy": "Control > Reportes de penalidad\nSistema > Administracion"
+    },
+    {
+      "row": 120,
+      "role": "Jefe de Tienda",
+      "concept": "Error Supervisión",
+      "status": "Parcial",
+      "legacy": "Control > Reportes de penalidad\nControl > Auditoría de pagos"
+    },
+    {
+      "row": 121,
+      "role": "Jefe de Tienda",
+      "concept": "Queja Tardía / Omisión de Reporte",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 122,
+      "role": "Jefe de Tienda",
+      "concept": "Error en cuadro de comisiones",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 123,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Error en cuadro de comisiones",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 124,
+      "role": "Operador de Alta Demanda",
+      "concept": "Error en cuadro de comisiones",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 125,
+      "role": "Encargada de Cartera Media",
+      "concept": "Error en cuadro de comisiones",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 126,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Error en cuadro de comisiones",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 127,
+      "role": "Facturación",
+      "concept": "Error con solución",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 128,
+      "role": "Facturación",
+      "concept": "Error sin solución",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 129,
+      "role": "Jefe Superior de Pagos",
+      "concept": "Error de Pago Crítico",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 130,
+      "role": "Operador de Alta Demanda",
+      "concept": "Error de Pago Crítico",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 131,
+      "role": "Encargada de Cartera Media",
+      "concept": "Error de Pago Crítico",
+      "status": "Sin específica visible",
+      "legacy": ""
+    },
+    {
+      "row": 132,
+      "role": "Asistente Virtual de Pagos",
+      "concept": "Error de Pago Crítico",
+      "status": "Sin específica visible",
+      "legacy": ""
+    }
+  ]
+}

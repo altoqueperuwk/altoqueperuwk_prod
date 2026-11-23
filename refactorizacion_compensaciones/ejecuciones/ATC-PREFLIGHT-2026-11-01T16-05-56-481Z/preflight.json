@@ -1,0 +1,333 @@
+{
+  "environment": "development",
+  "readOnly": true,
+  "extensions": [
+    {
+      "extname": "pg_cron"
+    }
+  ],
+  "periods": [
+    {
+      "dato": {
+        "id": 30,
+        "nombre": "October 2026",
+        "periodo": "2026-10-01",
+        "fecha_fin": "2026-10-31",
+        "fecha_cierre": null,
+        "fecha_inicio": "2026-10-01",
+        "zona_horaria": "America/Lima",
+        "estado_periodo": "ABIERTO",
+        "fecha_apertura": "2026-10-22T04:03:39.972508+00:00",
+        "numero_calculo": 0,
+        "id_usuario_abre": 20,
+        "fecha_aprobacion": null,
+        "fecha_actualizacion": "2026-10-22T04:03:39.972508+00:00",
+        "id_usuario_actualiza": 20
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "id_periodo",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "id_colaborador",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "numero_calculo",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "estado_liquidacion",
+      "data_type": "character varying"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "colaborador_snapshot",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "total_sueldo",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "total_bonos",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "total_comisiones",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "total_descuentos",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "total_pagar",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "total_pagado",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "observacion",
+      "data_type": "text"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "fecha_calculo",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "fecha_aprobacion",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "id_usuario_calcula",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "id_usuario_actualiza",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "fecha_registro",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_compensacion_liquidacion",
+      "column_name": "fecha_actualizacion",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "periodo",
+      "data_type": "date"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "nombre",
+      "data_type": "character varying"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "fecha_inicio",
+      "data_type": "date"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "fecha_fin",
+      "data_type": "date"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "zona_horaria",
+      "data_type": "character varying"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "estado_periodo",
+      "data_type": "character varying"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "numero_calculo",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "fecha_apertura",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "fecha_aprobacion",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "fecha_cierre",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "id_usuario_abre",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "id_usuario_actualiza",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_compensacion_periodo",
+      "column_name": "fecha_actualizacion",
+      "data_type": "timestamp with time zone"
+    }
+  ],
+  "atc": [
+    {
+      "n": 17
+    }
+  ],
+  "requested": [
+    "f_private_compensacion_safetypay_panel_contexto",
+    "f_private_compensacion_atc_safetypay_filas",
+    "f_get_compensacion_atc_safetypay_panel",
+    "f_post_compensacion_atc_safetypay_codigo",
+    "f_private_compensacion_cliente_nuevo_usuario",
+    "f_get_compensacion_cliente_nuevo_validar",
+    "f_post_compensacion_cliente_nuevo",
+    "f_get_compensacion_clientes_nuevos",
+    "f_patch_compensacion_cliente_nuevo",
+    "f_private_compensacion_cliente_nuevo_operacion_estado",
+    "f_private_compensacion_tiktok_clientes",
+    "f_get_compensacion_tiktok_cuota",
+    "f_post_compensacion_tiktok_cuota_resolver",
+    "f_post_compensacion_tiktok_cliente",
+    "f_get_compensacion_tiktok_clientes",
+    "f_private_compensacion_tiktok_detalles",
+    "f_private_compensacion_atc_ruta_permitida",
+    "f_private_compensacion_contexto",
+    "f_private_compensacion_calificacion_propia",
+    "f_get_tb_navegacion_x_usuario",
+    "f_private_compensacion_seguimiento_encolar",
+    "f_private_compensacion_seguimiento_evento",
+    "f_private_compensacion_seguimiento_recuperar",
+    "f_private_compensacion_seguimiento_procesar",
+    "f_private_compensacion_seguimiento_ciclo",
+    "f_private_compensacion_seguimiento_consultar",
+    "f_private_compensacion_mis_bonos_datos",
+    "f_private_compensacion_dashboard_filtrar",
+    "f_get_compensacion_mis_bonos_descuentos",
+    "f_get_compensacion_mis_bonos_descuentos_detalle",
+    "f_private_compensacion_innovacion_actor",
+    "f_private_compensacion_innovacion_comprobada",
+    "f_private_compensacion_innovacion_distinta",
+    "f_get_compensacion_innovacion_implementacion",
+    "f_post_compensacion_innovacion_implementar",
+    "f_private_compensacion_liquidacion_simular"
+  ],
+  "found": [
+    {
+      "proname": "f_get_compensacion_atc_safetypay_panel",
+      "args": "p_mes date, p_busqueda text, p_banco text, p_codigo text, p_duplicados boolean, p_pagina integer, p_tamano integer, p_desde date, p_hasta date"
+    },
+    {
+      "proname": "f_get_compensacion_cliente_nuevo_validar",
+      "args": "p_documento text, p_tipo_documento bigint, p_id_excluir bigint"
+    },
+    {
+      "proname": "f_get_compensacion_clientes_nuevos",
+      "args": "p_mes date, p_pagina integer, p_tamano integer, p_tipo_documento bigint, p_documento text, p_estado text, p_desde date, p_hasta date"
+    },
+    {
+      "proname": "f_get_compensacion_mis_bonos_descuentos",
+      "args": "p_mes date, p_vista text, p_tipo text, p_concepto text, p_pagina integer, p_tamano integer"
+    },
+    {
+      "proname": "f_get_compensacion_mis_bonos_descuentos_detalle",
+      "args": "p_mes date, p_vista text, p_concepto text, p_pagina integer, p_tamano integer"
+    },
+    {
+      "proname": "f_get_compensacion_tiktok_clientes",
+      "args": "p_mes date, p_pagina integer, p_tamano integer, p_tipo_documento bigint, p_documento text, p_estado text, p_desde date, p_hasta date"
+    },
+    {
+      "proname": "f_get_compensacion_tiktok_cuota",
+      "args": "p_id bigint"
+    },
+    {
+      "proname": "f_get_tb_navegacion_x_usuario",
+      "args": "p_id_usuario bigint"
+    },
+    {
+      "proname": "f_patch_compensacion_cliente_nuevo",
+      "args": "p_id bigint, p_documento text, p_nombre text, p_tipo_documento bigint, p_celular text, p_id_comunidad bigint"
+    },
+    {
+      "proname": "f_post_compensacion_atc_safetypay_codigo",
+      "args": "p_codigo text, p_documento text, p_tipo_documento bigint, p_monto numeric, p_id_comunidad bigint, p_fecha_deposito date, p_codigo_cliente text, p_tarjeta text, p_banco text"
+    },
+    {
+      "proname": "f_post_compensacion_cliente_nuevo",
+      "args": "p_documento text, p_nombre text, p_tipo_documento bigint, p_celular text, p_id_comunidad bigint"
+    },
+    {
+      "proname": "f_post_compensacion_tiktok_cliente",
+      "args": "p_documento text, p_nombre text, p_tipo_documento bigint, p_celular text, p_id_comunidad bigint, p_evidencia jsonb"
+    },
+    {
+      "proname": "f_post_compensacion_tiktok_cuota_resolver",
+      "args": "p_id bigint, p_comentario text, p_cuota_cumplida boolean"
+    },
+    {
+      "proname": "f_private_compensacion_atc_ruta_permitida",
+      "args": "p_ruta text"
+    },
+    {
+      "proname": "f_private_compensacion_atc_safetypay_filas",
+      "args": "p_mes date"
+    },
+    {
+      "proname": "f_private_compensacion_calificacion_propia",
+      "args": ""
+    },
+    {
+      "proname": "f_private_compensacion_cliente_nuevo_operacion_estado",
+      "args": "p_id bigint"
+    },
+    {
+      "proname": "f_private_compensacion_cliente_nuevo_usuario",
+      "args": ""
+    },
+    {
+      "proname": "f_private_compensacion_contexto",
+      "args": "p_recurso character varying, p_accion character varying"
+    },
+    {
+      "proname": "f_private_compensacion_liquidacion_simular",
+      "args": "p_id_periodo bigint, p_id_colaborador bigint"
+    },
+    {
+      "proname": "f_private_compensacion_mis_bonos_datos",
+      "args": "p_mes date, p_vista text"
+    },
+    {
+      "proname": "f_private_compensacion_tiktok_clientes",
+      "args": "p_colaborador bigint"
+    },
+    {
+      "proname": "f_private_compensacion_tiktok_detalles",
+      "args": "p_periodo bigint, p_colaborador bigint"
+    }
+  ]
+}

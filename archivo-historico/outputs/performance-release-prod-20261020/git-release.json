@@ -1,0 +1,27 @@
+{
+  "base": "3fbcd303054d8fc1ab9e23a717423bd527fb9b82",
+  "commit": "d9ebb71545129aa3dc27baa04d4b84ea77edde54",
+  "files": [
+    "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+    "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+    "backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql",
+    "backend/documentacion_funcional/66_plan_rendimiento_rutas_bancarias.md",
+    "backend/documentacion_funcional/69_homologacion_hotfix_desarrollo_2026_10_20.md",
+    "backend/documentacion_funcional/70_linea_base_f5_bcp_800_operaciones.md",
+    "backend/documentacion_funcional/71_sql_rendimiento_y_dom_desarrollo.md",
+    "backend/documentacion_funcional/72_desacoplamiento_pagos_resumen_kpi.md",
+    "backend/documentacion_funcional/73_scroll_virtualizado_bcp.md",
+    "backend/documentacion_funcional/74_release_rendimiento_produccion_20261020.md",
+    "src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx",
+    "src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.test.ts",
+    "src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts",
+    "src/features/operaciones/efectivizacion/shared/components/operation-table.tsx",
+    "src/features/operaciones/efectivizacion/shared/components/virtual-table-body.test.tsx",
+    "src/features/operaciones/efectivizacion/shared/components/virtual-table-body.tsx",
+    "src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.test.ts",
+    "src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.ts",
+    "src/lib/rpc-performance-diagnostics.test.ts",
+    "src/lib/rpc-performance-diagnostics.ts"
+  ],
+  "indexDirectory": "C:\\Users\\Lenovo\\AppData\\Local\\Temp\\atk-performance-index-hdqxco"
+}

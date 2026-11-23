@@ -1,0 +1,13 @@
+{
+  "environment": "development",
+  "readOnly": true,
+  "counts": {
+    "periodos": "0",
+    "liquidaciones": "0",
+    "pagos": "0",
+    "cierres": "0",
+    "colaboradores_fixture": "5"
+  },
+  "periods": [],
+  "status": "read_only_ok"
+}

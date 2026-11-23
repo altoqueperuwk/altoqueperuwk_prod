@@ -1,0 +1,132 @@
+'use strict';
+// Desarrollo solamente. Todas las relaciones y reportes de prueba se revierten.
+const assert=require('node:assert/strict'), fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {connection,root,artifactDir,hash}=require('../refactorizacion_compensaciones/scripts/db-development.cjs');
+const c=connection(path.join(os.tmpdir(),'codex-compensacion-pg-5b9fbd7dcd6041278643b580fc8ae5c2/node_modules/pg'));
+const sql=[ '82.compensaciones_jefatura_equipo.sql','83.compensaciones_jefatura_registro_personal.sql' ]
+ .map(file=>fs.readFileSync(path.join(root,'backend/backend_implementacion',file),'utf8')).join('\n');
+const apply=process.argv.includes('--apply'), tests=[];
+const val=async(s,p=[]) => (await c.query(s,p)).rows[0]?.v;
+const claim=async id=>c.query("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claims',$2,true)",[id,JSON.stringify({sub:id,role:'authenticated'})]);
+const rpc=async(s,p=[])=>{await c.query('set local role authenticated');try{return await val(s,p);}finally{await c.query('reset role').catch(()=>{});}};
+const denied=async(s,p=[])=>{await c.query('savepoint expected_denial');let error;try{await rpc(s,p);}catch(e){error=e;}finally{await c.query('rollback to savepoint expected_denial');await c.query('release savepoint expected_denial');}assert.ok(error,'servidor debe rechazar');};
+(async()=>{let open=false;await c.connect();try{
+ assert.ok((c.connectionParameters.host+' '+c.connectionParameters.user).includes('ouehhtlrcvcixurgonrb'));
+ const dir=artifactDir('jefatura-bloque-1-sql82-83');
+ const names=[...sql.matchAll(/CREATE OR REPLACE FUNCTION public\.(\w+)/g)].map(m=>m[1]);
+ const backup=(await c.query('select proname,pg_get_functiondef(oid) definicion,proacl::text acl from pg_proc where pronamespace=\'public\'::regnamespace and proname=any($1)',[names])).rows;
+ fs.writeFileSync(path.join(dir,'funciones-antes.json'),JSON.stringify(backup,null,2));
+ await c.query("begin;set local lock_timeout='3s';set local statement_timeout='45s'");open=true;
+ await c.query(sql);tests.push('SQL82 compila sin alterar tablas ni crear efectos económicos');
+ const actors=(await c.query(`select u.id,u.auth_user_id,u.id_rol,c.id colaborador,u.id_sucursal from tb_usuario u
+ join tb_compensacion_colaborador c on c.id_usuario=u.id where u.id_rol in(1,2,3,4,5,6) and u.auth_user_id is not null order by u.id`)).rows;
+ const manager=actors.find(x=>Number(x.id_rol)===3), admin=actors.find(x=>Number(x.id_rol)===1);
+ assert.ok(manager&&admin);const people=actors.filter(x=>Number(x.id_rol)===4&&String(x.id_sucursal)===String(manager.id_sucursal));
+ assert.ok(people.length); const member=people[0], outsider=actors.find(x=>Number(x.id_rol)===4&&x.id!==member.id);assert.ok(outsider);
+ const date=await val("select (now() at time zone 'America/Lima')::date::text v");
+ const month=date.slice(0,7)+'-01';
+ // Team relation is an explicit fixture, never inferred or persisted from the branch.
+ await c.query('delete from tb_compensacion_equipo_liderazgo where id_subordinado in($1,$2)',[member.colaborador,outsider.colaborador]);
+ await c.query('insert into tb_compensacion_equipo_liderazgo(id_jefe,id_subordinado,fecha_desde,id_usuario) values($1,$2,$3,$4)',[manager.colaborador,member.colaborador,month,admin.id]);
+ await claim(manager.auth_user_id);
+ const context=await val("select f_private_compensacion_contexto('COLABORADORES','CONSULTAR') v");
+ assert.equal(await val('select f_private_compensacion_equipo_visible($1,$2,$3) v',[context,member.colaborador,date]),true);
+ assert.equal(await val('select f_private_compensacion_equipo_visible($1,$2,$3) v',[context,outsider.colaborador,date]),false);
+ assert.equal(await val('select f_private_compensacion_equipo_visible($1,$2,$3,false) v',[context,manager.colaborador,date]),false);
+ assert.equal(await val('select f_private_compensacion_equipo_visible($1,$2,($3::date-interval \'1 month\')::date) v',[context,member.colaborador,month]),false);
+ const sameBranch=actors.find(x=>![1,3].includes(Number(x.id_rol))&&x.id!==member.id&&String(x.id_sucursal)===String(manager.id_sucursal));assert.ok(sameBranch);
+ await c.query('delete from tb_compensacion_equipo_liderazgo where id_subordinado=$1',[sameBranch.colaborador]);
+ assert.equal(await val('select f_private_compensacion_equipo_visible($1,$2,$3) v',[context,sameBranch.colaborador,date]),false);
+ await c.query("update tb_compensacion_equipo_liderazgo set fecha_hasta=(date_trunc('month',$2::date)+interval '1 month - 1 day')::date where id_subordinado=$1",[member.colaborador,date]);
+ assert.equal(await val("select f_private_compensacion_equipo_visible($1,$2,(date_trunc('month',$3::date)+interval '1 month')::date) v",[context,member.colaborador,date]),false);
+ tests.push('Asignado visible; ajeno y asignación aún no vigente excluidos; no autorreporte');
+ tests.push('Compartir sede no concede acceso y la fecha de fin del equipo se respeta');
+ const list=await rpc('select f_get_tb_compensacion_colaborador(p_fecha_referencia:=$1,p_tamano_pagina:=100) v',[date]);
+ assert.ok(list.items.some(x=>String(x.id)===String(member.colaborador)));
+ assert.ok(!list.items.some(x=>String(x.id)===String(outsider.colaborador)));
+ const catalog=await rpc('select f_get_tb_compensacion_incidencia_catalogo(p_fecha_evento:=$1) v',[date]);
+ assert.ok(catalog.responsables.some(x=>String(x.id)===String(member.colaborador)));
+ assert.ok(!catalog.responsables.some(x=>String(x.id)===String(outsider.colaborador)||String(x.id)===String(manager.colaborador)));
+ await denied('select f_get_tb_compensacion_incidencia_catalogo(p_fecha_evento:=$1,p_id_colaborador_responsable:=$2) v',[date,outsider.colaborador]);
+ tests.push('RPC lista/detalle y catálogo protegen equipo y rechazan ID ajeno');
+ const ficha=await rpc('select f_get_tb_compensacion_colaborador_ficha(p_fecha_referencia:=$1,p_tamano_pagina:=100) v',[date]);
+ assert.equal(ficha.version_contrato,'B2_01');assert.ok(!ficha.items.some(x=>String(x.id)===String(outsider.colaborador)));
+ await denied('select f_get_tb_compensacion_asignacion(p_id_colaborador:=$1) v',[outsider.colaborador]);
+ tests.push('Ficha B2_01 conserva contrato y detalle laboral ajeno queda protegido');
+ await claim(member.auth_user_id);
+ await denied('select f_get_tb_compensacion_colaborador_ficha(p_fecha_referencia:=$1,p_tamano_pagina:=100) v',[date]);
+ await claim(admin.auth_user_id);
+ const global=await rpc('select f_get_tb_compensacion_colaborador_ficha(p_fecha_referencia:=$1,p_tamano_pagina:=100) v',[date]);
+ assert.ok(global.items.some(x=>String(x.id)===String(outsider.colaborador)));
+ await claim(manager.auth_user_id);tests.push('ATC no hereda acceso al equipo y Administración conserva consulta global');
+ const detail=await rpc('select f_get_tb_compensacion_incidencia_catalogo(p_fecha_evento:=$1,p_id_colaborador_responsable:=$2) v',[date,member.colaborador]);
+ const type=detail.tipos.find(x=>x.codigo==='REPORTE_PENALIDAD');assert.ok(type);
+ const created=[];
+ for(const concept of ['UNIFORME','INDISCIPLINA']){
+   const penalty=detail.penalidades.find(x=>x.codigo.includes(concept));assert.ok(penalty,'tarifa vigente '+concept);
+   const args=[type.id,penalty.id,member.colaborador,date+'T15:00:00-05:00','SYNTHETIC ROLLBACK '+concept,manager.colaborador,JSON.stringify([{tipo:'ENLACE',url:'https://example.com/evidencia-transaccional'}])];
+   const call='select f_post_tb_compensacion_incidencia($1,$2,$3,$4,$5,$6,p_evidencia:=$7::jsonb) v';
+   const event=await rpc(call,args);assert.ok(Number(event.id)>0);created.push(event.id);
+   await rpc('select f_post_tb_compensacion_incidencia_enviar($1,null) v',[event.id]);
+   assert.equal(await val('select estado_evento v from tb_compensacion_evento where id=$1',[event.id]),'PENDIENTE');
+   assert.equal(await val('select importe_aprobado v from tb_compensacion_evento where id=$1',[event.id]),null);
+   await denied("select f_post_tb_compensacion_incidencia_resolver($1,'APROBADO','Autoaprobacion no permitida') v",[event.id]);
+   const items=await rpc('select f_get_tb_compensacion_incidencia_personal(p_concepto:=$1,p_bandeja:=\'TODOS\') v',[concept]);
+   assert.ok(items.items.some(x=>String(x.id)===String(event.id)));
+   assert.ok(items.items.every(x=>x.penalidad_nombre?.toUpperCase().includes(concept==='UNIFORME'?'UNIFORME':'INDISCIPLINA')));
+   args[2]=outsider.colaborador;await denied(call,args);
+   args[2]=manager.colaborador;await denied(call,args);
+ }
+ tests.push('Uniforme/indisciplina guardan un caso pendiente con evidencia; sin importe y sin autoaprobación');
+ tests.push('Filtrado por concepto ocurre en servidor; autorreporte y reporte sobre ajenos rechazados');
+ const uniform=detail.penalidades.find(x=>x.codigo.includes('UNIFORME'));
+ const key=require('node:crypto').randomUUID();
+ const atomic='select f_post_compensacion_jefatura_incidencia_personal($1,$2,$3,$4,$5,$6::jsonb,$7,$8) v';
+ const atomicArgs=[member.colaborador,uniform.id,'UNIFORME',date+'T16:00:00-05:00','Sustento atomico',JSON.stringify([{tipo:'ENLACE',url:'https://example.com/rollback'}]),key,true];
+ const first=await rpc(atomic,atomicArgs), retry=await rpc(atomic,atomicArgs);
+ assert.equal(String(first.id),String(retry.id));assert.equal(retry.estado_evento,'PENDIENTE');
+ assert.equal(await val("select count(*)::int v from tb_compensacion_evento_revision where id_evento=$1 and decision='ENVIADO'",[first.id]),1);
+ await denied(atomic,[...atomicArgs.slice(0,4),'Contenido cambiado',...atomicArgs.slice(5)]);
+ await denied(atomic,[member.colaborador,uniform.id,'UNIFORME',atomicArgs[3],'Sin evidencia','[]',require('node:crypto').randomUUID(),true]);
+ tests.push('Registro/envío atómicos: reintento mismo ID y una revisión; clave alterada/evidencia ausente rechazadas');
+ const draftArgs=[...atomicArgs];draftArgs[6]=require('node:crypto').randomUUID();draftArgs[7]=false;
+ const draft=await rpc(atomic,draftArgs);assert.equal(draft.estado_evento,'BORRADOR');draftArgs[7]=true;
+ const sent=await rpc(atomic,draftArgs);assert.equal(String(sent.id),String(draft.id));assert.equal(sent.estado_evento,'PENDIENTE');
+ tests.push('Borrador y envío conservan el mismo hecho y no aprueban un descuento');
+ const payroll=await val('select count(*)::int v from tb_compensacion_liquidacion');
+ const daily=[];
+ for(const person of [member,outsider]){
+   const assignment=await val('select id v from tb_compensacion_asignacion where id_colaborador=$1 and fecha_inicio<=$2 and (fecha_fin is null or fecha_fin>=$2) order by fecha_inicio desc,id desc limit 1',[person.colaborador,date]);assert.ok(assignment);
+   const id=await val(`insert into tb_asistencia_jornada(id_colaborador,id_asignacion,fecha,estado_dia,fuente,id_usuario)
+    values($1,$2,$3,'PENDIENTE','MANUAL',$4) on conflict(id_colaborador,fecha) do update set observacion='SYNTHETIC ROLLBACK'
+    returning id v`,[person.colaborador,assignment,date,admin.id]);daily.push(id);
+   await c.query("delete from tb_asistencia_solicitud where id_jornada=$1 and estado_solicitud='PENDIENTE'",[id]);
+ }
+ await claim(member.auth_user_id);
+ const request=await rpc("select f_post_tb_asistencia_solicitud($1,'{\"observacion\":\"Sustento transaccional\"}'::jsonb,'SYNTHETIC ROLLBACK') v",[daily[0]]);assert.ok(request.id);
+ await claim(manager.auth_user_id);
+ const visible=await rpc('select f_get_tb_asistencia_panel(p_fecha_desde:=$1,p_fecha_hasta:=$1,p_tamano_pagina:=100) v',[date]);
+ assert.ok(visible.items.some(x=>String(x.id)===String(daily[0])));assert.ok(!visible.items.some(x=>String(x.id)===String(daily[1])));
+ const requests=await rpc('select f_get_tb_asistencia_solicitud(p_fecha_desde:=$1,p_fecha_hasta:=$1) v',[date]);
+ assert.ok(requests.items.some(x=>String(x.id)===String(request.id)&&x.puede_resolver));
+ await rpc("select f_post_tb_asistencia_solicitud_resolver($1,'APROBADA','Sustento revisado') v",[request.id]);
+ assert.equal(await val('select estado_solicitud v from tb_asistencia_solicitud where id=$1',[request.id]),'APROBADA');
+ const ownReport=await rpc("select f_post_tb_asistencia_solicitud($1,'{\"observacion\":\"Otro sustento\"}'::jsonb,'SYNTHETIC ROLLBACK') v",[daily[0]]);
+ await denied("select f_post_tb_asistencia_solicitud_resolver($1,'APROBADA','No autoaprobar') v",[ownReport.id]);
+ await denied("select f_post_tb_asistencia_solicitud($1,'{\"observacion\":\"Ajeno\"}'::jsonb,'SYNTHETIC ROLLBACK') v",[daily[1]]);
+ assert.equal(await val('select count(*)::int v from tb_compensacion_liquidacion'),payroll);
+ tests.push('Corrección propia del miembro aprobada por jefe; autorrevisión y jornada ajena rechazadas');
+ tests.push('Tabla/KPI de asistencia excluyen ajenos y las pruebas no generan liquidaciones');
+ await rpc('select f_get_tb_asistencia_jornada(p_fecha_desde:=$1,p_fecha_hasta:=$1) v',[date]);
+ await rpc('select f_get_tb_asistencia_panel(p_fecha_desde:=$1,p_fecha_hasta:=$1) v',[date]);
+ await rpc('select f_get_tb_asistencia_solicitud(p_fecha_desde:=$1,p_fecha_hasta:=$1) v',[date]);
+ const incidents=await rpc("select f_get_tb_compensacion_incidencia_personal(p_concepto:='UNIFORME') v");assert.ok(Array.isArray(incidents.items));
+ await rpc("select f_get_tb_compensacion_incidencia_personal(p_concepto:='INDISCIPLINA') v");
+ tests.push('Consultas de asistencia, solicitudes e incidencias específicas ejecutan con authenticated');
+ await denied('select f_private_compensacion_equipo_visible($1,$2,$3) v',[context,member.colaborador,date]);
+ tests.push('Helper privado no expuesto a authenticated');
+ await c.query('rollback');open=false;
+ if(apply){await c.query("begin;set local lock_timeout='3s';set local statement_timeout='45s'");open=true;await c.query(sql);await c.query("notify pgrst,'reload schema'");await c.query('commit');open=false;}
+ const result={development:true,applied:apply,fixturesRolledBack:true,sqlHash:hash(sql),tests};fs.writeFileSync(path.join(dir,'resultado.json'),JSON.stringify(result,null,2));
+ tests.forEach(x=>console.log('PASS '+x));console.log(JSON.stringify({passed:tests.length,applied:apply,dir}));
+}finally{if(open)await c.query('rollback').catch(()=>{});await c.end();}})().catch(e=>{console.error(e.code||'ASSERT',e.message);process.exitCode=1;});

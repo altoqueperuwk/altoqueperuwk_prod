@@ -3,19 +3,16 @@ import type { CompensacionPeriodo } from "./compensaciones-resumen.types";
 
 type JsonRecord = Record<string, unknown>;
 
-const asRecord = (value: unknown): JsonRecord =>
-    value && typeof value === "object" && !Array.isArray(value) ? value as JsonRecord : {};
+const asRecord = (value: unknown): JsonRecord => (value && typeof value === "object" && !Array.isArray(value) ? (value as JsonRecord) : {});
 
 const asNumber = (value: unknown) => {
     const parsed = Number(value ?? 0);
     return Number.isFinite(parsed) ? parsed : 0;
 };
 
-const asNullableNumber = (value: unknown) =>
-    value === null || value === undefined ? null : asNumber(value);
+const asNullableNumber = (value: unknown) => (value === null || value === undefined ? null : asNumber(value));
 
-const asNullableString = (value: unknown) =>
-    value === null || value === undefined || value === "" ? null : String(value);
+const asNullableString = (value: unknown) => (value === null || value === undefined || value === "" ? null : String(value));
 
 const mapPeriodo = (value: unknown): CompensacionPeriodo => {
     const row = asRecord(value);
@@ -55,4 +52,3 @@ export const compensacionesResumenService = {
         return (Array.isArray(data) ? data : []).map(mapPeriodo);
     },
 };
-

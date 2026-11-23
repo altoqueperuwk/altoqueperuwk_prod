@@ -25,3 +25,4 @@ dist-ssr
 # Archivos locales con credenciales
 .env
 .env.*
+refactorizacion_compensaciones/ejecuciones/atc-perfil-*/respaldo.private.json

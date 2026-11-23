@@ -1,0 +1,16 @@
+{
+  "documentWidth": 390,
+  "headings": [
+    "Sueldos",
+    "Resumen de Pagos y Pendientes",
+    "Sueldos Calculados",
+    "Total a Pagar Guardado",
+    "Total Pagado",
+    "Solicitudes Pendientes",
+    "Filtros de Búsqueda",
+    "Abrir Período"
+  ],
+  "theme": "",
+  "url": "http://localhost:5173/compensaciones/liquidaciones",
+  "width": 390
+}

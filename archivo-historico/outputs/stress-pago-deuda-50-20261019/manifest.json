@@ -1,0 +1,520 @@
+{
+  "project": "ouehhtlrcvcixurgonrb",
+  "status": "complete",
+  "method": "50 registrations via DOM form",
+  "verifiedAt": "2026-10-20T03:03:44.233Z",
+  "summary": {
+    "solicitudes": 50,
+    "operaciones_bancarias_hijas": 50,
+    "pares_efectivizacion_hueso": 25,
+    "pares_efectivizacion_capital_nova": 25,
+    "banco": "BCP",
+    "empresa_bancaria_inicial": "Hueso Cash S.A.",
+    "total_solicitado": 13225,
+    "derivaciones": 0,
+    "matches": 0,
+    "pagos": 0
+  },
+  "mappings": [
+    {
+      "efectivizacion_id": "22090",
+      "codigo_efectivizacion": "7000",
+      "empresa_efectivizacion": 2,
+      "monto": 125,
+      "solicitud_id": "22689",
+      "operacion_bancaria_id": "22690",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22091",
+      "codigo_efectivizacion": "7001",
+      "empresa_efectivizacion": 2,
+      "monto": 125,
+      "solicitud_id": "22691",
+      "operacion_bancaria_id": "22692",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22092",
+      "codigo_efectivizacion": "7002",
+      "empresa_efectivizacion": 2,
+      "monto": 150,
+      "solicitud_id": "22693",
+      "operacion_bancaria_id": "22694",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22093",
+      "codigo_efectivizacion": "7003",
+      "empresa_efectivizacion": 2,
+      "monto": 175,
+      "solicitud_id": "22695",
+      "operacion_bancaria_id": "22696",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22094",
+      "codigo_efectivizacion": "7004",
+      "empresa_efectivizacion": 2,
+      "monto": 200,
+      "solicitud_id": "22697",
+      "operacion_bancaria_id": "22698",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22095",
+      "codigo_efectivizacion": "7005",
+      "empresa_efectivizacion": 2,
+      "monto": 225,
+      "solicitud_id": "22699",
+      "operacion_bancaria_id": "22700",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22096",
+      "codigo_efectivizacion": "7006",
+      "empresa_efectivizacion": 2,
+      "monto": 250,
+      "solicitud_id": "22701",
+      "operacion_bancaria_id": "22702",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22097",
+      "codigo_efectivizacion": "7007",
+      "empresa_efectivizacion": 2,
+      "monto": 275,
+      "solicitud_id": "22703",
+      "operacion_bancaria_id": "22704",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22098",
+      "codigo_efectivizacion": "7008",
+      "empresa_efectivizacion": 2,
+      "monto": 300,
+      "solicitud_id": "22705",
+      "operacion_bancaria_id": "22706",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22099",
+      "codigo_efectivizacion": "7009",
+      "empresa_efectivizacion": 2,
+      "monto": 325,
+      "solicitud_id": "22707",
+      "operacion_bancaria_id": "22708",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22100",
+      "codigo_efectivizacion": "7010",
+      "empresa_efectivizacion": 2,
+      "monto": 350,
+      "solicitud_id": "22709",
+      "operacion_bancaria_id": "22710",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22101",
+      "codigo_efectivizacion": "7011",
+      "empresa_efectivizacion": 2,
+      "monto": 375,
+      "solicitud_id": "22711",
+      "operacion_bancaria_id": "22712",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22102",
+      "codigo_efectivizacion": "7012",
+      "empresa_efectivizacion": 2,
+      "monto": 400,
+      "solicitud_id": "22713",
+      "operacion_bancaria_id": "22714",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22103",
+      "codigo_efectivizacion": "7013",
+      "empresa_efectivizacion": 2,
+      "monto": 425,
+      "solicitud_id": "22715",
+      "operacion_bancaria_id": "22716",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22104",
+      "codigo_efectivizacion": "7014",
+      "empresa_efectivizacion": 2,
+      "monto": 450,
+      "solicitud_id": "22717",
+      "operacion_bancaria_id": "22718",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22105",
+      "codigo_efectivizacion": "7015",
+      "empresa_efectivizacion": 2,
+      "monto": 475,
+      "solicitud_id": "22719",
+      "operacion_bancaria_id": "22720",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22106",
+      "codigo_efectivizacion": "7016",
+      "empresa_efectivizacion": 2,
+      "monto": 500,
+      "solicitud_id": "22721",
+      "operacion_bancaria_id": "22722",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22107",
+      "codigo_efectivizacion": "7017",
+      "empresa_efectivizacion": 2,
+      "monto": 100,
+      "solicitud_id": "22723",
+      "operacion_bancaria_id": "22724",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22108",
+      "codigo_efectivizacion": "7018",
+      "empresa_efectivizacion": 2,
+      "monto": 125,
+      "solicitud_id": "22725",
+      "operacion_bancaria_id": "22726",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22109",
+      "codigo_efectivizacion": "7019",
+      "empresa_efectivizacion": 2,
+      "monto": 150,
+      "solicitud_id": "22727",
+      "operacion_bancaria_id": "22728",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22110",
+      "codigo_efectivizacion": "7020",
+      "empresa_efectivizacion": 2,
+      "monto": 175,
+      "solicitud_id": "22729",
+      "operacion_bancaria_id": "22730",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22111",
+      "codigo_efectivizacion": "7021",
+      "empresa_efectivizacion": 2,
+      "monto": 200,
+      "solicitud_id": "22731",
+      "operacion_bancaria_id": "22732",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22112",
+      "codigo_efectivizacion": "7022",
+      "empresa_efectivizacion": 2,
+      "monto": 225,
+      "solicitud_id": "22733",
+      "operacion_bancaria_id": "22734",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22113",
+      "codigo_efectivizacion": "7023",
+      "empresa_efectivizacion": 2,
+      "monto": 250,
+      "solicitud_id": "22735",
+      "operacion_bancaria_id": "22736",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22114",
+      "codigo_efectivizacion": "7024",
+      "empresa_efectivizacion": 2,
+      "monto": 275,
+      "solicitud_id": "22737",
+      "operacion_bancaria_id": "22738",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22089",
+      "codigo_efectivizacion": "7300",
+      "empresa_efectivizacion": 5,
+      "monto": 100,
+      "solicitud_id": "22739",
+      "operacion_bancaria_id": "22740",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22390",
+      "codigo_efectivizacion": "7301",
+      "empresa_efectivizacion": 5,
+      "monto": 125,
+      "solicitud_id": "22741",
+      "operacion_bancaria_id": "22742",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22391",
+      "codigo_efectivizacion": "7302",
+      "empresa_efectivizacion": 5,
+      "monto": 150,
+      "solicitud_id": "22743",
+      "operacion_bancaria_id": "22744",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22392",
+      "codigo_efectivizacion": "7303",
+      "empresa_efectivizacion": 5,
+      "monto": 175,
+      "solicitud_id": "22745",
+      "operacion_bancaria_id": "22746",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22393",
+      "codigo_efectivizacion": "7304",
+      "empresa_efectivizacion": 5,
+      "monto": 200,
+      "solicitud_id": "22747",
+      "operacion_bancaria_id": "22748",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22394",
+      "codigo_efectivizacion": "7305",
+      "empresa_efectivizacion": 5,
+      "monto": 225,
+      "solicitud_id": "22749",
+      "operacion_bancaria_id": "22750",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22395",
+      "codigo_efectivizacion": "7306",
+      "empresa_efectivizacion": 5,
+      "monto": 250,
+      "solicitud_id": "22751",
+      "operacion_bancaria_id": "22752",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22396",
+      "codigo_efectivizacion": "7307",
+      "empresa_efectivizacion": 5,
+      "monto": 275,
+      "solicitud_id": "22753",
+      "operacion_bancaria_id": "22754",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22397",
+      "codigo_efectivizacion": "7308",
+      "empresa_efectivizacion": 5,
+      "monto": 300,
+      "solicitud_id": "22755",
+      "operacion_bancaria_id": "22756",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22398",
+      "codigo_efectivizacion": "7309",
+      "empresa_efectivizacion": 5,
+      "monto": 325,
+      "solicitud_id": "22757",
+      "operacion_bancaria_id": "22758",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22399",
+      "codigo_efectivizacion": "7310",
+      "empresa_efectivizacion": 5,
+      "monto": 350,
+      "solicitud_id": "22759",
+      "operacion_bancaria_id": "22760",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22400",
+      "codigo_efectivizacion": "7311",
+      "empresa_efectivizacion": 5,
+      "monto": 375,
+      "solicitud_id": "22761",
+      "operacion_bancaria_id": "22762",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22401",
+      "codigo_efectivizacion": "7312",
+      "empresa_efectivizacion": 5,
+      "monto": 400,
+      "solicitud_id": "22763",
+      "operacion_bancaria_id": "22764",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22402",
+      "codigo_efectivizacion": "7313",
+      "empresa_efectivizacion": 5,
+      "monto": 425,
+      "solicitud_id": "22765",
+      "operacion_bancaria_id": "22766",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22403",
+      "codigo_efectivizacion": "7314",
+      "empresa_efectivizacion": 5,
+      "monto": 450,
+      "solicitud_id": "22767",
+      "operacion_bancaria_id": "22768",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22404",
+      "codigo_efectivizacion": "7315",
+      "empresa_efectivizacion": 5,
+      "monto": 475,
+      "solicitud_id": "22769",
+      "operacion_bancaria_id": "22770",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22405",
+      "codigo_efectivizacion": "7316",
+      "empresa_efectivizacion": 5,
+      "monto": 500,
+      "solicitud_id": "22771",
+      "operacion_bancaria_id": "22772",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22406",
+      "codigo_efectivizacion": "7317",
+      "empresa_efectivizacion": 5,
+      "monto": 100,
+      "solicitud_id": "22773",
+      "operacion_bancaria_id": "22774",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22407",
+      "codigo_efectivizacion": "7318",
+      "empresa_efectivizacion": 5,
+      "monto": 125,
+      "solicitud_id": "22775",
+      "operacion_bancaria_id": "22776",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22408",
+      "codigo_efectivizacion": "7319",
+      "empresa_efectivizacion": 5,
+      "monto": 150,
+      "solicitud_id": "22777",
+      "operacion_bancaria_id": "22778",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22409",
+      "codigo_efectivizacion": "7320",
+      "empresa_efectivizacion": 5,
+      "monto": 175,
+      "solicitud_id": "22779",
+      "operacion_bancaria_id": "22780",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22410",
+      "codigo_efectivizacion": "7321",
+      "empresa_efectivizacion": 5,
+      "monto": 200,
+      "solicitud_id": "22781",
+      "operacion_bancaria_id": "22782",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22411",
+      "codigo_efectivizacion": "7322",
+      "empresa_efectivizacion": 5,
+      "monto": 225,
+      "solicitud_id": "22783",
+      "operacion_bancaria_id": "22784",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22412",
+      "codigo_efectivizacion": "7323",
+      "empresa_efectivizacion": 5,
+      "monto": 250,
+      "solicitud_id": "22785",
+      "operacion_bancaria_id": "22786",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    },
+    {
+      "efectivizacion_id": "22413",
+      "codigo_efectivizacion": "7324",
+      "empresa_efectivizacion": 5,
+      "monto": 275,
+      "solicitud_id": "22787",
+      "operacion_bancaria_id": "22788",
+      "empresa_bancaria_inicial": 2,
+      "cuenta_bancaria_inicial": 1
+    }
+  ]
+}

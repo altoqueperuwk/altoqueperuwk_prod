@@ -1,141 +1,32 @@
-# 01. Sistema: Tablas Core y Patron CRUD
+# Sistema, Seguridad, Clientes y CRUD — Guía Vigente
 
-## Objetivo del dominio
+Corte: 12/11/2026, America/Lima. Contraste de código local; no se ejecutó SQL, no se consultó una base ni se certificó producción durante esta revisión documental.
 
-`sistema` concentra los catalogos, maestros, permisos y configuraciones base que alimentan el resto del producto. Aqui no vive la logica transaccional de negocio; aqui vive la informacion estructural que luego consumen `operaciones`, `seguimientos`, `dashboard` y `reportes`.
+## Alcance y fuentes de identidad
 
-## Tablas core del dominio
+El dominio Sistema administra estados, roles, sedes, comunidades, usuarios, permisos, bancos, empresas, cuentas y reglas comerciales. Clientes es un maestro compartido con Atención y Operaciones; no es una tabla laboral ni una comisión de captación.
+Autenticación corresponde a Supabase Auth. El perfil de negocio está en tb_usuario y se vincula por auth_user_id. Rol, permiso de menú, cargo de Compensaciones y asignación laboral por vigencia no son equivalentes. Ocultar una ruta no reemplaza autorización en Edge/RPC.
 
-Este dominio cubre principalmente:
+## Patrón administrativo actual
 
-- `tb_estado`
-- `tb_rol`
-- `tb_sucursal`
-- `tb_comunidad`
-- `tb_usuario`
-- `tb_permiso_menu`
-- `tb_permiso_usuario`
-- `tb_cliente`
-- `tb_codigo_servicio`
-- `tb_banco`
-- `tb_empresa`
-- `tb_empresa_cuenta_bancaria`
-- `tb_reglas_efectivizacion`
+FilterBar y DataTable compartidos; paginación20/50/100, estado editable cuando el módulo lo permite, popup Nuevo/Editar e historial. No mostrar PK como columna. Respetar las diferencias de cada módulo, sus datos y validaciones; no convertir todos los registros en capturas laborales.
+El historial de catálogos usa snapshots de sus tablas espejo donde están implementadas. Comprobar el contrato de cada tabla/RPC antes de asumir una FK, una operación de borrado físico o el mismo historial para todos los dominios.
+Usuarios y asignación de permisos tienen guardas administrativas de frontend y validación de identidad de servidor. Las operaciones privilegiadas de Auth se delegan a admin-user, no a una clave privilegiada en el navegador.
 
-## Patron funcional aprobado
+## Clientes y atribución
 
-Todos los modulos administrativos de `sistema` deben usar el mismo patron:
+El cliente mantiene tipo/número de documento, nombre, datos de contacto, comunidad, estado y registro. Validar identidad documental y el resultado vigente de su consulta. La creación puede proceder de Atención u Operaciones; no atribuir automáticamente una captación al usuario que hizo cualquier operación posterior.
+DNI/CE y comunidades son contextos comerciales; no sustituyen usuario, sede ni cargo. La regla de cliente nuevo y plazo de Compensaciones debe verificarse en su motor propio.
 
-- breadcrumb superior;
-- barra de filtros compacta:
-  - `Nombre`
-  - `Estado`
-  - `Buscar`
-  - `Limpiar`
-  - `Nuevo`
-- datatable como area principal;
-- paginacion por defecto de `20` filas;
-- popup reutilizable para `Nuevo` y `Editar`;
-- cambio de `Estado` inline desde la tabla;
-- columna `Accion` con:
-  - `edit`
-  - `save`
-  - `historial`
+## Mapa técnico
 
-No se consideran KPI visibles como layout base obligatorio para `sistema`.
+- [Catálogos/usuarios/permisos](../backend_implementacion/01.core_catalogos_permisos.sql).
+- [Clientes, bancos, empresas/cuentas y reglas](../backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql).
+- [Seguridad de catálogos](../backend_implementacion/51.seguridad_catalogos_usuario_admin.sql).
+- [Administración frontend](../../src/features/sistema).
+- [Clientes de Atención](../../src/features/atencion/cliente/atencion-cliente-page.tsx).
+- [Usuarios y Auth](38_creacion_usuarios_supabase_auth.md).
 
-## Regla de interaccion
+## Validación pendiente del ambiente
 
-- `Nuevo`: abre popup limpio.
-- `Editar`: abre popup con data precargada.
-- `Visualizar`: opcional, si el modulo lo requiere.
-- `Estado`: se cambia inline con dropdown y persiste via `PATCH`.
-- `Save`: confirma cambios inline pendientes de la fila.
-- `Historial`: abre popup o drawer con el espejo `_his` del registro.
-- `Eliminar`: no aplica a tablas core; todo se resuelve con estados.
-
-## Patron de historial aprobado
-
-Cada tabla core de `sistema` debe tener una tabla espejo `tb_xxx_his`.
-
-Reglas:
-
-- solo aplica a tablas core en esta fase;
-- el historial guarda snapshot completo por `INSERT` y `UPDATE`;
-- no tiene `PRIMARY KEY`;
-- no tiene `FOREIGN KEY`;
-- conserva auditoria via snapshot:
-  - `id_usuario`
-  - `fecha_registro`
-- el historial se consulta desde la accion `historial` del datatable.
-
-## Tablas que requieren consideracion especial
-
-### `tb_banco`
-
-- mantiene equivalencias en campo `jsonb`;
-- las equivalencias se editan dentro del popup del banco;
-- no existe un modulo aparte solo para equivalencias.
-
-### `tb_cliente`
-
-- los celulares viven en campo `jsonb`;
-- la edicion del listado de celulares ocurre dentro del popup;
-- no se requiere tabla separada en el sistema compacto.
-
-### `tb_empresa` y `tb_empresa_cuenta_bancaria`
-
-- empresa y cuentas bancarias son parte del dominio `sistema`;
-- la empresa tiene su propio CRUD;
-- las cuentas bancarias se gestionan como subrecurso de empresa;
-- ambas respetan estado, no eliminacion fisica.
-
-### `tb_reglas_efectivizacion`
-
-- es un modulo core, pero con formulario mas rico;
-- sigue el patron `datatable + popup`;
-- el popup se agrupa por bloques:
-  - contexto
-  - ingreso
-  - servicio
-  - salida
-
-## Estructura de carpetas frontend esperada
-
-- `features/sistema/estado/`
-- `features/sistema/rol/`
-- `features/sistema/sucursal/`
-- `features/sistema/comunidad/`
-- `features/sistema/usuario/`
-- `features/sistema/permiso-menu/`
-- `features/sistema/permiso-usuario/`
-- `features/sistema/cliente/`
-- `features/sistema/codigo-servicio/`
-- `features/sistema/banco/`
-- `features/sistema/empresa/`
-- `features/sistema/reglas-efectivizacion/`
-
-## Contrato con backend
-
-Cada tabla core debe quedar con:
-
-- `GET`
-- `POST`
-- `PATCH`
-
-Reglas:
-
-- los `GET` tambien deben usar `SECURITY DEFINER`;
-- `PATCH` debe soportar cambio rapido de `id_estado`;
-- `POST` y `PATCH` completos deben alimentar el popup reutilizable.
-- cada tabla core debe exponer `f_get_tb_<tabla>_his`;
-- el historial se alimenta internamente desde backend, no por `POST/PATCH` publicos.
-
-## Resultado esperado para otra IA
-
-Otra IA debe entender desde este documento que:
-
-- `sistema` es el dominio de tablas maestras;
-- su patron visual es uniforme;
-- no se elimina informacion de tablas core;
-- y todo lo transaccional debe quedar fuera de este dominio.
+La revisión confirma archivos y contratos locales, no cuentas autorizadas, ACL/RLS instaladas ni aislamiento de todas las RPC. Antes de cambiar accesos, revisar las funciones concretas y sus consumidores.

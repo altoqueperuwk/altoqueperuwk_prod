@@ -1,0 +1,134 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Otros bonos"
+    - generic "SafetyPay"
+- main:
+  - heading "Meta de Área · SafetyPay" [level=1]
+  - generic: Mes
+  - 'button "Mes: noviembre de 2026"':
+    - generic: noviembre de 2026
+  - button "Actualizar":
+    - generic: Actualizar
+  - region "Meta de mi sede":
+    - heading "Meta Sede Lince" [level=2]
+    - paragraph: S/ 0.00
+    - paragraph: "Meta mensual: S/ 500,000.00"
+    - generic: 0.0%
+    - progressbar
+    - paragraph: Avance de operaciones pagadas de tu sede. Los códigos pendientes todavía no suman a la meta.
+    - paragraph: Meta heredada de 2026-09.
+  - heading "Códigos de la Sede" [level=2]
+  - paragraph: "0"
+  - paragraph: S/ 0.00 registrados en el mes
+  - heading "Duplicados de Riesgo" [level=2]
+  - paragraph: "0"
+  - paragraph: Mismo banco y código cliente en la sede y mes.
+  - heading "Sede en Detalle" [level=2]
+  - paragraph: Sede Lince
+  - paragraph: Solo tu sede asignada
+  - heading "Bono Sede 80%" [level=2]
+  - paragraph: Pendiente
+  - paragraph: No representa un pago aprobado.
+  - region "Bancos por Monto":
+    - heading "Bancos por Monto" [level=2]
+    - paragraph: Sin códigos registrados en este mes.
+  - region "Códigos por Monto":
+    - heading "Códigos por Monto" [level=2]
+    - paragraph: Sin códigos registrados en este mes.
+  - region "Ranking por Cantidad":
+    - heading "Ranking por Cantidad" [level=2]
+    - paragraph: Sin códigos registrados en este mes.
+  - region "Registrar SafetyPay":
+    - heading "Subir Código SafetyPay" [level=2]
+    - generic: Operación
+    - textbox "Operación"
+    - generic: Nro. Documento
+    - combobox "Tipo documento":
+      - option "DNI" [selected]
+      - option "CE"
+    - textbox "Nro. Documento Nro. Documento":
+      - /placeholder: DNI 8 dígitos
+    - generic: Código cliente
+    - textbox "Código cliente"
+    - generic: Tarjeta
+    - textbox "Tarjeta":
+      - /placeholder: 4 dígitos
+    - generic: Banco
+    - button "CMR Banco":
+      - paragraph: CMR
+    - combobox
+    - generic: Monto
+    - textbox "Monto":
+      - /placeholder: S/ 0.00
+    - generic: Comunidad
+    - button "ATK1 Comunidad":
+      - paragraph: ATK1
+    - combobox
+    - generic: Fecha de depósito
+    - group "Fecha de depósito":
+      - button "Calendario Fecha de depósito":
+        - generic: 2 nov. 2026
+    - textbox: 2026-11-02
+    - button "Guardar":
+      - generic: Guardar
+  - region "Códigos SafetyPay":
+    - heading "Filtros de Búsqueda" [level=2]
+    - generic: Buscar
+    - textbox "Buscar":
+      - /placeholder: DNI, tarjeta, operación…
+    - generic: Banco
+    - button "Todos Banco":
+      - paragraph: Todos
+    - combobox
+    - generic: Código
+    - button "Todos Código":
+      - paragraph: Todos
+    - combobox
+    - generic: Desde
+    - group "Desde":
+      - button "Calendario Desde":
+        - generic: 1 nov. 2026
+    - textbox: 2026-11-01
+    - generic: Hasta
+    - group "Hasta":
+      - button "Calendario Hasta":
+        - generic: 30 nov. 2026
+    - textbox: 2026-11-30
+    - generic: Riesgo
+    - button "Todos los códigos Riesgo":
+      - paragraph: Todos los códigos
+    - combobox
+    - button "Limpiar":
+      - generic: Limpiar
+    - button "Descargar Excel" [disabled]:
+      - generic: Descargar Excel
+    - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+      - table:
+        - rowgroup:
+          - row "DNI Cliente Código cliente Tarjeta Banco Código Monto Operación Colaborador Fecha Estado Acciones":
+            - columnheader "DNI"
+            - columnheader "Cliente"
+            - columnheader "Código cliente"
+            - columnheader "Tarjeta"
+            - columnheader "Banco"
+            - columnheader "Código"
+            - columnheader "Monto"
+            - columnheader "Operación"
+            - columnheader "Colaborador"
+            - columnheader "Fecha"
+            - columnheader "Estado"
+            - columnheader "Acciones"
+        - rowgroup:
+          - row "Sin códigos SafetyPay en este período No hay datos disponibles en este momento.":
+            - cell "Sin códigos SafetyPay en este período No hay datos disponibles en este momento.":
+              - paragraph: Sin códigos SafetyPay en este período
+              - paragraph: No hay datos disponibles en este momento.
+    - generic: Página 1 de 1
+    - button "20 por página Filas por página":
+      - paragraph: 20 por página
+    - combobox
+    - button "Página anterior" [disabled]:
+    - button "Página siguiente" [disabled]:

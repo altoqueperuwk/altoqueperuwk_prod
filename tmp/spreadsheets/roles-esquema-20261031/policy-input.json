@@ -1,0 +1,1118 @@
+[
+  [
+    "Atención al\nCliente",
+    "Meta de Área",
+    "Bono (+)",
+    300,
+    "PDF: 80% de meta; bolsa de S/300 compartida\nen la sede. (p. 2).\nLegacy: 80% configurado; bolsa S/300\nrepartida entre ATC y Jefe de Sede. No\nprueba pago bancario.\nPropuesta: SafetyPay mantiene captura y\nmeta; beneficio según rol se refleja en\nSueldos.",
+    "Directa\nOperaciones > Safetypay\nPersonal > Sueldos",
+    "SafetyPay"
+  ],
+  [
+    "Jefe de Tienda",
+    "Bono por Meta de Sede\n(SafetyPay)",
+    "Bono (+)",
+    200,
+    "PDF: 100% de meta y calidad. Bono de\njefatura. (p. 3).\nLegacy: Bono personal S/200 al 100%, además\nde la bolsa compartida. Calidad no\ncomprobada.\nPropuesta: SafetyPay mantiene captura y\nmeta; beneficio según rol se refleja en\nSueldos.",
+    "Directa\nOperaciones > Safetypay\nPersonal > Sueldos",
+    "SafetyPay"
+  ],
+  [
+    "Atención al\nCliente",
+    "Bono Puntualidad y\ndisciplina",
+    "Bono (+)",
+    50,
+    "PDF: entrada 9:00, tolerancia de cinco\nminutos; pérdida por incumplimiento. (p.\n2).\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Directa\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Sueldos"
+  ],
+  [
+    "Jefe de Tienda",
+    "Bono Puntualidad y\ndisciplina",
+    "Bono (+)",
+    70,
+    "PDF: entrada 9:00, tolerancia de cinco\nminutos; pérdida por incumplimiento. (p.\n3).\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Directa\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Sueldos"
+  ],
+  [
+    "Facturación",
+    "Bono Puntualidad y\ndisciplina",
+    "Bono (+)",
+    50,
+    "PDF: entrada 9:00, tolerancia de cinco\nminutos; pérdida por incumplimiento. (p.\n4).\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Directa\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Sueldos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Bono Puntualidad y\ndisciplina",
+    "Bono (+)",
+    150,
+    "PDF: importe específico del nivel de Pagos.\n(p. 5).\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Directa\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Sueldos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Bono Puntualidad y\ndisciplina",
+    "Bono (+)",
+    100,
+    "PDF: importe específico del nivel de Pagos.\n(p. 6).\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Directa\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Sueldos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Bono Puntualidad y\ndisciplina",
+    "Bono (+)",
+    75,
+    "PDF: importe específico del nivel de Pagos.\n(p. 6).\nLegacy: Encargado de Pagos tiene S/100 por\ndefecto; el PDF indica S/75. La\nequivalencia de nivel es inferida.\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Parcial\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Sueldos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Bono por Cumplimiento\nGeneral y Disciplina",
+    "Bono (+)",
+    "Por evaluar",
+    "PDF: sujeto a evaluación, sin importe\npublicado. (p. 6).\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Sin específica visible",
+    "Sueldos"
+  ],
+  [
+    "Diseño y Marketing",
+    "Bono Puntualidad y\ndisciplina",
+    "Bono (+)",
+    50,
+    "PDF: entrada 9:00, tolerancia de cinco\nminutos; pérdida por incumplimiento. (p.\n7).\nLegacy: Marketing tiene bono por defecto\nS/0; el PDF indica S/50.\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Parcial\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Sueldos"
+  ],
+  [
+    "Atención al\nCliente",
+    "Tardanza",
+    "Penalidad\n(-)",
+    0.5,
+    "PDF: descuento por minuto de retraso;\naplicar la tolerancia del rol. (p. 2).\nPropuesta: Asistencia conserva marcaciones\ny correcciones; el descuento se refleja en\nSueldos.",
+    "Directa\nPersonal > Asistencia /\nSueldos",
+    "Asistencia"
+  ],
+  [
+    "Jefe de Tienda",
+    "Tardanza",
+    "Penalidad\n(-)",
+    0.7,
+    "PDF: descuento por minuto de retraso;\naplicar la tolerancia del rol. (p. 3).\nPropuesta: Asistencia conserva marcaciones\ny correcciones; el descuento se refleja en\nSueldos.",
+    "Directa\nPersonal > Asistencia /\nSueldos",
+    "Asistencia"
+  ],
+  [
+    "Facturación",
+    "Tardanza",
+    "Penalidad\n(-)",
+    0.7,
+    "PDF: descuento por minuto de retraso;\naplicar la tolerancia del rol. (p. 4).\nPropuesta: Asistencia conserva marcaciones\ny correcciones; el descuento se refleja en\nSueldos.",
+    "Directa\nPersonal > Asistencia /\nSueldos",
+    "Asistencia"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Tardanza",
+    "Penalidad\n(-)",
+    1.5,
+    "PDF: descuento por minuto de retraso;\naplicar la tolerancia del rol. (p. 5).\nLegacy: Jefe de Pagos: S/1 por minuto en\nlegacy; PDF Jefe Superior: S/1.50.\nEquivalencia inferida.\nPropuesta: Asistencia conserva marcaciones\ny correcciones; el descuento se refleja en\nSueldos.",
+    "Parcial\nPersonal > Asistencia /\nSueldos\nSistema > Administracion",
+    "Asistencia"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Tardanza",
+    "Penalidad\n(-)",
+    1,
+    "PDF: descuento por minuto de retraso;\naplicar la tolerancia del rol. (p. 6).\nPropuesta: Asistencia conserva marcaciones\ny correcciones; el descuento se refleja en\nSueldos.",
+    "Directa\nPersonal > Asistencia /\nSueldos",
+    "Asistencia"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Tardanza",
+    "Penalidad\n(-)",
+    1,
+    "PDF: descuento por minuto de retraso;\naplicar la tolerancia del rol. (p. 6).\nPropuesta: Asistencia conserva marcaciones\ny correcciones; el descuento se refleja en\nSueldos.",
+    "Directa\nPersonal > Asistencia /\nSueldos",
+    "Asistencia"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Tardanza",
+    "Penalidad\n(-)",
+    "No aplica",
+    "PDF: el perfil virtual está exento del\ndescuento por minuto. (p. 6).\nPropuesta: Asistencia conserva marcaciones\ny correcciones; el descuento se refleja en\nSueldos.",
+    "Parcial\nPersonal > Asistencia /\nSueldos",
+    "Asistencia"
+  ],
+  [
+    "Atención al\nCliente",
+    "Falta de Uniforme\nCompleto",
+    "Penalidad\n(-)",
+    10,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 2).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Directa\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe de Tienda",
+    "Falta de Uniforme\n(Jefatura)",
+    "Penalidad\n(-)",
+    20,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 3).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Facturación",
+    "Falta de Uniforme\nCompleto",
+    "Penalidad\n(-)",
+    10,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 4).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Falta de Uniforme\nCompleto",
+    "Penalidad\n(-)",
+    30,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 5).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Falta de Uniforme\nCompleto",
+    "Penalidad\n(-)",
+    30,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 6).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Falta de Uniforme\nCompleto",
+    "Penalidad\n(-)",
+    30,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 6).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Falta de Uniforme\nCompleto",
+    "Penalidad\n(-)",
+    30,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 6).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Diseño y Marketing",
+    "Falta de Uniforme\nCompleto",
+    "Penalidad\n(-)",
+    10,
+    "PDF: descuento diario una vez perdido el\nbono mensual. (p. 7).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Atención al\nCliente",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    15,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 2).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe de Tienda",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    15,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 3).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Facturación",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    15,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 4).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    40,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 5).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    40,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 6).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    40,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 6).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    40,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 6).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Diseño y Marketing",
+    "Indisciplina Recurrente\nActiva",
+    "Penalidad\n(-)",
+    15,
+    "PDF: descuento por incidencia, una vez\nperdido el bono mensual. (p. 7).\nLegacy: Sin este tipo en las seis\npenalidades ATC visibles. Quitar el bono\nmensual no acredita este descuento.\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nPersonal > Sueldos\nDetalle de sueldo",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Atención al\nCliente",
+    "Bono Colaborador del mes",
+    "Bono (+)",
+    100,
+    "PDF: mayor número de atenciones efectivas\nen Pancake, sin pérdida de\npuntualidad/disciplina. (p. 2).\nLegacy: Rankings en Estadísticas,\nCalificaciones y Reportes; sin premio\nautomático ni Pancake comprobados.\nPropuesta: Definir evaluación y\nadjudicación en Estadísticas; resultado\nvalidado en Sueldos.",
+    "Parcial\nGeneral > Estadisticas\nSistema > Reportes",
+    "Estadísticas"
+  ],
+  [
+    "Atención al\nCliente",
+    "Bono Colaborador del mes",
+    "Bono (+)",
+    100,
+    "PDF: más calificaciones de 4/5 estrellas y\natención presencial, sin pérdida del bono\nmensual. (p. 2).\nLegacy: Rankings en Estadísticas,\nCalificaciones y Reportes; sin premio\nautomático ni Pancake comprobados.\nPropuesta: Definir evaluación y\nadjudicación en Estadísticas; resultado\nvalidado en Sueldos.",
+    "Parcial\nGeneral > Estadisticas\nPersonal > Calificaciones\nSistema > Reportes",
+    "Estadísticas"
+  ],
+  [
+    "Atención al\nCliente",
+    "Bono por Propuesta de\nInnovación. (Toda Área)",
+    "Bono (+)",
+    50,
+    "PDF: propuesta creativa validada;\naprobación según el área. (p. 2).\nLegacy: Solo ajuste manual del bono en\nSueldos; sin formulario de propuesta.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Parcial\nPersonal > Sueldos\nAjustes de bonos > Editar\nbonos",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Jefe de Tienda",
+    "Bono por Aporte e\nInnovación Operativa\n(Extra)",
+    "Bono (+)",
+    50,
+    "PDF: aporte adicional a la meta, con\nganancia o ahorro validado; menciona un\ntope conjunto por aclarar. (p. 3).\nLegacy: Solo ajuste manual del bono en\nSueldos; sin formulario de propuesta.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Parcial\nPersonal > Sueldos\nAjustes de bonos > Editar\nbonos",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Facturación",
+    "Bono por Propuesta de\nInnovación (Toda Área)",
+    "Bono (+)",
+    50,
+    "PDF: idea que mejora el cuadre o la emisión\nde boletas eFac. (p. 4).\nLegacy: Sin formulario de propuestas; se\ncomprobó ajuste del bono para ATC y\nJefatura.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Sin específica visible",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Bono por Propuesta de\nInnovación (Toda Área)",
+    "Bono (+)",
+    50,
+    "PDF: propuesta creativa validada;\naprobación según el área. (p. 5).\nLegacy: Sin formulario de propuestas; se\ncomprobó ajuste del bono para ATC y\nJefatura.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Sin específica visible",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Bono por Propuesta de\nInnovación (Toda Área)",
+    "Bono (+)",
+    50,
+    "PDF: propuesta creativa validada;\naprobación según el área. (p. 6).\nLegacy: Sin formulario de propuestas; se\ncomprobó ajuste del bono para ATC y\nJefatura.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Sin específica visible",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Bono por Propuesta de\nInnovación (Toda Área)",
+    "Bono (+)",
+    50,
+    "PDF: propuesta creativa validada;\naprobación según el área. (p. 6).\nLegacy: Sin formulario de propuestas; se\ncomprobó ajuste del bono para ATC y\nJefatura.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Sin específica visible",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Bono por Propuesta de\nInnovación (Toda Área)",
+    "Bono (+)",
+    50,
+    "PDF: propuesta creativa validada;\naprobación según el área. (p. 6).\nLegacy: Sin formulario de propuestas; se\ncomprobó ajuste del bono para ATC y\nJefatura.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Sin específica visible",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Diseño y Marketing",
+    "Bono por Propuesta de\nInnovación (Toda Área)",
+    "Bono (+)",
+    50,
+    "PDF: campaña o copy creativo planteado y\nejecutado. (p. 7).\nLegacy: Sin formulario de propuestas; se\ncomprobó ajuste del bono para ATC y\nJefatura.\nPropuesta: Ampliar captura y evaluación en\nPropuesta de Innovación; aprobado a\nSueldos.",
+    "Sin específica visible",
+    "Propuesta de Innovación"
+  ],
+  [
+    "Atención al\nCliente",
+    "Registro Nuevo y\nefectivización",
+    "Comisión\n(+)",
+    0.7,
+    "PDF: cliente nuevo que opera dentro de sus\nprimeros siete días. (p. 2).\nLegacy: Distingue Registro/Operación,\naprobación y plazo de siete días; pago\nbancario enlazado no comprobado.\nPropuesta: Todos los Registros conserva\ncaptura y siete días; la comisión aprobada\npasa a Sueldos.",
+    "Directa\nOperaciones > Todos los\nRegistros\nControl > Alertas",
+    "Todos los Registros"
+  ],
+  [
+    "Jefe de Tienda",
+    "Registro Nuevo y\nefectivización",
+    "Comisión\n(+)",
+    0.3,
+    "PDF: cliente nuevo que opera dentro de sus\nprimeros siete días. (p. 3).\nLegacy: Distingue Registro/Operación,\naprobación y plazo de siete días; pago\nbancario enlazado no comprobado.\nPropuesta: Todos los Registros conserva\ncaptura y siete días; la comisión aprobada\npasa a Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nPersonal > Sueldos",
+    "Todos los Registros"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Auditar los nuevos\nregistros y\nefectivización.",
+    "Comisión\n(+)",
+    0.3,
+    "PDF: siete días. Pág. 5 indica auditar y\nS/0.30; pág. 6 indica registrar y S/0.70.\n(p. 5).\nLegacy: Distingue Registro/Operación,\naprobación y plazo de siete días; pago\nbancario enlazado no comprobado.\nPropuesta: Todos los Registros conserva\ncaptura y siete días; la comisión aprobada\npasa a Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nPersonal > Sueldos",
+    "Todos los Registros"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Registro Nuevo y\nefectivización",
+    "Comisión\n(+)",
+    0.7,
+    "PDF: siete días. Pág. 5 indica auditar y\nS/0.30; pág. 6 indica registrar y S/0.70.\n(p. 6).\nLegacy: Distingue Registro/Operación,\naprobación y plazo de siete días; pago\nbancario enlazado no comprobado.\nPropuesta: Todos los Registros conserva\ncaptura y siete días; la comisión aprobada\npasa a Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nControl > Alertas",
+    "Todos los Registros"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Registro Nuevo y\nefectivización",
+    "Comisión\n(+)",
+    0.7,
+    "PDF: siete días. Pág. 5 indica auditar y\nS/0.30; pág. 6 indica registrar y S/0.70.\n(p. 6).\nLegacy: Distingue Registro/Operación,\naprobación y plazo de siete días; pago\nbancario enlazado no comprobado.\nPropuesta: Todos los Registros conserva\ncaptura y siete días; la comisión aprobada\npasa a Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nControl > Alertas",
+    "Todos los Registros"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Registro Nuevo y\nefectivización",
+    "Comisión\n(+)",
+    0.7,
+    "PDF: siete días. Pág. 5 indica auditar y\nS/0.30; pág. 6 indica registrar y S/0.70.\n(p. 6).\nLegacy: Distingue Registro/Operación,\naprobación y plazo de siete días; pago\nbancario enlazado no comprobado.\nPropuesta: Todos los Registros conserva\ncaptura y siete días; la comisión aprobada\npasa a Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nControl > Alertas",
+    "Todos los Registros"
+  ],
+  [
+    "Atención al\nCliente",
+    "Atención Presencial\nCalificada",
+    "Comisión\n(+)",
+    2,
+    "PDF: 4/5 estrellas y operación con comisión\ngeneral o pago de deuda; excluye\npreferenciales/comunidades. (p. 2).\nPropuesta: Calificaciones conserva\nrespuestas y validación; el incentivo se\nrefleja en Sueldos.",
+    "Directa\nPersonal > Calificaciones\nSistema > Administracion",
+    "Calificaciones"
+  ],
+  [
+    "Jefe de Tienda",
+    "Atención Presencial\nCalificada",
+    "Comisión\n(+)",
+    2,
+    "PDF: 4/5 estrellas y operación con comisión\ngeneral o pago de deuda; excluye\npreferenciales/comunidades. (p. 3).\nPropuesta: Calificaciones conserva\nrespuestas y validación; el incentivo se\nrefleja en Sueldos.",
+    "Directa\nPersonal > Calificaciones\nSistema > Administracion",
+    "Calificaciones"
+  ],
+  [
+    "Jefe de Tienda",
+    "Atención/Registro\nPresencial",
+    "Bono (+)",
+    0.3,
+    "PDF: atención presencial registrada en el\nsistema y calificada. (p. 3).\nLegacy: S/0.30 al jefe por aprobar\ncalificaciones; no demuestra que sea su\npropia atención presencial.\nPropuesta: Calificaciones conserva\nrespuestas y validación; el incentivo se\nrefleja en Sueldos.",
+    "Parcial\nPersonal > Sueldos\nComisión por\ncalificaciones aprobadas",
+    "Calificaciones"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Atención/Registro\nPresencial",
+    "Bono (+)",
+    0.3,
+    "PDF: atención presencial registrada en el\nsistema y calificada. (p. 5).\nPropuesta: Calificaciones conserva\nrespuestas y validación; el incentivo se\nrefleja en Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nPersonal > Calificaciones",
+    "Calificaciones"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Atención/Registro\nPresencial",
+    "Bono (+)",
+    0.3,
+    "PDF: atención presencial registrada en el\nsistema y calificada. (p. 6).\nPropuesta: Calificaciones conserva\nrespuestas y validación; el incentivo se\nrefleja en Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nPersonal > Calificaciones",
+    "Calificaciones"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Atención/Registro\nPresencial",
+    "Bono (+)",
+    0.3,
+    "PDF: atención presencial registrada en el\nsistema y calificada. (p. 6).\nPropuesta: Calificaciones conserva\nrespuestas y validación; el incentivo se\nrefleja en Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nPersonal > Calificaciones",
+    "Calificaciones"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Atención/Registro\nPresencial",
+    "Bono (+)",
+    0.3,
+    "PDF: atención presencial registrada en el\nsistema y calificada. (p. 6).\nPropuesta: Calificaciones conserva\nrespuestas y validación; el incentivo se\nrefleja en Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nPersonal > Calificaciones",
+    "Calificaciones"
+  ],
+  [
+    "Atención al\nCliente",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 2).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Jefe de Tienda",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 3).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Facturación",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 4).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 5).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 6).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 6).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 6).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Parcial\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Diseño y Marketing",
+    "Referido",
+    "Comisión\n(+)",
+    0.004,
+    "PDF: 0.40%, sujeto al 1% de efectivización\ndel referido. (p. 7).\nPropuesta: Referidos conserva captura y\naprobación; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Referidos\nPersonal > Sueldos",
+    "Referidos"
+  ],
+  [
+    "Atención al\nCliente",
+    "Llamada / Contacto",
+    "Comisión\n(+)",
+    0.2,
+    "PDF: llamada entrante contestada vía\nPancake. (p. 2).\nPropuesta: Llamadas conserva captura y\nrevisión; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Llamadas\nPersonal > Sueldos",
+    "Llamadas"
+  ],
+  [
+    "Jefe de Tienda",
+    "Llamada / Contacto",
+    "Comisión\n(+)",
+    0.2,
+    "PDF: llamada entrante contestada vía\nPancake. (p. 3).\nPropuesta: Llamadas conserva captura y\nrevisión; la comisión se refleja en\nSueldos.",
+    "Directa\nOperaciones > Llamadas\nPersonal > Sueldos",
+    "Llamadas"
+  ],
+  [
+    "Atención al\nCliente",
+    "TIKTOK LIVE",
+    "Comisión\nLIVE (+)",
+    0.7,
+    "PDF: registro y operación dentro de los\nprimeros siete días. Soporte en registro y\nguía de efectivización. (p. 2).\nLegacy: No se vio canal TikTok.\nRegistro/Operación y plazo de siete días\nson un flujo afín.\nPropuesta: Ampliar Todos los Registros con\ncanal y evidencia TikTok, validando\ncomisión por rol.",
+    "Sin específica visible\nFlujo afín: Todos los\nRegistros",
+    "Todos los Registros"
+  ],
+  [
+    "Jefe de Tienda",
+    "TIKTOK LIVE",
+    "Comisión\nLIVE (+)",
+    0.3,
+    "PDF: registro y operación dentro de los\nprimeros siete días. Cuota de\nefectivización en sede. (p. 3).\nLegacy: No se vio canal TikTok.\nRegistro/Operación y plazo de siete días\nson un flujo afín.\nPropuesta: Ampliar Todos los Registros con\ncanal y evidencia TikTok, validando\ncomisión por rol.",
+    "Sin específica visible\nFlujo afín: Todos los\nRegistros",
+    "Todos los Registros"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "TIKTOK LIVE",
+    "Comisión\nLIVE (+)",
+    1,
+    "PDF: registro y operación dentro de los\nprimeros siete días. Procesamiento y\nvalidación de la operación. (p. 5).\nLegacy: No se vio canal TikTok.\nRegistro/Operación y plazo de siete días\nson un flujo afín.\nPropuesta: Ampliar Todos los Registros con\ncanal y evidencia TikTok, validando\ncomisión por rol.",
+    "Sin específica visible\nFlujo afín: Todos los\nRegistros",
+    "Todos los Registros"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "TIKTOK LIVE",
+    "Comisión\nLIVE (+)",
+    1,
+    "PDF: registro y operación dentro de los\nprimeros siete días. Procesamiento y\nvalidación de la operación. (p. 6).\nLegacy: No se vio canal TikTok.\nRegistro/Operación y plazo de siete días\nson un flujo afín.\nPropuesta: Ampliar Todos los Registros con\ncanal y evidencia TikTok, validando\ncomisión por rol.",
+    "Sin específica visible\nFlujo afín: Todos los\nRegistros",
+    "Todos los Registros"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "TIKTOK LIVE",
+    "Comisión\nLIVE (+)",
+    1,
+    "PDF: registro y operación dentro de los\nprimeros siete días. Procesamiento y\nvalidación de la operación. (p. 6).\nLegacy: No se vio canal TikTok.\nRegistro/Operación y plazo de siete días\nson un flujo afín.\nPropuesta: Ampliar Todos los Registros con\ncanal y evidencia TikTok, validando\ncomisión por rol.",
+    "Sin específica visible\nFlujo afín: Todos los\nRegistros",
+    "Todos los Registros"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "TIKTOK LIVE",
+    "Comisión\nLIVE (+)",
+    1,
+    "PDF: registro y operación dentro de los\nprimeros siete días. Procesamiento y\nvalidación de la operación. (p. 6).\nLegacy: No se vio canal TikTok.\nRegistro/Operación y plazo de siete días\nson un flujo afín.\nPropuesta: Ampliar Todos los Registros con\ncanal y evidencia TikTok, validando\ncomisión por rol.",
+    "Sin específica visible\nFlujo afín: Todos los\nRegistros",
+    "Todos los Registros"
+  ],
+  [
+    "Diseño y Marketing",
+    "TIKTOK LIVE",
+    "Comisión\nLIVE (+)",
+    1,
+    "PDF: registro y operación dentro de los\nprimeros siete días. Supervisión y\nconversión de campaña. (p. 7).\nLegacy: No se vio canal TikTok.\nRegistro/Operación y plazo de siete días\nson un flujo afín.\nPropuesta: Ampliar Todos los Registros con\ncanal y evidencia TikTok, validando\ncomisión por rol.",
+    "Sin específica visible\nFlujo afín: Todos los\nRegistros",
+    "Todos los Registros"
+  ],
+  [
+    "Atención al\nCliente",
+    "Seguridad tarjeta",
+    "Bono (+)",
+    10,
+    "PDF: detectar tarjetas de terceros mediante\nsus cuatro últimos dígitos. (p. 2).\nPropuesta: Tarjetas Erróneas conserva el\nreporte; el bono aprobado se refleja en\nSueldos.",
+    "Directa\nOperaciones > Tarjetas\nerroneas\nPersonal > Sueldos",
+    "Tarjetas Erróneas"
+  ],
+  [
+    "Jefe de Tienda",
+    "Bono Liderazgo",
+    "Bono (+)",
+    30,
+    "PDF: por cada subordinado que gana\npuntualidad y disciplina en el mes pactado.\n(p. 3).\nLegacy: Cálculo por subordinado y ajuste\nmanual de S/30; candado completo de\ndisciplina no verificado.\nPropuesta: Sueldos gestiona el bono y su\npago; Dashboard muestra el seguimiento\npersonal.",
+    "Directa\nPersonal > Sueldos\nSistema > Grupos por DNI",
+    "Sueldos"
+  ],
+  [
+    "Jefe de Tienda",
+    "Comisión de Auditoría\nActiva (Caza-Errores)",
+    "Comisión\n(+)",
+    1,
+    "PDF: el jefe detecta, reporta y hace\ncorregir errores antes de escalar a\nPagos/Facturación. (p. 3).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nPersonal > Sueldos",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Facturación",
+    "Detección Error Pago",
+    "Bono (+)",
+    20,
+    "PDF: hallar un error de monto o cuenta\nantes o después de ejecutarse el pago. (p.\n4).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Facturación",
+    "Operación Extra",
+    "Bono (+)",
+    0.2,
+    "PDF: hallar operaciones reales no\nregistradas por tienda o Pagos. (p. 4).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nOperaciones > Todos los\nRegistros\nSistema > Reportes",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Bono por Reporte de\nAbandono Comercial",
+    "Bono (+)",
+    1,
+    "PDF: Pagos detecta chat abandonado por más\nde veinte minutos y reporta la falta. (p.\n5).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Bono por Reporte de\nAbandono Comercial",
+    "Bono (+)",
+    1,
+    "PDF: Pagos detecta chat abandonado por más\nde veinte minutos y reporta la falta. (p.\n6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Bono por Reporte de\nAbandono Comercial",
+    "Bono (+)",
+    1,
+    "PDF: Pagos detecta chat abandonado por más\nde veinte minutos y reporta la falta. (p.\n6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Bono por Reporte de\nAbandono Comercial",
+    "Bono (+)",
+    1,
+    "PDF: Pagos detecta chat abandonado por más\nde veinte minutos y reporta la falta. (p.\n6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Detección de Error en\nDatos Manuales / Códigos",
+    "Bono (+)",
+    1,
+    "PDF: detectar y corregir datos mal\ningresados antes de transferir. (p. 5).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Detección de Error en\nDatos Manuales / Códigos",
+    "Bono (+)",
+    1,
+    "PDF: detectar y corregir datos mal\ningresados antes de transferir. (p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Detección de Error en\nDatos Manuales / Códigos",
+    "Bono (+)",
+    1,
+    "PDF: detectar y corregir datos mal\ningresados antes de transferir. (p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Detección de Error en\nDatos Manuales / Códigos",
+    "Bono (+)",
+    1,
+    "PDF: detectar y corregir datos mal\ningresados antes de transferir. (p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Parcial\nControl > Auditoría de\npagos\nControl > Reportes de\npenalidad",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Diseño y Marketing",
+    "Bono Co-Fiscalización /\nAlerta Temprana",
+    "Comisión\n(+)",
+    0.5,
+    "PDF: alerta al jefe sobre error de datos o\nchat abandonado; importe a cargo del asesor\nresponsable. (p. 7).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Cuadre perfecto",
+    "Bono (+)",
+    100,
+    "PDF: incentivo por cuadre perfecto; importe\nsegún nivel de Pagos. (p. 5).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Directa\nPersonal > Sueldos\nAjustes de bonos > Editar\nbonos",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Cuadre perfecto",
+    "Bono (+)",
+    75,
+    "PDF: incentivo por cuadre perfecto; importe\nsegún nivel de Pagos. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Directa\nPersonal > Sueldos\nAjustes de bonos > Editar\nbonos",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Cuadre perfecto",
+    "Bono (+)",
+    50,
+    "PDF: incentivo por cuadre perfecto; importe\nsegún nivel de Pagos. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Directa\nPersonal > Sueldos\nAjustes de bonos > Editar\nbonos",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Cuadre perfecto",
+    "Bono (+)",
+    50,
+    "PDF: incentivo por cuadre perfecto; importe\nsegún nivel de Pagos. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Parcial\nPersonal > Sueldos\nAjustes de bonos > Editar\nbonos",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Penalidad por Cierre\nDiario Incompleto",
+    "Penalidad\n(-)",
+    150,
+    "PDF: descuento por no completar el cierre\ndiario. (p. 5).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Penalidad por Cierre\nDiario Incompleto",
+    "Penalidad\n(-)",
+    100,
+    "PDF: descuento por no completar el cierre\ndiario. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Penalidad por Cierre\nDiario Incompleto",
+    "Penalidad\n(-)",
+    75,
+    "PDF: descuento por no completar el cierre\ndiario. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Penalidad por Cierre\nDiario Incompleto",
+    "Penalidad\n(-)",
+    75,
+    "PDF: descuento por no completar el cierre\ndiario. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Retraso Vouchers",
+    "Penalidad\n(-)",
+    50,
+    "PDF: penalidad por retraso de vouchers,\nsegún nivel de Pagos. (p. 5).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Retraso Vouchers",
+    "Penalidad\n(-)",
+    35,
+    "PDF: penalidad por retraso de vouchers,\nsegún nivel de Pagos. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Retraso Vouchers",
+    "Penalidad\n(-)",
+    25,
+    "PDF: penalidad por retraso de vouchers,\nsegún nivel de Pagos. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Retraso Vouchers",
+    "Penalidad\n(-)",
+    25,
+    "PDF: penalidad por retraso de vouchers,\nsegún nivel de Pagos. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Descuadre",
+    "Penalidad\n(-)",
+    5,
+    "PDF: discrepancia no justificada entre\nExcel y banco. (p. 5).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Descuadre",
+    "Penalidad\n(-)",
+    5,
+    "PDF: discrepancia no justificada entre\nExcel y banco. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Descuadre",
+    "Penalidad\n(-)",
+    5,
+    "PDF: discrepancia no justificada entre\nExcel y banco. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Descuadre",
+    "Penalidad\n(-)",
+    5,
+    "PDF: discrepancia no justificada entre\nExcel y banco. (p. 6).\nPropuesta: Cierre Diario de Pagos amplía\ncontroles diarios; no sustituye Cierre\nMensual.",
+    "Sin específica visible",
+    "Cierre Diario de Pagos"
+  ],
+  [
+    "Diseño y Marketing",
+    "Bono por Video Viral",
+    "Bono (+)",
+    50,
+    "PDF: 10 000 vistas, 500 reacciones y cinco\ncomentarios reales dentro del mes. (p. 7).\nPropuesta: Marketing registra evidencia y\natribución; el bono validado se refleja en\nSueldos.",
+    "Sin específica visible",
+    "Marketing"
+  ],
+  [
+    "Diseño y Marketing",
+    "Recuperación",
+    "Bono (+)",
+    5,
+    "PDF: cliente inactivo por más de sesenta\ndías que vuelve a operar por una campaña.\n(p. 7).\nPropuesta: Marketing registra evidencia y\natribución; el bono validado se refleja en\nSueldos.",
+    "Sin específica visible",
+    "Marketing"
+  ],
+  [
+    "Atención al\nCliente",
+    "Error de Datos",
+    "Penalidad\n(-)",
+    2,
+    "PDF: dato errado en formulario detectado\npor Facturación o el jefe. (p. 2).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Directa\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Atención al\nCliente",
+    "Abandono Chat",
+    "Penalidad\n(-)",
+    2,
+    "PDF: chat sin respuesta por más de veinte\nminutos, o dejar en visto/ignorar\ncomprobantes. (p. 2).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Directa\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe de Tienda",
+    "Abandono Chat (Solidario)",
+    "Penalidad\n(-)",
+    2,
+    "PDF: su personal deja chats sin responder\npor más de veinte minutos en Pancake. (p.\n3).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Atención al\nCliente",
+    "Mal Flujo CMR / Safety",
+    "Penalidad\n(-)",
+    2,
+    "PDF: omitir protocolo obligatorio o\nresponder con textos rápidos genéricos. (p.\n2).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Directa\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Atención al\nCliente",
+    "Dejar Conversación /\nProceso al Aire",
+    "Penalidad\n(-)",
+    2,
+    "PDF: abandonar el proceso sin registrar\ndatos obligatorios; detectado por Pagos.\n(p. 2).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Directa\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Atención al\nCliente",
+    "Error en Registro Manual\no Código",
+    "Penalidad\n(-)",
+    2,
+    "PDF: DNI, nombre, celular, correo o\ncomunidad incorrectos antes de transferir.\n(p. 2).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Directa\nControl > Reportes de\npenalidad\nSistema > Administracion",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe de Tienda",
+    "Error Supervisión",
+    "Penalidad\n(-)",
+    2,
+    "PDF: error del personal que pasa su filtro\ny detecta Facturación. (p. 3).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Parcial\nControl > Reportes de\npenalidad\nControl > Auditoría de\npagos",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe de Tienda",
+    "Queja Tardía / Omisión de\nReporte",
+    "Penalidad\n(-)",
+    50,
+    "PDF: queja antigua que el jefe no resolvió\nni reportó oportunamente. (p. 3).\nPropuesta: Reportes de Penalidad mantiene\ntipos y revisión; el descuento confirmado\npasa a Sueldos.",
+    "Sin específica visible",
+    "Reportes de Penalidad"
+  ],
+  [
+    "Jefe de Tienda",
+    "Error en cuadro de\ncomisiones",
+    "Penalidad\n(-)",
+    "30% / 60% / 90%",
+    "PDF: descuento escalonado sobre sus\ncomisiones por errores en reportes. (p. 3).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Error en cuadro de\ncomisiones",
+    "Penalidad\n(-)",
+    "30% / 60% / 90%",
+    "PDF: descuento escalonado sobre sus\ncomisiones por errores en reportes. (p. 5).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Error en cuadro de\ncomisiones",
+    "Penalidad\n(-)",
+    "30% / 60% / 90%",
+    "PDF: descuento escalonado sobre sus\ncomisiones por errores en reportes. (p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Error en cuadro de\ncomisiones",
+    "Penalidad\n(-)",
+    "30% / 60% / 90%",
+    "PDF: descuento escalonado sobre sus\ncomisiones por errores en reportes. (p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Error en cuadro de\ncomisiones",
+    "Penalidad\n(-)",
+    "30% / 60% / 90%",
+    "PDF: descuento escalonado sobre sus\ncomisiones por errores en reportes. (p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Facturación",
+    "Error con solución",
+    "Penalidad\n(-)",
+    100,
+    "PDF: Gerencia detecta un error operativo\nque Facturación no vio en su filtro. (p.\n4).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Facturación",
+    "Error sin solución",
+    "Penalidad\n(-)",
+    200,
+    "PDF: Gerencia detecta un error crítico que\nFacturación no vio en su filtro. (p. 4).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Jefe Superior de\nPagos",
+    "Error de Pago Crítico",
+    "Penalidad\n(-)",
+    1,
+    "PDF: 100%, con descuento mínimo de S/40.\nBase exacta del porcentaje por confirmar.\n(p. 5).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Operador de Alta\nDemanda",
+    "Error de Pago Crítico",
+    "Penalidad\n(-)",
+    1,
+    "PDF: 100%, con descuento mínimo de S/40.\nBase exacta del porcentaje por confirmar.\n(p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Encargada de\nCartera Media",
+    "Error de Pago Crítico",
+    "Penalidad\n(-)",
+    1,
+    "PDF: 100%, con descuento mínimo de S/40.\nBase exacta del porcentaje por confirmar.\n(p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ],
+  [
+    "Asistente Virtual\nde Pagos",
+    "Error de Pago Crítico",
+    "Penalidad\n(-)",
+    1,
+    "PDF: 100%, con descuento mínimo de S/40.\nBase exacta del porcentaje por confirmar.\n(p. 6).\nPropuesta: Auditoría de Pagos mantiene\nhallazgos y aprobación; el bono/descuento\npasa a Sueldos.",
+    "Sin específica visible",
+    "Auditoría de Pagos"
+  ]
+]

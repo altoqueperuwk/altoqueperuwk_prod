@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "applied": true,
+  "fixturesRolledBack": true,
+  "coverage": {
+    "LLAMADA": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "TARJETA_TERCERO": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "REFERIDO": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "TIKTOK_LIVE": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "CALIFICACION": [
+      "APROBADO",
+      "RECHAZADO"
+    ],
+    "PROPUESTA_INNOVACION": [
+      "APROBADO",
+      "RECHAZADO"
+    ]
+  },
+  "checks": [
+    "Llamada: aprobar/rechazar sin nota, auditoria, version obsoleta, auto-resolucion/edicion/anulacion denegadas",
+    "Tarjeta: objeto Storage validado, RLS lectura propia/administrativa y ajena denegada, borrado vinculado bloqueado, idempotencia, no reutilizar, metadata exacta, evidencia obligatoria",
+    "Seis conceptos: aprobar/rechazar sin nota, tarifa snapshot intacta e importe calculado en servidor; Innovacion aprobada sin implementacion conserva cero",
+    "Captacion ya admite aprobar/rechazar sin nota: auditoria automatica diferenciada, notas independientes, version obsoleta denegada"
+  ],
+  "postCommitVerification": {
+    "historial_rls": true,
+    "historial_insert_policies": 0,
+    "bucket_privado": true,
+    "politicas": 3,
+    "functions": 8
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "administrador_existente",
+    "ocho_colaboradores_existentes",
+    "fecha_sin_asistencia_preexistente",
+    "dieciseis_marcaciones_procesadas",
+    "doce_validas",
+    "una_duplicada",
+    "tres_invalidas_aisladas",
+    "COLABORADOR_NO_IDENTIFICADO",
+    "FECHA_INVALIDA",
+    "COLABORADOR_CONFLICTO",
+    "no_revalidar_carga",
+    "confirmacion_exitosa"
+  ],
+  "pending": [],
+  "status": "failed",
+  "rolledBack": true,
+  "date": "2026-10-14",
+  "error": "ocho_jornadas_consolidadas: expected false to be true // Object.is equality"
+}

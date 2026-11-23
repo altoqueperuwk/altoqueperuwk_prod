@@ -1,0 +1,1092 @@
+[
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 1021,
+    "duration_ms": 56
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 1144,
+    "duration_ms": 385
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_usuario",
+    "start_ms": 1114,
+    "duration_ms": 228,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_usuario",
+    "start_ms": 1114,
+    "duration_ms": 286,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 1648,
+    "duration_ms": 136
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_compensacion_calificacion_propia_contexto",
+    "start_ms": 1523,
+    "duration_ms": 259,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1523,
+    "duration_ms": 209,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1523,
+    "duration_ms": 209,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_caja_operativa",
+    "start_ms": 1524,
+    "duration_ms": 231,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1524,
+    "duration_ms": 207,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1524,
+    "duration_ms": 224,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_reglas_efectivizacion",
+    "start_ms": 1524,
+    "duration_ms": 242,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1526,
+    "duration_ms": 223,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1526,
+    "duration_ms": 241,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 1526,
+    "duration_ms": 237,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1527,
+    "duration_ms": 236,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1527,
+    "duration_ms": 254,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1527,
+    "duration_ms": 244,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_caja",
+    "start_ms": 1525,
+    "duration_ms": 270,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_compensacion_calificacion_propia_contexto",
+    "start_ms": 1526,
+    "duration_ms": 269,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1525,
+    "duration_ms": 308,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 1525,
+    "duration_ms": 290,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_reglas_efectivizacion",
+    "start_ms": 1527,
+    "duration_ms": 304,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_recordatorio_resumen",
+    "start_ms": 1526,
+    "duration_ms": 323,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_caja_operativa",
+    "start_ms": 1527,
+    "duration_ms": 322,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 1527,
+    "duration_ms": 341,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1526,
+    "duration_ms": 373,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_caja",
+    "start_ms": 1528,
+    "duration_ms": 351,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_recordatorio_resumen",
+    "start_ms": 1529,
+    "duration_ms": 359,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 1912,
+    "duration_ms": 179
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1523,
+    "duration_ms": 390,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 1523,
+    "duration_ms": 401,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 1526,
+    "duration_ms": 522,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 1528,
+    "duration_ms": 514,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_compensacion_calificacion_propia_contexto",
+    "start_ms": 1782,
+    "duration_ms": 200,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_estado",
+    "start_ms": 1783,
+    "duration_ms": 276,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1783,
+    "duration_ms": 174,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_banco",
+    "start_ms": 1783,
+    "duration_ms": 223,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_empresa",
+    "start_ms": 1784,
+    "duration_ms": 227,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 1784,
+    "duration_ms": 306,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1784,
+    "duration_ms": 185,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_navegacion_x_usuario",
+    "start_ms": 1784,
+    "duration_ms": 212,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 1835,
+    "duration_ms": 188,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 1836,
+    "duration_ms": 280,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 2119,
+    "duration_ms": 51
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_comunidad",
+    "start_ms": 2086,
+    "duration_ms": 199,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_codigo_servicio",
+    "start_ms": 2086,
+    "duration_ms": 198,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_caja_operativa_cierre",
+    "start_ms": 2087,
+    "duration_ms": 203,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_estado",
+    "start_ms": 2086,
+    "duration_ms": 211,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 1526,
+    "duration_ms": 793,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_retencion_empresa_badges",
+    "start_ms": 1525,
+    "duration_ms": 837,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 2087,
+    "duration_ms": 293,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_caja_operativa",
+    "start_ms": 2087,
+    "duration_ms": 304,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_retencion_bandeja_badges",
+    "start_ms": 2090,
+    "duration_ms": 313,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 2406,
+    "duration_ms": 53
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_retencion_empresa_badges",
+    "start_ms": 1527,
+    "duration_ms": 958,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 1529,
+    "duration_ms": 957,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 2489,
+    "duration_ms": 58
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 2087,
+    "duration_ms": 422,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_caja_operativa_cierre",
+    "start_ms": 2088,
+    "duration_ms": 450,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+    "start_ms": 2091,
+    "duration_ms": 532,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_empresa_cuenta_bancaria",
+    "start_ms": 2086,
+    "duration_ms": 573,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 2092,
+    "duration_ms": 633,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 2731,
+    "duration_ms": 105
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "start_ms": 2087,
+    "duration_ms": 745,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 1527,
+    "duration_ms": 1537,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 2087,
+    "duration_ms": 1052,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 2089,
+    "duration_ms": 1105,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 3211,
+    "duration_ms": 581
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_pago_deuda_match_flags_lote",
+    "start_ms": 3792,
+    "duration_ms": 1487,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 5282,
+    "duration_ms": 104
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 6698,
+    "duration_ms": 202
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 6901,
+    "duration_ms": 99
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 7001,
+    "duration_ms": 52
+  },
+  {
+    "kind": "ATK_RPC_PERF",
+    "run": 1792467805987,
+    "fn": "f_get_tb_operacion_bandeja_unificada",
+    "start_ms": 1525,
+    "duration_ms": 5489,
+    "encoded_bytes": null,
+    "decoded_bytes": null,
+    "transfer_bytes": null,
+    "status": 200
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 7276,
+    "duration_ms": 52
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 7378,
+    "duration_ms": 50
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 7478,
+    "duration_ms": 53
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 7532,
+    "duration_ms": 56
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8089,
+    "duration_ms": 190
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8280,
+    "duration_ms": 97
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8378,
+    "duration_ms": 53
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8432,
+    "duration_ms": 66
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8501,
+    "duration_ms": 74
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8578,
+    "duration_ms": 82
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8661,
+    "duration_ms": 57
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8722,
+    "duration_ms": 70
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8794,
+    "duration_ms": 61
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8861,
+    "duration_ms": 93
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 8962,
+    "duration_ms": 132
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 9096,
+    "duration_ms": 268
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 9365,
+    "duration_ms": 171
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 9540,
+    "duration_ms": 160
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 9702,
+    "duration_ms": 169
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 9878,
+    "duration_ms": 190
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 10068,
+    "duration_ms": 277
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 10350,
+    "duration_ms": 182
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 11061,
+    "duration_ms": 222
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 11284,
+    "duration_ms": 384
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 11669,
+    "duration_ms": 196
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 11865,
+    "duration_ms": 155
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 12020,
+    "duration_ms": 193
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 12216,
+    "duration_ms": 304
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 12526,
+    "duration_ms": 185
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 12712,
+    "duration_ms": 178
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 12893,
+    "duration_ms": 150
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 13212,
+    "duration_ms": 318
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 13544,
+    "duration_ms": 110
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 13757,
+    "duration_ms": 107
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 13865,
+    "duration_ms": 95
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 13967,
+    "duration_ms": 62
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 14040,
+    "duration_ms": 53
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 15187,
+    "duration_ms": 219
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 15421,
+    "duration_ms": 140
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 15562,
+    "duration_ms": 122
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 15684,
+    "duration_ms": 187
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 15875,
+    "duration_ms": 188
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 16066,
+    "duration_ms": 266
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 16332,
+    "duration_ms": 294
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 16630,
+    "duration_ms": 186
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 16817,
+    "duration_ms": 197
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 17017,
+    "duration_ms": 176
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 17196,
+    "duration_ms": 304
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 18027,
+    "duration_ms": 172
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 18199,
+    "duration_ms": 305
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 18505,
+    "duration_ms": 147
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 18978,
+    "duration_ms": 181
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 19163,
+    "duration_ms": 226
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 19389,
+    "duration_ms": 234
+  },
+  {
+    "kind": "ATK_UI_LONGTASK",
+    "run": 1792467805987,
+    "start_ms": 19927,
+    "duration_ms": 166
+  }
+]

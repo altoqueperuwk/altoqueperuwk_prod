@@ -1,6 +1,18 @@
 # AGENTS.md — Al Toque Peru
 
+## Archivo histórico
+
+`archivo-historico/` conserva antecedentes y respaldos reubicados. No leer, explorar ni indexar esa carpeta por defecto al continuar el proyecto. Abrir solo un archivo concreto si el usuario lo solicita o una dependencia activa requiere esa referencia exacta. Su contenido no sustituye instrucciones ni decisiones vigentes; no ejecutar SQL o scripts archivados para retomar una tarea. Consultar el contexto activo indicado a continuación.
+
+## Continuidad de Compensaciones
+
+Para retomar Compensaciones en un chat nuevo, comenzar por `refactorizacion_compensaciones/README.md`. Contiene reglas vigentes, mapa técnico, estado y un inventario regenerable de archivos/RPC/funciones SQL. Leer el inventario solo para el área solicitada; los documentos antiguos conservan decisiones históricas que pueden haber sido sustituidas. Preferencia del usuario: sin agentes adicionales por defecto y con lecturas/verificaciones dirigidas.
+
+Pruebas con cambio de usuario: el usuario autorizó al agente a iniciar sesión en el entorno local de desarrollo con las cuentas proporcionadas explícitamente en la conversación. No guardar contraseñas ni copiar credenciales a archivos, informes o mensajes; no buscarlas en otras fuentes. Si falta una cuenta necesaria, documentar el límite de cobertura sin ampliar permisos.
+
 ## Backend
+
+Autorización vigente del usuario (18/11/2026): instalar los cambios SQL de la tarea en desarrollo después de prepararlos y verificarlos con ROLLBACK, sin volver a pedir aprobación por cada archivo. Verificar el entorno con la guarda de desarrollo y comprobar cuerpo/ACL tras instalar. Esta autorización no incluye producción ni ejecutar scripts históricos o cambios ajenos a la tarea.
 
 ### Regla 1 — DROP FUNCTION después de modificar SQL
 
@@ -112,6 +124,20 @@ features/sistema/<modulo>/
 - Motion: `motion/react`, sin `ease` strings, usar `transition={{ duration: 0.2 }}`
 - Paginación: "Página X de Y", selector 20/50/100, centrada en footer de tabla
 - No mostrar `id` PK como columna visible
+
+### Consistencia visual en Compensaciones
+
+- Usar Llamadas (`/compensaciones/llamadas`) como referencia de limpieza visual y Atenciones (`/compensaciones/atenciones`) como referencia de paneles. La especificación vigente está en `refactorizacion_compensaciones/orquestacion-atc-jefe/opciones/00-comun/especificacion-visual-atenciones.md`; Asistencia y Calificaciones siguen siendo referencias de componentes: tablas con `density="compact"`, filtros en `toolbar` y celdas `text-xs`.
+- Título principal sin subtítulo. Cada KPI, registro inline y filtro usa una franja de título `bg-secondary` con borde inferior visible y un contenido frontal separado; no superponer capas ni usar esquinas compartidas para simular la línea. Captura frecuente inline con Guardar/Cancelar y Borrador si corresponde. Adjuntar abre un popup de archivos; no dejar dropzones en el registro principal.
+- Guía reutilizable: skill `compensaciones-ui`, instalada en `C:/Users/Lenovo/.codex/skills/compensaciones-ui/SKILL.md`. Consultar sus patrones al homologar otras opciones del menú; reutilizar componentes y no ampliar capacidades por rol.
+- Títulos de KPI y cabeceras: `text-xs font-medium text-tertiary`. Mantener la jerarquía del título principal y de los diálogos. Usar iniciales de palabras principales en mayúscula: «En Seguimiento», «Registrar Cliente Nuevo», «Filtros de Búsqueda»; conectores «de»/«y» en minúscula.
+- Estados económicos y operativos conservan claves del servidor y se muestran con el vocabulario aprobado: «En espera», «Elegible», «No cumple», «Estado operación», «Aprobación» y «Comisión»; no inferir estados en el cliente. Las pills deben envolver texto sin invadir columnas.
+- Tipo de compensación (decisión del usuario, 18/11/2026): solo existen **Bono (+)** y **Penalidad (−)**, como en el PDF. «Comisión» es el nombre de un concepto de bono y «Descuento» es el efecto en dinero de una penalidad; no se usan como tipos. Las claves del servidor (`BONO`, `COMISION`, `DESCUENTO`) no cambian: se traducen al mostrar con `shared/compensacion-tipo.ts`. Cuando un total del servidor viene separado (bonos y comisiones), se rotula «Bonos» y «Bonos por Comisión». El Dashboard (`/compensaciones/resumen`) es una sola tabla de registros con columna Tipo; no hay resumen agrupado ni tabla aparte de observaciones.
+- Acciones de fila: `ButtonUtility`, iconos Untitled UI, `size="xs"`, `color="tertiary"`, tooltip descriptivo y `compensationTableActionClass` de `features/compensaciones/shared/compensacion-table-styles.ts`.
+- En tablas de clientes, separar DNI y Cliente en columnas legibles; DNI sin pill de color y sin saltos entre dígitos. Cuando otro módulo agrupe persona/documento por espacio, usar líneas separadas y documento secundario. Cuando una celda incluya fecha y hora, mostrar `dd/mm/yyyy` y la hora debajo, sin coma.
+- Guardar (`Save01`), Cancelar (`XClose`) y Limpiar (`XClose`) llevan iconos Untitled UI. Guardar usa `primary`; Cancelar y Limpiar usan `secondary`. No mostrar botón Actualizar en los filtros homologados; la consulta se ejecuta al cambiar filtros o con la acción primaria definida por la ruta. Capturas frecuentes permanecen inline y las filas se ajustan al tamaño real de los datos.
+- Confirmaciones de registro/edición: toast de éxito como Operaciones/Bancos. Aprobar/rechazar actúan directamente sin modal ni nota obligatoria, preservando autorización, versión, auditoría y condiciones económicas del servidor; editar abre formulario y eliminar requiere confirmación. Validación de documento en clientes nuevos: automática al completar DNI/CE, con popup para apto/existente, sin habilitar Guardar con resultados antiguos.
+- En filtros por periodo mensual, preseleccionar inicio/fin del mes de Lima y sincronizarlos al cambiar Periodo. Como patrón base, usar filtros separados DNI, Nombre Cliente, Nombre o DNI Colaborador, Estado, Desde, Hasta y Periodo; añadir solo campos propios de la ruta y colocar Limpiar al final con color `secondary`. Mantener filtrado y paginación en servidor, sin Tipo Doc. en filtros.
 
 ### Stack
 

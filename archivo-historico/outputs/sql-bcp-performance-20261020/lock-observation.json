@@ -1,0 +1,457 @@
+{
+  "scope": "development concurrent GET only; no payment validation",
+  "samples": [
+    {
+      "at": "2026-10-20T12:43:59.702Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:00.377Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:01.043Z",
+      "active": 2,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:01.732Z",
+      "active": 1,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:02.449Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:03.127Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:03.829Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:04.492Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:05.190Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:05.909Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:06.638Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:07.353Z",
+      "active": 1,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:08.071Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:08.827Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:09.697Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:10.399Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:11.071Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:11.760Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:12.470Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:13.138Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:13.827Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:14.559Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:15.312Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:15.992Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:16.672Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:17.352Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:18.053Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:18.722Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:19.440Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:20.172Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:20.855Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:21.652Z",
+      "active": 10,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:22.568Z",
+      "active": 2,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:23.279Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:23.946Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:24.648Z",
+      "active": 1,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:25.319Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:25.994Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:26.711Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:27.389Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:28.135Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:28.922Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:29.609Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:30.374Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:31.511Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:32.223Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:32.907Z",
+      "active": 8,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:33.581Z",
+      "active": 4,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:34.270Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:34.953Z",
+      "active": 1,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:35.632Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:36.302Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:36.981Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:37.933Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:38.733Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:39.438Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:40.159Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:40.822Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:41.522Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:42.202Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:42.890Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:43.582Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    },
+    {
+      "at": "2026-10-20T12:44:44.310Z",
+      "active": 0,
+      "blocked": [],
+      "lock_waits": []
+    }
+  ],
+  "requests": [
+    {
+      "worker": 2,
+      "iteration": 0,
+      "ms": 235,
+      "ok": true
+    },
+    {
+      "worker": 0,
+      "iteration": 0,
+      "ms": 336,
+      "ok": true
+    },
+    {
+      "worker": 2,
+      "iteration": 1,
+      "ms": 171,
+      "ok": true
+    },
+    {
+      "worker": 1,
+      "iteration": 0,
+      "ms": 419,
+      "ok": true
+    },
+    {
+      "worker": 2,
+      "iteration": 2,
+      "ms": 185,
+      "ok": true
+    },
+    {
+      "worker": 0,
+      "iteration": 1,
+      "ms": 346,
+      "ok": true
+    },
+    {
+      "worker": 1,
+      "iteration": 1,
+      "ms": 300,
+      "ok": true
+    },
+    {
+      "worker": 2,
+      "iteration": 3,
+      "ms": 159,
+      "ok": true
+    },
+    {
+      "worker": 0,
+      "iteration": 2,
+      "ms": 276,
+      "ok": true
+    },
+    {
+      "worker": 1,
+      "iteration": 2,
+      "ms": 327,
+      "ok": true
+    },
+    {
+      "worker": 0,
+      "iteration": 3,
+      "ms": 314,
+      "ok": true
+    },
+    {
+      "worker": 1,
+      "iteration": 3,
+      "ms": 351,
+      "ok": true
+    }
+  ]
+}

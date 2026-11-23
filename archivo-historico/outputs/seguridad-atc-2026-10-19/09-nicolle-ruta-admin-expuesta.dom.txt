@@ -1,0 +1,235 @@
+- complementary:
+  - button "Cerrar menu":
+  - button "Al Toque Peru":
+    - generic: Al Toque Peru
+  - list:
+    - generic "Operaciones":
+      - generic: Operaciones
+    - generic "Atencion al Cliente":
+      - generic: Atencion al Cliente
+    - generic "Vista general":
+      - generic: Vista general
+    - generic "Personal":
+      - generic: Personal
+    - generic "Gestión comercial":
+      - generic: Gestión comercial
+    - generic "Innovación y redes":
+      - generic: Innovación y redes
+    - generic "Control":
+      - generic: Control
+    - generic "Liquidaciones":
+      - generic: Liquidaciones
+  - button "Bandeja":
+    - generic: Bandeja
+  - button "Dark mode":
+    - generic: Dark mode
+  - button "Cerrar sesión":
+    - generic: Cerrar sesión
+  - generic: "N"
+  - paragraph: Atención al Cliente
+  - paragraph: atc_nicolle
+- banner:
+  - button "Abrir menu" [active]:
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Sistema
+    - generic: Permisos Usuario
+- main:
+  - heading "Permisos de Usuario" [level=1]
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "DNI Usuario Email Rol Sucursal Acciones":
+          - columnheader "DNI"
+          - columnheader "Usuario"
+          - columnheader "Email"
+          - columnheader "Rol"
+          - columnheader "Sucursal"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "johnsmendoza jhon johnsmendoza@yahoo.com Administrador Sede Lince Permisos":
+          - cell "johnsmendoza"
+          - cell "jhon"
+          - cell "johnsmendoza@yahoo.com"
+          - cell "Administrador"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "sinchejs sinchejs sinchejs@outlook.com Administrador - Permisos":
+          - cell "sinchejs"
+          - cell "sinchejs"
+          - cell "sinchejs@outlook.com"
+          - cell "Administrador"
+          - cell "-"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "interbank LAURA ESTRELLA CCOYLLO CUPI interbank@atk.com Área de Pagos Sede Lince Permisos":
+          - cell "interbank"
+          - cell "LAURA ESTRELLA CCOYLLO CUPI"
+          - cell "interbank@atk.com"
+          - cell "Área de Pagos"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "scotiabank ANDREA CELESTE HUAMAN SALGADO scotiabank@atk.com Área de Pagos Sede Lince Permisos":
+          - cell "scotiabank"
+          - cell "ANDREA CELESTE HUAMAN SALGADO"
+          - cell "scotiabank@atk.com"
+          - cell "Área de Pagos"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "bbva MATIAS JOSUE CRISANTO SEGOVIA bbva@atk.com Área de Pagos Sede Lince Permisos":
+          - cell "bbva"
+          - cell "MATIAS JOSUE CRISANTO SEGOVIA"
+          - cell "bbva@atk.com"
+          - cell "Área de Pagos"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "bcp_uno JUNIOR EUGENIO PINGO IPANAQUE bcp_uno@atk.com Área de Pagos Sede Lince Permisos":
+          - cell "bcp_uno"
+          - cell "JUNIOR EUGENIO PINGO IPANAQUE"
+          - cell "bcp_uno@atk.com"
+          - cell "Área de Pagos"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "bcp_dos FRANCO EDWIN SAN MIGUEL AYUDANTE bcp_dos@atk.com Área de Pagos Sede Lince Permisos":
+          - cell "bcp_dos"
+          - cell "FRANCO EDWIN SAN MIGUEL AYUDANTE"
+          - cell "bcp_dos@atk.com"
+          - cell "Área de Pagos"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "jefe_sur LUZ MERY VASQUEZ CABANILLAS jefe_sur@atk.com Jefe de Tienda Sede Sur Permisos":
+          - cell "jefe_sur"
+          - cell "LUZ MERY VASQUEZ CABANILLAS"
+          - cell "jefe_sur@atk.com"
+          - cell "Jefe de Tienda"
+          - cell "Sede Sur"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "jefe_norte JHON CHIRINOS QUISPE jefe_norte@atk.com Jefe de Tienda Sede Norte Permisos":
+          - cell "jefe_norte"
+          - cell "JHON CHIRINOS QUISPE"
+          - cell "jefe_norte@atk.com"
+          - cell "Jefe de Tienda"
+          - cell "Sede Norte"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "jefe_lince DANNA BELEN BARAZORDA SEGOVIA jefe_lince@atk.com Jefe de Tienda Sede Lince Permisos":
+          - cell "jefe_lince"
+          - cell "DANNA BELEN BARAZORDA SEGOVIA"
+          - cell "jefe_lince@atk.com"
+          - cell "Jefe de Tienda"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "atencion_sur Atencion Sur atencion_sur@atk.com Atención al Cliente Sede Sur Permisos":
+          - cell "atencion_sur"
+          - cell "Atencion Sur"
+          - cell "atencion_sur@atk.com"
+          - cell "Atención al Cliente"
+          - cell "Sede Sur"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "atencion_norte Atencion Norte atencion_norte@atk.com Atención al Cliente Sede Norte Permisos":
+          - cell "atencion_norte"
+          - cell "Atencion Norte"
+          - cell "atencion_norte@atk.com"
+          - cell "Atención al Cliente"
+          - cell "Sede Norte"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "atencion_lince Atencion Lince atencion_lince@atk.com Atención al Cliente Sede Lince Permisos":
+          - cell "atencion_lince"
+          - cell "Atencion Lince"
+          - cell "atencion_lince@atk.com"
+          - cell "Atención al Cliente"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "facturacion Facturación facturacion@atk.com Facturación - Permisos":
+          - cell "facturacion"
+          - cell "Facturación"
+          - cell "facturacion@atk.com"
+          - cell "Facturación"
+          - cell "-"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "administrador Administrador administrador@atk.com Administrador - Permisos":
+          - cell "administrador"
+          - cell "Administrador"
+          - cell "administrador@atk.com"
+          - cell "Administrador"
+          - cell "-"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "jefe_miraflores VALERIA ALESSANDRA CABALLERO VIGIL jefe_miraflores@atk.com Jefe de Tienda Sede Miraflores Permisos":
+          - cell "jefe_miraflores"
+          - cell "VALERIA ALESSANDRA CABALLERO VIGIL"
+          - cell "jefe_miraflores@atk.com"
+          - cell "Jefe de Tienda"
+          - cell "Sede Miraflores"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "atc_benedic Benedic Alfaro atc_benedic@atk.com Atención al Cliente Sede Miraflores Permisos":
+          - cell "atc_benedic"
+          - cell "Benedic Alfaro"
+          - cell "atc_benedic@atk.com"
+          - cell "Atención al Cliente"
+          - cell "Sede Miraflores"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "atc_cristhian Cristhian Sulca atc_cristhian@atk.com Atención al Cliente Sede Miraflores Permisos":
+          - cell "atc_cristhian"
+          - cell "Cristhian Sulca"
+          - cell "atc_cristhian@atk.com"
+          - cell "Atención al Cliente"
+          - cell "Sede Miraflores"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "atc_ivonne IVONNE MARÍA RUIZ ANGELES atc_ivonne@atk.com Atención al Cliente Sede Lince Permisos":
+          - cell "atc_ivonne"
+          - cell "IVONNE MARÍA RUIZ ANGELES"
+          - cell "atc_ivonne@atk.com"
+          - cell "Atención al Cliente"
+          - cell "Sede Lince"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+        - row "atencion_miraflores atencion_miraflores atencion_miraflores@atk.com Atención al Cliente Sede Miraflores Permisos":
+          - cell "atencion_miraflores"
+          - cell "atencion_miraflores"
+          - cell "atencion_miraflores@atk.com"
+          - cell "Atención al Cliente"
+          - cell "Sede Miraflores"
+          - cell "Permisos":
+            - button "Permisos":
+              - generic: Permisos
+  - generic: Página 1 de 2
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente":

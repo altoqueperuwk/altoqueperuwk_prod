@@ -1,0 +1,15 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Otros bonos
+    - generic: Colaborador mes atenciones
+- main:
+  - heading "Colaborador del mes por atenciones" [level=1]
+  - paragraph: Preselección mensual para revisión administrativa; el cálculo no registra ni paga el bono.
+  - generic: Mes evaluado
+  - textbox "Mes evaluado": 2026-10
+  - button "Actualizar":
+    - generic: Actualizar
+  - alert: Could not find the function public.f_get_compensacion_colaborador_mes_admin(p_codigo, p_mes) in the schema cache

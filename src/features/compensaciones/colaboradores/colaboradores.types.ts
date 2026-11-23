@@ -72,9 +72,61 @@ export interface Colaborador {
     idEstado: number;
     estadoNombre: string;
     asignacion: ColaboradorAsignacion | null;
+    ficha?: ColaboradorFicha;
+}
+
+export interface ColaboradorFicha {
+    jornada: {
+        codigo?: string;
+        cruzaMedianoche?: boolean;
+        nombre: string;
+        modalidad: string;
+        horaEntrada: string;
+        horaSalida: string;
+        minutosTolerancia: number;
+        minutosDescanso: number;
+        diasSemana: number[];
+    } | null;
+    compensacion: {
+        estado: string;
+        esImporteLiquidado: false;
+        idPlanVersion: number | null;
+        numeroVersion: number | null;
+        fechaInicioVersion: string | null;
+        fechaFinVersion: string | null;
+        sueldoMensualReferencia: number | null;
+        sueldoRegla: Record<string, unknown> | null;
+        reglasReferencia: Array<Record<string, unknown>>;
+        requiereRevisionExcepcion: boolean;
+    };
+    cuentasDeposito: {
+        total: number;
+        datosEnmascarados: true;
+        items: ColaboradorCuentaReferencia[];
+        principal: ColaboradorCuentaReferencia | null;
+    };
+    permisos: { puedeVerFicha: boolean; puedeVerCompensacion: boolean; puedeEditarFicha: boolean; puedeVerCuentasCompletas: false };
+}
+
+// Referencia enmascarada: no es el formulario editable de una cuenta de pago.
+export interface ColaboradorCuentaReferencia {
+    id: number;
+    idBanco: number;
+    bancoNombre: string;
+    tipoCuenta: string;
+    moneda: string;
+    numeroCuenta: string;
+    numeroCci: string | null;
+    esPrincipal: boolean;
+    fechaInicio: string;
+    fechaFin: string | null;
 }
 
 export interface ColaboradoresResult {
+    resumen: { colaboradores: number; activos: number; inactivos: number; sedes: number } | null;
+    versionContrato: "B2_01";
+    fechaReferencia: string;
+    puedeCrear: boolean;
     items: Colaborador[];
     total: number;
     page: number;
@@ -83,6 +135,7 @@ export interface ColaboradoresResult {
 }
 
 export interface ColaboradorFilters {
+    fechaReferencia?: string;
     search?: string;
     idEstado?: number;
     idSucursal?: number;
@@ -92,15 +145,12 @@ export interface ColaboradorFilters {
 }
 
 export interface ColaboradorFormValues {
+    cuentas?: Array<{ id?: number; idBanco: number; tipoCuenta: string; numeroCuenta: string; esPrincipal: boolean; eliminar?: boolean }>;
+    importes?: { sueldoMensual: string; penalidadMinuto: string; bonoPuntualidad: string };
     idUsuario: number;
     tipoDocumento: string;
     numeroDocumento: string;
-    nombres: string;
-    apellidoPaterno: string;
-    apellidoMaterno: string;
-    email: string;
-    celular: string;
-    codigoHuellero: string;
+    nombreCompleto: string;
     fechaIngreso: string;
     fechaCese: string;
     motivoCese: string;

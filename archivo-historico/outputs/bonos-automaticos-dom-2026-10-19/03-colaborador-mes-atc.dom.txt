@@ -1,0 +1,21 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Otros bonos
+    - generic: Colaborador mes atenciones
+- main:
+  - heading "Colaborador del mes por atenciones" [level=1]
+  - paragraph: Consulta tu avance y los resultados registrados por administración.
+  - generic: Mes
+  - textbox "Mes": 2026-10
+  - button "Actualizar":
+    - generic: Actualizar
+  - heading "Seguimiento del mes" [level=2]
+  - paragraph: Se cuentan tus atenciones registradas en la web con operaciones pagadas y vinculacion vigente. El reconocimiento mensual requiere validar puntualidad y disciplina; este contador no asigna un ganador ni un pago.
+  - paragraph: "Mis atenciones válidas: 0"
+  - paragraph: "Mi bono provisional: —"
+  - paragraph: El avance no acredita un pago. La elegibilidad y el importe definitivo se confirman en Sueldos.
+  - heading "Mis resultados registrados" [level=2]
+  - paragraph: Sin resultados registrados para ti en este mes.

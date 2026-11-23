@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "normal",
+    "equal": true,
+    "oldMs": 215,
+    "newMs": 181,
+    "cacheUnchanged": true,
+    "routeGates": 0,
+    "bankGates": 0
+  },
+  {
+    "kind": "pos",
+    "equal": true,
+    "oldMs": 242,
+    "newMs": 172,
+    "cacheUnchanged": true,
+    "routeGates": 0,
+    "bankGates": 0
+  },
+  {
+    "kind": "retained",
+    "equal": true,
+    "oldMs": 186,
+    "newMs": 171,
+    "cacheUnchanged": true,
+    "routeGates": 0,
+    "bankGates": 0
+  },
+  {
+    "kind": "outside",
+    "equal": true,
+    "oldMs": 192,
+    "newMs": 183,
+    "cacheUnchanged": true,
+    "routeGates": 0,
+    "bankGates": 0
+  },
+  {
+    "kind": "legacy",
+    "equal": true,
+    "oldMs": 405,
+    "newMs": 249,
+    "cacheUnchanged": true,
+    "routeGates": 0,
+    "bankGates": 0
+  },
+  {
+    "kind": "batch",
+    "equal": true,
+    "oldMs": 282,
+    "newMs": 209,
+    "cacheUnchanged": true,
+    "routeGates": 0,
+    "bankGates": 0
+  },
+  {
+    "kind": "debt",
+    "equal": true,
+    "oldMs": 338,
+    "newMs": 246,
+    "cacheUnchanged": true,
+    "routeGates": 0,
+    "bankGates": 0
+  }
+]

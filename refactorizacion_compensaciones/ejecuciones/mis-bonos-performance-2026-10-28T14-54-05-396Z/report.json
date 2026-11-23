@@ -1,0 +1,16 @@
+{
+  "development": true,
+  "applied": true,
+  "fixturesCreated": false,
+  "parity": true,
+  "before": {
+    "datos": 7840,
+    "detalle": 8136,
+    "liquidado": 111
+  },
+  "after": {
+    "datos": 1305,
+    "detalle": 1242,
+    "liquidado": 130
+  }
+}

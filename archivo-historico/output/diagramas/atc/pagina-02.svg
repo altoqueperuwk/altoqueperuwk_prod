@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1525" role="group" aria-label="02 · Dashboard"><defs><marker id="arrow-1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="53" y="54" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#0F172A">02 · Dashboard</text>
+<text x="53" y="92" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#475569">/compensaciones/resumen</text>
+<text x="53" y="125" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#334155">PDF p. 2: bonos, comisiones y penalidades de ATC; incluye Colaborador del Mes.</text>
+<text x="53" y="156" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#475569">Color punteado: actor → primer paso. El título y color de cada caja identifican sus demás intervenciones.</text>
+<g class="actor-control" data-role="A" data-label="Atención al Cliente" data-color="#2563EB" role="button" tabindex="0" aria-label="Resaltar Atención al Cliente" aria-pressed="false"><rect class="actor-hit" x="50" y="172" width="196.85714285714286" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#2563EB" stroke-width="2"><circle cx="75" cy="189" r="9"/><path d="M75,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="111" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2563EB">Atención al</text>
+<text x="111" y="218" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2563EB">Cliente</text>
+</g>
+<g class="actor-control" data-role="S" data-label="Sistema automático" data-color="#7C3AED" role="button" tabindex="0" aria-label="Resaltar Sistema automático" aria-pressed="false"><rect class="actor-hit" x="252.85714285714286" y="172" width="196.85714285714286" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#7C3AED" stroke-width="2"><circle cx="277.8571428571429" cy="189" r="9"/><path d="M277.8571428571429,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="313.8571428571429" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#7C3AED">Sistema automático</text>
+</g>
+<g class="actor-control" data-role="J" data-label="Jefe de Tienda / Sede" data-color="#B45309" role="button" tabindex="0" aria-label="Resaltar Jefe de Tienda / Sede" aria-pressed="false"><rect class="actor-hit" x="455.7142857142857" y="172" width="196.85714285714286" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#B45309" stroke-width="2"><circle cx="480.7142857142857" cy="189" r="9"/><path d="M480.7142857142857,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="516.7142857142858" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#B45309">Jefe de Tienda /</text>
+<text x="516.7142857142858" y="218" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#B45309">Sede</text>
+</g>
+<g class="actor-control" data-role="D" data-label="Administración / Gerencia" data-color="#0F766E" role="button" tabindex="0" aria-label="Resaltar Administración / Gerencia" aria-pressed="false"><rect class="actor-hit" x="658.5714285714286" y="172" width="196.85714285714286" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#0F766E" stroke-width="2"><circle cx="683.5714285714286" cy="189" r="9"/><path d="M683.5714285714286,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="719.5714285714286" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#0F766E">Administración /</text>
+<text x="719.5714285714286" y="218" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#0F766E">Gerencia</text>
+</g>
+<g class="actor-control" data-role="P" data-label="Área de Pagos" data-color="#BE123C" role="button" tabindex="0" aria-label="Resaltar Área de Pagos" aria-pressed="false"><rect class="actor-hit" x="861.4285714285714" y="172" width="196.85714285714286" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#BE123C" stroke-width="2"><circle cx="886.4285714285714" cy="189" r="9"/><path d="M886.4285714285714,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="922.4285714285714" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#BE123C">Área de Pagos</text>
+</g>
+<g class="actor-control" data-role="F" data-label="Facturación" data-color="#C2410C" role="button" tabindex="0" aria-label="Resaltar Facturación" aria-pressed="false"><rect class="actor-hit" x="1064.2857142857142" y="172" width="196.85714285714286" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#C2410C" stroke-width="2"><circle cx="1089.2857142857142" cy="189" r="9"/><path d="M1089.2857142857142,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="1125.2857142857142" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#C2410C">Facturación</text>
+</g>
+<g class="actor-control" data-role="M" data-label="Marketing" data-color="#A21CAF" role="button" tabindex="0" aria-label="Resaltar Marketing" aria-pressed="false"><rect class="actor-hit" x="1267.142857142857" y="172" width="196.85714285714286" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#A21CAF" stroke-width="2"><circle cx="1292.142857142857" cy="189" r="9"/><path d="M1292.142857142857,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="1328.142857142857" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#A21CAF">Marketing</text>
+</g>
+<defs><marker id="actor-arrow-1-A" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#2563EB" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-1-S" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#7C3AED" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-1-J" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#B45309" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-1-D" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#0F766E" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-1-P" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#BE123C" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-1-F" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#C2410C" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-1-M" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#A21CAF" stroke-width="1.5"/></marker></defs>
+<polyline class="actor-edge" data-role="A" data-actor="A" data-target="a" points="93,205 102,205 102,275 357,275 357,332 104,332 104,350" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-1-A)"/>
+<polyline class="actor-edge" data-role="S" data-actor="S" data-target="b" points="295.8571428571429,205 304.8571428571429,205 304.8571428571429,282 734,282 734,332 474,332 474,350" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-1-S)"/>
+<polyline class="actor-edge" data-role="J" data-actor="J" data-target="j" points="498.7142857142857,205 507.7142857142857,205 507.7142857142857,289 371,289 371,477 104,477 104,495" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-1-J)"/>
+<polyline class="actor-edge" data-role="D" data-actor="D" data-target="d" points="701.5714285714286,205 710.5714285714286,205 710.5714285714286,296 1118,296 1118,477 1214,477 1214,495" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-1-D)"/>
+<polyline class="actor-edge" data-role="P" data-actor="P" data-target="p" points="904.4285714285714,205 913.4285714285714,205 913.4285714285714,303 1125,303 1125,622 844,622 844,640" fill="none" stroke="#BE123C" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-1-P)"/>
+<polyline class="actor-edge" data-role="F" data-actor="F" data-target="f" points="1107.2857142857142,205 1116.2857142857142,205 1116.2857142857142,310 762,310 762,622 474,622 474,640" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-1-F)"/>
+<polyline class="actor-edge" data-role="M" data-actor="M" data-target="m" points="1310.142857142857,205 1319.142857142857,205 1319.142857142857,317 399,317 399,767 104,767 104,785" fill="none" stroke="#A21CAF" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-1-M)"/>
+<g class="flow-edge" data-source="a" data-target="b"><polyline points="350,400 420,400" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+</g>
+<g class="flow-edge" data-source="b" data-target="c"><polyline points="720,400 790,400" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+</g>
+<g class="flow-edge" data-source="c" data-target="t"><polyline points="940,450 940,470 1125,470 1125,1200 570,1200 570,1220" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-1)"/>
+<g><rect x="1083.6" y="818" width="82.8" height="19" fill="white"/><text x="1125" y="832" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Seguimiento</text></g>
+</g>
+<g class="flow-edge" data-source="c" data-target="d"><polyline points="940,450 940,472 1310,472 1310,495" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-1)"/>
+<g><rect x="1090.4" y="455" width="69.19999999999999" height="19" fill="white"/><text x="1125" y="469" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Liquidado</text></g>
+</g>
+<g class="flow-edge" data-source="j" data-target="k"><polyline points="200,595 200,615 385,615 385,910 570,910 570,930" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+</g>
+<g class="flow-edge" data-source="f" data-target="k"><polyline points="570,740 570,760 755,760 755,910 570,910 570,930" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+<g><rect x="727.2" y="818" width="55.6" height="19" fill="white"/><text x="755" y="832" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Reporte</text></g>
+</g>
+<g class="flow-edge" data-source="p" data-target="r"><polyline points="940,740 940,760 1125,760 1125,910 1310,910 1310,930" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+<g><rect x="1097.2" y="818" width="55.6" height="19" fill="white"/><text x="1125" y="832" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Reporte</text></g>
+</g>
+<g class="flow-edge" data-source="m" data-target="k"><polyline points="200,885 200,907 570,907 570,930" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+<g><rect x="360.6" y="890" width="48.8" height="19" fill="white"/><text x="385" y="904" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Alerta</text></g>
+</g>
+<g class="flow-edge" data-source="k" data-target="r"><polyline points="720,980 1160,980" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-1)"/>
+<g><rect x="881.6" y="901" width="116.8" height="19" fill="white"/><text x="940" y="915" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Si hay conflicto</text></g>
+</g>
+<g class="flow-edge" data-source="q" data-target="r"><polyline points="1090,980 1160,980" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-1)"/>
+<g><rect x="1093.8" y="901" width="62.4" height="19" fill="white"/><text x="1125" y="915" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Descargo</text></g>
+</g>
+<g class="flow-edge" data-source="k" data-target="s"><polyline points="570,1030 570,1052 940,1052 940,1075" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-1)"/>
+<g><rect x="700" y="1035" width="110" height="19" fill="white"/><text x="755" y="1049" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Decisión válida</text></g>
+</g>
+<g class="flow-edge" data-source="r" data-target="s"><polyline points="1310,1030 1310,1052 940,1052 940,1075" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+</g>
+<g class="flow-edge" data-source="s" data-target="t"><polyline points="940,1175 940,1197 570,1197 570,1220" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+</g>
+<g class="flow-edge" data-source="d" data-target="t"><polyline points="1310,595 1310,615 1125,615 1125,1200 570,1200 570,1220" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-1)"/>
+<g><rect x="1063.2" y="890.5" width="123.6" height="19" fill="white"/><text x="1125" y="904.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Snapshot aprobado</text></g>
+</g>
+<g class="flow-edge" data-source="t" data-target="u"><polyline points="420,1270 350,1270" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-1)"/>
+</g>
+<g class="flow-node" data-node-id="a" data-role="A">
+<rect x="50" y="350" width="300" height="100" rx="30" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="200" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Atención al Cliente</text>
+<text x="200" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Elegir período, vista, concepto y</text>
+<text x="200" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">estado</text>
+</g>
+<g class="flow-node" data-node-id="b" data-role="S">
+<rect x="420" y="350" width="300" height="100" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="570" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="570" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Consultar exclusivamente los</text>
+<text x="570" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">resultados del ATC autenticado</text>
+</g>
+<g class="flow-node" data-node-id="c" data-role="S">
+<polygon points="940,350 1090,400 940,450 790,400" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="940" y="396" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="940" y="414" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">¿Seguimiento o Liquidado?</text>
+</g>
+<g class="flow-node" data-node-id="d" data-role="D">
+<rect x="1160" y="495" width="300" height="100" rx="12" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1310" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Administración / Gerencia</text>
+<text x="1310" y="550" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Calcular, revisar con independencia</text>
+<text x="1310" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">y gestionar Sueldos / Cierre</text>
+</g>
+<g class="flow-node" data-node-id="j" data-role="J">
+<rect x="50" y="495" width="300" height="100" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="200" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Jefe de Tienda / Sede</text>
+<text x="200" y="550" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Gestionar asistencia, uniforme e</text>
+<text x="200" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">indisciplina del equipo</text>
+</g>
+<g class="flow-node" data-node-id="f" data-role="F">
+<rect x="420" y="640" width="300" height="100" rx="12" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.6"/>
+<text x="570" y="686" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Facturación</text>
+<text x="570" y="704" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Reportar errores de datos detectados</text>
+</g>
+<g class="flow-node" data-node-id="p" data-role="P">
+<rect x="790" y="640" width="300" height="100" rx="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+<text x="940" y="677" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Área de Pagos</text>
+<text x="940" y="695" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Reportar errores de código, registro</text>
+<text x="940" y="713" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">o proceso al aire</text>
+</g>
+<g class="flow-node" data-node-id="m" data-role="M">
+<rect x="50" y="785" width="300" height="100" rx="12" fill="#FAE8FF" stroke="#A21CAF" stroke-width="1.6"/>
+<text x="200" y="822" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Marketing</text>
+<text x="200" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Canalizar alertas de chat a través</text>
+<text x="200" y="858" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">de su jefe</text>
+</g>
+<g class="flow-node" data-node-id="k" data-role="J">
+<rect x="420" y="930" width="300" height="100" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="570" y="967" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Jefe de Tienda / Sede</text>
+<text x="570" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Revisar hechos del equipo; escalar</text>
+<text x="570" y="1003" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">si está implicado</text>
+</g>
+<g class="flow-node" data-node-id="q" data-role="A">
+<rect x="790" y="930" width="300" height="100" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="940" y="967" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Atención al Cliente</text>
+<text x="940" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Consultar su caso y aportar descargo</text>
+<text x="940" y="1003" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">permitido</text>
+</g>
+<g class="flow-node" data-node-id="r" data-role="D">
+<rect x="1160" y="930" width="300" height="100" rx="12" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1310" y="958" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Administración / Gerencia</text>
+<text x="1310" y="976" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Resolver casos escalados /</text>
+<text x="1310" y="994" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">conflictos y adjudicación mensual</text>
+<text x="1310" y="1012" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">autorizada</text>
+</g>
+<g class="flow-node" data-node-id="s" data-role="S">
+<rect x="790" y="1075" width="300" height="100" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="940" y="1103" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="940" y="1121" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Evaluar fuentes y consecuencias</text>
+<text x="940" y="1139" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">confirmadas; no duplicar un mismo</text>
+<text x="940" y="1157" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">hecho</text>
+</g>
+<g class="flow-node" data-node-id="t" data-role="S">
+<rect x="420" y="1220" width="300" height="100" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="570" y="1248" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="570" y="1266" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Separar provisional, pendiente y</text>
+<text x="570" y="1284" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">liquidado; importes según reglas</text>
+<text x="570" y="1302" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">vigentes</text>
+</g>
+<g class="flow-node" data-node-id="u" data-role="A">
+<rect x="50" y="1220" width="300" height="100" rx="30" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="200" y="1266" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Atención al Cliente</text>
+<text x="200" y="1284" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Ver detalle del concepto y su origen</text>
+</g>
+<text x="53" y="1404" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#334155">• Uniforme / indisciplina: primer hecho pierde el bono; solo hechos posteriores elegibles generan descuento. Un reporte pendiente no es sanción confirmada.</text>
+<text x="53" y="1424" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#334155">• Pancake auténtico aún no disponible: no presentar su ranking como importación ni adjudicación automática terminada. Liquidado no significa pagado.</text>
+</svg>

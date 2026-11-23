@@ -1,0 +1,41 @@
+[
+  {
+    "signature": "f_get_compensacion_facturacion(date)"
+  },
+  {
+    "signature": "f_get_compensacion_facturacion_auditoria(date,date,character varying,character varying,integer,integer)"
+  },
+  {
+    "signature": "f_get_compensacion_facturacion_auditoria_contexto()"
+  },
+  {
+    "signature": "f_get_compensacion_facturacion_auditoria_operaciones(character varying)"
+  },
+  {
+    "signature": "f_post_compensacion_facturacion_auditoria_guardar(character varying,character varying,character varying,character varying,text,character varying,bigint,bigint,uuid)"
+  },
+  {
+    "signature": "f_post_compensacion_facturacion_auditoria_resolver(bigint,character varying,text)"
+  },
+  {
+    "signature": "f_private_compensacion_facturacion_auditoria_bloquear(bigint)"
+  },
+  {
+    "signature": "f_private_compensacion_facturacion_auditoria_codigo(text)"
+  },
+  {
+    "signature": "f_private_compensacion_facturacion_auditoria_contexto(character varying)"
+  },
+  {
+    "signature": "f_private_compensacion_facturacion_auditoria_detalles(bigint,bigint)"
+  },
+  {
+    "signature": "f_private_compensacion_facturacion_auditoria_operacion(bigint,character varying)"
+  },
+  {
+    "signature": "f_private_compensacion_facturacion_descuento_incidente(bigint)"
+  },
+  {
+    "signature": "f_private_compensacion_facturacion_ruta_permitida(text)"
+  }
+]

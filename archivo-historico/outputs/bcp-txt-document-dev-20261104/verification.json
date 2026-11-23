@@ -1,0 +1,14 @@
+{
+  "environment": "development",
+  "countBefore": 111,
+  "countAfter": 113,
+  "totalBefore": 619443,
+  "totalAfter": 626723,
+  "previousRowsPreservedInOrder": 111,
+  "smallFileRows": 2,
+  "addedCodes": [
+    "01798650",
+    "02059216"
+  ],
+  "databaseOperationsCreated": 0
+}

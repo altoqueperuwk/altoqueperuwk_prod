@@ -1,0 +1,59 @@
+{
+  "environment": "development",
+  "readOnly": true,
+  "source": "datos_existentes_desarrollo",
+  "productionCompared": false,
+  "months": [
+    {
+      "month": "2026-09-01",
+      "summary": {
+        "operaciones_fuente": "0",
+        "familias_directas": "0",
+        "sin_asignacion_historica": "0",
+        "atribuidas_a_fixture": "0",
+        "monto_deduplicado": "0",
+        "monto_sin_asignacion": "0",
+        "enlaces_multinivel": "0"
+      },
+      "comparison": []
+    },
+    {
+      "month": "2026-08-01",
+      "summary": {
+        "operaciones_fuente": "0",
+        "familias_directas": "0",
+        "sin_asignacion_historica": "0",
+        "atribuidas_a_fixture": "0",
+        "monto_deduplicado": "0",
+        "monto_sin_asignacion": "0",
+        "enlaces_multinivel": "0"
+      },
+      "comparison": []
+    },
+    {
+      "month": "2026-07-01",
+      "summary": {
+        "operaciones_fuente": "0",
+        "familias_directas": "0",
+        "sin_asignacion_historica": "0",
+        "atribuidas_a_fixture": "0",
+        "monto_deduplicado": "0",
+        "monto_sin_asignacion": "0",
+        "enlaces_multinivel": "0"
+      },
+      "comparison": []
+    }
+  ],
+  "warnings": [
+    {
+      "code": "SIN_MUESTRA_MONETARIA_ELEGIBLE",
+      "message": "Un conjunto vacio no acredita conciliacion monetaria real"
+    }
+  ],
+  "inventory": {
+    "operaciones_existentes": "3",
+    "pagadas": "3",
+    "safetypay_pagadas": "0"
+  },
+  "status": "insufficient_data"
+}

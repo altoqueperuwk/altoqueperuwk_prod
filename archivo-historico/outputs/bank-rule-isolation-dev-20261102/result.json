@@ -1,0 +1,17 @@
+{
+  "environment": "development",
+  "at": "2026-11-02T14:27:10.414Z",
+  "ruleId": "146",
+  "bankId": "1",
+  "originalRate": 1,
+  "temporaryRate": 1.25,
+  "checks": [
+    "La RPC guarda la comisión temporal de BBVA",
+    "Todas las otras reglas permanecen idénticas, incluidos otros bancos y comunidades de BBVA",
+    "El GET mantiene el filtro independiente para 6 bancos",
+    "El cálculo base cambia en BBVA y conserva el resultado de los otros bancos",
+    "Rollback verificado: ninguna comisión queda modificada"
+  ],
+  "rollbackVerified": true,
+  "scope": "Reglas y cálculo base; sin operaciones nuevas, DOM ni overrides recurrentes del cliente"
+}

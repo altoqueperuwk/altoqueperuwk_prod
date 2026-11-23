@@ -1,0 +1,103 @@
+[
+  {
+    "route": "pagodeuda",
+    "dni": "99861001",
+    "bank": "BBVA",
+    "amount": 100,
+    "id": 21924
+  },
+  {
+    "route": "pagodeuda",
+    "dni": "99861002",
+    "bank": "BCP",
+    "amount": 200
+  },
+  {
+    "route": "pagodeuda",
+    "dni": "99861003",
+    "bank": "Scotiabank",
+    "amount": 300
+  },
+  {
+    "route": "pagodeuda",
+    "dni": "99861004",
+    "bank": "Banbif",
+    "amount": 400
+  },
+  {
+    "route": "pagodeuda",
+    "dni": "99861005",
+    "bank": "Interbank",
+    "amount": 500
+  },
+  {
+    "route": "pos",
+    "dni": "99862001",
+    "entity": "CMR Falabella",
+    "bank": "BBVA",
+    "pos": "CULQI",
+    "amount": 110
+  },
+  {
+    "route": "pos",
+    "dni": "99862002",
+    "entity": "Tarjetas Comerciales",
+    "bank": "BCP",
+    "pos": "NIUBIZ",
+    "amount": 220
+  },
+  {
+    "route": "pos",
+    "dni": "99862003",
+    "entity": "Oh!",
+    "bank": "Scotiabank",
+    "pos": "IZIPAY",
+    "amount": 330
+  },
+  {
+    "route": "pos",
+    "dni": "99862004",
+    "entity": "Cencosud",
+    "bank": "Banbif",
+    "pos": "CULQI",
+    "amount": 440
+  },
+  {
+    "route": "pos",
+    "dni": "99862005",
+    "entity": "Ripley",
+    "bank": "Interbank",
+    "pos": "NIUBIZ",
+    "amount": 550
+  },
+  {
+    "route": "linkpago",
+    "dni": "99863001",
+    "entity": "Tarjetas Comerciales",
+    "amount": 120
+  },
+  {
+    "route": "linkpago",
+    "dni": "99863002",
+    "entity": "Diners Club",
+    "amount": 240
+  },
+  {
+    "route": "linkpago",
+    "dni": "99863003",
+    "entity": "Tarjetas Comerciales",
+    "amount": 360
+  },
+  {
+    "route": "linkpago",
+    "dni": "99863004",
+    "entity": "Diners Club",
+    "amount": 480
+  },
+  {
+    "route": "linkpago",
+    "dni": "99863005",
+    "entity": "Tarjetas Comerciales",
+    "amount": 600
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "functions": [
+    {
+      "definicion": "CREATE OR REPLACE FUNCTION public.f_private_compensacion_atencion_safetypay_insertar()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public', 'auth'\nAS $function$\nBEGIN\n  -- En /operaciones/interbank, la pestana SafetyPay usa ruta_origen=safetypay.\n  -- Solo la raiz original acredita al creador, nunca una derivada o su gestor.\n  IF NEW.id_operacion_padre IS NOT NULL\n     OR upper(btrim(coalesce(NEW.tipo_servicio, ''))) <> 'EFECTIVIZACION'\n     OR lower(btrim(coalesce(NEW.ruta_origen, ''))) <> 'safetypay' THEN\n    RETURN NEW;\n  END IF;\n\n  IF NOT EXISTS (\n    SELECT 1\n    FROM public.tb_usuario u\n    JOIN public.tb_estado e ON e.id = u.id_estado\n    WHERE u.id = NEW.id_usuario\n      AND u.auth_user_id = auth.uid()\n      AND u.id_rol = 4\n      AND upper(btrim(e.nombre)) = 'ACTIVO'\n  ) THEN\n    RETURN NEW;\n  END IF;\n\n  IF NEW.fecha_deposito_cliente IS NULL THEN\n    RAISE EXCEPTION 'La operacion SafetyPay de ATC requiere fecha_deposito_cliente para registrar su atencion'\n      USING ERRCODE = '23502';\n  END IF;\n\n  INSERT INTO public.tb_compensacion_atencion (\n    id_operacion_raiz, id_operacion_pagada, id_usuario_asesor,\n    fecha_atencion, operacion_snapshot\n  ) VALUES (\n    -- El pago actualiza esta misma operacion. El ID identifica la fila aunque\n    -- todavia este pendiente; la validez se consulta en vivo con el helper de 44.\n    NEW.id, NEW.id, NEW.id_usuario, NEW.fecha_deposito_cliente,\n    jsonb_build_object(\n      'id', NEW.id, 'raiz', NEW.id, 'asesor', NEW.id_usuario,\n      'codigo', NEW.codigo_operacion_deposito_cliente,\n      'cliente', NEW.nombre_cliente, 'dni', NEW.dni_cliente,\n      'servicio', NEW.tipo_servicio, 'monto', NEW.monto_deposito_cliente,\n      'fecha', NEW.fecha_deposito_cliente,\n      'fuente_fecha', 'FECHA_DEPOSITO_CLIENTE_V1',\n      'fuente_vinculo', 'SAFETYPAY_AUTOMATICO_V1',\n      'pagada', upper(btrim(coalesce(NEW.nombre_estado, ''))) = 'PAGADO'\n    )\n  ) ON CONFLICT (id_operacion_raiz) WHERE estado = 'VIGENTE' DO NOTHING;\n\n  RETURN NEW;\nEND;\n$function$\n",
+      "proacl": "{postgres=X/postgres,service_role=X/postgres}"
+    }
+  ],
+  "trigger": [
+    {
+      "definicion": "CREATE TRIGGER trg_compensacion_atencion_safetypay_insertar AFTER INSERT ON public.tb_operacion_proceso FOR EACH ROW EXECUTE FUNCTION f_private_compensacion_atencion_safetypay_insertar()"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "environment": "development",
+  "checks": [
+    {
+      "name": "envio_atomico",
+      "ok": true
+    },
+    {
+      "name": "beneficiario_sesion",
+      "ok": true
+    },
+    {
+      "name": "nombre_canonico",
+      "ok": true
+    },
+    {
+      "name": "reintento_misma_id",
+      "ok": true
+    },
+    {
+      "name": "declaracion_no_adjunta",
+      "ok": true
+    },
+    {
+      "name": "payload_distinto",
+      "ok": true
+    },
+    {
+      "name": "cliente_no_existe",
+      "ok": true
+    },
+    {
+      "name": "dni_invalido",
+      "ok": true
+    },
+    {
+      "name": "notas_excesivas",
+      "ok": true
+    },
+    {
+      "name": "cliente_duplicado",
+      "ok": true
+    },
+    {
+      "name": "sin_operacion",
+      "ok": true
+    },
+    {
+      "name": "primera_elegible",
+      "ok": true
+    },
+    {
+      "name": "autoaprobacion",
+      "ok": true
+    },
+    {
+      "name": "envio_invalido_revierte",
+      "ok": true
+    },
+    {
+      "name": "sin_borrador_residual",
+      "ok": true
+    },
+    {
+      "name": "sin_referido_residual",
+      "ok": true
+    },
+    {
+      "name": "segunda_operacion_denegada",
+      "ok": true
+    },
+    {
+      "name": "operacion_anterior",
+      "ok": true
+    },
+    {
+      "name": "otra_tasa",
+      "ok": true
+    },
+    {
+      "name": "comision_0_4_por_ciento",
+      "ok": true
+    },
+    {
+      "name": "siguiente_candidato",
+      "ok": true
+    },
+    {
+      "name": "no_doble_aprobacion",
+      "ok": true
+    },
+    {
+      "name": "rechazo_sin_motivo",
+      "ok": true
+    },
+    {
+      "name": "adicional_pendiente",
+      "ok": true
+    },
+    {
+      "name": "adicional_idempotente",
+      "ok": true
+    },
+    {
+      "name": "candidato_no_repite_pendiente",
+      "ok": true
+    },
+    {
+      "name": "adicional_autoaprobacion",
+      "ok": true
+    },
+    {
+      "name": "base_manual_denegada",
+      "ok": true
+    },
+    {
+      "name": "comision_adicional_8",
+      "ok": true
+    },
+    {
+      "name": "dos_snapshots",
+      "ok": true
+    },
+    {
+      "name": "historial_paginado",
+      "ok": true
+    },
+    {
+      "name": "historial_total",
+      "ok": true
+    },
+    {
+      "name": "excluye_PAGO DEUDA",
+      "ok": true
+    },
+    {
+      "name": "excluye_PAGO_DEUDA",
+      "ok": true
+    },
+    {
+      "name": "excluye_POS",
+      "ok": true
+    },
+    {
+      "name": "excluye_LINK PAGO",
+      "ok": true
+    },
+    {
+      "name": "excluye_TARJETA COMERCIAL",
+      "ok": true
+    },
+    {
+      "name": "excluye_DESCONOCIDO",
+      "ok": true
+    },
+    {
+      "name": "excluye_null",
+      "ok": true
+    },
+    {
+      "name": "adicional_mes_operacion",
+      "ok": true
+    },
+    {
+      "name": "sueldo_contiene_adicional_febrero",
+      "ok": true
+    },
+    {
+      "name": "conciliacion_comision_solo_febrero",
+      "ok": true
+    },
+    {
+      "name": "recalculo_no_duplica_comision",
+      "ok": true
+    },
+    {
+      "name": "recalculo_reemplaza_anterior",
+      "ok": true
+    },
+    {
+      "name": "detalle_un_solo_evento_mes",
+      "ok": true
+    },
+    {
+      "name": "detalle_evento_correcto",
+      "ok": true
+    },
+    {
+      "name": "detalle_importe_correcto",
+      "ok": true
+    },
+    {
+      "name": "liquidacion_autoaprobacion",
+      "ok": true
+    },
+    {
+      "name": "cambio_real_sigue_bloqueando_aprobacion",
+      "ok": true
+    },
+    {
+      "name": "reporte_no_suma_reemplazada",
+      "ok": true
+    },
+    {
+      "name": "reporte_comision_mes",
+      "ok": true
+    },
+    {
+      "name": "reporte_concepto_lineas",
+      "ok": true
+    },
+    {
+      "name": "reporte_concepto_importe",
+      "ok": true
+    },
+    {
+      "name": "prevalidacion_cierre_comision",
+      "ok": true
+    },
+    {
+      "name": "integral_no_marca_multiples",
+      "ok": true
+    },
+    {
+      "name": "registro_mes_cerrado",
+      "ok": true
+    },
+    {
+      "name": "excluye_comision_monto_extra_servicio",
+      "ok": true
+    },
+    {
+      "name": "excluye_flag_derivado",
+      "ok": true
+    },
+    {
+      "name": "excluye_id_operacion_padre",
+      "ok": true
+    },
+    {
+      "name": "adicional_otra_tasa",
+      "ok": true
+    },
+    {
+      "name": "generico_sin_operacion",
+      "ok": true
+    },
+    {
+      "name": "rechazo_adicional_sin_motivo",
+      "ok": true
+    },
+    {
+      "name": "rechazo_no_revierte_referido",
+      "ok": true
+    },
+    {
+      "name": "rechazo_no_genera_comision",
+      "ok": true
+    },
+    {
+      "name": "primera_comision_mes_operacion",
+      "ok": true
+    },
+    {
+      "name": "primera_conserva_tarifa",
+      "ok": true
+    },
+    {
+      "name": "snapshot_monto",
+      "ok": true
+    },
+    {
+      "name": "resumen_completo",
+      "ok": true
+    },
+    {
+      "name": "registrador_visible",
+      "ok": true
+    },
+    {
+      "name": "candidato_ajeno_denegado",
+      "ok": true
+    },
+    {
+      "name": "lista_ajena_vacia",
+      "ok": true
+    },
+    {
+      "name": "authenticated_respeta_alcance",
+      "ok": true
+    },
+    {
+      "name": "anon_denegado",
+      "ok": true
+    },
+    {
+      "name": "anon_historial_denegado",
+      "ok": true
+    },
+    {
+      "name": "anon_adicional_denegado",
+      "ok": true
+    },
+    {
+      "name": "anon_registro_denegado",
+      "ok": true
+    }
+  ],
+  "fixtureChecks": 25,
+  "fixturesRolledBack": true,
+  "applied": false
+}

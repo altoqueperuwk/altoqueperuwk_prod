@@ -1,0 +1,15 @@
+{
+  "development": true,
+  "applied": false,
+  "sqlHash": "7de11ba57efdef289f8380cd9c42d35db5e31a18fa57636c2d8ad9e8af468f51",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Navegacion propia por permiso exacto; sin administracion, reportes globales ni capturas posteriores",
+    "Catalogo de nueve conceptos Marketing, cargo vigente, sin conceptos ATC/Pagos ni lectura de salarios o helpers privados",
+    "Asistencia y agregados propios; solicitud de correccion, sin cargas, correccion ajena ni autoaprobacion",
+    "Cargo incorrecto/vencido y permiso revocado deniegan lectura aun con sesion previa",
+    "Liquidado y seguimiento consolidado leen snapshot propio, ocultan datos internos y no recalculan importes aprobados",
+    "Contratos ATC/Pagos conservados; solicitudes, liquidacion y cambios de prueba revertidos; permisos intactos"
+  ]
+}

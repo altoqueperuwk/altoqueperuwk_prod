@@ -1,0 +1,104 @@
+- complementary:
+  - button "Cerrar menu":
+  - button "Al Toque Peru":
+    - generic: Al Toque Peru
+  - list:
+    - generic "Operaciones":
+      - generic: Operaciones
+    - generic "Atencion al Cliente":
+      - generic: Atencion al Cliente
+    - generic "Vista general":
+      - generic: Vista general
+    - generic "Personal":
+      - generic: Personal
+    - generic "Gestión comercial":
+      - generic: Gestión comercial
+    - generic "Innovación y redes":
+      - generic: Innovación y redes
+    - generic "Control" [active]:
+      - generic: Control
+    - list:
+      - link "Todos los registros":
+        - /url: /compensaciones/evidencias
+        - generic: Todos los registros
+    - generic "Liquidaciones":
+      - generic: Liquidaciones
+    - list:
+      - link "Liquidaciones":
+        - /url: /compensaciones/liquidaciones
+        - generic: Liquidaciones
+  - button "Bandeja":
+    - generic: Bandeja
+  - button "Dark mode":
+    - generic: Dark mode
+  - button "Cerrar sesión":
+    - generic: Cerrar sesión
+  - generic: I
+  - paragraph: Atención al Cliente
+  - paragraph: atc_ivonne
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Liquidaciones
+- main:
+  - heading "Mi sueldo" [level=1]
+  - paragraph: Consulta tu sueldo, bonos, descuentos y pagos por mes.
+  - paragraph: "Mes visible: Sin mes disponible"
+  - button "Seleccionar mes Mes visible":
+    - paragraph: Seleccionar mes
+  - combobox
+  - heading "Resumen de pagos y pendientes" [level=2]
+  - article:
+    - paragraph: Estado de mi sueldo
+    - paragraph: Sin liquidación
+    - paragraph: Sin período
+  - article:
+    - paragraph: Total a pagar
+    - paragraph: —
+    - paragraph: Importe de tu liquidación
+  - article:
+    - paragraph: Total pagado
+    - paragraph: —
+    - paragraph: Pagos registrados a tu nombre
+  - article:
+    - paragraph: Saldo pendiente
+    - paragraph: —
+    - paragraph: No incluye bonos pendientes de aprobación
+  - heading "Pagos de mes seleccionado" [level=2]
+  - button "Actualizar":
+    - generic: Actualizar
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - button "Buscar":
+    - generic: Buscar
+  - paragraph: No existe un período de compensaciones
+  - paragraph: El administrador debe preparar el mes para que puedas consultar tu sueldo.
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Colaborador Sueldo Bonos Comisiones Descuentos Total a pagar Pagado Saldo pendiente Estado de pago Acciones":
+          - columnheader "Colaborador"
+          - columnheader "Sueldo"
+          - columnheader "Bonos"
+          - columnheader "Comisiones"
+          - columnheader "Descuentos"
+          - columnheader "Total a pagar"
+          - columnheader "Pagado"
+          - columnheader "Saldo pendiente"
+          - columnheader "Estado de pago"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No hay liquidaciones calculadas Tu sueldo aparecerá cuando el administrador prepare la liquidación del mes.":
+          - cell "No hay liquidaciones calculadas Tu sueldo aparecerá cuando el administrador prepare la liquidación del mes.":
+            - paragraph: No hay liquidaciones calculadas
+            - paragraph: Tu sueldo aparecerá cuando el administrador prepare la liquidación del mes.
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

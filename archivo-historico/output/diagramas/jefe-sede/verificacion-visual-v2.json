@@ -1,0 +1,102 @@
+[
+  {
+    "actorConnections": 3,
+    "outside": [],
+    "page": "01 · Centro de Trabajo"
+  },
+  {
+    "actorConnections": 6,
+    "outside": [],
+    "page": "02 · Dashboard"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "03 · Colaboradores"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "04 · Asistencia"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "05 · Puntualidad y Disciplina"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "06 · Registro de Clientes"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "07 · TikTok Live"
+  },
+  {
+    "actorConnections": 6,
+    "outside": [],
+    "page": "08 · Calificaciones"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "09 · SafetyPay"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "10 · Referidos"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "11 · Llamadas"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "12 · Tarjetas Erróneas"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "13 · Bono Liderazgo"
+  },
+  {
+    "actorConnections": 3,
+    "outside": [],
+    "page": "14 · Propuesta de Innovación"
+  },
+  {
+    "actorConnections": 6,
+    "outside": [],
+    "page": "15 · Reportes de Penalidad"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "16 · Falta de Uniforme Completo"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "17 · Indisciplina Recurrente Activa"
+  },
+  {
+    "actorConnections": 6,
+    "outside": [],
+    "page": "18 · Auditoría de Pagos · Equipo"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "19 · Evidencias"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "20 · Mis Bonos y Descuentos"
+  }
+]

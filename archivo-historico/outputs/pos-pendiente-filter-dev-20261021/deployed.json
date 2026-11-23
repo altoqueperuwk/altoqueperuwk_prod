@@ -1,0 +1,18 @@
+{
+  "environment": "development",
+  "at": "2026-10-21T17:16:17.496Z",
+  "report": [
+    {
+      "company": "7",
+      "account": "6",
+      "all": 3,
+      "pendingBefore": 1,
+      "pendingAfter": 2,
+      "paid": 1,
+      "addedIds": [
+        23305
+      ]
+    }
+  ],
+  "committed": true
+}

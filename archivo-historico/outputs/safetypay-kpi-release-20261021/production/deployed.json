@@ -1,0 +1,52 @@
+{
+  "environment": "production",
+  "at": "2026-10-21T10:50:33.966Z",
+  "candidateHash": "449fd31dfadc322e59c9032d2f339c838d543fc2614321f91a3996427bbbc2a8",
+  "historicalComparisons": 50,
+  "current": [
+    {
+      "args": [
+        "23",
+        null,
+        "14",
+        "24"
+      ],
+      "before": {
+        "salidas": 544883.14,
+        "ganancias": 3172.26,
+        "caja_recaudacion": 557244,
+        "empresas_derivadas": [
+          {
+            "monto": 170208.26,
+            "cuenta": "BCP",
+            "empresa": "Hueso Cash S.A."
+          },
+          {
+            "monto": 3136,
+            "cuenta": "BBVA",
+            "empresa": "TwoService (1) S.A."
+          },
+          {
+            "monto": 371538.88,
+            "cuenta": "Interbank",
+            "empresa": "TwoService (1) S.A."
+          }
+        ],
+        "total_transferencia": 306,
+        "gastos_operacionales": 9188.6,
+        "pendiente_transferencia": 0
+      },
+      "after": {
+        "salidas": 0,
+        "ganancias": 0,
+        "caja_recaudacion": 0,
+        "empresas_derivadas": [],
+        "total_transferencia": 0,
+        "gastos_operacionales": 0,
+        "pendiente_transferencia": 18215
+      }
+    }
+  ],
+  "tests": [],
+  "committed": true
+}

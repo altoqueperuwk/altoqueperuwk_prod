@@ -262,10 +262,12 @@ BEGIN
       'tipo_origen', x.linea ->> 'tipo_origen',
       'categoria', x.linea ->> 'categoria',
       'naturaleza', x.linea ->> 'naturaleza',
-      'base_calculo', COALESCE((x.linea ->> 'base_calculo')::numeric, 0),
-      'cantidad', COALESCE((x.linea ->> 'cantidad')::numeric, 1),
-      'tarifa', COALESCE((x.linea ->> 'tarifa')::numeric, 0),
-      'importe', (x.linea ->> 'importe')::numeric
+      -- Comparar con la misma precisión que persiste liquidacion_detalle.
+      -- Una tarifa prorrateada (1200 / 28) no debe invalidar un cálculo intacto.
+      'base_calculo', COALESCE((x.linea ->> 'base_calculo')::numeric, 0)::numeric(16, 4),
+      'cantidad', COALESCE((x.linea ->> 'cantidad')::numeric, 1)::numeric(16, 4),
+      'tarifa', COALESCE((x.linea ->> 'tarifa')::numeric, 0)::numeric(16, 6),
+      'importe', (x.linea ->> 'importe')::numeric(14, 2)
     ) ORDER BY x.linea ->> 'clave_origen'), '[]'::jsonb)
     INTO v_firma_simulada
     FROM jsonb_array_elements(v_simulacion -> 'detalles') AS x(linea);

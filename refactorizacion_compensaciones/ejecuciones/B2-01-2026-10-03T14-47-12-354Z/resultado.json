@@ -1,0 +1,326 @@
+{
+  "block": "B2-01",
+  "environment": "development",
+  "applied": true,
+  "checks": [
+    {
+      "name": "acl_anon",
+      "actual": false
+    },
+    {
+      "name": "acl_authenticated",
+      "actual": true
+    },
+    {
+      "name": "febrero_completo",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "medio_mes",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "name": "solo_domingo",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_dias",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "rango_inverso",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "inicio_null",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "sin_calendario",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "independiente_timezone",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "name": "sin_huellero_bloquea_presencial",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "mes_completo_importe",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "mes_completo_sin_bloqueos",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ausencia_descuenta_dia",
+      "actual": 1150,
+      "expected": 1150
+    },
+    {
+      "name": "justificado_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_infla_sueldo",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "domingo_no_oculta_dia_faltante",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "alta_medio_mes",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "cese_tramo",
+      "actual": 300,
+      "expected": 300
+    },
+    {
+      "name": "part_am_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "part_pm_usa_sueldo_configurado",
+      "actual": 600,
+      "expected": 600
+    },
+    {
+      "name": "virtual_sin_huellero_pagable",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "virtual_sin_bloqueo_asistencia",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "virtual_no_recibe_penalidad_minutos",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_genera_ausencias_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "huellero_no_actualiza_virtuales",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "compatibilidad_calendario_virtual",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "ficha_total",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "ficha_usuario_fk",
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "name": "ficha_sueldo_publicado",
+      "actual": 1200,
+      "expected": 1200
+    },
+    {
+      "name": "ficha_no_liquidacion",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "ficha_refrigerio",
+      "actual": 60,
+      "expected": 60
+    },
+    {
+      "name": "ficha_admin_crear",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ficha_admin_editar",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ficha_banco_sin_cuentas",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "ficha_pagina_fuera",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "ficha_busqueda",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "ficha_no_usa_borrador",
+      "actual": "SIN_MATRIZ_PUBLICADA",
+      "expected": "SIN_MATRIZ_PUBLICADA"
+    },
+    {
+      "name": "ficha_borrador_sueldo_null",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "ficha_regla_especifica",
+      "actual": 1400,
+      "expected": 1400
+    },
+    {
+      "name": "ficha_tarifa_diaria_no_mensual",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "ficha_tarifa_diaria",
+      "actual": 50,
+      "expected": 50
+    },
+    {
+      "name": "ficha_sueldo_coincide_motor",
+      "actual": 1600,
+      "expected": 1600
+    },
+    {
+      "name": "ficha_advierte_excepcion",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ficha_cuenta_enmascarada",
+      "actual": "******7890",
+      "expected": "******7890"
+    },
+    {
+      "name": "ficha_cci_enmascarado",
+      "actual": "********4455",
+      "expected": "********4455"
+    },
+    {
+      "name": "ficha_no_exporta_numero_completo",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "ficha_cuenta_vencida",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "ficha_sin_asignacion",
+      "actual": "SIN_ASIGNACION",
+      "expected": "SIN_ASIGNACION"
+    },
+    {
+      "name": "ficha_sede_aislada",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "ficha_sede_id",
+      "actual": "-92003",
+      "expected": "-92003"
+    },
+    {
+      "name": "ficha_sin_permiso_financiero",
+      "actual": "DATOS_RESTRINGIDOS",
+      "expected": "DATOS_RESTRINGIDOS"
+    },
+    {
+      "name": "ficha_sin_reglas_filtradas",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "ficha_alcance_financiero_independiente",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "ficha_filtro_no_amplia_sede",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "ficha_propio_id",
+      "actual": "-93001",
+      "expected": "-93001"
+    },
+    {
+      "name": "ficha_propio_no_edita",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "ficha_propio_no_crea",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "ficha_financiero_propio",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ficha_propio_id_ajeno",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "ficha_sin_permiso_rechazada",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "ficha_sin_sesion_rechazada",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "integridad",
+      "actual": 0
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\B2-01-2026-10-03T14-47-12-354Z",
+  "change": {
+    "file": "21.compensaciones_asignaciones_cuentas_funciones.sql",
+    "name": "f_get_tb_compensacion_colaborador_ficha",
+    "sha256": "1faf14f8145ae828d84384c228dddc6fbbdd4c51004bb0a44ecc061c7da30d7a"
+  },
+  "status": "committed"
+}

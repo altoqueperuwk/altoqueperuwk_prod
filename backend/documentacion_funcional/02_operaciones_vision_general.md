@@ -1,97 +1,37 @@
-# 02. Operaciones: Vision General
+# Operaciones — Visión General Vigente
 
-> **Estado vigente 04/09/2026:** Para el mapa completo consultar primero
-> [`36_mapa_funcional_vigente_2026-09.md`](36_mapa_funcional_vigente_2026-09.md),
-> y luego
-> [`backend/CONTEXTO_GENERAL_BACKEND.md`](../CONTEXTO_GENERAL_BACKEND.md) y
-> [`src/CONTEXTO_GENERAL_FRONTEND.md`](../../src/CONTEXTO_GENERAL_FRONTEND.md).
-> Este documento conserva la separacion conceptual de familias, pero la pantalla
-> bancaria actual usa las vistas `Efectivizacion TC`, `Pago Deuda TC` y `Movimientos`.
+Corte: 12/11/2026, America/Lima. Contraste de código local; no se ejecutó SQL, no se consultó una base ni se certificó producción durante esta revisión documental.
 
-## Objetivo del dominio
+## Flujo y dominios
 
-`operaciones` concentra los flujos transaccionales del negocio. En el sistema compacto nuevo no debe documentarse como un modulo unico y monolitico, sino como 3 familias de negocio con responsabilidades distintas.
+La web registra clientes y procesos comerciales por efectivización bancaria, SafetyPay, POS, Link Pago y Pago Deuda. El estado de una operación, la disponibilidad de su depósito, el movimiento de caja y un beneficio laboral tienen fuentes distintas.
 
-## Familias oficiales de operaciones
+| Dominio | Fuente principal | Responsabilidad |
+| --- | --- | --- |
+| Operación comercial | tb_operacion_proceso | Servicio, cliente, participantes, rutas, estado, importes, referencias y etapas. |
+| Movimiento | tb_operacion_caja | Impacto financiero trazable, origen y reversa; no acredita por sí solo ejecución bancaria externa. |
+| Caja viva | tb_caja_operativa | Saldo y acumulados del ciclo actual. |
+| Resumen/ruta | tb_ruta_operacion_kpi y lectores específicos | KPI según ruta/contexto y consulta. |
+| Cierre | tb_caja_operativa_cierre y vínculos/snapshots | Fuente histórica protegida; distinta de caja viva. |
 
-La division aprobada es:
+Registro manual/importación → proceso pendiente → atención/pago autorizado → movimientos/consulta y, cuando corresponda, cierre. Derivar una operación o crear etapas de Pago Deuda no crea nuevos clientes ni permite contar varias veces el mismo negocio.
 
-1. `efectivizacion-bancaria`
-2. `efectivizacion-asistida`
-3. `pago-deuda`
+## Entradas reales
 
-## Regla conceptual clave
+BCP, BBVA, Scotiabank, BanBif, Interbank y SafetyPay montan BancariaPage; POS/Link Pago montan AsistidaPage. Pago Deuda tiene tres aliases que montan la misma página. Consultar [mapa de rutas](36_mapa_funcional_vigente_2026-09.md).
+Las opciones visibles dependen de permisos. Los seguimientos globales y la bandeja de recordatorios son consultas/tareas complementarias; no son otra operación de pago.
 
-No todas las rutas de `operaciones` tienen el mismo comportamiento:
+## Regla de cambio
 
-- algunas tienen caja inicial propia, apertura/cierre, Excel y flujo completo;
-- otras registran operaciones o solicitudes sin caja propia;
-- otras dependen de una ruta bancaria destino para materializar el impacto financiero.
+Un cambio de saldo debe preservar movimientos, KPI, reversa y cierre. Una mejora de filtro no autoriza ampliar operaciones devueltas. No eliminar movimientos para corregir la apariencia de una bandeja.
+No reinstalar todos los SQL como una secuencia universal. Revisar la definición/contrato y el [índice de evoluciones](../backend_implementacion/00.indice_backend_implementacion.md).
 
-Por eso no se debe volver a agrupar todo bajo un solo `features/operaciones/` sin separacion clara.
+## Lectura por tarea
 
-## Rutas por familia
-
-### `efectivizacion-bancaria`
-
-- `bcp`
-- `bbva`
-- `scotiabank`
-- `interbank`
-- `banbif`
-- `safetypay`
-
-### `efectivizacion-asistida`
-
-- `link pago`
-- `pos`
-
-Regla actual:
-
-- `/operaciones/pos` y `/operaciones/linkpago` no tienen caja operativa ni cierre;
-- consultan historial por `fecha_registro`;
-- sus KPIs son informativos y salen desde `tb_operacion_proceso`;
-- POS envia solicitudes al banco destino y se atiende en el tab `POS` de ese banco;
-- Link Pago cambia estado sin crear movimientos de caja.
-
-### `pago-deuda`
-
-- `pago deuda`
-
-## Estructura frontend objetivo
-
-El frontend nuevo debe nacer dividido en 2 modulos raiz:
-
-- `features/operaciones/efectivizacion/`
-- `features/operaciones/pago-deuda/`
-
-Y dentro de `features/operaciones/efectivizacion/` se deben separar internamente las 2 variantes reales:
-
-- `bancaria/`
-- `asistida/`
-- `shared/`
-
-Y ademas apoyarse en carpetas transversales:
-
-- `ui/`
-- `hooks/`
-- `services/`
-- `schemas/`
-- `utils/`
-
-## Relacion con otros dominios
-
-- `sistema` alimenta catalogos, empresas, cuentas y reglas;
-- `operaciones` usa esas estructuras para ejecutar transacciones;
-- `seguimientos` observara el estado operativo;
-- `dashboard` observara el impacto real sobre cajas;
-- `reportes` consolidara resultados.
-
-## Resultado esperado para otra IA
-
-Otra IA debe salir de este documento entendiendo que:
-
-- `operaciones` tiene 3 familias reales de negocio;
-- el frontend solo tiene 2 modulos raiz: `efectivizacion` y `pago-deuda`;
-- `efectivizacion-asistida` no es una tercera raiz tecnica, sino una variante interna de `efectivizacion`;
-- y volver a meter todo en una sola capa seria un error de arquitectura.
+- [Bancaria e importaciones](03_operaciones_efectivizacion_bancaria.md).
+- [POS/Link Pago](04_operaciones_efectivizacion_asistida.md).
+- [Pago Deuda](05_operaciones_pago_deuda.md).
+- [Caja y cierre](34_cajas_operativas_modal_y_cierre.md).
+- [Recaudación](recaudacion-estado-vigente.md).
+- [Reportes y métricas](08_reportes_contrato_futuro.md).
+- [Validación y despliegue](verificacion-y-despliegue-vigentes.md).

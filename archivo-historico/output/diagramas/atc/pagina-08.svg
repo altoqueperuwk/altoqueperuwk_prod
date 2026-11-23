@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1670" role="group" aria-label="08 · Referidos"><defs><marker id="arrow-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="53" y="54" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#0F172A">08 · Referidos</text>
+<text x="53" y="92" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#475569">/compensaciones/referidos</text>
+<text x="53" y="125" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#334155">PDF p. 2: Referido; comisión sobre efectivización elegible.</text>
+<text x="53" y="156" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#475569">Color punteado: actor → primer paso. El título y color de cada caja identifican sus demás intervenciones.</text>
+<g class="actor-control" data-role="A" data-label="Atención al Cliente" data-color="#2563EB" role="button" tabindex="0" aria-label="Resaltar Atención al Cliente" aria-pressed="false"><rect class="actor-hit" x="50" y="172" width="278" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#2563EB" stroke-width="2"><circle cx="75" cy="189" r="9"/><path d="M75,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="111" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2563EB">Atención al Cliente</text>
+</g>
+<g class="actor-control" data-role="S" data-label="Sistema automático" data-color="#7C3AED" role="button" tabindex="0" aria-label="Resaltar Sistema automático" aria-pressed="false"><rect class="actor-hit" x="334" y="172" width="278" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#7C3AED" stroke-width="2"><circle cx="359" cy="189" r="9"/><path d="M359,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="395" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#7C3AED">Sistema automático</text>
+</g>
+<g class="actor-control" data-role="P" data-label="Área de Pagos" data-color="#BE123C" role="button" tabindex="0" aria-label="Resaltar Área de Pagos" aria-pressed="false"><rect class="actor-hit" x="618" y="172" width="278" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#BE123C" stroke-width="2"><circle cx="643" cy="189" r="9"/><path d="M643,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="679" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#BE123C">Área de Pagos</text>
+</g>
+<g class="actor-control" data-role="J" data-label="Jefe de Tienda / Sede" data-color="#B45309" role="button" tabindex="0" aria-label="Resaltar Jefe de Tienda / Sede" aria-pressed="false"><rect class="actor-hit" x="902" y="172" width="278" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#B45309" stroke-width="2"><circle cx="927" cy="189" r="9"/><path d="M927,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="963" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#B45309">Jefe de Tienda / Sede</text>
+</g>
+<g class="actor-control" data-role="D" data-label="Administración / Gerencia" data-color="#0F766E" role="button" tabindex="0" aria-label="Resaltar Administración / Gerencia" aria-pressed="false"><rect class="actor-hit" x="1186" y="172" width="278" height="82" rx="10" fill="transparent" stroke="transparent"/><g fill="none" stroke="#0F766E" stroke-width="2"><circle cx="1211" cy="189" r="9"/><path d="M1211,198v27m-18,-20h36m-18,20l-16,17m16,-17l16,17"/></g>
+<text x="1247" y="200" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#0F766E">Administración / Gerencia</text>
+</g>
+<defs><marker id="actor-arrow-7-A" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#2563EB" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-7-S" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#7C3AED" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-7-P" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#BE123C" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-7-J" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#B45309" stroke-width="1.5"/></marker></defs>
+<defs><marker id="actor-arrow-7-D" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#0F766E" stroke-width="1.5"/></marker></defs>
+<polyline class="actor-edge" data-role="A" data-actor="A" data-target="a" points="93,205 102,205 102,275 357,275 357,332 104,332 104,350" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-7-A)"/>
+<polyline class="actor-edge" data-role="S" data-actor="S" data-target="b" points="377,205 386,205 386,282 734,282 734,332 570,332 570,350" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-7-S)"/>
+<polyline class="actor-edge" data-role="P" data-actor="P" data-target="f" points="661,205 670,205 670,289 1111,289 1111,622 1214,622 1214,640" fill="none" stroke="#BE123C" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-7-P)"/>
+<polyline class="actor-edge" data-role="J" data-actor="J" data-target="h" points="945,205 954,205 954,296 748,296 748,912 474,912 474,930" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-7-J)"/>
+<polyline class="actor-edge" data-role="D" data-actor="D" data-target="j" points="1229,205 1238,205 1238,303 1125,303 1125,1057 1214,1057 1214,1075" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="2 5" marker-end="url(#actor-arrow-7-D)"/>
+<g class="flow-edge" data-source="a" data-target="b"><polyline points="350,400 420,400" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+</g>
+<g class="flow-edge" data-source="b" data-target="c"><polyline points="570,450 570,472 200,472 200,495" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+<g><rect x="374.2" y="455" width="21.6" height="19" fill="white"/><text x="385" y="469" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">No</text></g>
+</g>
+<g class="flow-edge" data-source="c" data-target="a"><polyline points="200,495 200,450" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-7)"/>
+<g><rect x="128" y="455.5" width="144" height="19" fill="white"/><text x="200" y="469.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Después de registrar</text></g>
+</g>
+<g class="flow-edge" data-source="b" data-target="d"><polyline points="570,450 570,472 940,472 940,495" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+<g><rect x="744.2" y="455" width="21.6" height="19" fill="white"/><text x="755" y="469" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Sí</text></g>
+</g>
+<g class="flow-edge" data-source="d" data-target="e"><polyline points="940,595 940,640" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+</g>
+<g class="flow-edge" data-source="e" data-target="g"><polyline points="940,740 940,785" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+</g>
+<g class="flow-edge" data-source="f" data-target="g"><polyline points="1310,740 1310,762 940,762 940,785" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+<g><rect x="1076.8" y="745" width="96.39999999999999" height="19" fill="white"/><text x="1125" y="759" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Pago elegible</text></g>
+</g>
+<g class="flow-edge" data-source="g" data-target="h"><polyline points="940,885 940,907 570,907 570,930" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+</g>
+<g class="flow-edge" data-source="h" data-target="i"><polyline points="570,1030 570,1075" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+</g>
+<g class="flow-edge" data-source="i" data-target="j"><polyline points="720,1125 1160,1125" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+<g><rect x="929.2" y="1046" width="21.6" height="19" fill="white"/><text x="940" y="1060" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">Sí</text></g>
+</g>
+<g class="flow-edge" data-source="i" data-target="k"><polyline points="570,1175 570,1197 940,1197 940,1220" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+<g><rect x="717" y="1180" width="76" height="19" fill="white"/><text x="755" y="1194" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#334155">No: decide</text></g>
+</g>
+<g class="flow-edge" data-source="j" data-target="k"><polyline points="1310,1175 1310,1197 940,1197 940,1220" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+</g>
+<g class="flow-edge" data-source="k" data-target="l"><polyline points="940,1320 940,1342 570,1342 570,1365" fill="none" stroke="#475569" stroke-width="1.8"  marker-end="url(#arrow-7)"/>
+</g>
+<g class="flow-node" data-node-id="a" data-role="A">
+<rect x="50" y="350" width="300" height="100" rx="30" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="200" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Atención al Cliente</text>
+<text x="200" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Identificar al cliente referido ya</text>
+<text x="200" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">registrado</text>
+</g>
+<g class="flow-node" data-node-id="b" data-role="S">
+<polygon points="570,350 720,400 570,450 420,400" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="570" y="387" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="570" y="405" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">¿Existe el cliente y puede</text>
+<text x="570" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">registrar este referido?</text>
+</g>
+<g class="flow-node" data-node-id="c" data-role="A">
+<rect x="50" y="495" width="300" height="100" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="200" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Atención al Cliente</text>
+<text x="200" y="550" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Si no existe, registrarlo primero en</text>
+<text x="200" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Registro de Clientes</text>
+</g>
+<g class="flow-node" data-node-id="d" data-role="A">
+<rect x="790" y="495" width="300" height="100" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="940" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Atención al Cliente</text>
+<text x="940" y="550" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Declarar referido, monto / banco y</text>
+<text x="940" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">notas; Guardar</text>
+</g>
+<g class="flow-node" data-node-id="e" data-role="S">
+<rect x="790" y="640" width="300" height="100" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="940" y="677" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="940" y="695" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Conservar caso propio pendiente;</text>
+<text x="940" y="713" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">controlar duplicados y reintentos</text>
+</g>
+<g class="flow-node" data-node-id="f" data-role="P">
+<rect x="1160" y="640" width="300" height="100" rx="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+<text x="1310" y="677" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Área de Pagos</text>
+<text x="1310" y="695" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Completar una efectivización</text>
+<text x="1310" y="713" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">elegible del cliente</text>
+</g>
+<g class="flow-node" data-node-id="g" data-role="S">
+<rect x="790" y="785" width="300" height="100" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="940" y="822" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="940" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Relacionar fuente, monto válido y</text>
+<text x="940" y="858" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">sustento de conversación</text>
+</g>
+<g class="flow-node" data-node-id="h" data-role="J">
+<rect x="420" y="930" width="300" height="100" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="570" y="967" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Jefe de Tienda / Sede</text>
+<text x="570" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Revisar origen y operación sin ser</text>
+<text x="570" y="1003" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">beneficiario / autor</text>
+</g>
+<g class="flow-node" data-node-id="i" data-role="J">
+<polygon points="570,1075 720,1125 570,1175 420,1125" fill="#FEF3C7" stroke="#B45309" stroke-width="1.6"/>
+<text x="570" y="1112" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Jefe de Tienda / Sede</text>
+<text x="570" y="1130" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">¿Hay conflicto o</text>
+<text x="570" y="1148" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">escalamiento?</text>
+</g>
+<g class="flow-node" data-node-id="j" data-role="D">
+<rect x="1160" y="1075" width="300" height="100" rx="12" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+<text x="1310" y="1121" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Administración / Gerencia</text>
+<text x="1310" y="1139" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Resolver con revisión independiente</text>
+</g>
+<g class="flow-node" data-node-id="k" data-role="S">
+<rect x="790" y="1220" width="300" height="100" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="940" y="1257" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sistema automático</text>
+<text x="940" y="1275" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Reconocer comisión por regla vigente</text>
+<text x="940" y="1293" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">o registrar rechazo / motivo</text>
+</g>
+<g class="flow-node" data-node-id="l" data-role="A">
+<rect x="420" y="1365" width="300" height="100" rx="30" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="570" y="1402" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0F172A">Atención al Cliente</text>
+<text x="570" y="1420" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">Consultar vínculos, decisión y</text>
+<text x="570" y="1438" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#0F172A">comisión en su Dashboard</text>
+</g>
+<text x="53" y="1549" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#334155">• Referencia PDF: 0.40%, sujeto a la efectivización con comisión del 1%. El servidor determina base e importe; el monto declarado no basta.</text>
+<text x="53" y="1569" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#334155">• No toda operación del DNI califica. Guardar no aprueba; una reversa invalida / corrige la fuente conforme al estado financiero.</text>
+<text x="53" y="1589" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#334155">• Un enlace de conversación es evidencia manual, no integración real de Pancake. No repetir el mismo concepto para cobrar dos veces.</text>
+</svg>

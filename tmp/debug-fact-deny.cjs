@@ -1,0 +1,1 @@
+const fs=require('node:fs');let p='refactorizacion_compensaciones/scripts/facturacion-development.cjs',s=fs.readFileSync(p,'utf8');s=s.replace('assert.match(cause.message, pattern);','if (!pattern.test(cause.message)) console.error("Unexpected denial category: " + cause.message.replace(/[0-9]{4,}/g,"[id]"));\n    assert.match(cause.message, pattern);');fs.writeFileSync(p,s);

@@ -1,0 +1,103 @@
+{
+  "environment": "development",
+  "functions": [
+    "f_post_tb_compensacion_evento_enviar",
+    "f_post_compensacion_tarjeta_tercero"
+  ],
+  "checks": [
+    {
+      "name": "pendiente",
+      "ok": true
+    },
+    {
+      "name": "beneficiario_sesion",
+      "ok": true
+    },
+    {
+      "name": "registrador_sesion",
+      "ok": true
+    },
+    {
+      "name": "fecha_detectada",
+      "ok": true
+    },
+    {
+      "name": "notas",
+      "ok": true
+    },
+    {
+      "name": "declaracion_no_adjunto",
+      "ok": true
+    },
+    {
+      "name": "reintento_id",
+      "ok": true
+    },
+    {
+      "name": "un_solo_envio",
+      "ok": true
+    },
+    {
+      "name": "payload_distinto",
+      "ok": true
+    },
+    {
+      "name": "dni_invalido",
+      "ok": true
+    },
+    {
+      "name": "nombre_vacio",
+      "ok": true
+    },
+    {
+      "name": "fecha_futura",
+      "ok": true
+    },
+    {
+      "name": "notas_largas",
+      "ok": true
+    },
+    {
+      "name": "autoaprobacion",
+      "ok": true
+    },
+    {
+      "name": "envio_fallido",
+      "ok": true
+    },
+    {
+      "name": "sin_borrador_residual",
+      "ok": true
+    },
+    {
+      "name": "sin_colaborador",
+      "ok": true
+    },
+    {
+      "name": "sin_permiso_registro",
+      "ok": true
+    },
+    {
+      "name": "authenticated_registra",
+      "ok": true
+    },
+    {
+      "name": "anon_denegado",
+      "ok": true
+    },
+    {
+      "name": "bono_10",
+      "ok": true
+    },
+    {
+      "name": "rechazo_sin_motivo",
+      "ok": true
+    },
+    {
+      "name": "rechazo_con_motivo",
+      "ok": true
+    }
+  ],
+  "fixtureChecks": 25,
+  "fixturesRolledBack": true
+}

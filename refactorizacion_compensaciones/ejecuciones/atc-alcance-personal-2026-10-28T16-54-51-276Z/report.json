@@ -1,0 +1,16 @@
+{
+  "development": true,
+  "applied": true,
+  "checks": [
+    "blocked-even-with-old-permission",
+    "own-only-contexts-and-no-approval-payment",
+    "catalog-innovation-own-selector-and-award-summary-still-work",
+    "migration-idempotent-only-target-atc-no-economic-changes",
+    "cannot-reassign-removed-screens-to-atc",
+    "specific-captures-still-work-after-migration",
+    "catalog-denied-without-specific-active-permission"
+  ],
+  "permissionsDeactivated": 4,
+  "fixturesReverted": true,
+  "productionTouched": false
+}

@@ -1,0 +1,11 @@
+{
+  "development": true,
+  "rollback": true,
+  "tests": [
+    "SafetyPay: registro y edición de la misma operación pendiente, duplicado rechazado",
+    "SafetyPay: otro ATC y estado Pagado no permiten edición/eliminación",
+    "SafetyPay: eliminación pendiente conserva recuperación en Eliminados",
+    "Calificaciones: solo servicios elegibles, selección múltiple idempotente y Visualizar sin autoaprobación",
+    "Calificaciones: otro ATC no consulta operaciones de la calificación ajena"
+  ]
+}

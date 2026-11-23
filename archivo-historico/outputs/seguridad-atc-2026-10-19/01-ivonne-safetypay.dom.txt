@@ -1,0 +1,99 @@
+- complementary:
+  - button "Cerrar menu":
+  - button "Al Toque Peru":
+    - generic: Al Toque Peru
+  - list:
+    - generic "Operaciones":
+      - generic: Operaciones
+    - generic "Atencion al Cliente":
+      - generic: Atencion al Cliente
+    - generic "Vista general":
+      - generic: Vista general
+    - generic "Personal":
+      - generic: Personal
+    - generic "Gestión comercial":
+      - generic: Gestión comercial
+    - list:
+      - link "Mis atenciones":
+        - /url: /compensaciones/atenciones
+        - generic: Mis atenciones
+      - link "Llamadas":
+        - /url: /compensaciones/llamadas
+        - generic: Llamadas
+      - link "Referidos":
+        - /url: /compensaciones/referidos
+        - generic: Referidos
+      - link "Tarjetas erróneas":
+        - /url: /compensaciones/tarjetas-erroneas
+        - generic: Tarjetas erróneas
+      - link "Meta SafetyPay":
+        - /url: /compensaciones/otros-bonos/meta_sede_safetypay
+        - generic: Meta SafetyPay
+    - generic "Innovación y redes":
+      - generic: Innovación y redes
+    - generic "Control":
+      - generic: Control
+    - generic "Liquidaciones":
+      - generic: Liquidaciones
+  - button "Bandeja":
+    - generic: Bandeja
+  - button "Dark mode":
+    - generic: Dark mode
+  - button "Cerrar sesión":
+    - generic: Cerrar sesión
+  - generic: I
+  - paragraph: Atención al Cliente
+  - paragraph: atc_ivonne
+- banner:
+  - button "Abrir menu" [active]:
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Otros bonos
+    - generic: Meta sede safetypay
+- main:
+  - heading "Cumplimiento de meta de sede SafetyPay" [level=1]
+  - paragraph: Consulta tu avance y los resultados registrados por administración.
+  - generic: Mes
+  - textbox "Mes": 2026-10
+  - button "Actualizar":
+    - generic: Actualizar
+  - heading "Mis operaciones SafetyPay" [level=2]
+  - button "Registrar SafetyPay":
+    - generic: Registrar SafetyPay
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Operación Documento Monto Comunidad Depósito Estado":
+          - columnheader "Operación"
+          - columnheader "Documento"
+          - columnheader "Monto"
+          - columnheader "Comunidad"
+          - columnheader "Depósito"
+          - columnheader "Estado"
+      - rowgroup:
+        - row "654564 47356534 S/ 500.00 ATK1 18/10/2026 Pagada · válida":
+          - cell "654564"
+          - cell "47356534"
+          - cell "S/ 500.00"
+          - cell "ATK1"
+          - cell "18/10/2026"
+          - cell "Pagada · válida"
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:
+  - heading "Período de sueldo pendiente" [level=2]
+  - term: Objetivo de la sede
+  - definition: S/ 500,000.00
+  - term: Monto efectivizado SafetyPay
+  - definition: S/ 0.00
+  - term: Avance
+  - definition: 0.00%
+  - paragraph: "Fuente: operaciones SafetyPay pagadas de tu sede. 0 operaciones. Objetivo heredado de 2026-09."
+  - paragraph: "Mi bono provisional: —"
+  - paragraph: El avance no acredita un pago. La elegibilidad y el importe definitivo se confirman en Sueldos.
+  - heading "Mis resultados registrados" [level=2]
+  - paragraph: Sin resultados registrados para ti en este mes.

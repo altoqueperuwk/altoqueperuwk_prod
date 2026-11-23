@@ -1,0 +1,532 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Operaciones
+    - generic: BBVA
+- main:
+  - button "Cierre":
+    - generic: Cierre
+  - button "Sin Cierre de Caja Historial de cierres":
+    - paragraph: Sin Cierre de Caja
+  - combobox
+  - button "Descargar":
+    - generic: Descargar
+  - button "Configuracion":
+    - generic: Configuracion
+  - tablist "Empresas de ruta":
+    - tab "A Cuenta WK S.A." [selected]:
+      - generic: A Cuenta WK S.A.
+    - tab "Abitex S.A.":
+      - generic: Abitex S.A.
+    - tab "Capital Nova S.A.":
+      - generic: Capital Nova S.A.
+    - tab "Fluxopay S.A.":
+      - generic: Fluxopay S.A.
+    - tab "Habita Express S.A.":
+      - generic: Habita Express S.A.
+    - tab "Impulsa Capital Corp S.A.":
+      - generic: Impulsa Capital Corp S.A.
+    - tab "TwoService (1) S.A.":
+      - generic: TwoService (1) S.A.
+  - paragraph: Caja Inicial
+  - paragraph: S/ 0.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - generic: Otros
+  - paragraph: Saldo Banco
+  - paragraph: "-S/ 580.00"
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - generic: Otros
+  - paragraph: Caja Recaudación
+  - paragraph: S/ 33,400.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - paragraph: Ingresos
+  - paragraph: S/ 1,000.00
+  - generic: Otros
+  - paragraph: Ganancias
+  - paragraph: S/ 33.65
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - paragraph: Salidas
+  - paragraph: S/ 34,980.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - generic: Otros
+  - paragraph: Gastos Operacionales
+  - paragraph: S/ 51.30
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - paragraph: Pendiente Transferencia
+  - paragraph: S/ 12,604.00
+  - generic: Efectivizacion
+  - generic: Pago Deuda
+  - heading "Ingreso y Salidas" [level=2]
+  - generic: A Cuenta WK S.A.
+  - generic: BBVA
+  - generic: Movimiento
+  - radiogroup:
+    - radio "Movimiento Salida" [checked]: Ingreso
+    - radio "Salida"
+  - generic: Empresa
+  - combobox "Otra Empresa A Cuenta WK S.A. Abitex S.A. Academia WK S.A. Capital Nova S.A. Fluxopay S.A. Habita Express S.A. Hueso Cash S.A. Impulsa Capital Corp S.A. TwoService (1) S.A. TwoService (2) S.A.":
+    - option "Otra Empresa" [selected]
+    - option "A Cuenta WK S.A."
+    - option "Abitex S.A."
+    - option "Academia WK S.A."
+    - option "Capital Nova S.A."
+    - option "Fluxopay S.A."
+    - option "Habita Express S.A."
+    - option "Hueso Cash S.A."
+    - option "Impulsa Capital Corp S.A."
+    - option "TwoService (1) S.A."
+    - option "TwoService (2) S.A."
+  - generic: Cuenta
+  - combobox "Otra Cuenta" [disabled]:
+    - option "Otra Cuenta" [selected]
+  - generic: Monto
+  - textbox "S/ 0.00"
+  - generic: Concepto
+  - textbox "Concepto"
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - heading "Operacion Efectivizacion" [level=2]
+  - generic: A Cuenta WK S.A.
+  - generic: BBVA
+  - generic: Codigo Operacion
+  - textbox "Codigo Operacion"
+  - generic: Documento
+  - combobox "Tipo documento":
+    - option "DNI" [selected]
+    - option "CE"
+  - textbox "DNI 8 dígitos"
+  - generic: Monto
+  - textbox "S/ 0.00"
+  - generic: Comunidad
+  - combobox "ATK1 ATK50 ATK30 FK BETO30 LUIS30 MARTIN30 CCFVIP REMY JACK30":
+    - option "ATK1" [selected]
+    - option "ATK50"
+    - option "ATK30"
+    - option "FK"
+    - option "BETO30"
+    - option "LUIS30"
+    - option "MARTIN30"
+    - option "CCFVIP"
+    - option "REMY"
+    - option "JACK30"
+  - generic: Fecha depósito
+  - textbox "Fecha depósito": 2026-10-21
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - region "Carga de archivo A Cuenta WK S.A.":
+    - generic: Selecciona o arrastra un archivo
+    - generic: .zip, .xlsx, .xls, .html, .htm, .txt
+    - button "Selecciona o arrastra un archivo .zip, .xlsx, .xls, .html, .htm, .txt"
+    - paragraph: Sin archivo seleccionado
+    - generic: 0 KB
+    - text: Pendiente
+    - generic: 0 filas detectadas
+    - button "Limpiar archivo" [disabled]:
+    - generic: 0%
+    - paragraph: "Procesados: 0"
+    - paragraph: "Omitidos: 0"
+    - paragraph: "Errores: 0"
+    - button "Procesar" [disabled]:
+      - generic: Procesar
+    - button "Cancelar" [disabled]:
+      - generic: Cancelar
+  - tablist "Empresas de ruta":
+    - tab "A Cuenta WK S.A. 1" [selected]:
+      - text: A Cuenta WK S.A.
+      - generic: "1"
+    - tab "Abitex S.A.":
+      - generic: Abitex S.A.
+    - tab "Capital Nova S.A.":
+      - generic: Capital Nova S.A.
+    - tab "Fluxopay S.A.":
+      - generic: Fluxopay S.A.
+    - tab "Habita Express S.A.":
+      - generic: Habita Express S.A.
+    - tab "Impulsa Capital Corp S.A.":
+      - generic: Impulsa Capital Corp S.A.
+    - tab "TwoService (1) S.A.":
+      - generic: TwoService (1) S.A.
+  - tablist "Bandejas operativas":
+    - tab "Efectivización TC 2":
+      - text: Efectivización TC
+      - generic: "2"
+    - tab "Pago Deuda TC 1" [active] [selected]:
+      - text: Pago Deuda TC
+      - generic: "1"
+    - tab "Movimientos":
+      - generic: Movimientos
+    - tab "Eliminados":
+      - generic: Eliminados
+  - textbox "Codigo operacion":
+    - /placeholder: Cod. Operacion
+  - textbox "DNI"
+  - button "Todos":
+    - generic: Todos
+  - button "Solicitado":
+    - generic: Solicitado
+  - button "Transferido":
+    - generic: Transferido
+  - button "Devuelto":
+    - generic: Devuelto
+  - button "Pagado":
+    - generic: Pagado
+  - button "Transferir" [disabled]:
+    - generic: Transferir
+  - button "Derivar" [disabled]:
+    - generic: Derivar
+  - button "Reiniciar" [disabled]:
+    - generic: Reiniciar
+  - table:
+    - rowgroup:
+      - row "Seleccionar pagina Pasos Atencion Cliente DNI Empresa Cuenta Cuenta Cliente Monto Transferencia Cod. Op. Devolucion Empresa Cuenta Monto Devolucion Estado Hora Acciones":
+        - columnheader "Seleccionar pagina":
+          - checkbox "Seleccionar pagina"
+        - columnheader "Pasos"
+        - columnheader "Atencion Cliente"
+        - columnheader "DNI"
+        - columnheader "Empresa Cuenta"
+        - columnheader "Cuenta Cliente"
+        - columnheader "Monto Transferencia"
+        - columnheader "Cod. Op. Devolucion"
+        - columnheader "Empresa Cuenta"
+        - columnheader "Monto Devolucion"
+        - columnheader "Estado"
+        - columnheader "Hora"
+        - columnheader "Acciones"
+    - rowgroup:
+      - row "Seleccionar 23294 4 johnsmendoza Sede Lince Copiar DNI 47356534 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 400.00 4563341 A Cuenta WK S.A. BBVA S/ 400.00 S/ 400.00 Devuelto 09:42 a. m. 20/10/2026 Derivar operacion":
+        - cell "Seleccionar 23294":
+          - checkbox "Seleccionar 23294"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 47356534 Editar DNI":
+          - button "Copiar DNI 47356534": "47356534"
+          - button "Editar DNI" [disabled]:
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 400.00"
+        - cell "4563341":
+          - generic: "4563341"
+        - cell "A Cuenta WK S.A. BBVA S/ 400.00":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+          - generic: S/ 400.00
+        - cell "S/ 400.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "09:42 a. m. 20/10/2026":
+          - generic: 09:42 a. m.
+          - generic: 20/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23296 johnsmendoza Sede Lince Copiar DNI 47356534 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 4,000.00 789456465 A Cuenta WK S.A. BBVA S/ 4,000.00 S/ 4,000.00 Pagado 09:42 a. m. 20/10/2026 Derivar operacion":
+        - cell "Seleccionar 23296":
+          - checkbox "Seleccionar 23296"
+        - cell:
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4":
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 47356534 Editar DNI":
+          - button "Copiar DNI 47356534": "47356534"
+          - button "Editar DNI" [disabled]:
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 4,000.00"
+        - cell "789456465":
+          - generic: "789456465"
+        - cell "A Cuenta WK S.A. BBVA S/ 4,000.00":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+          - generic: S/ 4,000.00
+        - cell "S/ 4,000.00"
+        - cell "Pagado":
+          - button "Pagado" [disabled]:
+            - generic: Pagado
+        - cell "09:42 a. m. 20/10/2026":
+          - generic: 09:42 a. m.
+          - generic: 20/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23298 3 4 johnsmendoza Sede Lince Copiar DNI 47356534 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 4,000.00 - - S/ 0.00 Transferido 09:42 a. m. 20/10/2026 Derivar operacion":
+        - cell "Seleccionar 23298":
+          - checkbox "Seleccionar 23298"
+        - cell "3 4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3": "3"
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 47356534 Editar DNI":
+          - button "Copiar DNI 47356534": "47356534"
+          - button "Editar DNI":
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 4,000.00"
+        - cell "-"
+        - cell "-"
+        - cell "S/ 0.00"
+        - cell "Transferido":
+          - button "Transferido" [disabled]:
+            - generic: Transferido
+        - cell "09:42 a. m. 20/10/2026":
+          - generic: 09:42 a. m.
+          - generic: 20/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23300 2 3 4 johnsmendoza Sede Lince Copiar DNI 47356534 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 8,000.00 - - S/ 0.00 Solicitado 09:43 a. m. 20/10/2026 Derivar operacion":
+        - cell "Seleccionar 23300":
+          - checkbox "Seleccionar 23300"
+        - cell "2 3 4":
+          - generic "Paso 1":
+          - generic "Paso 2": "2"
+          - generic "Paso 3": "3"
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 47356534 Editar DNI":
+          - button "Copiar DNI 47356534": "47356534"
+          - button "Editar DNI":
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 8,000.00"
+        - cell "-"
+        - cell "-"
+        - cell "S/ 0.00"
+        - cell "Solicitado":
+          - button "Solicitado":
+            - generic: Solicitado
+        - cell "09:43 a. m. 20/10/2026":
+          - generic: 09:43 a. m.
+          - generic: 20/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion":
+      - row "Seleccionar 23320 4 johnsmendoza Sede Lince Copiar DNI 10041263 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 5,000.00 4565465 A Cuenta WK S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:51 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23320":
+          - checkbox "Seleccionar 23320"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10041263 Editar DNI":
+          - button "Copiar DNI 10041263": "10041263"
+          - button "Editar DNI" [disabled]:
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "4565465":
+          - generic: "4565465"
+        - cell "A Cuenta WK S.A. BBVA S/ 5,000.00":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:51 a. m. 21/10/2026":
+          - generic: 04:51 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23322 4 johnsmendoza Sede Lince Copiar DNI 10048409 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 5,000.00 53656456 A Cuenta WK S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:51 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23322":
+          - checkbox "Seleccionar 23322"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10048409 Editar DNI":
+          - button "Copiar DNI 10048409": "10048409"
+          - button "Editar DNI" [disabled]:
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "53656456":
+          - generic: "53656456"
+        - cell "A Cuenta WK S.A. BBVA S/ 5,000.00":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:51 a. m. 21/10/2026":
+          - generic: 04:51 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23324 4 johnsmendoza Sede Lince Copiar DNI 10052574 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 5,000.00 44654564 A Cuenta WK S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23324":
+          - checkbox "Seleccionar 23324"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10052574 Editar DNI":
+          - button "Copiar DNI 10052574": "10052574"
+          - button "Editar DNI" [disabled]:
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "44654564":
+          - generic: "44654564"
+        - cell "A Cuenta WK S.A. BBVA S/ 5,000.00":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23326 4 johnsmendoza Sede Lince Copiar DNI 10054244 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 5,000.00 4564564 A Cuenta WK S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23326":
+          - checkbox "Seleccionar 23326"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10054244 Editar DNI":
+          - button "Copiar DNI 10054244": "10054244"
+          - button "Editar DNI" [disabled]:
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "4564564":
+          - generic: "4564564"
+        - cell "A Cuenta WK S.A. BBVA S/ 5,000.00":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:
+      - row "Seleccionar 23328 4 johnsmendoza Sede Lince Copiar DNI 10056380 Editar DNI A Cuenta WK S.A. BBVA BBVA S/ 5,000.00 456456456 A Cuenta WK S.A. BBVA S/ 5,000.00 S/ 5,000.00 Devuelto 04:52 a. m. 21/10/2026 Derivar operacion":
+        - cell "Seleccionar 23328":
+          - checkbox "Seleccionar 23328"
+        - cell "4":
+          - generic "Paso 1":
+          - generic "Paso 2":
+          - generic "Paso 3":
+          - generic "Paso 4": "4"
+        - cell "johnsmendoza Sede Lince":
+          - generic "johnsmendoza":
+            - generic: johnsmendoza
+          - generic "Sede Lince":
+            - generic: Sede Lince
+        - cell "Copiar DNI 10056380 Editar DNI":
+          - button "Copiar DNI 10056380": "10056380"
+          - button "Editar DNI" [disabled]:
+        - cell "A Cuenta WK S.A. BBVA":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+        - cell "BBVA":
+          - generic: BBVA
+        - cell "S/ 5,000.00"
+        - cell "456456456":
+          - generic: "456456456"
+        - cell "A Cuenta WK S.A. BBVA S/ 5,000.00":
+          - generic: A Cuenta WK S.A.
+          - generic: BBVA
+          - generic: S/ 5,000.00
+        - cell "S/ 5,000.00"
+        - cell "Devuelto":
+          - button "Devuelto" [disabled]:
+            - generic: Devuelto
+        - cell "04:52 a. m. 21/10/2026":
+          - generic: 04:52 a. m.
+          - generic: 21/10/2026
+        - cell "Derivar operacion":
+          - button "Derivar operacion" [disabled]:

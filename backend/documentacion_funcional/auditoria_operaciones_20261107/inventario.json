@@ -1,0 +1,3480 @@
+{
+  "summary": {
+    "date": "2026-11-07",
+    "scope": "local static sources only",
+    "sourceFiles": 90,
+    "directRpcNames": 119,
+    "transitiveFunctionNames": 145,
+    "sqlDefinitions": 146,
+    "tableNames": 31,
+    "missingDefinitions": [],
+    "duplicateDefinitions": [
+      "f_sync_tb_ruta_operacion_kpi_operacion"
+    ]
+  },
+  "references": {
+    "f_get_tb_ruta_operacion_caja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 102
+      }
+    ],
+    "f_patch_tb_ruta_operacion_caja_principal": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 109
+      }
+    ],
+    "f_get_tb_ruta_operacion_kpi": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 113
+      }
+    ],
+    "f_get_tb_ruta_operacion_kpi_operaciones_v2": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 122
+      }
+    ],
+    "f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 126
+      },
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 341
+      }
+    ],
+    "f_get_tb_ruta_operacion_gastos_salida_v2": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 130
+      },
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 347
+      }
+    ],
+    "f_get_tb_ruta_operacion_ganancias_efectivizacion": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 134
+      }
+    ],
+    "f_get_tb_ruta_operacion_ganancias_efectivizacion_v2": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 138
+      },
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 355
+      }
+    ],
+    "f_get_tb_operacion_bandeja_badges": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 142
+      }
+    ],
+    "f_get_tb_operacion_retencion_bandeja_badges": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 146
+      }
+    ],
+    "f_get_tb_operacion_empresa_badges": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 150
+      }
+    ],
+    "f_get_tb_operacion_retencion_empresa_badges": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 154
+      }
+    ],
+    "f_get_tb_operacion_proceso": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 158
+      }
+    ],
+    "f_get_tb_operacion_bandeja_unificada": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 162
+      },
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 320
+      }
+    ],
+    "f_get_tb_operacion_asistida_kpi": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 166
+      }
+    ],
+    "f_get_tb_operacion_asistida_bandeja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 170
+      }
+    ],
+    "f_get_tb_operacion_retencion_bandeja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 174
+      }
+    ],
+    "f_get_tb_operacion_carga_excel_rollback": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 178
+      }
+    ],
+    "f_delete_tb_operacion_carga_excel_rollback": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 182
+      }
+    ],
+    "f_get_tb_pago_deuda_bandeja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 186
+      },
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 329
+      }
+    ],
+    "f_get_tb_operacion_caja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 190
+      },
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 336
+      }
+    ],
+    "f_post_tb_operacion_caja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 194
+      }
+    ],
+    "f_post_tb_operacion_caja_contraparte": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 198
+      }
+    ],
+    "f_post_tb_operacion_caja_transferencia": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 202
+      }
+    ],
+    "f_delete_tb_operacion_caja_manual": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 206
+      }
+    ],
+    "f_post_tb_operacion_proceso": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 210
+      }
+    ],
+    "f_post_tb_operacion_asistida": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 214
+      }
+    ],
+    "f_post_tb_operacion_asistida_pos_sin_envio": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 218
+      }
+    ],
+    "f_patch_tb_operacion_asistida": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 222
+      }
+    ],
+    "f_patch_tb_operacion_asistida_fecha_deposito": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 226
+      }
+    ],
+    "f_patch_tb_operacion_proceso_base": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 230
+      }
+    ],
+    "f_patch_tb_operacion_proceso_comision_extra": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 234
+      }
+    ],
+    "f_patch_tb_operacion_proceso_comision_recurrente": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 238
+      }
+    ],
+    "f_patch_tb_operacion_proceso_estado": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 242
+      }
+    ],
+    "f_get_tb_operacion_proceso_calculo": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 246
+      }
+    ],
+    "f_sync_tb_ruta_operacion_kpi_caja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 250
+      }
+    ],
+    "f_post_tb_caja_operativa_cierre": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 257
+      }
+    ],
+    "f_post_tb_caja_operativa_cierre_ruta": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 261
+      }
+    ],
+    "f_delete_tb_caja_operativa_cierre_ultimo_dia": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 265
+      }
+    ],
+    "f_get_tb_caja_operativa": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 269
+      }
+    ],
+    "f_get_tb_caja_operativa_cierre": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 273
+      }
+    ],
+    "f_patch_tb_operacion_proceso_pagado": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 277
+      }
+    ],
+    "f_patch_tb_operacion_proceso_pagado_lote": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 281
+      }
+    ],
+    "f_patch_tb_operacion_proceso_reanudar": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 285
+      }
+    ],
+    "f_patch_tb_operacion_proceso_reanudar_lote": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 289
+      }
+    ],
+    "f_patch_tb_operacion_proceso_reanudar_post_cierre": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 293
+      }
+    ],
+    "f_patch_tb_operacion_proceso_eliminar": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 297
+      }
+    ],
+    "f_patch_tb_operacion_proceso_restaurar": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 301
+      }
+    ],
+    "f_patch_tb_operacion_proceso_directo_caja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 305
+      }
+    ],
+    "f_patch_tb_operacion_proceso_revertir_directo_caja": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 309
+      }
+    ],
+    "f_patch_tb_operacion_proceso_directo_caja_lote": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 313
+      }
+    ],
+    "f_patch_tb_operacion_proceso_derivacion": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 317
+      }
+    ],
+    "f_patch_tb_operacion_proceso_devolver_derivacion": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 321
+      }
+    ],
+    "f_patch_tb_operacion_proceso_usuario": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 325
+      }
+    ],
+    "f_patch_tb_operacion_proceso_empresa": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 329
+      }
+    ],
+    "f_patch_tb_operacion_proceso_retencion": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 333
+      }
+    ],
+    "f_patch_tb_operacion_proceso_fuera_horario": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 337
+      }
+    ],
+    "f_patch_tb_operacion_proceso_tipo_recaudacion_sf": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 341
+      }
+    ],
+    "f_patch_tb_operacion_proceso_confirmar_retencion": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 345
+      }
+    ],
+    "f_patch_tb_operacion_proceso_retornar_retencion": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 349
+      }
+    ],
+    "f_get_tb_recaudacion_regla_abono": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 353
+      }
+    ],
+    "f_patch_tb_recaudacion_regla_abono": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 357
+      }
+    ],
+    "f_run_tb_recaudacion_liberar_retenciones": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 361
+      }
+    ],
+    "f_get_tb_recaudacion_operacion_info": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 365
+      }
+    ],
+    "f_patch_tb_pago_deuda_salida": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 369
+      },
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 52
+      }
+    ],
+    "f_patch_tb_pago_deuda_derivar_banco": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 373
+      }
+    ],
+    "f_post_tb_operacion_proceso_excel": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 377
+      }
+    ],
+    "f_post_tb_operacion_proceso_excel_ganancia": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 381
+      }
+    ],
+    "f_get_reporte_cierre": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 385
+      }
+    ],
+    "f_get_tb_ruta_operacion_kpi_safetypay": [
+      {
+        "file": "src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts",
+        "line": 389
+      },
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 365
+      }
+    ],
+    "f_get_tb_pago_deuda": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 28
+      }
+    ],
+    "f_get_tb_pago_deuda_kpi": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 32
+      }
+    ],
+    "f_get_tb_pago_deuda_match": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 36
+      }
+    ],
+    "f_get_tb_pago_deuda_match_lote": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 40
+      }
+    ],
+    "f_get_tb_pago_deuda_match_flags_lote": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 44
+      }
+    ],
+    "f_post_tb_pago_deuda_solicitud": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 48
+      }
+    ],
+    "f_patch_tb_pago_deuda_empresa": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 56
+      }
+    ],
+    "f_patch_tb_pago_deuda_comision_cuenta": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 60
+      }
+    ],
+    "f_patch_tb_pago_deuda_comision_especial": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 64
+      }
+    ],
+    "f_patch_tb_pago_deuda_comision_extra": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 68
+      }
+    ],
+    "f_patch_tb_pago_deuda_codigo_operacion": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 72
+      }
+    ],
+    "f_get_tb_pago_deuda_empresa_comision": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 76
+      }
+    ],
+    "f_patch_tb_pago_deuda_empresa_comision": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 80
+      }
+    ],
+    "f_delete_tb_pago_deuda_solicitud": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 84
+      }
+    ],
+    "f_patch_tb_pago_deuda_match": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 88
+      }
+    ],
+    "f_patch_tb_pago_deuda_match_multiple": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 92
+      }
+    ],
+    "f_patch_tb_pago_deuda_directo": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 96
+      }
+    ],
+    "f_post_tb_pago_deuda_comision": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 100
+      }
+    ],
+    "f_patch_tb_pago_deuda_pagado": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 104
+      }
+    ],
+    "f_patch_tb_pago_deuda_reiniciar_transferencia": [
+      {
+        "file": "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+        "line": 108
+      }
+    ],
+    "f_get_tb_reporte_cierre_caja_fechas": [
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 444
+      }
+    ],
+    "f_get_tb_reporte_cierre_caja_bandeja": [
+      {
+        "file": "src/features/reportes/services/reporte-cierre-caja.service.ts",
+        "line": 448
+      }
+    ],
+    "f_get_tb_reglas_efectivizacion": [
+      {
+        "file": "src/services/reglas-efectivizacion.service.ts",
+        "line": 11
+      },
+      {
+        "file": "src/services/reglas-efectivizacion.service.ts",
+        "line": 17
+      }
+    ],
+    "f_post_tb_reglas_efectivizacion": [
+      {
+        "file": "src/services/reglas-efectivizacion.service.ts",
+        "line": 23
+      }
+    ],
+    "f_patch_tb_reglas_efectivizacion": [
+      {
+        "file": "src/services/reglas-efectivizacion.service.ts",
+        "line": 30
+      }
+    ],
+    "f_get_tb_reglas_efectivizacion_his": [
+      {
+        "file": "src/services/reglas-efectivizacion.service.ts",
+        "line": 37
+      }
+    ],
+    "f_get_tb_cliente": [
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 5
+      },
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 11
+      }
+    ],
+    "f_post_tb_cliente": [
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 17
+      }
+    ],
+    "f_patch_tb_cliente": [
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 23
+      }
+    ],
+    "f_patch_tb_cliente_comision_recurrente": [
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 29
+      }
+    ],
+    "f_get_tb_cliente_his": [
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 36
+      }
+    ],
+    "f_get_tb_cliente_atencion_kpi": [
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 42
+      }
+    ],
+    "f_post_tb_cliente_carga_masiva": [
+      {
+        "file": "src/services/cliente.service.ts",
+        "line": 48
+      }
+    ],
+    "f_get_tb_banco": [
+      {
+        "file": "src/services/banco.service.ts",
+        "line": 5
+      },
+      {
+        "file": "src/services/banco.service.ts",
+        "line": 11
+      }
+    ],
+    "f_post_tb_banco": [
+      {
+        "file": "src/services/banco.service.ts",
+        "line": 17
+      }
+    ],
+    "f_patch_tb_banco": [
+      {
+        "file": "src/services/banco.service.ts",
+        "line": 23
+      }
+    ],
+    "f_get_tb_banco_his": [
+      {
+        "file": "src/services/banco.service.ts",
+        "line": 29
+      }
+    ],
+    "f_get_tb_comunidad": [
+      {
+        "file": "src/services/comunidad.service.ts",
+        "line": 5
+      },
+      {
+        "file": "src/services/comunidad.service.ts",
+        "line": 11
+      }
+    ],
+    "f_post_tb_comunidad": [
+      {
+        "file": "src/services/comunidad.service.ts",
+        "line": 17
+      }
+    ],
+    "f_patch_tb_comunidad": [
+      {
+        "file": "src/services/comunidad.service.ts",
+        "line": 23
+      }
+    ],
+    "f_get_tb_comunidad_his": [
+      {
+        "file": "src/services/comunidad.service.ts",
+        "line": 29
+      }
+    ],
+    "f_get_tb_codigo_servicio": [
+      {
+        "file": "src/services/codigo-servicio.service.ts",
+        "line": 5
+      },
+      {
+        "file": "src/services/codigo-servicio.service.ts",
+        "line": 11
+      }
+    ],
+    "f_post_tb_codigo_servicio": [
+      {
+        "file": "src/services/codigo-servicio.service.ts",
+        "line": 17
+      }
+    ],
+    "f_patch_tb_codigo_servicio": [
+      {
+        "file": "src/services/codigo-servicio.service.ts",
+        "line": 23
+      }
+    ],
+    "f_get_tb_codigo_servicio_his": [
+      {
+        "file": "src/services/codigo-servicio.service.ts",
+        "line": 29
+      }
+    ],
+    "f_get_tb_estado": [
+      {
+        "file": "src/services/estado.service.ts",
+        "line": 5
+      },
+      {
+        "file": "src/services/estado.service.ts",
+        "line": 11
+      }
+    ],
+    "f_post_tb_estado": [
+      {
+        "file": "src/services/estado.service.ts",
+        "line": 17
+      }
+    ],
+    "f_patch_tb_estado": [
+      {
+        "file": "src/services/estado.service.ts",
+        "line": 23
+      }
+    ],
+    "f_get_tb_estado_his": [
+      {
+        "file": "src/services/estado.service.ts",
+        "line": 29
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "f_apply_tb_operacion_caja_delta",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 6133,
+          "calls": [
+            "f_sync_tb_caja_operativa_despues_movimiento"
+          ],
+          "tables": [
+            "tb_caja_operativa"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_apply_tb_operacion_caja_delta(\r\n  p_id_caja bigint,\r\n  p_tipo_movimiento character varying,\r\n  p_nombre_estado character varying DEFAULT NULL,\r\n  p_monto_ingreso numeric DEFAULT 0,\r\n  p_monto_gasto numeric DEFAULT 0,\r\n  p_monto_ganancia numeric DEFAULT 0,\r\n  p_monto_salida numeric DEFAULT 0,\r\n  p_flag_contabiliza_operacion boolean DEFAULT true,\r\n  p_factor integer DEFAULT 1,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS numeric\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_delete_tb_caja_operativa_cierre_ultimo_dia",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 4190,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_caja"
+          ],
+          "tables": [
+            "tb_caja_operativa_cierre",
+            "tb_caja_operativa",
+            "tb_operacion_caja",
+            "tb_operacion_proceso",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_delete_tb_caja_operativa_cierre_ultimo_dia(\r\n  p_id_caja bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_delete_tb_operacion_caja_manual",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 7169,
+          "calls": [
+            "f_apply_tb_operacion_caja_delta"
+          ],
+          "tables": [
+            "tb_operacion_caja",
+            "tb_caja_operativa"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_delete_tb_operacion_caja_manual(\r\n  p_id bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_delete_tb_operacion_carga_excel_rollback",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 6234,
+          "calls": [
+            "f_apply_tb_operacion_caja_delta",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_sync_tb_ruta_operacion_kpi_caja"
+          ],
+          "tables": [
+            "tb_operacion_carga_excel",
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_delete_tb_operacion_carga_excel_rollback(\r\n  p_id_carga_excel bigint,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_delete_tb_pago_deuda_solicitud",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2039,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_sync_tb_ruta_operacion_kpi_operacion"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_delete_tb_pago_deuda_solicitud(\r\n  p_id_operacion bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_reporte_cierre",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 4498,
+          "calls": [
+            "f_get_tb_operacion_bandeja_unificada",
+            "f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2",
+            "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+            "f_get_tb_ruta_operacion_kpi_safetypay"
+          ],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_caja_operativa_cierre",
+            "tb_operacion_proceso",
+            "tb_operacion_caja",
+            "tb_recaudacion_lote_operacion",
+            "tb_recaudacion_lote"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_reporte_cierre(\r\n  p_id_caja bigint,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_caja_cierre bigint DEFAULT NULL,\r\n  p_fecha_cierre date DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_banco",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 861,
+          "calls": [],
+          "tables": [
+            "tb_banco",
+            "tb_estado",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_banco(\r\n  p_id bigint DEFAULT NULL,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_nombre_abreviatura character varying DEFAULT NULL,\r\n  p_nombre_equivalencia jsonb DEFAULT NULL,\r\n  p_flag_permite_deposito boolean DEFAULT NULL,\r\n  p_tipo character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_banco_his",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 907,
+          "calls": [],
+          "tables": [
+            "tb_banco_his"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_banco_his(\r\n  p_id bigint DEFAULT NULL,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_nombre_abreviatura character varying DEFAULT NULL,\r\n  p_nombre_equivalencia jsonb DEFAULT NULL,\r\n  p_flag_permite_deposito boolean DEFAULT NULL,\r\n  p_tipo character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_caja_operativa",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 2620,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_caja_operativa(\r\n  p_id bigint DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  id bigint,\r\n  id_empresa bigint,\r\n  nombre_empresa character varying,\r\n  id_empresa_cuenta_bancaria bigint,\r\n  id_banco bigint,\r\n  nombre_banco character varying,\r\n  saldo_inicial numeric,\r\n  saldo_total numeric,\r\n  saldo_actual numeric,\r\n  total_recaudado numeric,\r\n  ingresos numeric,\r\n  ingresos_retenido numeric,\r\n  gastos numeric,\r\n  ganancia numeric,\r\n  ganancia_retenido numeric,\r\n  salida numeric,\r\n  operaciones integer,\r\n  id_estado bigint,\r\n  nombre_estado character varying,\r\n  id_usuario bigint,\r\n  nombre_usuario character varying,\r\n  fecha_apertura timestamp with time zone,\r\n  fecha_registro timestamp with time zone\r\n)\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_caja_operativa_cierre",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 3205,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa_cierre",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado",
+            "tb_usuario",
+            "tb_operacion_caja",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_caja_operativa_cierre(\r\n  p_id bigint DEFAULT NULL,\r\n  p_id_caja bigint DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  id bigint,\r\n  id_caja bigint,\r\n  id_empresa bigint,\r\n  nombre_empresa character varying,\r\n  id_empresa_cuenta_bancaria bigint,\r\n  id_banco bigint,\r\n  nombre_banco character varying,\r\n  saldo_inicial numeric,\r\n  saldo_total numeric,\r\n  saldo_actual numeric,\r\n  total_recaudado numeric,\r\n  ingresos numeric,\r\n  ingresos_retenido numeric,\r\n  gastos numeric,\r\n  ganancia numeric,\r\n  ganancia_retenido numeric,\r\n  salida numeric,\r\n  operaciones integer,\r\n  id_estado bigint,\r\n  nombre_estado character varying,\r\n  id_usuario bigint,\r\n  nombre_usuario character varying,\r\n  fecha_apertura timestamp with time zone,\r\n  fecha_cierre timestamp with time zone,\r\n  kpi_snapshot jsonb,\r\n  fecha_registro timestamp with time zone\r\n)\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_cliente",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 159,
+          "calls": [],
+          "tables": [
+            "tb_cliente",
+            "tb_comunidad",
+            "tb_estado",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_cliente(\r\n  p_id bigint DEFAULT NULL,\r\n  p_tipo_documento bigint DEFAULT NULL,\r\n  p_numero_documento character varying DEFAULT NULL,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_celular bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL,\r\n  p_flag_sin_nombre boolean DEFAULT NULL,\r\n  p_flag_sin_celular boolean DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_cliente_atencion_kpi",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 249,
+          "calls": [],
+          "tables": [
+            "tb_cliente",
+            "tb_comunidad"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_cliente_atencion_kpi(\r\n  p_tipo_documento bigint DEFAULT NULL,\r\n  p_numero_documento character varying DEFAULT NULL,\r\n  p_celular bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_flag_sin_nombre boolean DEFAULT NULL,\r\n  p_flag_sin_celular boolean DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_cliente_his",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 213,
+          "calls": [],
+          "tables": [
+            "tb_cliente_his"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_cliente_his(\r\n  p_id bigint DEFAULT NULL,\r\n  p_tipo_documento bigint DEFAULT NULL,\r\n  p_numero_documento character varying DEFAULT NULL,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_celular bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL,\r\n  p_flag_sin_nombre boolean DEFAULT NULL,\r\n  p_flag_sin_celular boolean DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_codigo_servicio",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 671,
+          "calls": [],
+          "tables": [
+            "tb_codigo_servicio",
+            "tb_estado",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_codigo_servicio(\r\n  p_id bigint DEFAULT NULL,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_tipo character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_codigo_servicio_his",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 708,
+          "calls": [],
+          "tables": [
+            "tb_codigo_servicio_his"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_codigo_servicio_his(\r\n  p_id bigint DEFAULT NULL,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_tipo character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_comunidad",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 558,
+          "calls": [],
+          "tables": [
+            "tb_comunidad",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_comunidad(\n  p_id bigint DEFAULT NULL,\n  p_nombre character varying DEFAULT NULL,\n  p_id_estado bigint DEFAULT NULL,\n  p_id_usuario bigint DEFAULT NULL,\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\n)\nRETURNS SETOF jsonb\nLANGUAGE sql\nSTABLE\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_comunidad_his",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 590,
+          "calls": [],
+          "tables": [
+            "tb_comunidad_his"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_comunidad_his(\n  p_id bigint DEFAULT NULL,\n  p_nombre character varying DEFAULT NULL,\n  p_id_estado bigint DEFAULT NULL,\n  p_id_usuario bigint DEFAULT NULL,\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\n)\nRETURNS SETOF jsonb\nLANGUAGE sql\nSTABLE\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_documento_tipo_codigo",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 622,
+          "calls": [],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_documento_tipo_codigo(\r\n  p_tipo character varying\r\n)\r\nRETURNS bigint\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_estado",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 97,
+          "calls": [],
+          "tables": [
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_estado(\n  p_id bigint DEFAULT NULL,\n  p_nombre character varying DEFAULT NULL,\n  p_id_usuario bigint DEFAULT NULL,\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\n)\nRETURNS SETOF jsonb\nLANGUAGE sql\nSTABLE\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_estado_his",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 124,
+          "calls": [],
+          "tables": [
+            "tb_estado_his"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_estado_his(\n  p_id bigint DEFAULT NULL,\n  p_nombre character varying DEFAULT NULL,\n  p_id_usuario bigint DEFAULT NULL,\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\n)\nRETURNS SETOF jsonb\nLANGUAGE sql\nSTABLE\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_asistida_bandeja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql",
+          "line": 138,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_usuario",
+            "tb_rol"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_asistida_bandeja(\r\n  p_ruta character varying,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL,\r\n  p_nombre_estado character varying DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_id_banco_cliente bigint DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_id_usuario_consulta bigint DEFAULT NULL,\r\n  p_numero_tarjeta character varying DEFAULT NULL,\r\n  p_monto_deposito_cliente numeric DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_asistida_kpi",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql",
+          "line": 22,
+          "calls": [],
+          "tables": [
+            "tb_usuario",
+            "tb_rol",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_asistida_kpi(\r\n  p_ruta character varying,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_id_usuario_consulta bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  ruta character varying,\r\n  comisiones numeric,\r\n  gastos numeric,\r\n  ganancia numeric,\r\n  salidas numeric,\r\n  total_operaciones integer,\r\n  total_pagadas integer\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_badges",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 1884,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_bandeja_badges(\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  tab character varying,\r\n  cantidad integer\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_bandeja_unificada",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql",
+          "line": 270,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_caja_operativa_cierre"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_bandeja_unificada(\r\n  p_tab character varying,\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_filtro_estado character varying DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_fecha_deposito_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_deposito_hasta timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 5441,
+          "calls": [],
+          "tables": [
+            "tb_operacion_caja",
+            "tb_operacion_proceso",
+            "tb_caja_operativa",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_caja(\r\n  p_id bigint DEFAULT NULL,\r\n  p_id_caja bigint DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_operacion_proceso bigint DEFAULT NULL,\r\n  p_tipo_origen character varying DEFAULT NULL,\r\n  p_tipo_movimiento character varying DEFAULT NULL,\r\n  p_id_categoria_movimiento bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_fecha_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_caja_cierre bigint DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL,\r\n  p_incluir_cerradas boolean DEFAULT false\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSECURITY DEFINER\r\nSTABLE\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_calculo_comision_banco_ingreso",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4450,
+          "calls": [],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_calculo_comision_banco_ingreso(\r\n  p_flag_por_sol_comision_banco_ingreso boolean,\r\n  p_monto_deposito_cliente numeric,\r\n  p_comision_banco_ingreso numeric,\r\n  p_comision_minimo_banco_ingreso numeric DEFAULT 0,\r\n  p_comision_igv_banco_ingreso numeric DEFAULT 0,\r\n  p_monto_itf_ingreso numeric DEFAULT 0\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_calculo_comision_banco_salida",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4502,
+          "calls": [],
+          "tables": [
+            "tb_empresa_cuenta_bancaria"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_calculo_comision_banco_salida(\r\n  p_monto_transferencia_cliente numeric,\r\n  p_comision_transf_banco_salida numeric DEFAULT 0,\r\n  p_comision_transf_inter_banco_salida numeric DEFAULT 0,\r\n  p_monto_itf_salida numeric DEFAULT 0,\r\n  p_id_empresa_salida bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_id_banco_cliente_transferencia bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_calculo_comision_servicio",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4402,
+          "calls": [],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_calculo_comision_servicio(\r\n  p_monto_deposito_cliente numeric,\r\n  p_comision_servicio numeric,\r\n  p_monto_minimo_deposito_servicio numeric,\r\n  p_comision_minima_servicio numeric,\r\n  p_comision_monto_extra_servicio numeric DEFAULT 0\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_carga_excel_rollback",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 6155,
+          "calls": [],
+          "tables": [
+            "tb_operacion_carga_excel",
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_carga_excel_rollback(\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_fecha_carga_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_carga_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE plpgsql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_comision_efectivizacion_cliente",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 1291,
+          "calls": [
+            "f_get_tb_operacion_calculo_comision_servicio"
+          ],
+          "tables": [
+            "tb_cliente"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_comision_efectivizacion_cliente(\r\n  p_id_cliente bigint,\r\n  p_monto_deposito_cliente numeric,\r\n  p_comision_servicio_regla numeric,\r\n  p_monto_minimo_deposito_servicio numeric,\r\n  p_comision_minima_servicio numeric\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_empresa_badges",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 1990,
+          "calls": [
+            "f_get_tb_pago_deuda_bandeja"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_empresa_badges(\r\n  p_ruta character varying,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  tab character varying,\r\n  id_empresa bigint,\r\n  cantidad integer\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_proceso",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 650,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_proceso(\r\n  p_id bigint DEFAULT NULL,\r\n  p_id_codigo_servicio bigint DEFAULT NULL,\r\n  p_nombre_codigo_servicio character varying DEFAULT NULL,\r\n  p_tipo_servicio character varying DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_nombre_comunidad character varying DEFAULT NULL,\r\n  p_nombre_tipo_deposito character varying DEFAULT NULL,\r\n  p_id_cliente bigint DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_nombre_cliente character varying DEFAULT NULL,\r\n  p_id_banco_cliente bigint DEFAULT NULL,\r\n  p_nombre_banco_cliente character varying DEFAULT NULL,\r\n  p_monto_deposito_cliente numeric DEFAULT NULL,\r\n  p_codigo_operacion_deposito_cliente character varying DEFAULT NULL,\r\n  p_fecha_deposito_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_deposito_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_empresa_ingreso bigint DEFAULT NULL,\r\n  p_nombre_empresa_ingreso character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_ingreso character varying DEFAULT NULL,\r\n  p_comision_servicio numeric DEFAULT NULL,\r\n  p_comision_monto_extra_servicio numeric DEFAULT NULL,\r\n  p_resultado_comision_servicio numeric DEFAULT NULL,\r\n  p_id_empresa_salida bigint DEFAULT NULL,\r\n  p_nombre_empresa_salida character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_salida character varying DEFAULT NULL,\r\n  p_resultado_comision_banco_ingreso numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_salida numeric DEFAULT NULL,\r\n  p_monto_transferencia_cliente numeric DEFAULT NULL,\r\n  p_id_banco_cliente_transferencia bigint DEFAULT NULL,\r\n  p_nombre_banco_cliente_transferencia character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_nombre_estado character varying DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_usuario_reasignado bigint DEFAULT NULL,\r\n  p_nombre_usuario_reasignado character varying DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_nombre_usuario_solicitud character varying DEFAULT NULL,\r\n  p_ruta_origen character varying DEFAULT NULL,\r\n  p_ruta_destino character varying DEFAULT NULL,\r\n  p_flag_derivado boolean DEFAULT NULL,\r\n  p_fecha_derivacion_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_derivacion_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_deriva bigint DEFAULT NULL,\r\n  p_nombre_usuario_deriva character varying DEFAULT NULL,\r\n  p_flag_retenido boolean DEFAULT NULL,\r\n  p_fecha_retencion_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_retencion_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_retiene bigint DEFAULT NULL,\r\n  p_nombre_usuario_retiene character varying DEFAULT NULL,\r\n  p_motivo_retencion character varying DEFAULT NULL,\r\n  p_fecha_pendiente_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_pendiente_hasta timestamp with time zone DEFAULT NULL,\r\n  p_fecha_pagado_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_pagado_hasta timestamp with time zone DEFAULT NULL,\r\n  p_error_motivo character varying DEFAULT NULL,\r\n  p_observacion_tiempo character varying DEFAULT NULL,\r\n  p_tipo_facturacion character varying DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_caja_cierre bigint DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL,\r\n  p_incluir_cerradas boolean DEFAULT false\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_proceso_calculo",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4562,
+          "calls": [
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_get_tb_operacion_calculo_comision_banco_salida"
+          ],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_proceso_calculo(\r\n  p_monto_deposito_cliente numeric,\r\n  p_comision_servicio numeric,\r\n  p_monto_minimo_deposito_servicio numeric,\r\n  p_comision_minima_servicio numeric,\r\n  p_comision_monto_extra_servicio numeric,\r\n  p_flag_por_sol_comision_banco_ingreso boolean,\r\n  p_comision_banco_ingreso numeric,\r\n  p_comision_minimo_banco_ingreso numeric,\r\n  p_comision_igv_banco_ingreso numeric,\r\n  p_monto_itf_ingreso numeric,\r\n  p_comision_transf_banco_salida numeric,\r\n  p_comision_transf_inter_banco_salida numeric,\r\n  p_monto_itf_salida numeric,\r\n  p_id_empresa_salida bigint,\r\n  p_id_empresa_cuenta_salida bigint,\r\n  p_id_banco_empresa_cuenta_salida bigint,\r\n  p_id_banco_cliente_transferencia bigint\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_proceso_flag_pendiente_kpi",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 1269,
+          "calls": [],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_proceso_flag_pendiente_kpi(\r\n  p_nombre_estado character varying,\r\n  p_flag_retenido boolean DEFAULT false\r\n)\r\nRETURNS boolean\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql",
+          "line": 17,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_caja_operativa_cierre",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_bandeja(\r\n  p_tab character varying,\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_filtro_estado character varying DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_fecha_deposito_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_deposito_hasta timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_bandeja_badges",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql",
+          "line": 387,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_caja_operativa_cierre",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_bandeja_badges(\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  tab character varying,\r\n  cantidad integer\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_empresa_badges",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql",
+          "line": 549,
+          "calls": [
+            "f_get_tb_pago_deuda_bandeja"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_caja_operativa_cierre",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_empresa_badges(\r\n  p_ruta character varying,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  tab character varying,\r\n  id_empresa bigint,\r\n  cantidad integer\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_operacion_retencion_hardcodeada",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 1479,
+          "calls": [],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_retencion_hardcodeada(\r\n  p_id_empresa bigint,\r\n  p_id_empresa_cuenta_bancaria bigint,\r\n  p_id_banco bigint,\r\n  p_fecha_deposito timestamp with time zone\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSTABLE\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 248,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre"
+          ],
+          "tables": [
+            "tb_usuario",
+            "tb_rol",
+            "tb_codigo_servicio",
+            "tb_operacion_proceso",
+            "tb_operacion_caja",
+            "tb_pago_deuda_match_distribucion"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda(\r\n  p_id bigint DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_fecha_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_id_usuario_consulta bigint DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE plpgsql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda_bandeja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 906,
+          "calls": [],
+          "tables": [
+            "tb_operacion_caja",
+            "tb_pago_deuda_match_distribucion",
+            "tb_operacion_proceso",
+            "tb_usuario",
+            "tb_sucursal"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda_bandeja(\r\n  p_ruta character varying,\r\n  p_id_empresa_salida bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda_empresa_comision",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 50,
+          "calls": [],
+          "tables": [
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_banco",
+            "tb_pago_deuda_empresa_comision"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda_empresa_comision(\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_flag_deposito_comision boolean DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda_kpi",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 474,
+          "calls": [],
+          "tables": [
+            "tb_usuario",
+            "tb_rol",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda_kpi(\r\n  p_fecha_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_hasta timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_id_usuario_consulta bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  total_operaciones_pendientes integer,\r\n  total_operaciones_pagados integer,\r\n  monto_solicitados numeric,\r\n  comisiones numeric,\r\n  monto_devueltos numeric\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda_match",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 584,
+          "calls": [],
+          "tables": [
+            "tb_codigo_servicio",
+            "tb_operacion_proceso",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda_match(\r\n  p_id_operacion_pago_deuda bigint DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_monto_deposito_cliente numeric DEFAULT NULL,\r\n  p_id_operacion_efectivizacion bigint DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE plpgsql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda_match_flags_lote",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 833,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda_match_flags_lote(\r\n  p_ids_operaciones jsonb\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda_match_lote",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 721,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda_match_lote(\r\n  p_ids_operaciones jsonb\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_pago_deuda_tiene_cierre",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 181,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_pago_deuda_match_distribucion",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_pago_deuda_tiene_cierre(\r\n  p_id_operacion bigint\r\n)\r\nRETURNS boolean\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_parse_documento",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4310,
+          "calls": [],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_parse_documento(\r\n  p_raw text,\r\n  p_id_codigo_servicio bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE(valor character varying, tipo character varying)\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_parsear_fecha",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4354,
+          "calls": [],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_parsear_fecha(\r\n  p_fecha text\r\n)\r\nRETURNS timestamp\r\nLANGUAGE plpgsql\r\nIMMUTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_recaudacion_cuenta_flag_retenida",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 131,
+          "calls": [],
+          "tables": [
+            "tb_empresa_cuenta_bancaria"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_recaudacion_cuenta_flag_retenida(\r\n  p_ruta character varying,\r\n  p_id_empresa_cuenta_bancaria bigint\r\n)\r\nRETURNS boolean\r\nLANGUAGE plpgsql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_recaudacion_fecha_liberacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 317,
+          "calls": [],
+          "tables": [
+            "tb_empresa_cuenta_bancaria"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_recaudacion_fecha_liberacion(\r\n  p_id_empresa_cuenta_bancaria bigint,\r\n  p_fecha_deposito timestamp with time zone,\r\n  p_ruta character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_recaudacion_operacion_info",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 917,
+          "calls": [
+            "f_get_tb_recaudacion_fecha_liberacion"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_recaudacion_lote_operacion",
+            "tb_recaudacion_lote"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_recaudacion_operacion_info(\r\n  p_ids_operacion bigint[],\r\n  p_ruta character varying,\r\n  p_id_empresa_cuenta_bancaria bigint\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE plpgsql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_recaudacion_regla_abono",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 778,
+          "calls": [],
+          "tables": [
+            "tb_recaudacion_regla_abono",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_recaudacion_regla_abono(\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_reglas_efectivizacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 1601,
+          "calls": [],
+          "tables": [
+            "tb_reglas_efectivizacion",
+            "tb_codigo_servicio",
+            "tb_banco",
+            "tb_comunidad",
+            "tb_estado",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_reglas_efectivizacion(\r\n  p_id bigint DEFAULT NULL,\r\n  p_id_codigo_servicio bigint DEFAULT NULL,\r\n  p_id_banco bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_tipo_deposito character varying DEFAULT NULL,\r\n  p_comision_servicio numeric DEFAULT NULL,\r\n  p_monto_minimo_deposito_servicio numeric DEFAULT NULL,\r\n  p_comision_minima_servicio numeric DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_reglas_efectivizacion_his",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 1659,
+          "calls": [],
+          "tables": [
+            "tb_reglas_efectivizacion_his"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_reglas_efectivizacion_his(\r\n  p_id bigint DEFAULT NULL,\r\n  p_id_codigo_servicio bigint DEFAULT NULL,\r\n  p_id_banco bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_tipo_deposito character varying DEFAULT NULL,\r\n  p_comision_servicio numeric DEFAULT NULL,\r\n  p_monto_minimo_deposito_servicio numeric DEFAULT NULL,\r\n  p_comision_minima_servicio numeric DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_fecha_registro_desde timestamp with time zone DEFAULT NULL,\r\n  p_fecha_registro_hasta timestamp with time zone DEFAULT NULL\r\n)\r\nRETURNS SETOF jsonb\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_reporte_cierre_caja_bandeja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/14.reportes_cierre_caja.sql",
+          "line": 32,
+          "calls": [],
+          "tables": [
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_banco",
+            "tb_ruta_operacion_caja",
+            "tb_caja_operativa",
+            "tb_caja_operativa_cierre"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_reporte_cierre_caja_bandeja(\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_fecha_cierre date DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  id bigint,\r\n  id_empresa bigint,\r\n  nombre_empresa character varying,\r\n  id_empresa_cuenta_bancaria bigint,\r\n  id_banco bigint,\r\n  nombre_banco character varying,\r\n  ruta character varying,\r\n  id_caja bigint,\r\n  id_caja_cierre bigint,\r\n  fecha_cierre timestamp with time zone,\r\n  tiene_cierre boolean\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\nSET search_path = public\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_reporte_cierre_caja_fechas",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/14.reportes_cierre_caja.sql",
+          "line": 8,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa_cierre",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_reporte_cierre_caja_fechas()\r\nRETURNS TABLE (\r\n  fecha_cierre date\r\n)\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\nSET search_path = public\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 54,
+          "calls": [
+            "f_get_tb_recaudacion_cuenta_flag_retenida"
+          ],
+          "tables": [
+            "tb_ruta_operacion_caja",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado",
+            "tb_usuario",
+            "tb_caja_operativa"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_caja(\r\n  p_id bigint DEFAULT NULL,\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_flag_caja_ingreso_principal boolean DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  id bigint,\r\n  ruta character varying,\r\n  id_empresa bigint,\r\n  nombre_empresa character varying,\r\n  id_empresa_cuenta_bancaria bigint,\r\n  id_banco bigint,\r\n  nombre_banco character varying,\r\n  id_caja bigint,\r\n  flag_caja_ingreso_principal boolean,\r\n  id_estado bigint,\r\n  nombre_estado character varying,\r\n  id_usuario bigint,\r\n  nombre_usuario character varying,\r\n  fecha_registro timestamp with time zone,\r\n  flag_retencion_cuenta boolean\r\n)\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_caja_ingreso_principal",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 129,
+          "calls": [
+            "f_get_tb_ruta_operacion_caja"
+          ],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_caja_ingreso_principal(\r\n  p_ruta character varying\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_ganancias_efectivizacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 1437,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_caja_operativa_cierre"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_ganancias_efectivizacion(\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_fecha_operativa date DEFAULT NULL,\r\n  p_id_caja bigint DEFAULT NULL,\r\n  p_historico boolean DEFAULT false\r\n)\r\nRETURNS numeric\r\nLANGUAGE sql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_ganancias_efectivizacion_v2",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 1534,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_ruta_operacion_caja",
+            "tb_caja_operativa",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_ganancias_efectivizacion_v2(\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_id_caja bigint DEFAULT NULL,\r\n  p_historico boolean DEFAULT false,\r\n  p_fecha_consulta date DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  ganancias numeric,\r\n  id_caja_cierre_referencia bigint,\r\n  fecha_cierre_referencia timestamp with time zone\r\n)\r\nLANGUAGE sql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_gastos_salida_v2",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 8698,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja",
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_gastos_salida_v2(\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_id_caja bigint DEFAULT NULL,\r\n  p_id_caja_cierre bigint DEFAULT NULL\r\n)\r\nRETURNS numeric\r\nLANGUAGE sql\r\nSTABLE\r\nSECURITY DEFINER\r\nSET search_path = public\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_kpi",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 592,
+          "calls": [
+            "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+            "f_get_tb_ruta_operacion_kpi",
+            "f_get_tb_operacion_proceso_flag_pendiente_kpi"
+          ],
+          "tables": [
+            "tb_ruta_operacion_kpi",
+            "tb_estado",
+            "tb_usuario",
+            "tb_operacion_caja",
+            "tb_operacion_proceso",
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi(\r\n  p_id bigint DEFAULT NULL,\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  id bigint,\r\n  ruta character varying,\r\n  caja_inicial numeric,\r\n  caja_actual numeric,\r\n  total_recaudado numeric,\r\n  ingresos numeric,\r\n  salidas numeric,\r\n  gastos_operacionales numeric,\r\n  ganancias numeric,\r\n  ingresos_retenidos numeric,\r\n  fuera_horario numeric,\r\n  pendiente_depositar numeric,\r\n  total_efectivizacion integer,\r\n  total_pago_deuda integer,\r\n  id_estado bigint,\r\n  nombre_estado character varying,\r\n  id_usuario bigint,\r\n  nombre_usuario character varying,\r\n  fecha_registro timestamp with time zone\r\n)\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 8365,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa_cierre",
+            "tb_ruta_operacion_caja",
+            "tb_operacion_proceso",
+            "tb_operacion_caja",
+            "tb_estado",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi_cierre_operaciones_v2(\r\n  p_id_caja_cierre bigint,\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  id bigint,\r\n  ruta character varying,\r\n  caja_inicial numeric,\r\n  caja_actual numeric,\r\n  total_recaudado numeric,\r\n  ingresos numeric,\r\n  salidas numeric,\r\n  gastos_operacionales numeric,\r\n  ganancias numeric,\r\n  ingresos_retenidos numeric,\r\n  fuera_horario numeric,\r\n  pendiente_depositar numeric,\r\n  total_efectivizacion integer,\r\n  total_pago_deuda integer,\r\n  id_estado bigint,\r\n  nombre_estado character varying,\r\n  id_usuario bigint,\r\n  nombre_usuario character varying,\r\n  fecha_registro timestamp with time zone,\r\n  caja_recaudacion numeric,\r\n  pendiente_transferencia numeric\r\n)\r\nLANGUAGE sql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 7891,
+          "calls": [],
+          "tables": [
+            "tb_ruta_operacion_caja",
+            "tb_caja_operativa",
+            "tb_operacion_caja",
+            "tb_operacion_proceso",
+            "tb_estado",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi_operaciones_v2(\r\n  p_ruta character varying,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_id_caja bigint DEFAULT NULL\r\n)\r\nRETURNS TABLE (\r\n  id bigint,\r\n  ruta character varying,\r\n  caja_inicial numeric,\r\n  caja_actual numeric,\r\n  total_recaudado numeric,\r\n  ingresos numeric,\r\n  salidas numeric,\r\n  gastos_operacionales numeric,\r\n  ganancias numeric,\r\n  ingresos_retenidos numeric,\r\n  fuera_horario numeric,\r\n  pendiente_depositar numeric,\r\n  total_efectivizacion integer,\r\n  total_pago_deuda integer,\r\n  id_estado bigint,\r\n  nombre_estado character varying,\r\n  id_usuario bigint,\r\n  nombre_usuario character varying,\r\n  fecha_registro timestamp with time zone,\r\n  caja_recaudacion numeric,\r\n  pendiente_transferencia numeric\r\n)\r\nLANGUAGE sql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_get_tb_ruta_operacion_kpi_safetypay",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 4317,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_operacion_proceso",
+            "tb_caja_operativa_cierre"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi_safetypay(\r\n  p_id_caja bigint,\r\n  p_id_caja_cierre bigint DEFAULT NULL,\r\n  p_id_empresa bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE sql\r\nSECURITY DEFINER\r\nSET search_path = public\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_lock_tb_cajas_operativas",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 5686,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_lock_tb_cajas_operativas(p_ids bigint[])\r\nRETURNS void\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\nSET search_path = public\r\nSET lock_timeout = '1500ms'\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_lock_tb_pago_deuda_familia",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2574,
+          "calls": [],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_lock_tb_pago_deuda_familia(\r\n  p_id_operacion bigint,\r\n  p_id_retorno bigint DEFAULT NULL\r\n)\r\nRETURNS void\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\nSET search_path = public\r\nSET lock_timeout = '1500ms'\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_banco",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 983,
+          "calls": [
+            "f_get_tb_banco"
+          ],
+          "tables": [
+            "tb_banco"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_banco(\r\n  p_id bigint,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_nombre_abreviatura character varying DEFAULT NULL,\r\n  p_nombre_equivalencia jsonb DEFAULT NULL,\r\n  p_flag_permite_deposito boolean DEFAULT NULL,\r\n  p_tipo character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_cliente",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 354,
+          "calls": [
+            "f_get_tb_cliente"
+          ],
+          "tables": [
+            "tb_cliente",
+            "tb_usuario"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_cliente(\n  p_id bigint,\r\n  p_tipo_documento bigint DEFAULT NULL,\r\n  p_numero_documento character varying DEFAULT NULL,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_celular bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_flag_limpiar_celular boolean DEFAULT false\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_cliente_comision_recurrente",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 390,
+          "calls": [
+            "f_get_tb_cliente"
+          ],
+          "tables": [
+            "tb_cliente"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_cliente_comision_recurrente(\n  p_id bigint,\n  p_comision_servicio_recurrente numeric DEFAULT NULL,\n  p_comision_monto_extra_servicio_recurrente numeric DEFAULT NULL,\n  p_id_usuario bigint DEFAULT NULL\n)\nRETURNS jsonb\nLANGUAGE plpgsql\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_codigo_servicio",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 769,
+          "calls": [
+            "f_get_tb_codigo_servicio"
+          ],
+          "tables": [
+            "tb_codigo_servicio"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_codigo_servicio(\r\n  p_id bigint,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_tipo character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_comunidad",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 648,
+          "calls": [
+            "f_get_tb_comunidad"
+          ],
+          "tables": [
+            "tb_comunidad"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_comunidad(\n  p_id bigint,\n  p_nombre character varying DEFAULT NULL,\n  p_id_estado bigint DEFAULT NULL,\n  p_id_usuario bigint DEFAULT NULL\n)\nRETURNS jsonb\nLANGUAGE plpgsql\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_estado",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 179,
+          "calls": [
+            "f_get_tb_estado"
+          ],
+          "tables": [
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_estado(\n  p_id bigint,\n  p_nombre character varying DEFAULT NULL,\n  p_id_usuario bigint DEFAULT NULL\n)\nRETURNS jsonb\nLANGUAGE plpgsql\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_asistida",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql",
+          "line": 1208,
+          "calls": [
+            "f_get_tb_documento_tipo_codigo",
+            "f_get_tb_operacion_proceso",
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_get_tb_operacion_calculo_comision_banco_salida"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_empresa",
+            "tb_pos",
+            "tb_usuario",
+            "tb_rol",
+            "tb_banco",
+            "tb_ruta_operacion_caja",
+            "tb_empresa_cuenta_bancaria",
+            "tb_cliente",
+            "tb_estado",
+            "tb_reglas_efectivizacion"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_asistida(\r\n  p_id bigint,\r\n  p_id_banco_cliente bigint DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_nombre_cliente character varying DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_nombre_comunidad character varying DEFAULT NULL,\r\n  p_monto_deposito_cliente numeric DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_tipo_documento_cliente bigint DEFAULT NULL,\r\n  p_id_banco_destino bigint DEFAULT NULL,\r\n  p_email_cliente character varying DEFAULT NULL,\r\n  p_id_ruta_operacion_caja_destino bigint DEFAULT NULL,\r\n  p_numero_tarjeta character varying DEFAULT NULL,\r\n  p_sin_envio_solicitud boolean DEFAULT NULL,\r\n  p_id_empresa_pos bigint DEFAULT NULL,\r\n  p_nombre_empresa_pos character varying DEFAULT NULL,\r\n  p_id_pos bigint DEFAULT NULL,\r\n  p_nombre_pos character varying DEFAULT NULL,\r\n  p_codigo_operacion_deposito_cliente character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_asistida_fecha_deposito",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql",
+          "line": 1098,
+          "calls": [
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_usuario",
+            "tb_rol"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_asistida_fecha_deposito(\r\n  p_id bigint,\r\n  p_fecha_deposito_cliente date,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 6953,
+          "calls": [
+            "f_get_tb_operacion_caja"
+          ],
+          "tables": [
+            "tb_estado",
+            "tb_usuario",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_caja(\r\n  p_id bigint,\r\n  p_id_operacion_caja_relacionada bigint DEFAULT NULL,\r\n  p_id_operacion_proceso bigint DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_id_categoria_movimiento bigint DEFAULT NULL,\r\n  p_nombre_categoria_movimiento character varying DEFAULT NULL,\r\n  p_detalle character varying DEFAULT NULL,\r\n  p_flag_contabiliza_operacion boolean DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_tipo_facturacion character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_caja_confirmar_retencion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 7289,
+          "calls": [
+            "f_get_tb_operacion_caja",
+            "f_sync_tb_ruta_operacion_kpi_caja"
+          ],
+          "tables": [
+            "tb_operacion_caja",
+            "tb_estado",
+            "tb_usuario",
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_caja_confirmar_retencion(\r\n  p_id bigint,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_caja_revertir_informativa",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 6236,
+          "calls": [
+            "f_apply_tb_operacion_caja_delta"
+          ],
+          "tables": [
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_caja_revertir_informativa(\r\n  p_id_operacion_proceso bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_base",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 2241,
+          "calls": [
+            "f_patch_tb_cliente",
+            "f_get_tb_operacion_comision_efectivizacion_cliente",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_reglas_efectivizacion",
+            "tb_estado",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_base(\r\n  p_id bigint,\r\n  p_tipo_servicio character varying DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_nombre_comunidad character varying DEFAULT NULL,\r\n  p_nombre_tipo_deposito character varying DEFAULT NULL,\r\n  p_id_cliente bigint DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_nombre_cliente character varying DEFAULT NULL,\r\n  p_id_banco_cliente bigint DEFAULT NULL,\r\n  p_nombre_banco_cliente character varying DEFAULT NULL,\r\n  p_monto_deposito_cliente numeric DEFAULT NULL,\r\n  p_codigo_operacion_deposito_cliente character varying DEFAULT NULL,\r\n  p_fecha_deposito_cliente timestamp with time zone DEFAULT NULL,\r\n  p_id_empresa_ingreso bigint DEFAULT NULL,\r\n  p_nombre_empresa_ingreso character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_ingreso character varying DEFAULT NULL,\r\n  p_flag_por_sol_comision_banco_ingreso boolean DEFAULT NULL,\r\n  p_comision_banco_ingreso numeric DEFAULT NULL,\r\n  p_comision_minimo_banco_ingreso numeric DEFAULT NULL,\r\n  p_comision_igv_banco_ingreso numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_ingreso numeric DEFAULT NULL,\r\n  p_monto_itf_ingreso numeric DEFAULT NULL,\r\n  p_comision_servicio numeric DEFAULT NULL,\r\n  p_monto_minimo_deposito_servicio numeric DEFAULT NULL,\r\n  p_comision_minima_servicio numeric DEFAULT NULL,\r\n  p_comision_monto_extra_servicio numeric DEFAULT NULL,\r\n  p_resultado_comision_servicio numeric DEFAULT NULL,\r\n  p_id_empresa_salida bigint DEFAULT NULL,\r\n  p_nombre_empresa_salida character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_salida character varying DEFAULT NULL,\r\n  p_comision_transf_banco_salida numeric DEFAULT NULL,\r\n  p_comision_transf_inter_banco_salida numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_salida numeric DEFAULT NULL,\r\n  p_monto_transferencia_cliente numeric DEFAULT NULL,\r\n  p_monto_itf_salida numeric DEFAULT NULL,\r\n  p_id_banco_cliente_transferencia bigint DEFAULT NULL,\r\n  p_nombre_banco_cliente_transferencia character varying DEFAULT NULL,\r\n  p_tipo_facturacion character varying DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_usuario_reasignado bigint DEFAULT NULL,\r\n  p_nombre_usuario_reasignado character varying DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_nombre_usuario_solicitud character varying DEFAULT NULL,\r\n  p_ruta_origen character varying DEFAULT NULL,\r\n  p_ruta_destino character varying DEFAULT NULL,\r\n  p_flag_derivado boolean DEFAULT NULL,\r\n  p_fecha_derivacion timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_deriva bigint DEFAULT NULL,\r\n  p_nombre_usuario_deriva character varying DEFAULT NULL,\r\n  p_flag_retenido boolean DEFAULT NULL,\r\n  p_fecha_retencion timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_retiene bigint DEFAULT NULL,\r\n  p_nombre_usuario_retiene character varying DEFAULT NULL,\r\n  p_motivo_retencion text DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_comision_extra",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 2694,
+          "calls": [
+            "f_get_tb_operacion_proceso_calculo",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_comision_extra(\r\n  p_id bigint,\r\n  p_comision_monto_extra_servicio numeric,\r\n  p_resultado_comision_servicio numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_ingreso numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_salida numeric DEFAULT NULL,\r\n  p_monto_transferencia_cliente numeric DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_comision_recurrente",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 2517,
+          "calls": [
+            "f_get_tb_operacion_comision_efectivizacion_cliente",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_cliente",
+            "tb_reglas_efectivizacion",
+            "tb_estado",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_comision_recurrente(\r\n  p_id bigint,\r\n  p_tipo_comision character varying,\r\n  p_valor numeric DEFAULT NULL,\r\n  p_limpiar boolean DEFAULT false,\r\n  p_ruta_actual character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER "
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_confirmar_retencion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 7410,
+          "calls": [
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_patch_tb_operacion_caja_confirmar_retencion",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_usuario",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_confirmar_retencion(\r\n  p_id bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_derivacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 2813,
+          "calls": [
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_ruta_operacion_caja",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_derivacion(\r\n  p_id bigint,\r\n  p_ruta_origen character varying DEFAULT NULL,\r\n  p_ruta_destino character varying DEFAULT NULL,\r\n  p_flag_derivado boolean DEFAULT true,\r\n  p_fecha_derivacion timestamp with time zone DEFAULT now(),\r\n  p_id_usuario_deriva bigint DEFAULT NULL,\r\n  p_nombre_usuario_deriva character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_ruta_operacion_caja_destino bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_devolver_derivacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 2993,
+          "calls": [
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_devolver_derivacion(\r\n  p_id bigint,\r\n  p_id_empresa_actual bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_actual bigint DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_directo_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3627,
+          "calls": [
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_directo_caja(\r\n  p_id bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_directo_caja_lote",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3708,
+          "calls": [
+            "f_patch_tb_operacion_proceso_directo_caja"
+          ],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_directo_caja_lote(\r\n  p_ids_operaciones bigint[],\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_eliminar",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 874,
+          "calls": [
+            "f_apply_tb_operacion_caja_delta",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_sync_tb_ruta_operacion_kpi_caja"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_usuario",
+            "tb_rol",
+            "tb_operacion_caja",
+            "tb_caja_operativa",
+            "tb_estado",
+            "tb_operacion_proceso_eliminada"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_eliminar(\r\n  p_id bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_empresa",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3199,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_empresa(\r\n  p_id bigint,\r\n  p_id_empresa_ingreso bigint DEFAULT NULL,\r\n  p_nombre_empresa_ingreso character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_ingreso character varying DEFAULT NULL,\r\n  p_id_empresa_salida bigint DEFAULT NULL,\r\n  p_nombre_empresa_salida character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_salida character varying DEFAULT NULL,\r\n  p_nombre_codigo_servicio character varying DEFAULT NULL,\r\n  p_resultado_comision_banco_ingreso numeric DEFAULT NULL,\r\n  p_resultado_comision_servicio numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_salida numeric DEFAULT NULL,\r\n  p_monto_transferencia_cliente numeric DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_estado",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 2638,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_estado(\r\n  p_id bigint,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_nombre_estado character varying DEFAULT NULL,\r\n  p_fecha_pendiente timestamp with time zone DEFAULT NULL,\r\n  p_fecha_pagado timestamp with time zone DEFAULT NULL,\r\n  p_error_motivo character varying DEFAULT NULL,\r\n  p_observacion_tiempo text DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_fuera_horario",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 6461,
+          "calls": [
+            "f_patch_tb_operacion_caja_revertir_informativa",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_fuera_horario(\r\n  p_id bigint,\r\n  p_flag_fuera_horario boolean,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_pagado",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3274,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso",
+            "f_post_tb_operacion_caja_desde_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_estado",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_pagado(\r\n  p_id bigint,\r\n  p_id_estado bigint,\r\n  p_nombre_estado character varying,\r\n  p_fecha_pagado timestamp with time zone DEFAULT now(),\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_pagado_lote",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3461,
+          "calls": [
+            "f_patch_tb_operacion_proceso_pagado",
+            "f_sync_tb_caja_operativa_despues_movimiento",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_sync_tb_ruta_operacion_kpi_operacion"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_pagado_lote(\r\n  p_ids_operaciones jsonb,\r\n  p_id_estado bigint,\r\n  p_nombre_estado character varying,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_reanudar",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3945,
+          "calls": [
+            "f_patch_tb_operacion_proceso_reanudar_post_cierre",
+            "f_apply_tb_operacion_caja_delta",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_reanudar(\r\n  p_id bigint,\r\n  p_id_estado bigint,\r\n  p_nombre_estado character varying,\r\n  p_fecha_pendiente timestamp with time zone DEFAULT now(),\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_reanudar_lote",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4212,
+          "calls": [
+            "f_patch_tb_operacion_proceso_reanudar",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_sync_tb_ruta_operacion_kpi_caja"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_reanudar_lote(\r\n  p_ids_operaciones bigint[],\r\n  p_id_estado bigint,\r\n  p_nombre_estado character varying,\r\n  p_fecha_pendiente timestamp with time zone DEFAULT now(),\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_reanudar_post_cierre",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4107,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_reanudar_post_cierre(\r\n  p_id bigint,\r\n  p_id_estado bigint,\r\n  p_nombre_estado character varying,\r\n  p_fecha_pendiente timestamp with time zone DEFAULT now(),\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_restaurar",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 1168,
+          "calls": [
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_proceso_eliminada",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_restaurar(\r\n  p_id bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_retencion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3107,
+          "calls": [
+            "f_get_tb_operacion_retencion_hardcodeada",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_retencion(\r\n  p_id bigint,\r\n  p_flag_retenido boolean DEFAULT true,\r\n  p_fecha_retencion timestamp with time zone DEFAULT now(),\r\n  p_id_usuario_retiene bigint DEFAULT NULL,\r\n  p_nombre_usuario_retiene character varying DEFAULT NULL,\r\n  p_motivo_retencion text DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_nombre_estado character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_retornar_retencion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 7527,
+          "calls": [
+            "f_sync_tb_recaudacion_lotes",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_usuario",
+            "tb_operacion_caja",
+            "tb_estado",
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_retornar_retencion(\r\n  p_id bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_revertir_directo_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 3774,
+          "calls": [
+            "f_get_tb_operacion_comision_efectivizacion_cliente",
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_operacion_proceso_calculo",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_estado",
+            "tb_reglas_efectivizacion",
+            "tb_empresa_cuenta_bancaria"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_revertir_directo_caja(\r\n  p_id bigint,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_nombre_estado character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_tipo_recaudacion_sf",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 6400,
+          "calls": [
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_tipo_recaudacion_sf(\r\n  p_id bigint,\r\n  p_tipo_recaudacion_sf character varying,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_operacion_proceso_usuario",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 2773,
+          "calls": [
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_usuario(\r\n  p_id bigint,\r\n  p_id_usuario_gestor bigint,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_codigo_operacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 1034,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_codigo_operacion(\r\n  p_id_operacion bigint,\r\n  p_tipo_codigo character varying,\r\n  p_codigo_operacion character varying,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_comision_cuenta",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2471,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_get_tb_pago_deuda"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_banco",
+            "tb_pago_deuda_empresa_comision"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_comision_cuenta(\r\n  p_id_operacion bigint,\r\n  p_id_empresa_ingreso bigint,\r\n  p_id_empresa_cuenta_ingreso bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_comision_especial",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 1845,
+          "calls": [
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_pago_deuda"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_comision_especial(\r\n  p_id_operacion bigint,\r\n  p_comision_servicio numeric,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_comision_extra",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 1934,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_pago_deuda"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_comision_extra(\r\n  p_id_operacion bigint,\r\n  p_comision_monto_extra_servicio numeric,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_derivar_banco",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 3489,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja",
+            "tb_ruta_operacion_caja",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_derivar_banco(\r\n  p_id_operacion bigint,\r\n  p_id_banco_destino bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_ruta_operacion_caja_destino bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_directo",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 3218,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_directo(\r\n  p_id_operacion_efectivizacion bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_empresa",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2363,
+          "calls": [
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_banco"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_empresa(\r\n  p_id_operacion bigint,\r\n  p_id_empresa_salida bigint,\r\n  p_id_empresa_cuenta_salida bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_ruta_destino character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_empresa_comision",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 93,
+          "calls": [
+            "f_get_tb_pago_deuda_empresa_comision"
+          ],
+          "tables": [
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_pago_deuda_empresa_comision"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_empresa_comision(\r\n  p_id_empresa bigint,\r\n  p_id_empresa_cuenta_bancaria bigint,\r\n  p_billetera_digital character varying DEFAULT NULL,\r\n  p_flag_deposito_comision boolean DEFAULT false,\r\n  p_id_estado bigint DEFAULT 1,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_match",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2597,
+          "calls": [
+            "f_lock_tb_pago_deuda_familia",
+            "f_get_tb_operacion_proceso",
+            "f_lock_tb_cajas_operativas",
+            "f_sync_tb_caja_operativa_despues_movimiento",
+            "f_post_tb_operacion_caja_desde_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja",
+            "tb_estado",
+            "tb_caja_operativa"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_match(\r\n  p_id_pago_deuda bigint,\r\n  p_id_operacion_efectivizacion bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_match_multiple",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2847,
+          "calls": [
+            "f_get_tb_operacion_proceso",
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_patch_tb_pago_deuda_match"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_pago_deuda_match_distribucion"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_match_multiple(\r\n  p_ids_pago_deuda bigint[],\r\n  p_id_operacion_efectivizacion bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\nSET search_path = public\r\nSET lock_timeout = '1500ms'\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_pagado",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2961,
+          "calls": [
+            "f_lock_tb_pago_deuda_familia",
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_lock_tb_cajas_operativas",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_sync_tb_pago_deuda_comision_caja",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_banco",
+            "tb_pago_deuda_empresa_comision",
+            "tb_operacion_caja",
+            "tb_caja_operativa",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_pagado(\r\n  p_id_operacion bigint,\r\n  p_resultado_comision_servicio numeric DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_reiniciar_transferencia",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 3353,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_apply_tb_operacion_caja_delta",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_operacion_caja",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_reiniciar_transferencia(\r\n  p_id_operacion bigint,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_salida",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 2168,
+          "calls": [
+            "f_lock_tb_pago_deuda_familia",
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_lock_tb_cajas_operativas",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_banco",
+            "tb_caja_operativa",
+            "tb_operacion_caja",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_salida(\r\n  p_id_operacion bigint,\r\n  p_id_empresa_salida bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_ruta_destino character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_recaudacion_confirmar_si_vencida",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 713,
+          "calls": [
+            "f_get_tb_recaudacion_fecha_liberacion",
+            "f_sync_tb_recaudacion_lotes",
+            "f_patch_tb_operacion_proceso_confirmar_retencion"
+          ],
+          "tables": [
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_recaudacion_confirmar_si_vencida(\r\n  p_id_operacion_proceso bigint,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_recaudacion_regla_abono",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 809,
+          "calls": [
+            "f_get_tb_recaudacion_regla_abono",
+            "f_sync_tb_recaudacion_lotes"
+          ],
+          "tables": [
+            "tb_recaudacion_regla_abono"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_recaudacion_regla_abono(\r\n  p_ruta character varying,\r\n  p_id_empresa bigint,\r\n  p_id_empresa_cuenta_bancaria bigint,\r\n  p_hora_corte time without time zone,\r\n  p_dias_habiles_abono integer,\r\n  p_hora_liberacion time without time zone DEFAULT '00:00',\r\n  p_base_calculo_abono character varying DEFAULT 'DEPOSITO',\r\n  p_flag_liberacion_automatica boolean DEFAULT false,\r\n  p_id_estado bigint DEFAULT 1,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_reglas_efectivizacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 1764,
+          "calls": [
+            "f_get_tb_reglas_efectivizacion"
+          ],
+          "tables": [
+            "tb_reglas_efectivizacion",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_reglas_efectivizacion(\r\n  p_id bigint,\r\n  p_id_codigo_servicio bigint DEFAULT NULL,\r\n  p_id_banco bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_tipo_deposito character varying DEFAULT NULL,\r\n  p_comision_servicio numeric DEFAULT NULL,\r\n  p_monto_minimo_deposito_servicio numeric DEFAULT NULL,\r\n  p_comision_minima_servicio numeric DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_patch_tb_ruta_operacion_caja_principal",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 220,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_get_tb_ruta_operacion_caja"
+          ],
+          "tables": [
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_patch_tb_ruta_operacion_caja_principal(\r\n  p_id_ruta_operacion_caja bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_banco",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 944,
+          "calls": [
+            "f_get_tb_banco"
+          ],
+          "tables": [
+            "tb_banco"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_banco(\r\n  p_nombre character varying,\r\n  p_nombre_abreviatura character varying DEFAULT NULL,\r\n  p_nombre_equivalencia jsonb DEFAULT NULL,\r\n  p_flag_permite_deposito boolean DEFAULT false,\r\n  p_tipo character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_caja_operativa_cierre",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 3453,
+          "calls": [
+            "f_get_tb_caja_operativa_cierre",
+            "f_get_tb_ruta_operacion_kpi_operaciones_v2",
+            "f_sync_tb_operacion_cierre_atribucion_v2",
+            "f_sync_tb_ruta_operacion_kpi_caja"
+          ],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_caja_operativa_cierre",
+            "tb_operacion_proceso",
+            "tb_operacion_caja",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_caja_operativa_cierre(\r\n  p_id_caja bigint,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_kpi_snapshot jsonb DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_caja_operativa_cierre_ruta",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 4098,
+          "calls": [
+            "f_post_tb_caja_operativa_cierre"
+          ],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_caja_operativa_cierre_ruta(\r\n  p_rutas character varying[],\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_cliente",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 307,
+          "calls": [
+            "f_get_tb_cliente"
+          ],
+          "tables": [
+            "tb_usuario",
+            "tb_estado",
+            "tb_cliente"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_cliente(\r\n  p_tipo_documento bigint,\r\n  p_numero_documento character varying,\r\n  p_nombre character varying DEFAULT NULL,\r\n  p_celular bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\nSET search_path = pg_catalog, public, auth\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_cliente_carga_masiva",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 434,
+          "calls": [],
+          "tables": [
+            "tb_estado",
+            "tb_comunidad",
+            "tb_cliente"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_cliente_carga_masiva(\r\n  p_datos_clientes_json jsonb,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_codigo_servicio",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 739,
+          "calls": [
+            "f_get_tb_codigo_servicio"
+          ],
+          "tables": [
+            "tb_codigo_servicio"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_codigo_servicio(\r\n  p_nombre character varying,\r\n  p_tipo character varying,\r\n  p_id_estado bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_comunidad",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 619,
+          "calls": [
+            "f_get_tb_comunidad"
+          ],
+          "tables": [
+            "tb_comunidad"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_comunidad(\n  p_nombre character varying,\n  p_id_estado bigint,\n  p_id_usuario bigint DEFAULT NULL\n)\nRETURNS jsonb\nLANGUAGE plpgsql\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_estado",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/01.core_catalogos_permisos.sql",
+          "line": 151,
+          "calls": [
+            "f_get_tb_estado"
+          ],
+          "tables": [
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_estado(\n  p_nombre character varying,\n  p_id_usuario bigint DEFAULT NULL\n)\nRETURNS jsonb\nLANGUAGE plpgsql\nSECURITY DEFINER\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_asistida",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql",
+          "line": 270,
+          "calls": [
+            "f_get_tb_documento_tipo_codigo",
+            "f_patch_tb_cliente",
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_empresa",
+            "tb_pos",
+            "tb_ruta_operacion_caja",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado",
+            "tb_cliente",
+            "tb_reglas_efectivizacion",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_asistida(\r\n  p_ruta character varying,\r\n  p_id_codigo_servicio bigint,\r\n  p_nombre_codigo_servicio character varying,\r\n  p_tipo_servicio character varying,\r\n  p_id_comunidad bigint,\r\n  p_nombre_comunidad character varying,\r\n  p_dni_cliente character varying,\r\n  p_monto_deposito_cliente numeric,\r\n  p_codigo_operacion_deposito_cliente character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_nombre_estado character varying DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_nombre_usuario_solicitud character varying DEFAULT NULL,\r\n  p_id_banco_destino bigint DEFAULT NULL,\r\n  p_id_banco_cliente bigint DEFAULT NULL,\r\n  p_fecha_registro timestamp with time zone DEFAULT NULL,\r\n  p_tipo_documento_cliente bigint DEFAULT NULL,\r\n  p_nombre_cliente character varying DEFAULT NULL,\r\n  p_celular_cliente character varying DEFAULT NULL,\r\n  p_email_cliente character varying DEFAULT NULL,\r\n  p_id_empresa_destino bigint DEFAULT NULL,\r\n  p_fecha_deposito_cliente timestamp with time zone DEFAULT NULL,\r\n  p_numero_tarjeta character varying DEFAULT NULL,\r\n  p_id_empresa_pos bigint DEFAULT NULL,\r\n  p_nombre_empresa_pos character varying DEFAULT NULL,\r\n  p_id_pos bigint DEFAULT NULL,\r\n  p_nombre_pos character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_asistida_pos_sin_envio",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql",
+          "line": 798,
+          "calls": [
+            "f_get_tb_documento_tipo_codigo",
+            "f_patch_tb_cliente",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_empresa",
+            "tb_pos",
+            "tb_banco",
+            "tb_estado",
+            "tb_cliente",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_asistida_pos_sin_envio(\r\n  p_id_codigo_servicio bigint,\r\n  p_nombre_codigo_servicio character varying,\r\n  p_tipo_servicio character varying,\r\n  p_id_comunidad bigint,\r\n  p_nombre_comunidad character varying,\r\n  p_dni_cliente character varying,\r\n  p_monto_deposito_cliente numeric,\r\n  p_id_banco_cliente bigint,\r\n  p_codigo_operacion_deposito_cliente character varying DEFAULT NULL,\r\n  p_tipo_documento_cliente bigint DEFAULT NULL,\r\n  p_nombre_cliente character varying DEFAULT NULL,\r\n  p_celular_cliente character varying DEFAULT NULL,\r\n  p_email_cliente character varying DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_nombre_usuario_solicitud character varying DEFAULT NULL,\r\n  p_fecha_registro timestamp with time zone DEFAULT NULL,\r\n  p_numero_tarjeta character varying DEFAULT NULL,\r\n  p_id_empresa_pos bigint DEFAULT NULL,\r\n  p_nombre_empresa_pos character varying DEFAULT NULL,\r\n  p_id_pos bigint DEFAULT NULL,\r\n  p_nombre_pos character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 5760,
+          "calls": [
+            "f_sync_tb_caja_operativa_despues_movimiento",
+            "f_get_tb_operacion_caja"
+          ],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado",
+            "tb_usuario",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja(\r\n  p_id_caja bigint,\r\n  p_tipo_origen character varying,\r\n  p_tipo_movimiento character varying,\r\n  p_id_operacion_caja_relacionada bigint DEFAULT NULL,\r\n  p_id_operacion_proceso bigint DEFAULT NULL,\r\n  p_id_codigo_servicio bigint DEFAULT NULL,\r\n  p_nombre_codigo_servicio character varying DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_nombre_cliente character varying DEFAULT NULL,\r\n  p_codigo_operacion character varying DEFAULT NULL,\r\n  p_id_categoria_movimiento bigint DEFAULT NULL,\r\n  p_nombre_categoria_movimiento character varying DEFAULT NULL,\r\n  p_detalle character varying DEFAULT NULL,\r\n  p_id_banco_tercero bigint DEFAULT NULL,\r\n  p_nombre_banco_tercero character varying DEFAULT NULL,\r\n  p_monto_ingreso numeric DEFAULT 0,\r\n  p_monto_gasto numeric DEFAULT 0,\r\n  p_monto_ganancia numeric DEFAULT 0,\r\n  p_monto_salida numeric DEFAULT 0,\r\n  p_flag_contabiliza_operacion boolean DEFAULT true,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_tipo_facturacion character varying DEFAULT 'Boleta'\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_caja_contraparte",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 6025,
+          "calls": [
+            "f_post_tb_operacion_caja",
+            "f_get_tb_operacion_caja"
+          ],
+          "tables": [
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_banco",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja_contraparte(\r\n  p_id_caja bigint,\r\n  p_tipo_origen character varying,\r\n  p_tipo_movimiento character varying,\r\n  p_detalle character varying DEFAULT NULL,\r\n  p_id_empresa_contraparte bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria_contraparte bigint DEFAULT NULL,\r\n  p_monto_ingreso numeric DEFAULT 0,\r\n  p_monto_salida numeric DEFAULT 0,\r\n  p_flag_contabiliza_operacion boolean DEFAULT false,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_tipo_facturacion character varying DEFAULT 'Boleta'\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_caja_desde_proceso",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 6332,
+          "calls": [
+            "f_patch_tb_operacion_caja_revertir_informativa",
+            "f_sync_tb_caja_operativa_despues_movimiento",
+            "f_apply_tb_operacion_caja_delta",
+            "f_patch_tb_operacion_caja",
+            "f_get_tb_operacion_caja",
+            "f_post_tb_operacion_caja"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_estado",
+            "tb_operacion_caja",
+            "tb_usuario",
+            "tb_caja_operativa",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja_desde_proceso(\r\n  p_id_operacion_proceso bigint,\r\n  p_tipo_origen character varying DEFAULT 'EFECTIVIZACION',\r\n  p_tipo_movimiento character varying DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_caja_transferencia",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 7026,
+          "calls": [
+            "f_post_tb_operacion_caja",
+            "f_get_tb_operacion_caja"
+          ],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_caja_transferencia(\r\n  p_id_caja_origen bigint,\r\n  p_id_caja_destino bigint,\r\n  p_monto numeric,\r\n  p_detalle character varying DEFAULT NULL,\r\n  p_id_categoria_movimiento bigint DEFAULT NULL,\r\n  p_nombre_categoria_movimiento character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_proceso",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 1565,
+          "calls": [
+            "f_get_tb_documento_tipo_codigo",
+            "f_patch_tb_cliente",
+            "f_get_tb_ruta_operacion_caja_ingreso_principal",
+            "f_get_tb_operacion_retencion_hardcodeada",
+            "f_get_tb_operacion_comision_efectivizacion_cliente",
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_patch_tb_recaudacion_confirmar_si_vencida",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_operacion_proceso"
+          ],
+          "tables": [
+            "tb_codigo_servicio",
+            "tb_cliente",
+            "tb_estado",
+            "tb_banco",
+            "tb_empresa_cuenta_bancaria",
+            "tb_empresa",
+            "tb_operacion_proceso",
+            "tb_reglas_efectivizacion"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_proceso(\r\n  p_id_codigo_servicio bigint DEFAULT NULL,\r\n  p_nombre_codigo_servicio character varying DEFAULT NULL,\r\n  p_tipo_servicio character varying DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_nombre_comunidad character varying DEFAULT NULL,\r\n  p_nombre_tipo_deposito character varying DEFAULT NULL,\r\n  p_id_cliente bigint DEFAULT NULL,\r\n  p_dni_cliente character varying DEFAULT NULL,\r\n  p_nombre_cliente character varying DEFAULT NULL,\r\n  p_id_banco_cliente bigint DEFAULT NULL,\r\n  p_nombre_banco_cliente character varying DEFAULT NULL,\r\n  p_monto_deposito_cliente numeric DEFAULT NULL,\r\n  p_codigo_operacion_deposito_cliente character varying DEFAULT NULL,\r\n  p_fecha_deposito_cliente timestamp with time zone DEFAULT NULL,\r\n  p_id_empresa_ingreso bigint DEFAULT NULL,\r\n  p_nombre_empresa_ingreso character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_ingreso character varying DEFAULT NULL,\r\n  p_flag_por_sol_comision_banco_ingreso boolean DEFAULT NULL,\r\n  p_comision_banco_ingreso numeric DEFAULT NULL,\r\n  p_comision_minimo_banco_ingreso numeric DEFAULT NULL,\r\n  p_comision_igv_banco_ingreso numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_ingreso numeric DEFAULT NULL,\r\n  p_monto_itf_ingreso numeric DEFAULT NULL,\r\n  p_comision_servicio numeric DEFAULT NULL,\r\n  p_monto_minimo_deposito_servicio numeric DEFAULT NULL,\r\n  p_comision_minima_servicio numeric DEFAULT NULL,\r\n  p_comision_monto_extra_servicio numeric DEFAULT NULL,\r\n  p_resultado_comision_servicio numeric DEFAULT NULL,\r\n  p_id_empresa_salida bigint DEFAULT NULL,\r\n  p_nombre_empresa_salida character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_id_banco_empresa_cuenta_salida bigint DEFAULT NULL,\r\n  p_nombre_banco_empresa_cuenta_salida character varying DEFAULT NULL,\r\n  p_comision_transf_banco_salida numeric DEFAULT NULL,\r\n  p_comision_transf_inter_banco_salida numeric DEFAULT NULL,\r\n  p_resultado_comision_banco_salida numeric DEFAULT NULL,\r\n  p_monto_transferencia_cliente numeric DEFAULT NULL,\r\n  p_monto_itf_salida numeric DEFAULT NULL,\r\n  p_id_banco_cliente_transferencia bigint DEFAULT NULL,\r\n  p_nombre_banco_cliente_transferencia character varying DEFAULT NULL,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_nombre_estado character varying DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_usuario_reasignado bigint DEFAULT NULL,\r\n  p_nombre_usuario_reasignado character varying DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_nombre_usuario_solicitud character varying DEFAULT NULL,\r\n  p_ruta_origen character varying DEFAULT NULL,\r\n  p_ruta_destino character varying DEFAULT NULL,\r\n  p_flag_derivado boolean DEFAULT false,\r\n  p_fecha_derivacion timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_deriva bigint DEFAULT NULL,\r\n  p_nombre_usuario_deriva character varying DEFAULT NULL,\r\n  p_flag_retenido boolean DEFAULT false,\r\n  p_fecha_retencion timestamp with time zone DEFAULT NULL,\r\n  p_id_usuario_retiene bigint DEFAULT NULL,\r\n  p_nombre_usuario_retiene character varying DEFAULT NULL,\r\n  p_motivo_retencion text DEFAULT NULL,\r\n  p_fecha_pendiente timestamp with time zone DEFAULT NULL,\r\n  p_fecha_pagado timestamp with time zone DEFAULT NULL,\r\n  p_error_motivo character varying DEFAULT NULL,\r\n  p_observacion_tiempo text DEFAULT NULL,\r\n  p_tipo_facturacion character varying DEFAULT NULL,\r\n  p_ruta_actual character varying DEFAULT NULL,\r\n  p_tipo_documento_cliente bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_proceso_excel",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 4640,
+          "calls": [
+            "f_get_tb_ruta_operacion_caja_ingreso_principal",
+            "f_get_tb_parse_documento",
+            "f_get_tb_parsear_fecha",
+            "f_get_tb_operacion_retencion_hardcodeada",
+            "f_get_tb_documento_tipo_codigo",
+            "f_post_tb_cliente",
+            "f_get_tb_operacion_comision_efectivizacion_cliente",
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_sync_tb_ruta_operacion_kpi_operacion"
+          ],
+          "tables": [
+            "tb_usuario",
+            "tb_estado",
+            "tb_empresa",
+            "tb_codigo_servicio",
+            "tb_banco",
+            "tb_empresa_cuenta_bancaria",
+            "tb_operacion_carga_excel",
+            "tb_operacion_proceso",
+            "tb_cliente",
+            "tb_reglas_efectivizacion",
+            "tb_comunidad"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_proceso_excel(\r\n  p_datos_excel_json jsonb,\r\n  p_id_codigo_servicio bigint,\r\n  p_nombre_codigo_servicio character varying,\r\n  p_id_comunidad bigint,\r\n  p_nombre_comunidad character varying,\r\n  p_nombre_tipo_deposito character varying,\r\n  p_id_empresa_ingreso bigint,\r\n  p_nombre_empresa_ingreso character varying,\r\n  p_id_banco bigint,\r\n  p_id_usuario bigint,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_ruta_actual character varying DEFAULT NULL,\r\n  p_tipo_recaudacion_sf character varying DEFAULT NULL,\r\n  p_nombre_archivo character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_operacion_proceso_excel_ganancia",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/03.operacion_proceso_y_excel.sql",
+          "line": 5501,
+          "calls": [
+            "f_get_tb_ruta_operacion_caja_ingreso_principal",
+            "f_get_tb_parse_documento",
+            "f_get_tb_parsear_fecha",
+            "f_get_tb_operacion_retencion_hardcodeada",
+            "f_get_tb_documento_tipo_codigo",
+            "f_post_tb_cliente",
+            "f_get_tb_operacion_calculo_comision_banco_ingreso",
+            "f_post_tb_operacion_caja_desde_proceso",
+            "f_sync_tb_ruta_operacion_kpi_caja",
+            "f_sync_tb_ruta_operacion_kpi_operacion"
+          ],
+          "tables": [
+            "tb_usuario",
+            "tb_estado",
+            "tb_empresa",
+            "tb_codigo_servicio",
+            "tb_banco",
+            "tb_empresa_cuenta_bancaria",
+            "tb_operacion_carga_excel",
+            "tb_cliente",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_operacion_proceso_excel_ganancia(\r\n  p_datos_excel_json jsonb,\r\n  p_id_codigo_servicio bigint,\r\n  p_nombre_codigo_servicio character varying,\r\n  p_id_comunidad bigint,\r\n  p_nombre_comunidad character varying,\r\n  p_nombre_tipo_deposito character varying,\r\n  p_id_empresa_ingreso bigint,\r\n  p_nombre_empresa_ingreso character varying,\r\n  p_id_banco bigint,\r\n  p_id_usuario bigint,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_ruta_actual character varying DEFAULT NULL,\r\n  p_nombre_archivo character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_pago_deuda_comision",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 3293,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_sync_tb_pago_deuda_comision_caja"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_estado"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_pago_deuda_comision(\r\n  p_id_operacion bigint,\r\n  p_id_empresa_ingreso bigint,\r\n  p_id_empresa_cuenta_ingreso bigint,\r\n  p_monto_comision numeric DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_pago_deuda_solicitud",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 1378,
+          "calls": [
+            "f_get_tb_parse_documento",
+            "f_get_tb_documento_tipo_codigo",
+            "f_post_tb_cliente",
+            "f_patch_tb_cliente",
+            "f_get_tb_operacion_calculo_comision_servicio",
+            "f_get_tb_operacion_calculo_comision_banco_salida",
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_sync_tb_ruta_operacion_kpi_operacion",
+            "f_get_tb_pago_deuda"
+          ],
+          "tables": [
+            "tb_cliente",
+            "tb_estado",
+            "tb_codigo_servicio",
+            "tb_reglas_efectivizacion",
+            "tb_comunidad",
+            "tb_usuario",
+            "tb_ruta_operacion_caja",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_pago_deuda_empresa_comision",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_pago_deuda_solicitud(\r\n  p_id_usuario bigint,\r\n  p_dni_cliente character varying,\r\n  p_nombre_cliente character varying,\r\n  p_id_banco_cliente bigint,\r\n  p_nombre_banco_cliente character varying,\r\n  p_monto_deposito_cliente numeric,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_celular_cliente character varying DEFAULT NULL,\r\n  p_id_operacion bigint DEFAULT NULL,\r\n  p_id_usuario_gestor bigint DEFAULT NULL,\r\n  p_nombre_usuario_gestor character varying DEFAULT NULL,\r\n  p_id_usuario_solicitud bigint DEFAULT NULL,\r\n  p_nombre_usuario_solicitud character varying DEFAULT NULL,\r\n  p_ruta_origen character varying DEFAULT NULL,\r\n  p_ruta_destino character varying DEFAULT NULL,\r\n  p_comision_servicio_manual numeric DEFAULT NULL,\r\n  p_tipo_documento_cliente bigint DEFAULT NULL,\r\n  p_id_empresa_destino bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_post_tb_reglas_efectivizacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql",
+          "line": 1700,
+          "calls": [
+            "f_get_tb_reglas_efectivizacion"
+          ],
+          "tables": [
+            "tb_estado",
+            "tb_reglas_efectivizacion"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_post_tb_reglas_efectivizacion(\r\n  p_id_codigo_servicio bigint,\r\n  p_id_banco bigint DEFAULT NULL,\r\n  p_id_comunidad bigint DEFAULT NULL,\r\n  p_tipo_deposito character varying DEFAULT NULL,\r\n  p_comision_servicio numeric DEFAULT 0,\r\n  p_monto_minimo_deposito_servicio numeric DEFAULT 0,\r\n  p_comision_minima_servicio numeric DEFAULT 0,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_run_tb_recaudacion_liberar_retenciones",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 623,
+          "calls": [
+            "f_sync_tb_recaudacion_lotes",
+            "f_get_tb_recaudacion_fecha_liberacion",
+            "f_patch_tb_operacion_proceso_confirmar_retencion"
+          ],
+          "tables": [
+            "tb_usuario",
+            "tb_operacion_proceso",
+            "tb_recaudacion_regla_abono"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_run_tb_recaudacion_liberar_retenciones(\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_sync_tb_caja_operativa_despues_movimiento",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 5701,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_caja"
+          ],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja",
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_sync_tb_caja_operativa_despues_movimiento(\r\n  p_id_caja bigint,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS void\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\nSET search_path = public\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_sync_tb_operacion_cierre_atribucion_v2",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 3351,
+          "calls": [],
+          "tables": [
+            "tb_caja_operativa",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_sync_tb_operacion_cierre_atribucion_v2(\r\n  p_id_caja bigint,\r\n  p_id_caja_cierre bigint,\r\n  p_fecha_cierre timestamp with time zone DEFAULT now()\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_sync_tb_pago_deuda_comision_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/04.pago_deuda.sql",
+          "line": 1143,
+          "calls": [
+            "f_get_tb_pago_deuda_tiene_cierre",
+            "f_post_tb_operacion_caja",
+            "f_get_tb_operacion_caja",
+            "f_apply_tb_operacion_caja_delta"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_caja_operativa",
+            "tb_empresa",
+            "tb_empresa_cuenta_bancaria",
+            "tb_banco",
+            "tb_estado",
+            "tb_usuario",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_sync_tb_pago_deuda_comision_caja(\r\n  p_id_operacion bigint,\r\n  p_id_estado bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL,\r\n  p_nombre_usuario character varying DEFAULT NULL,\r\n  p_id_empresa_ingreso bigint DEFAULT NULL,\r\n  p_id_empresa_cuenta_ingreso bigint DEFAULT NULL,\r\n  p_monto_comision numeric DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_sync_tb_recaudacion_lotes",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/12.recaudacion_cortes_abonos.sql",
+          "line": 412,
+          "calls": [
+            "f_get_tb_recaudacion_fecha_liberacion"
+          ],
+          "tables": [
+            "tb_operacion_proceso",
+            "tb_recaudacion_regla_abono",
+            "tb_recaudacion_lote",
+            "tb_recaudacion_lote_operacion",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_sync_tb_recaudacion_lotes(\r\n  p_ruta character varying DEFAULT NULL,\r\n  p_id_empresa_cuenta_bancaria bigint DEFAULT NULL,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_sync_tb_ruta_operacion_kpi_caja",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 2109,
+          "calls": [
+            "f_get_tb_ruta_operacion_kpi"
+          ],
+          "tables": [
+            "tb_estado",
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja",
+            "tb_ruta_operacion_kpi",
+            "tb_operacion_proceso",
+            "tb_operacion_caja"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_sync_tb_ruta_operacion_kpi_caja(\r\n  p_ruta character varying,\r\n  p_id_usuario bigint DEFAULT NULL\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        }
+      ]
+    },
+    {
+      "name": "f_sync_tb_ruta_operacion_kpi_operacion",
+      "definitions": [
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 1730,
+          "calls": [
+            "f_get_tb_ruta_operacion_kpi",
+            "f_get_tb_operacion_proceso_flag_pendiente_kpi"
+          ],
+          "tables": [
+            "tb_estado",
+            "tb_ruta_operacion_kpi",
+            "tb_operacion_caja",
+            "tb_caja_operativa",
+            "tb_ruta_operacion_caja",
+            "tb_operacion_proceso"
+          ],
+          "header": "CREATE OR REPLACE FUNCTION public.f_sync_tb_ruta_operacion_kpi_operacion(\r\n  p_ruta character varying,\r\n  p_id_usuario bigint,\r\n  p_incluir_resultado boolean\r\n)\r\nRETURNS jsonb\r\nLANGUAGE plpgsql\r\nSECURITY DEFINER\r\n"
+        },
+        {
+          "file": "backend/backend_implementacion/05.ruta_operacion_y_cajas.sql",
+          "line": 1862,
+          "calls": [
+            "f_sync_tb_ruta_operacion_kpi_operacion"
+          ],
+          "tables": [],
+          "header": "CREATE OR REPLACE FUNCTION public.f_sync_tb_ruta_operacion_kpi_operacion(\n  p_ruta character varying,\n  p_id_usuario bigint DEFAULT NULL\n)\nRETURNS jsonb\nLANGUAGE sql\nSECURITY DEFINER\n"
+        }
+      ]
+    }
+  ]
+}

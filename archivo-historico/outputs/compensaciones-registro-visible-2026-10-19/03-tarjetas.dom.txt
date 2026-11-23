@@ -1,0 +1,101 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Tarjetas erróneas
+- main:
+  - heading "Tarjetas erróneas" [level=1]
+  - paragraph: Reporta tarjetas de terceros.
+  - region "Subir tarjeta de terceros":
+    - heading "Subir tarjeta de terceros" [level=2]
+    - generic: DNI del cliente
+    - textbox "DNI del cliente"
+    - generic: Nombre del cliente
+    - textbox "Nombre del cliente"
+    - generic: Fecha detectada
+    - textbox "Fecha detectada": 2026-10-19
+    - generic: Tipo
+    - textbox "Tipo" [disabled]: Tarjeta de terceros
+    - generic: Notas
+    - textbox "Notas":
+      - /placeholder: "Opcional: contexto de la detección"
+    - button "Guardar tarjeta":
+      - generic: Guardar tarjeta
+  - article:
+    - paragraph: Pendientes
+    - paragraph: "0"
+    - paragraph: Esperando revisión
+  - article:
+    - paragraph: Aprobadas
+    - paragraph: "0"
+    - paragraph: S/ 0.00
+  - article:
+    - paragraph: Rechazadas
+    - paragraph: "1"
+    - paragraph: Con motivo
+  - heading "Tarjetas reportadas" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: Persona, DNI o detalle
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Mes
+  - textbox "Mes": 2026-10
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Cliente DNI Detectado por Fecha detectada Bono aprobado Estado Notas Acciones":
+          - columnheader "Cliente"
+          - columnheader "DNI"
+          - columnheader "Detectado por"
+          - columnheader "Fecha detectada"
+          - columnheader "Bono aprobado"
+          - columnheader "Estado"
+          - columnheader "Notas"
+          - columnheader "Acciones"
+      - rowgroup:
+        - 'row "QA DOM TARJETAS RECHAZO 10-10 99990213 IM IVONNE MARÍA RUIZ ANGELES Sede Lince 10/10/26, 12:00 a. m. — Rechazado QA DOM: dato ficticio para probar rechazo administrativo. No corresponde a una detección real. Ver detalle"':
+          - cell "QA DOM TARJETAS RECHAZO 10-10":
+            - paragraph: QA DOM TARJETAS RECHAZO 10-10
+          - cell "99990213":
+            - paragraph: "99990213"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "10/10/26, 12:00 a. m."
+          - cell "—"
+          - cell "Rechazado":
+            - generic: Rechazado
+          - 'cell "QA DOM: dato ficticio para probar rechazo administrativo. No corresponde a una detección real."':
+            - paragraph: "QA DOM: dato ficticio para probar rechazo administrativo. No corresponde a una detección real."
+          - cell "Ver detalle":
+            - button "Ver detalle":
+              - generic: Ver detalle
+        - 'row "QA DOM TARJETAS ATC 10-10 99990212 IM IVONNE MARÍA RUIZ ANGELES Sede Lince 10/10/26, 12:00 a. m. — Anulado QA DOM: cliente ficticio, no es detección real. Prueba de registro ATC y revisión por jefatura. Ver detalle"':
+          - cell "QA DOM TARJETAS ATC 10-10":
+            - paragraph: QA DOM TARJETAS ATC 10-10
+          - cell "99990212":
+            - paragraph: "99990212"
+          - cell "IM IVONNE MARÍA RUIZ ANGELES Sede Lince":
+            - generic: IM
+            - paragraph: IVONNE MARÍA RUIZ ANGELES
+            - paragraph: Sede Lince
+          - cell "10/10/26, 12:00 a. m."
+          - cell "—"
+          - cell "Anulado":
+            - generic: Anulado
+          - 'cell "QA DOM: cliente ficticio, no es detección real. Prueba de registro ATC y revisión por jefatura."':
+            - paragraph: "QA DOM: cliente ficticio, no es detección real. Prueba de registro ATC y revisión por jefatura."
+          - cell "Ver detalle":
+            - button "Ver detalle":
+              - generic: Ver detalle
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

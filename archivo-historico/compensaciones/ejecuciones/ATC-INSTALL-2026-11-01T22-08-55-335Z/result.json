@@ -1,0 +1,12 @@
+{
+  "environment": "development",
+  "committed": false,
+  "applied": [
+    "78",
+    "79"
+  ],
+  "ready": {
+    "worker": true,
+    "filtros": true
+  }
+}

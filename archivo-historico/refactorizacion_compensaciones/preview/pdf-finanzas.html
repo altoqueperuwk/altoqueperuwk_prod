@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>QA PDF ficticio</title></head>
+  <body><h1>Prueba local de PDF: datos ficticios</h1><p>Usa el exportador real. No consulta ni escribe el backend.</p>
+    <label>Escenario <select id="scenario"><option value="short">Tres colaboradores</option><option value="long">100 filas con nombres largos</option></select></label>
+    <button id="generate">Generar PDF de prueba</button><p id="status" role="status">Sin generar</p>
+    <a id="download" hidden>Descargar PDF generado</a>
+    <label id="bytes-label" hidden>Contenido PDF para verificación local<textarea id="bytes" readonly></textarea></label>
+    <script type="module" src="./pdf-finanzas.ts"></script>
+  </body>
+</html>

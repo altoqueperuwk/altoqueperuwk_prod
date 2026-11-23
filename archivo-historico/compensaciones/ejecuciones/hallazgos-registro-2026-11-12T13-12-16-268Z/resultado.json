@@ -1,0 +1,44 @@
+{
+  "environment": "development",
+  "rollback": true,
+  "temporaryPatchTested": true,
+  "fixApplied": false,
+  "remainingTestEvents": 0,
+  "tests": [
+    {
+      "name": "SafetyPay: monto/código: guardar, consultar y enviar sin evidencia",
+      "passed": true
+    },
+    {
+      "name": "Conversación: abandono: guardar, consultar y enviar sin evidencia",
+      "passed": true
+    },
+    {
+      "name": "Conversación: proceso: guardar, consultar y enviar sin evidencia",
+      "passed": true
+    },
+    {
+      "name": "Registro: datos: guardar, consultar y enviar sin evidencia",
+      "passed": true
+    },
+    {
+      "name": "Registro: manual: guardar, consultar y enviar sin evidencia",
+      "passed": true
+    },
+    {
+      "name": "Registro: códigos: guardar, consultar y enviar sin evidencia",
+      "passed": true
+    },
+    {
+      "name": "Concepto de otra ruta, cliente inválido y responsable propio bloqueados",
+      "passed": true
+    },
+    {
+      "name": "Reintentar envío no duplica ni rechaza un registro ya enviado",
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "artifact": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\hallazgos-registro-2026-11-12T13-12-16-268Z"
+}

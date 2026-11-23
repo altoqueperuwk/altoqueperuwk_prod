@@ -1,0 +1,22 @@
+{
+  "environment": "development",
+  "applied": false,
+  "functions": [
+    "f_private_compensacion_tiktok_validar",
+    "f_get_compensacion_tiktok_operaciones"
+  ],
+  "sourceSha256": "5c7cbb545d89c64998fce914a0fbb99f3436ae483cb3b4e5b386b9a0c42d0fa5",
+  "database": "postgres",
+  "databaseRole": "postgres",
+  "status": "validated_rolled_back",
+  "removedConfigRows": {
+    "eventTypes": 1,
+    "commissionRules": 7
+  },
+  "checks": [
+    "operaciones_pagadas_sin_limite_de_antiguedad",
+    "validaciones_pago_cliente_evidencia_conservadas",
+    "configuracion_tiktok_sin_plazo",
+    "storage_y_permisos_conservados"
+  ]
+}

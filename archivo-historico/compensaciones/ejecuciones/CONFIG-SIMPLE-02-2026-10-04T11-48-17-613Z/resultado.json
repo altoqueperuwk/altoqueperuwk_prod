@@ -1,0 +1,22 @@
+{
+  "applied": false,
+  "environment": "development",
+  "checks": [],
+  "changes": [
+    {
+      "file": "27.compensaciones_evidencias_funciones.sql",
+      "name": "f_private_compensacion_evento_tarifa_registro",
+      "sha256": "93318f2697a4becefba4e5dc0b24b09051ae580e1326d08251365404d7882ac4"
+    },
+    {
+      "file": "27.compensaciones_evidencias_funciones.sql",
+      "name": "f_post_tb_compensacion_evento",
+      "sha256": "e11126c17a1ce7c89cc3614187f2a04914b4f3a03208fc50469c1ca82f0f58b5"
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-02-2026-10-04T11-48-17-613Z",
+  "status": "failed_rolled_back",
+  "error": {
+    "message": "Diferencia ajena al bloque: f_post_tb_compensacion_evento_resolver"
+  }
+}

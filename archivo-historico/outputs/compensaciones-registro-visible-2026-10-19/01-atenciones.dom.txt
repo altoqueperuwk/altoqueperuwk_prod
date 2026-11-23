@@ -1,0 +1,57 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Atenciones
+- main:
+  - heading "Mis atenciones" [level=1]
+  - paragraph: SafetyPay aparece al registrarse y cuenta al pagarse. El mes corresponde al depósito.
+  - region "Registrar atención":
+    - heading "Registrar atención" [level=2]
+    - generic: DNI del cliente
+    - textbox "DNI del cliente"
+    - generic: Código de operación
+    - textbox "Código de operación"
+    - button "Buscar operación pagada":
+      - generic: Buscar operación pagada
+    - paragraph: Busca por DNI, código o ambos. Solo registra operaciones pagadas que atendiste en Pancake. Se contabilizan por la fecha de depósito.
+  - generic: Mes
+  - textbox "Mes": 2026-10
+  - button "Actualizar":
+    - generic: Actualizar
+  - article:
+    - paragraph: Atenciones válidas
+    - paragraph: "1"
+  - article:
+    - paragraph: Liberadas
+    - paragraph: "0"
+  - article:
+    - paragraph: Registros del mes
+    - paragraph: "1"
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Operación Cliente Servicio Monto Atención Estado Liberación":
+          - columnheader "Operación"
+          - columnheader "Cliente"
+          - columnheader "Servicio"
+          - columnheader "Monto"
+          - columnheader "Atención"
+          - columnheader "Estado"
+          - columnheader "Liberación"
+      - rowgroup:
+        - row "654564 JHON SMITH EFECTIVIZACION S/ 500.00 18/10/26, 11:27 p. m. Válida —":
+          - cell "654564"
+          - cell "JHON SMITH"
+          - cell "EFECTIVIZACION"
+          - cell "S/ 500.00"
+          - cell "18/10/26, 11:27 p. m."
+          - cell "Válida"
+          - cell "—"
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

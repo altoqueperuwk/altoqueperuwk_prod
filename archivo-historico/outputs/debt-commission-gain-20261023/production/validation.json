@@ -1,0 +1,2096 @@
+{
+  "environment": "production",
+  "at": "2026-10-23T23:23:48.671Z",
+  "tests": [],
+  "routeReports": [
+    {
+      "args": [
+        "bcp",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "4799761.11",
+          "caja_actual": "-1060452.66",
+          "total_recaudado": "1064244.77",
+          "ingresos": "592331.9",
+          "salidas": "1660984.56",
+          "gastos_operacionales": "1410.80",
+          "ganancias": "7262.26",
+          "ingresos_retenidos": "14000.00",
+          "fuera_horario": "0",
+          "pendiente_depositar": "314119.50",
+          "total_efectivizacion": 32070,
+          "total_pago_deuda": 2613,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "1064244.77",
+          "pendiente_transferencia": "314119.50"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "4799761.11",
+          "caja_actual": "-1060452.66",
+          "total_recaudado": "1064244.77",
+          "ingresos": "592331.9",
+          "salidas": "1660984.56",
+          "gastos_operacionales": "1410.80",
+          "ganancias": "7309.50",
+          "ingresos_retenidos": "14000.00",
+          "fuera_horario": "0",
+          "pendiente_depositar": "314119.50",
+          "total_efectivizacion": 32070,
+          "total_pago_deuda": 2613,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "1064244.77",
+          "pendiente_transferencia": "314119.50"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "47.24",
+      "expected": 7309.5
+    },
+    {
+      "args": [
+        "bbva",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "5051.02",
+          "caja_actual": "49253.58",
+          "total_recaudado": "1500612.32",
+          "ingresos": "0",
+          "salidas": "1451358.74",
+          "gastos_operacionales": "1818.45",
+          "ganancias": "24081.88",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "54260.36",
+          "total_efectivizacion": 17605,
+          "total_pago_deuda": 1914,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "1500612.32",
+          "pendiente_transferencia": "54260.36"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "5051.02",
+          "caja_actual": "49253.58",
+          "total_recaudado": "1500612.32",
+          "ingresos": "0",
+          "salidas": "1451358.74",
+          "gastos_operacionales": "1818.45",
+          "ganancias": "10828.84",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "54260.36",
+          "total_efectivizacion": 17605,
+          "total_pago_deuda": 1914,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "1500612.32",
+          "pendiente_transferencia": "54260.36"
+        }
+      ],
+      "oldDebt": "15417.30",
+      "received": "2164.26",
+      "expected": 10828.840000000002
+    },
+    {
+      "args": [
+        "interbank",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "158233.03",
+          "caja_actual": "-46082.69",
+          "total_recaudado": "534610.62",
+          "ingresos": "108850",
+          "salidas": "689543.31",
+          "gastos_operacionales": "468.70",
+          "ganancias": "8436.84",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "19749.80",
+          "total_efectivizacion": 15104,
+          "total_pago_deuda": 1618,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "534610.62",
+          "pendiente_transferencia": "19749.80"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "158233.03",
+          "caja_actual": "-46082.69",
+          "total_recaudado": "534610.62",
+          "ingresos": "108850",
+          "salidas": "689543.31",
+          "gastos_operacionales": "468.70",
+          "ganancias": "8436.84",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "19749.80",
+          "total_efectivizacion": 15104,
+          "total_pago_deuda": 1618,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "534610.62",
+          "pendiente_transferencia": "19749.80"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 8436.84
+    },
+    {
+      "args": [
+        "scotiabank",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "923240.22",
+          "caja_actual": "-772900.42",
+          "total_recaudado": "537117.25",
+          "ingresos": "10013",
+          "salidas": "830713.42",
+          "gastos_operacionales": "434.90",
+          "ganancias": "3799.60",
+          "ingresos_retenidos": "363720.25",
+          "fuera_horario": "0",
+          "pendiente_depositar": "354653.85",
+          "total_efectivizacion": 5609,
+          "total_pago_deuda": 448,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "9",
+          "nombre_usuario": "Scotiabank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "537117.25",
+          "pendiente_transferencia": "354653.85"
+        }
+      ],
+      "next": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "923240.22",
+          "caja_actual": "-772900.42",
+          "total_recaudado": "537117.25",
+          "ingresos": "10013",
+          "salidas": "830713.42",
+          "gastos_operacionales": "434.90",
+          "ganancias": "3799.60",
+          "ingresos_retenidos": "363720.25",
+          "fuera_horario": "0",
+          "pendiente_depositar": "354653.85",
+          "total_efectivizacion": 5609,
+          "total_pago_deuda": 448,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "9",
+          "nombre_usuario": "Scotiabank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "537117.25",
+          "pendiente_transferencia": "354653.85"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 3799.6
+    },
+    {
+      "args": [
+        "banbif",
+        null,
+        null,
+        null
+      ],
+      "old": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "63466.15",
+          "caja_actual": "-36.00",
+          "total_recaudado": "16900.00",
+          "ingresos": "0",
+          "salidas": "16936.0",
+          "gastos_operacionales": "26.45",
+          "ganancias": "94.45",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "788",
+          "total_efectivizacion": 505,
+          "total_pago_deuda": 88,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "16900.00",
+          "pendiente_transferencia": "788"
+        }
+      ],
+      "next": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "63466.15",
+          "caja_actual": "-36.00",
+          "total_recaudado": "16900.00",
+          "ingresos": "0",
+          "salidas": "16936.0",
+          "gastos_operacionales": "26.45",
+          "ganancias": "94.45",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "788",
+          "total_efectivizacion": 505,
+          "total_pago_deuda": 88,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "16900.00",
+          "pendiente_transferencia": "788"
+        }
+      ],
+      "oldDebt": "0",
+      "received": "0",
+      "expected": 94.45
+    }
+  ],
+  "companyChecks": [
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10"
+      ],
+      "old": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "63466.15",
+          "caja_actual": "-36.00",
+          "total_recaudado": "16900.00",
+          "ingresos": "0",
+          "salidas": "16936.0",
+          "gastos_operacionales": "26.45",
+          "ganancias": "94.45",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "788",
+          "total_efectivizacion": 505,
+          "total_pago_deuda": 88,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "16900.00",
+          "pendiente_transferencia": "788"
+        }
+      ],
+      "next": [
+        {
+          "id": "13",
+          "ruta": "banbif",
+          "caja_inicial": "63466.15",
+          "caja_actual": "-36.00",
+          "total_recaudado": "16900.00",
+          "ingresos": "0",
+          "salidas": "16936.0",
+          "gastos_operacionales": "26.45",
+          "ganancias": "94.45",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "788",
+          "total_efectivizacion": 505,
+          "total_pago_deuda": 88,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "16900.00",
+          "pendiente_transferencia": "788"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "3",
+        "company": "7",
+        "account": "6"
+      },
+      "args": [
+        "bbva",
+        "7",
+        "6",
+        "3"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 7,
+          "total_pago_deuda": 1,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 7,
+          "total_pago_deuda": 1,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "9",
+        "company": "3",
+        "account": "15"
+      },
+      "args": [
+        "bbva",
+        "3",
+        "15",
+        "9"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "5143.00",
+          "total_efectivizacion": 862,
+          "total_pago_deuda": 223,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "5143.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "5143.00",
+          "total_efectivizacion": 862,
+          "total_pago_deuda": 223,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "5143.00"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "30",
+        "company": "4",
+        "account": "32"
+      },
+      "args": [
+        "bbva",
+        "4",
+        "32",
+        "30"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 13,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 13,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "31",
+        "company": "5",
+        "account": "31"
+      },
+      "args": [
+        "bbva",
+        "5",
+        "31",
+        "31"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "9451.51",
+          "total_efectivizacion": 10667,
+          "total_pago_deuda": 502,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "9451.51"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "9451.51",
+          "total_efectivizacion": 10667,
+          "total_pago_deuda": 502,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "9451.51"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "34",
+        "company": "6",
+        "account": "35"
+      },
+      "args": [
+        "bbva",
+        "6",
+        "35",
+        "34"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "34.00",
+          "total_efectivizacion": 2239,
+          "total_pago_deuda": 93,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "34.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "34.00",
+          "total_efectivizacion": 2239,
+          "total_pago_deuda": 93,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "34.00"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "35",
+        "company": "12",
+        "account": "36"
+      },
+      "args": [
+        "bbva",
+        "12",
+        "36",
+        "35"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "2895.46",
+          "caja_actual": "129.00",
+          "total_recaudado": "14238.00",
+          "ingresos": "0",
+          "salidas": "14109.00",
+          "gastos_operacionales": "25.20",
+          "ganancias": "109.90",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 156,
+          "total_pago_deuda": 480,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "14238.00",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "2895.46",
+          "caja_actual": "129.00",
+          "total_recaudado": "14238.00",
+          "ingresos": "0",
+          "salidas": "14109.00",
+          "gastos_operacionales": "25.20",
+          "ganancias": "1349.29",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 156,
+          "total_pago_deuda": 480,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "14238.00",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bbva",
+        "box": "36",
+        "company": "11",
+        "account": "37"
+      },
+      "args": [
+        "bbva",
+        "11",
+        "37",
+        "36"
+      ],
+      "old": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "2155.56",
+          "caja_actual": "49124.58",
+          "total_recaudado": "1486374.32",
+          "ingresos": "0",
+          "salidas": "1437249.74",
+          "gastos_operacionales": "1793.25",
+          "ganancias": "23971.98",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "39631.85",
+          "total_efectivizacion": 3661,
+          "total_pago_deuda": 615,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "1486374.32",
+          "pendiente_transferencia": "39631.85"
+        }
+      ],
+      "next": [
+        {
+          "id": "1",
+          "ruta": "bbva",
+          "caja_inicial": "2155.56",
+          "caja_actual": "49124.58",
+          "total_recaudado": "1486374.32",
+          "ingresos": "0",
+          "salidas": "1437249.74",
+          "gastos_operacionales": "1793.25",
+          "ganancias": "9479.55",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "39631.85",
+          "total_efectivizacion": 3661,
+          "total_pago_deuda": 615,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "10",
+          "nombre_usuario": "BBVA",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "1486374.32",
+          "pendiente_transferencia": "39631.85"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "1",
+        "company": "2",
+        "account": "1"
+      },
+      "args": [
+        "bcp",
+        "2",
+        "1",
+        "1"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "12167.10",
+          "total_efectivizacion": 5054,
+          "total_pago_deuda": 1353,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "12167.10"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "12167.10",
+          "total_efectivizacion": 5054,
+          "total_pago_deuda": 1353,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "12167.10"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "2",
+        "company": "4",
+        "account": "3"
+      },
+      "args": [
+        "bcp",
+        "4",
+        "3",
+        "2"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "4597578.27",
+          "caja_actual": "-901339.37",
+          "total_recaudado": "931981.27",
+          "ingresos": "0",
+          "salidas": "901339.37",
+          "gastos_operacionales": "1210.15",
+          "ganancias": "6437.54",
+          "ingresos_retenidos": "14000.00",
+          "fuera_horario": "0",
+          "pendiente_depositar": "232469.04",
+          "total_efectivizacion": 7573,
+          "total_pago_deuda": 787,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "931981.27",
+          "pendiente_transferencia": "232469.04"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "4597578.27",
+          "caja_actual": "-901339.37",
+          "total_recaudado": "931981.27",
+          "ingresos": "0",
+          "salidas": "901339.37",
+          "gastos_operacionales": "1210.15",
+          "ganancias": "6437.54",
+          "ingresos_retenidos": "14000.00",
+          "fuera_horario": "0",
+          "pendiente_depositar": "232469.04",
+          "total_efectivizacion": 7573,
+          "total_pago_deuda": 787,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "931981.27",
+          "pendiente_transferencia": "232469.04"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "5",
+        "company": "6",
+        "account": "5"
+      },
+      "args": [
+        "bcp",
+        "6",
+        "5",
+        "5"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "6",
+        "company": "5",
+        "account": "4"
+      },
+      "args": [
+        "bcp",
+        "5",
+        "4",
+        "6"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "202182.84",
+          "caja_actual": "-159113.29",
+          "total_recaudado": "132263.50",
+          "ingresos": "592331.9",
+          "salidas": "759645.19",
+          "gastos_operacionales": "200.65",
+          "ganancias": "824.72",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "64244.90",
+          "total_efectivizacion": 18905,
+          "total_pago_deuda": 46,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "132263.50",
+          "pendiente_transferencia": "64244.90"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "202182.84",
+          "caja_actual": "-159113.29",
+          "total_recaudado": "132263.50",
+          "ingresos": "592331.9",
+          "salidas": "759645.19",
+          "gastos_operacionales": "200.65",
+          "ganancias": "824.72",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "64244.90",
+          "total_efectivizacion": 18905,
+          "total_pago_deuda": 46,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "132263.50",
+          "pendiente_transferencia": "64244.90"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "13",
+        "company": "11",
+        "account": "12"
+      },
+      "args": [
+        "bcp",
+        "11",
+        "12",
+        "13"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 1,
+          "total_pago_deuda": 76,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "47.24",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 1,
+          "total_pago_deuda": 76,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "15",
+        "company": "12",
+        "account": "14"
+      },
+      "args": [
+        "bcp",
+        "12",
+        "14",
+        "15"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "5238.46",
+          "total_efectivizacion": 537,
+          "total_pago_deuda": 210,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "5238.46"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "5238.46",
+          "total_efectivizacion": 537,
+          "total_pago_deuda": 210,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "5238.46"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "bcp",
+        "box": "29",
+        "company": "3",
+        "account": "30"
+      },
+      "args": [
+        "bcp",
+        "3",
+        "30",
+        "29"
+      ],
+      "old": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 141,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "7",
+          "ruta": "bcp",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 141,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "11",
+          "nombre_usuario": "BCP Uno",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "7",
+        "company": "10",
+        "account": "10"
+      },
+      "args": [
+        "interbank",
+        "10",
+        "10",
+        "7"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 2,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 2,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "8",
+        "company": "7",
+        "account": "9"
+      },
+      "args": [
+        "interbank",
+        "7",
+        "9",
+        "8"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 1,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 1,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "14",
+        "company": "11",
+        "account": "11"
+      },
+      "args": [
+        "interbank",
+        "11",
+        "11",
+        "14"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 46,
+          "total_pago_deuda": 1,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 46,
+          "total_pago_deuda": 1,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "16",
+        "company": "12",
+        "account": "13"
+      },
+      "args": [
+        "interbank",
+        "12",
+        "13",
+        "16"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "18",
+        "company": "13",
+        "account": "19"
+      },
+      "args": [
+        "interbank",
+        "13",
+        "19",
+        "18"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 175,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 0,
+          "total_pago_deuda": 175,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "19",
+        "company": "3",
+        "account": "20"
+      },
+      "args": [
+        "interbank",
+        "3",
+        "20",
+        "19"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "111334.18",
+          "caja_actual": "-51082.69",
+          "total_recaudado": "529610.62",
+          "ingresos": "108850",
+          "salidas": "689543.31",
+          "gastos_operacionales": "464.45",
+          "ganancias": "8341.29",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "18719.80",
+          "total_efectivizacion": 9730,
+          "total_pago_deuda": 1004,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "529610.62",
+          "pendiente_transferencia": "18719.80"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "111334.18",
+          "caja_actual": "-51082.69",
+          "total_recaudado": "529610.62",
+          "ingresos": "108850",
+          "salidas": "689543.31",
+          "gastos_operacionales": "464.45",
+          "ganancias": "8341.29",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "18719.80",
+          "total_efectivizacion": 9730,
+          "total_pago_deuda": 1004,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "529610.62",
+          "pendiente_transferencia": "18719.80"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "20",
+        "company": "4",
+        "account": "22"
+      },
+      "args": [
+        "interbank",
+        "4",
+        "22",
+        "20"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "1030.00",
+          "total_efectivizacion": 2,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "1030.00"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "1030.00",
+          "total_efectivizacion": 2,
+          "total_pago_deuda": 0,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "1030.00"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "interbank",
+        "box": "21",
+        "company": "5",
+        "account": "21"
+      },
+      "args": [
+        "interbank",
+        "5",
+        "21",
+        "21"
+      ],
+      "old": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "46898.85",
+          "caja_actual": "5000.00",
+          "total_recaudado": "5000.00",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "4.25",
+          "ganancias": "95.55",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 5323,
+          "total_pago_deuda": 438,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "5000.00",
+          "pendiente_transferencia": "0"
+        }
+      ],
+      "next": [
+        {
+          "id": "15",
+          "ruta": "interbank",
+          "caja_inicial": "46898.85",
+          "caja_actual": "5000.00",
+          "total_recaudado": "5000.00",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "4.25",
+          "ganancias": "95.55",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "0",
+          "total_efectivizacion": 5323,
+          "total_pago_deuda": 438,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "8",
+          "nombre_usuario": "Interbank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "5000.00",
+          "pendiente_transferencia": "0"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4"
+      ],
+      "old": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "1480",
+          "total_efectivizacion": 85,
+          "total_pago_deuda": 9,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "9",
+          "nombre_usuario": "Scotiabank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "1480"
+        }
+      ],
+      "next": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "0",
+          "caja_actual": "0",
+          "total_recaudado": "0",
+          "ingresos": "0",
+          "salidas": "0",
+          "gastos_operacionales": "0",
+          "ganancias": "0",
+          "ingresos_retenidos": "0",
+          "fuera_horario": "0",
+          "pendiente_depositar": "1480",
+          "total_efectivizacion": 85,
+          "total_pago_deuda": 9,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "9",
+          "nombre_usuario": "Scotiabank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "0",
+          "pendiente_transferencia": "1480"
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32"
+      ],
+      "old": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "923240.22",
+          "caja_actual": "-772900.42",
+          "total_recaudado": "537117.25",
+          "ingresos": "10013",
+          "salidas": "830713.42",
+          "gastos_operacionales": "434.90",
+          "ganancias": "3799.60",
+          "ingresos_retenidos": "363720.25",
+          "fuera_horario": "0",
+          "pendiente_depositar": "353173.85",
+          "total_efectivizacion": 5524,
+          "total_pago_deuda": 439,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "9",
+          "nombre_usuario": "Scotiabank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "537117.25",
+          "pendiente_transferencia": "353173.85"
+        }
+      ],
+      "next": [
+        {
+          "id": "5",
+          "ruta": "scotiabank",
+          "caja_inicial": "923240.22",
+          "caja_actual": "-772900.42",
+          "total_recaudado": "537117.25",
+          "ingresos": "10013",
+          "salidas": "830713.42",
+          "gastos_operacionales": "434.90",
+          "ganancias": "3799.60",
+          "ingresos_retenidos": "363720.25",
+          "fuera_horario": "0",
+          "pendiente_depositar": "353173.85",
+          "total_efectivizacion": 5524,
+          "total_pago_deuda": 439,
+          "id_estado": "1",
+          "nombre_estado": "Activo",
+          "id_usuario": "9",
+          "nombre_usuario": "Scotiabank",
+          "fecha_registro": "2026-08-08T11:56:59.612Z",
+          "caja_recaudacion": "537117.25",
+          "pendiente_transferencia": "353173.85"
+        }
+      ]
+    }
+  ],
+  "specialChecks": [
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "94.45",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "94.45",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "banbif",
+        "box": "10",
+        "company": "7",
+        "account": "16"
+      },
+      "args": [
+        "banbif",
+        "7",
+        "16",
+        "10",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "94.45",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "94.45",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "4",
+        "company": "8",
+        "account": "7"
+      },
+      "args": [
+        "scotiabank",
+        "8",
+        "7",
+        "4",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "0",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32",
+        false,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "5230.40",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "5230.40",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    },
+    {
+      "context": {
+        "ruta": "scotiabank",
+        "box": "32",
+        "company": "5",
+        "account": "33"
+      },
+      "args": [
+        "scotiabank",
+        "5",
+        "33",
+        "32",
+        true,
+        "2026-10-23"
+      ],
+      "old": [
+        {
+          "ganancias": "5230.40",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ],
+      "next": [
+        {
+          "ganancias": "5230.40",
+          "id_caja_cierre_referencia": null,
+          "fecha_cierre_referencia": null
+        }
+      ]
+    }
+  ]
+}

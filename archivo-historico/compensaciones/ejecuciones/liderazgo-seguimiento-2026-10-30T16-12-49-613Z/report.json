@@ -1,0 +1,17 @@
+{
+  "development": true,
+  "status": "failed",
+  "applied": false,
+  "fixturesReverted": false,
+  "sourceHash": "2b6fa18a60352be61a8f4248249a45121f22165d1878748fd5f51739bef8dc8b",
+  "checks": [
+    "compiled_targeted_functions",
+    "two_eligible_members_and_missing_attendance_pending",
+    "tardiness_identifies_member_date_and_reduces_only_own_contribution",
+    "corrected_attendance_restores_contribution"
+  ],
+  "error": {
+    "message": "The expression evaluated to a falsy value:\n\n  assert.ok(type)\n",
+    "code": "ERR_ASSERTION"
+  }
+}

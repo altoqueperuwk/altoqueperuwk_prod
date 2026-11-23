@@ -1,0 +1,20 @@
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const {connection,artifactDir}=require('../refactorizacion_compensaciones/scripts/db-development.cjs');
+const c=connection(path.join(os.tmpdir(),'codex-compensacion-pg-5b9fbd7dcd6041278643b580fc8ae5c2/node_modules/pg'));
+const sql=fs.readFileSync('backend/backend_implementacion/102.compensaciones_llamadas_sin_evidencia_obligatoria.sql','utf8');const patch=sql.slice(sql.indexOf('BEGIN;')+6,sql.indexOf('COMMIT;'));
+const val=async(q,p=[])=>(await c.query(q,p)).rows[0]?.v;
+const rpc=async(q,p=[])=>{await c.query('set local role authenticated');try{return await val(q,p);}finally{await c.query('reset role').catch(()=>{});}};
+const claim=name=>c.query("select set_config('request.jwt.claim.sub',(select auth_user_id::text from tb_usuario where username=$1),true)",[name]);
+const denied=async(q,p=[],role=true)=>{await c.query('savepoint denied');let error;try{await(role?rpc(q,p):val(q,p));}catch(e){error=e;}await c.query('rollback to savepoint denied');assert.ok(error,'Debe denegar');return error;};
+(async()=>{await c.connect();try{await c.query('begin');await c.query(patch);await claim('atc_ivonne');
+let dni;do{dni=String(crypto.randomInt(91000000,91999999));}while(await val('select exists(select 1 from tb_cliente where numero_documento=$1) v',[dni]));const key=crypto.randomUUID();
+const args=[dni,'QA LLAMADA SIN ENLACE',key,null,null,null];const call=await rpc('select f_post_compensacion_llamada_trazable($1,$2,$3,$4,$5,$6) v',args);assert.equal(call.estado_evento,'PENDIENTE');const again=await rpc('select f_post_compensacion_llamada_trazable($1,$2,$3,$4,$5,$6) v',args);assert.equal(again.id,call.id);
+assert.equal(await val("select count(*)::int v from tb_compensacion_evento e cross join lateral jsonb_array_elements(e.evidencia) x where e.id=$1 and x->>'tipo'='SUSTENTO_ATC'",[call.id]),0);
+await denied('select f_post_tb_compensacion_evento_resolver($1,$2,$3,null,null) v',[call.id,'APROBADO','Intento propio']);await claim('administrador');
+const approved=await rpc('select f_post_tb_compensacion_evento_resolver($1,$2,$3,null,null) v',[call.id,'APROBADO','Llamada confirmada por administrador']);assert.equal(approved.estado_evento,'APROBADO');assert.ok(Number(await val('select importe_aprobado v from tb_compensacion_evento where id=$1',[call.id]))>0);
+await c.query('savepoint card');await c.query("update tb_compensacion_evento set id_tipo_evento=(select id from tb_compensacion_evento_tipo where categoria='TARJETA_TERCERO' limit 1) where id=$1",[call.id]);const cardError=await denied('select f_private_compensacion_atc_trazabilidad_validar($1) v',[call.id],false);assert.match(cardError.message,/evidencia/);await c.query('rollback to savepoint card');
+await claim('atc_ivonne');const legacy=await rpc('select f_post_compensacion_llamada_trazable($1,$2,$3,$4,$5,$6) v',[dni,'QA LLAMADA SIN ENLACE',crypto.randomUUID(),null,null,'https://example.test/prueba']);assert.ok(legacy.id);
+await denied('select f_post_compensacion_llamada_trazable($1,$2,$3,$4,$5,$6) v',[dni,'QA LLAMADA SIN ENLACE',crypto.randomUUID(),null,null,'http://example.test/prueba']);
+await c.query('rollback');if(process.argv.includes('--apply')){await c.query('begin');await c.query(patch);await c.query('commit');}
+const dir=artifactDir('llamadas-sin-evidencia');fs.writeFileSync(path.join(dir,'resultado.json'),JSON.stringify({passed:true,applied:process.argv.includes('--apply'),fixturesRolledBack:true,checks:['registro sin evidencia','idempotencia','aprobacion independiente y comision','autoaprobacion denegada','Tarjetas conserva evidencia obligatoria','compatibilidad con adjuntos voluntarios antiguos']},null,2));console.log(JSON.stringify({passed:true,applied:process.argv.includes('--apply'),dir}));
+}catch(e){await c.query('rollback').catch(()=>{});throw e;}finally{await c.end();}})().catch(e=>{console.error(e.message,e.where||'');process.exitCode=1});

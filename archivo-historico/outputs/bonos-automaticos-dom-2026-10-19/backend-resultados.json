@@ -1,0 +1,90 @@
+{
+  "productionTouched": false,
+  "rolledBack": true,
+  "catalog": [
+    {
+      "name": "f_get_compensacion_colaborador_mes_admin",
+      "installed": false
+    },
+    {
+      "name": "f_post_compensacion_colaborador_mes_validar",
+      "installed": false
+    },
+    {
+      "name": "f_private_compensacion_meta_repartir_bolsa",
+      "installed": false
+    },
+    {
+      "name": "f_private_compensacion_meta_area_calcular",
+      "installed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Formula de centavos del motor desplegado conserva la bolsa",
+      "passed": true,
+      "detail": [
+        {
+          "bolsa": "100.01",
+          "poblacion": 3,
+          "total": "100.0100000000000000"
+        },
+        {
+          "bolsa": "300",
+          "poblacion": 3,
+          "total": "300.0000000000000000"
+        },
+        {
+          "bolsa": "300",
+          "poblacion": 7,
+          "total": "300.0000000000000000"
+        }
+      ]
+    },
+    {
+      "name": "Reparto SafetyPay: 300/3, 300/7 y 100.01/3 conserva centavos",
+      "passed": true
+    },
+    {
+      "name": "COLABORADOR_MES_ATENCIONES con codigo fuente instalado temporalmente",
+      "passed": true,
+      "detail": {
+        "estado": "ASISTENCIA_PENDIENTE",
+        "candidatos": 2,
+        "estadosPuntualidad": [
+          "SIN_DATOS",
+          "CONSERVA"
+        ]
+      }
+    },
+    {
+      "name": "COLABORADOR_MES_CALIFICACIONES con codigo fuente instalado temporalmente",
+      "passed": true,
+      "detail": {
+        "estado": "ASISTENCIA_PENDIENTE",
+        "candidatos": 2,
+        "estadosPuntualidad": [
+          "CONSERVA",
+          "SIN_DATOS"
+        ]
+      }
+    },
+    {
+      "name": "Respuesta idempotente incluye importe",
+      "passed": false,
+      "detail": {
+        "impacto": "La interfaz convierte result.importe a numero: un reintento sin importe mostraria NaN."
+      }
+    }
+  ],
+  "findings": [
+    "El retorno idempotente de la validacion mensual omite importe. El frontend espera ese campo."
+  ],
+  "deployedAreaUsesNewHelper": false,
+  "deployedAreaFormula": [
+    "v_importe:=(floor(round(r.monto*100)/v_n)+CASE WHEN v_rango<=mod(round(r.monto*100),v_n) THEN 1 ELSE 0 END)/100;"
+  ],
+  "calificacionesRoute": {
+    "catalogo": 0
+  }
+}

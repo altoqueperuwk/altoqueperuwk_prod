@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "atomic 1000+2000, allocated read amounts and idempotency",
+    "finalize both debts without duplicate return income",
+    "bad total rejected",
+    "different DNI rejected",
+    "different bank rejected",
+    "one unavailable rejected",
+    "invalid source account rejected"
+  ],
+  "financialRollbackVerified": true
+}

@@ -1,94 +1,604 @@
-import { useEffect, useState } from "react";
-import { Check, RefreshCw01, X, XClose } from "@untitledui/icons";
-import { AnimatePresence, motion } from "motion/react";
-import { Badge } from "@/components/base/badges/badges";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CheckCircle, Eye, RefreshCw01, Save01, XClose } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
+import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Input } from "@/components/base/input/input";
 import { Select } from "@/components/base/select/select";
 import { TextArea } from "@/components/base/textarea/textarea";
-import { useToast } from "@/providers/toast-provider";
+import { AlertMessage, useAlert } from "@/components/shared/alert-center";
+import { CompensacionEstado } from "@/features/compensaciones/shared/compensacion-estado";
+import { CompensacionDialogFooter } from "../shared/compensacion-dialog-chrome";
+import { CompensacionDialogHeader } from "../shared/compensacion-dialog-chrome";
+import { CompensacionFechaCell } from "../shared/compensacion-fecha-cell";
+import { CompensacionPanel } from "../shared/compensacion-panel";
+import { useCompensacionPerfil } from "../shared/compensacion-perfil";
+import { CompensacionSurface } from "../shared/compensacion-surface";
+import { descargarComprobante } from "./comprobante-sueldo";
 import { liquidacionesService } from "./liquidaciones.service";
-import type { AprobacionLiquidacion, Liquidacion, LiquidacionSimulacion, PagoInfo } from "./liquidaciones.types";
+import type { AprobacionLiquidacion, Liquidacion, LiquidacionDecision, LiquidacionRevision, LiquidacionSimulacion, PagoInfo } from "./liquidaciones.types";
+import { pagoFechaLocal as localDateTime } from "./pago-fecha";
 
-interface Props { item: Liquidacion | null; onClose: () => void; onChanged: () => void; }
-const money = new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN" });
-const dateTime = new Intl.DateTimeFormat("es-PE", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Lima" });
-const humanize = (value: string) => value.toLocaleLowerCase("es-PE").replaceAll("_", " ").replace(/^./, (letter) => letter.toLocaleUpperCase("es-PE"));
-const color = (value: string): "success" | "warning" | "error" | "brand" | "gray" => ["APROBADA", "PAGADA", "APROBADO"].includes(value) ? "success" : ["CALCULADA", "PAGO_PARCIAL", "OBSERVADA", "OBSERVADO"].includes(value) ? "warning" : ["ANULADA", "RECHAZADO"].includes(value) ? "error" : "brand";
-const localDateTime = () => { const now = new Date(); return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 16); };
+interface Props {
+    readOnly?: boolean;
+    item: Liquidacion | null;
+    onClose: () => void;
+    onChanged: () => void;
+}
+const currency = new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN" });
+const money = (value: number | null | undefined) => (value == null || !Number.isFinite(value) ? "—" : currency.format(value));
+const message = (cause: unknown) =>
+    cause && typeof cause === "object" && "message" in cause ? String(cause.message) : "No fue posible actualizar el expediente";
+const humanize = (value: string) =>
+    value
+        .toLocaleLowerCase("es-PE")
+        .replaceAll("_", " ")
+        .replace(/^./, (letter) => letter.toLocaleUpperCase("es-PE"));
 
-export const LiquidacionDetailModal = ({ item, onClose, onChanged }: Props) => {
-    const { addToast } = useToast();
+export const LiquidacionDetailModal = ({ item, readOnly: requestedReadOnly = false, ...props }: Props) => {
+    const { isAdministrator, isResolving, userId } = useCompensacionPerfil();
+    const readOnly = requestedReadOnly || !isAdministrator || isResolving;
+    return item ? <LiquidacionDetailContent key={`${userId}:${item.id}:${item.numeroCalculo}:${readOnly}`} item={item} readOnly={readOnly} {...props} /> : null;
+};
+
+const LiquidacionDetailContent = ({ item, readOnly, onClose, onChanged }: Omit<Props, "item"> & { item: Liquidacion; readOnly: boolean }) => {
+    const notify = useAlert();
+    const [review, setReview] = useState<LiquidacionRevision | null>(null);
     const [simulation, setSimulation] = useState<LiquidacionSimulacion | null>(null);
+
     const [approvals, setApprovals] = useState<AprobacionLiquidacion[]>([]);
     const [payments, setPayments] = useState<PagoInfo | null>(null);
+    const [errors, setErrors] = useState<string[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [isSaving, setIsSaving] = useState(false);
+    const [ready, setReady] = useState(false);
     const [comment, setComment] = useState("");
     const [component, setComponent] = useState("TOTAL");
     const [amount, setAmount] = useState("");
     const [paidAt, setPaidAt] = useState(localDateTime);
     const [reference, setReference] = useState("");
     const [method, setMethod] = useState("TRANSFERENCIA");
-    const [isLoading, setIsLoading] = useState(false);
-    const [isSaving, setIsSaving] = useState(false);
+    const [confirmed, setConfirmed] = useState(false);
+    const [reversalPaymentId, setReversalPaymentId] = useState<number | null>(null);
+    const [reversalReference, setReversalReference] = useState("");
+    const [reversalReason, setReversalReason] = useState("");
+    const mounted = useRef(false),
+        generation = useRef(0),
+        lock = useRef(false),
+        loaded = useRef(false);
+    const reload = useCallback(async () => {
+        const version = ++generation.current;
+        const current = () => mounted.current && version === generation.current;
+        loaded.current = false;
+        setReady(false);
+        setReview(null);
+        setPayments(null);
+        setSimulation(null);
 
+        setApprovals([]);
+        setConfirmed(false);
+        setReversalPaymentId(null);
+        setIsLoading(true);
+        setErrors([]);
+        const [pay, history, context, estimate] = await Promise.allSettled([
+            Promise.resolve().then(() => liquidacionesService.getPayments(item.id)),
+            Promise.resolve().then(() => liquidacionesService.getApprovals(item.id)),
+            Promise.resolve().then(() => (readOnly ? null : liquidacionesService.getReview(item.id))),
+            Promise.resolve().then(() => (readOnly ? null : liquidacionesService.simulate(item.idPeriodo, item.idColaborador))),
+        ]);
+        if (!current()) return false;
+        const problems: string[] = [];
+        if (pay.status === "fulfilled" && pay.value?.resumen && Array.isArray(pay.value.movimientos)) {
+            setPayments(pay.value);
+            const summary = pay.value.resumen;
+            const initial = summary.modalidad === "COMPONENTES" ? (summary.saldoSueldo > 0 ? "SUELDO" : "COMISIONES") : "TOTAL";
+            setComponent(initial);
+            setAmount(String(initial === "SUELDO" ? summary.saldoSueldo : initial === "COMISIONES" ? summary.saldoComisiones : summary.saldoTotal));
+        } else problems.push("No se pudo consultar el saldo y los pagos. " + (pay.status === "rejected" ? message(pay.reason) : "Respuesta no disponible."));
+        if (history.status === "fulfilled" && Array.isArray(history.value)) setApprovals(history.value);
+        else
+            problems.push(
+                "No se pudo consultar el historial de revisión. " + (history.status === "rejected" ? message(history.reason) : "Respuesta no disponible."),
+            );
+        if (!readOnly) {
+            if (context.status === "fulfilled" && context.value?.id === item.id && context.value.version && typeof context.value.fuente_vigente === "boolean")
+                setReview(context.value);
+            else
+                problems.push(
+                    "No se pudo verificar la revisión vigente. " +
+                        (context.status === "rejected" ? message(context.reason) : "El expediente no coincide con la consulta."),
+                );
+            if (estimate.status === "fulfilled" && estimate.value) setSimulation(estimate.value);
+            else
+                notify(
+                    "error",
+                    "No se pudieron consultar las fuentes actuales. " +
+                        (estimate.status === "rejected" ? message(estimate.reason) : "Respuesta no disponible."),
+                );
+        }
+        setErrors(problems);
+        setIsLoading(false);
+        loaded.current = problems.length === 0;
+        setReady(loaded.current);
+        return loaded.current;
+    }, [item.id, item.idPeriodo, item.idColaborador, readOnly]);
     useEffect(() => {
-        if (!item) return;
-        setComment(""); setComponent("TOTAL"); setAmount(""); setPaidAt(localDateTime()); setReference(""); setSimulation(null); setApprovals([]); setPayments(null); setIsLoading(true);
-        Promise.allSettled([liquidacionesService.simulate(item.idPeriodo, item.idColaborador), liquidacionesService.getApprovals(item.id), liquidacionesService.getPayments(item.id)]).then(([sim, history, pay]) => {
-            if (sim.status === "fulfilled") setSimulation(sim.value);
-            if (history.status === "fulfilled") setApprovals(history.value);
-            if (pay.status === "fulfilled") {
-                setPayments(pay.value);
-                const initialComponent = pay.value.resumen.modalidad === "COMPONENTES"
-                    ? pay.value.resumen.saldoSueldo > 0 ? "SUELDO" : "COMISIONES"
-                    : "TOTAL";
-                setComponent(initialComponent);
-                setAmount(String(initialComponent === "SUELDO" ? pay.value.resumen.saldoSueldo : initialComponent === "COMISIONES" ? pay.value.resumen.saldoComisiones : pay.value.resumen.saldoTotal));
-            }
-        }).finally(() => setIsLoading(false));
-    }, [item]);
-
-    const execute = async (action: "APPROVE" | "OBSERVE" | "REJECT" | "REOPEN" | "RECALCULATE" | "PAY") => {
-        if (!item) return;
-        if (["OBSERVE", "REJECT", "REOPEN"].includes(action) && !comment.trim()) return addToast("error", "Ingresa el motivo de la decisión");
-        if (action === "PAY" && (!amount || Number(amount) <= 0 || !reference.trim() || !paidAt)) return addToast("error", "Monto, fecha y referencia son obligatorios para el pago");
+        mounted.current = true;
+        void reload();
+        return () => {
+            mounted.current = false;
+            ++generation.current;
+            loaded.current = false;
+        };
+    }, [reload]);
+    const contextReady = !readOnly && ready && !isLoading && review?.id === item.id;
+    const canManage = contextReady && !isSaving;
+    const canPay = contextReady && review?.puede_pagar === true && payments && payments.resumen.saldoTotal > 0;
+    const permissions: Record<LiquidacionDecision, boolean> = {
+        APROBAR: review?.puede_aprobar === true && review.fuente_vigente === true && simulation?.puedeCalcular === true,
+        OBSERVAR: review?.puede_observar === true,
+        RECHAZAR: review?.puede_rechazar === true,
+        REABRIR: review?.puede_reabrir === true,
+    };
+    const componentBalance =
+        component === "SUELDO" ? payments?.resumen.saldoSueldo : component === "COMISIONES" ? payments?.resumen.saldoComisiones : payments?.resumen.saldoTotal;
+    const paymentComponents =
+        payments?.resumen.modalidad === "TOTAL"
+            ? [{ id: "TOTAL", label: "Total" }]
+            : payments?.resumen.modalidad === "COMPONENTES"
+              ? [
+                    { id: "SUELDO", label: "Sueldo" },
+                    { id: "COMISIONES", label: "Bonos" },
+                ]
+              : [
+                    { id: "TOTAL", label: "Total" },
+                    { id: "SUELDO", label: "Sueldo" },
+                    { id: "COMISIONES", label: "Bonos" },
+                ];
+    const validPayment = Boolean(
+        canPay &&
+        Number.isFinite(Number(amount)) &&
+        Number(amount) > 0 &&
+        componentBalance != null &&
+        Number(amount) <= componentBalance &&
+        reference.trim() &&
+        paidAt &&
+        !Number.isNaN(new Date(paidAt).getTime()) &&
+        paymentComponents.some((option) => option.id === component),
+    );
+    const mutate = async (fn: () => Promise<unknown>, success: string) => {
+        if (!canManage || !loaded.current || lock.current) return;
+        lock.current = true;
         setIsSaving(true);
+        setErrors([]);
+        const version = generation.current;
+        const current = () => mounted.current && version === generation.current;
         try {
-            if (action === "APPROVE") await liquidacionesService.approve(item.id, comment);
-            if (action === "OBSERVE") await liquidacionesService.observe(item.id, comment);
-            if (action === "REJECT") await liquidacionesService.reject(item.id, comment);
-            if (action === "REOPEN") await liquidacionesService.reopen(item.id, comment);
-            if (action === "RECALCULATE") await liquidacionesService.calculate(item.idPeriodo, item.idColaborador, comment);
-            if (action === "PAY") await liquidacionesService.pay({ liquidationId: item.id, component, amount: Number(amount), paidAt, reference, method, observation: comment });
-            addToast("success", action === "PAY" ? "Pago registrado correctamente" : "Liquidación actualizada correctamente"); onChanged();
-        } catch (error) { addToast("error", error instanceof Error ? error.message : "No fue posible actualizar la liquidación"); }
-        finally { setIsSaving(false); }
+            await fn();
+            if (!current()) return;
+            loaded.current = false;
+            setReady(false);
+            setConfirmed(false);
+            notify("success", success);
+            if ((await reload()) && mounted.current) onChanged();
+        } catch (cause) {
+            if (!current()) return;
+            loaded.current = false;
+            setReady(false);
+            setReview(null);
+            setPayments(null);
+            setConfirmed(false);
+            setReversalPaymentId(null);
+            setErrors([message(cause), "Actualiza el expediente antes de volver a decidir o registrar movimientos."]);
+        } finally {
+            lock.current = false;
+            if (mounted.current) setIsSaving(false);
+        }
     };
-    const details = simulation?.detalles.length ? simulation.detalles : item?.detalles ?? [];
-    const canPay = item && ["APROBADA", "PAGO_PARCIAL"].includes(item.estado) && (payments?.resumen.saldoTotal ?? item.totalPagar - item.totalPagado) > 0;
-    const paymentComponents = payments?.resumen.modalidad === "TOTAL"
-        ? [{ id: "TOTAL", label: "Total" }]
-        : payments?.resumen.modalidad === "COMPONENTES"
-            ? [{ id: "SUELDO", label: "Sueldo" }, { id: "COMISIONES", label: "Comisiones y bonos" }]
-            : [{ id: "TOTAL", label: "Total" }, { id: "SUELDO", label: "Sueldo" }, { id: "COMISIONES", label: "Comisiones y bonos" }];
-    const changeComponent = (value: string) => {
-        setComponent(value);
-        if (!payments) return;
-        setAmount(String(value === "SUELDO" ? payments.resumen.saldoSueldo : value === "COMISIONES" ? payments.resumen.saldoComisiones : payments.resumen.saldoTotal));
+    const decide = (action: LiquidacionDecision) => {
+        if (!review || !permissions[action] || comment.trim().length < 10) return;
+        void mutate(() => liquidacionesService.reviewDecision(item.id, review.version, action, comment.trim()), "Revisión registrada correctamente");
     };
-
-    return <AnimatePresence>{item && <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="absolute inset-0 bg-overlay/70 backdrop-blur-[6px]" onClick={onClose} /><motion.div initial={{ opacity: 0, scale: 0.97, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: 10 }} transition={{ duration: 0.18 }} className="relative z-10 flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-primary shadow-xl">
-        <div className="flex items-start justify-between border-b border-secondary px-6 py-5"><div><div className="flex items-center gap-2"><h2 className="text-lg font-semibold text-primary">{item.colaboradorNombre}</h2><Badge size="sm" color={color(item.estado)}>{humanize(item.estado)}</Badge></div><p className="mt-1 text-sm text-tertiary">{item.colaboradorDocumento} · {item.periodoNombre} · cálculo #{item.numeroCalculo}</p></div><Button size="xs" color="tertiary" iconLeading={X} aria-label="Cerrar" onClick={onClose} /></div>
-        <div className="flex-1 space-y-5 overflow-y-auto p-6">
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">{[{ label: "Sueldo", value: item.totalSueldo }, { label: "Bonos", value: item.totalBonos }, { label: "Comisiones", value: item.totalComisiones }, { label: "Descuentos", value: -item.totalDescuentos }, { label: "Total", value: item.totalPagar }, { label: "Pagado", value: item.totalPagado }].map((metric) => <div key={metric.label} className="rounded-lg border border-secondary bg-secondary p-3"><p className="text-xs text-tertiary">{metric.label}</p><p className={`mt-1 text-sm font-semibold ${metric.value < 0 ? "text-error-primary" : "text-primary"}`}>{money.format(metric.value)}</p></div>)}</div>
-            {simulation && !simulation.puedeCalcular && <div className="rounded-lg border border-error bg-error-secondary p-4"><p className="text-sm font-semibold text-error-primary">La simulación actual tiene bloqueos</p><ul className="mt-2 space-y-1 text-sm text-tertiary">{simulation.bloqueos.map((block, index) => <li key={`${block.codigo}-${index}`}>• {block.mensaje}</li>)}</ul></div>}
-            <div><h3 className="text-sm font-semibold text-primary">Detalle de conceptos ({details.length})</h3><div className="mt-2 overflow-x-auto rounded-lg border border-secondary"><table className="w-full text-left text-sm"><thead className="border-b border-secondary bg-secondary"><tr>{["Concepto", "Origen", "Cálculo", "Importe"].map((header) => <th key={header} className="px-3 py-2 text-xs font-medium text-tertiary">{header}</th>)}</tr></thead><tbody className="divide-y divide-secondary">{details.map((detail, index) => <tr key={`${detail.id}-${index}`}><td className="px-3 py-2"><p className="font-medium text-primary">{detail.conceptoNombre}</p><p className="text-xs text-tertiary">{humanize(detail.categoria)} · {humanize(detail.naturaleza)}</p></td><td className="px-3 py-2 text-secondary">{humanize(detail.tipoOrigen)}</td><td className="px-3 py-2 text-secondary">{detail.cantidad} × {money.format(detail.tarifa)}</td><td className={`px-3 py-2 font-semibold ${detail.naturaleza === "DESCUENTO" ? "text-error-primary" : "text-success-primary"}`}>{money.format(detail.importe)}</td></tr>)}</tbody></table></div></div>
-            {approvals.length > 0 && <div><h3 className="text-sm font-semibold text-primary">Historial de aprobación</h3><div className="mt-2 space-y-2">{approvals.map((approval) => <div key={approval.id} className="flex gap-3 rounded-lg border border-secondary p-3"><Badge size="sm" color={color(approval.decision)}>{humanize(approval.decision)}</Badge><div><p className="text-sm font-medium text-primary">{approval.usuario}</p><p className="mt-0.5 text-xs text-tertiary">{approval.fecha ? dateTime.format(new Date(approval.fecha)) : ""}{approval.comentario ? ` · ${approval.comentario}` : ""}</p></div></div>)}</div></div>}
-            {payments && payments.movimientos.length > 0 && <div><h3 className="text-sm font-semibold text-primary">Movimientos de pago</h3><div className="mt-2 space-y-2">{payments.movimientos.map((payment) => <div key={payment.id} className="flex items-center justify-between rounded-lg border border-secondary p-3"><div><p className="text-sm font-medium text-primary">{humanize(payment.componente)} · {payment.referencia}</p><p className="text-xs text-tertiary">{dateTime.format(new Date(payment.fechaPago))} · {payment.usuario}</p></div><p className={`font-semibold ${payment.tipoMovimiento === "REVERSA" ? "text-error-primary" : "text-success-primary"}`}>{payment.tipoMovimiento === "REVERSA" ? "−" : ""}{money.format(payment.monto)}</p></div>)}</div></div>}
-            {canPay && <section className="rounded-lg border border-secondary bg-secondary p-4"><h3 className="text-sm font-semibold text-primary">Registrar pago</h3><p className="mt-1 text-xs text-tertiary">Saldo total: {money.format(payments?.resumen.saldoTotal ?? item.totalPagar - item.totalPagado)}</p><div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><Select label="Componente" size="sm" items={paymentComponents} selectedKey={component} onSelectionChange={(key) => key !== null && changeComponent(String(key))}>{(option) => <Select.Item id={option.id}>{option.label}</Select.Item>}</Select><Input label="Monto" size="sm" type="number" value={amount} onChange={setAmount} /><Input label="Fecha de pago" size="sm" type="datetime-local" value={paidAt} onChange={setPaidAt} /><Input label="Referencia" size="sm" value={reference} onChange={setReference} /><Input label="Medio de pago" size="sm" value={method} onChange={setMethod} /></div></section>}
-            {(["CALCULADA", "OBSERVADA", "APROBADA"].includes(item.estado) || canPay) && <TextArea label="Comentario u observación" size="sm" rows={3} value={comment} onChange={setComment} />}
-            {isLoading && <p className="text-sm text-tertiary">Cargando simulación, aprobaciones y pagos...</p>}
-        </div>
-        <div className="flex flex-wrap justify-end gap-2 border-t border-secondary px-6 py-4"><Button size="sm" color="secondary" onClick={onClose}>Cerrar</Button>{item.estado === "OBSERVADA" && <Button size="sm" color="primary" iconLeading={RefreshCw01} isLoading={isSaving} onClick={() => void execute("RECALCULATE")}>Recalcular</Button>}{item.estado === "CALCULADA" && <><Button size="sm" color="secondary" isLoading={isSaving} onClick={() => void execute("OBSERVE")}>Observar</Button><Button size="sm" color="secondary-destructive" iconLeading={XClose} isLoading={isSaving} onClick={() => void execute("REJECT")}>Rechazar</Button><Button size="sm" color="primary" iconLeading={Check} isLoading={isSaving} onClick={() => void execute("APPROVE")}>Aprobar</Button></>}{item.estado === "APROBADA" && item.totalPagado === 0 && <Button size="sm" color="secondary" isLoading={isSaving} onClick={() => void execute("REOPEN")}>Reabrir revisión</Button>}{canPay && <Button size="sm" color="primary" iconLeading={Check} isLoading={isSaving} onClick={() => void execute("PAY")}>Registrar pago</Button>}</div>
-    </motion.div></div>}</AnimatePresence>;
+    const updatePayment = (fn: () => void) => {
+        setConfirmed(false);
+        fn();
+    };
+    const changeComponent = (value: string) =>
+        updatePayment(() => {
+            setComponent(value);
+            setAmount(
+                String(
+                    value === "SUELDO"
+                        ? (payments?.resumen.saldoSueldo ?? "")
+                        : value === "COMISIONES"
+                          ? (payments?.resumen.saldoComisiones ?? "")
+                          : (payments?.resumen.saldoTotal ?? ""),
+                ),
+            );
+        });
+    const pay = () => {
+        if (!validPayment || !confirmed) return;
+        void mutate(
+            () =>
+                liquidacionesService.pay({
+                    liquidationId: item.id,
+                    component,
+                    amount: Number(amount),
+                    paidAt,
+                    reference: reference.trim(),
+                    method: method.trim(),
+                    observation: comment.trim(),
+                }),
+            "Pago registrado correctamente",
+        );
+    };
+    const reverse = (paymentId: number) => {
+        if (!payments || !reversalReference.trim() || reversalReason.trim().length < 10) return;
+        const original = payments.movimientos.find((payment) => payment.id === paymentId && payment.tipoMovimiento === "PAGO");
+        if (!original || payments.movimientos.some((payment) => payment.tipoMovimiento === "REVERSA" && payment.idPagoOrigen === paymentId)) return;
+        void mutate(
+            () => liquidacionesService.reversePayment({ paymentId, reference: reversalReference.trim(), reason: reversalReason.trim() }),
+            "Reversa registrada correctamente",
+        );
+    };
+    return (
+        <CompensacionSurface title="Detalle de Sueldo" onClose={onClose} busy={isSaving}>
+            <div className="flex min-w-0 flex-col overflow-hidden [&_td]:text-xs">
+                <CompensacionDialogHeader title={item.colaboradorNombre} onClose={onClose} busy={isSaving}>
+                    <p className="text-xs text-tertiary">{item.colaboradorDocumento}</p>
+                    <p className="text-xs text-tertiary">{item.periodoNombre}</p>
+                    <CompensacionEstado dominio="liquidacion" valor={review?.estado ?? item.estado} />
+                </CompensacionDialogHeader>
+                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
+                    <Button size="sm" color="primary" iconLeading={RefreshCw01} isDisabled={isLoading || isSaving} onClick={() => void reload()}>
+                        Actualizar
+                    </Button>
+                    {readOnly && <p className="text-xs text-tertiary">Consulta de solo lectura.</p>}
+                    {isLoading && (
+                        <p role="status" className="text-xs text-tertiary">
+                            Consultando sueldo, fuentes y pagos…
+                        </p>
+                    )}
+                    {errors.length > 0 && <AlertMessage tone="error">{errors.join(" ")}</AlertMessage>}
+                    <CompensacionPanel title="Cálculo Guardado">
+                        <p className="mb-3 text-xs text-tertiary">Importes del cálculo guardado para este mes. Los pagos y saldos se consultan por separado.</p>
+                        <div className="grid gap-3 sm:grid-cols-3">
+                            {[
+                                { label: "Sueldo", value: item.totalSueldo },
+                                { label: "Bonos", value: item.totalBonos },
+                                { label: "Bonos por Comisión", value: item.totalComisiones },
+                                { label: "Penalidades", value: item.totalDescuentos },
+                                { label: "Total a Pagar Guardado", value: item.totalPagar },
+                                { label: "Pagado al Guardar", value: item.totalPagado },
+                            ].map((metric) => (
+                                <div key={metric.label}>
+                                    <p className="text-xs font-medium text-tertiary">{metric.label}</p>
+                                    <p className="text-sm font-semibold text-primary tabular-nums">{money(metric.value)}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </CompensacionPanel>
+                    <CompensacionPanel title="Pagos y Saldos Consultados">
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {[
+                                { label: "Pagado Acumulado", value: payments?.resumen.pagadoAcumulado },
+                                { label: "Saldo Total", value: payments?.resumen.saldoTotal },
+                                { label: "Saldo de Sueldo", value: payments?.resumen.saldoSueldo },
+                                { label: "Saldo de Bonos", value: payments?.resumen.saldoComisiones },
+                            ].map((metric) => (
+                                <div key={metric.label}>
+                                    <p className="text-xs font-medium text-tertiary">{metric.label}</p>
+                                    <p className="text-sm font-semibold text-primary tabular-nums">{money(metric.value)}</p>
+                                </div>
+                            ))}
+                        </div>
+                        {!payments && !isLoading && <p className="mt-2 text-xs text-tertiary">Saldo no disponible. Actualiza para reintentar.</p>}
+                    </CompensacionPanel>
+                    {!readOnly && (
+                        <CompensacionPanel title="Revisión de Fuentes">
+                            <p className="text-xs font-medium text-primary">
+                                {review ? (review.fuente_vigente ? "Fuentes al Día" : "Hay Cambios por Revisar") : "Revisión no disponible"}
+                            </p>
+                            {review?.motivo && <p className="mt-2 text-xs text-tertiary">{review.motivo}</p>}
+                            {review && !review.fuente_vigente && (
+                                <p className="mt-2 text-xs text-warning-primary">
+                                    {["APROBADA", "PAGO_PARCIAL", "PAGADA"].includes(review.estado)
+                                        ? "Los datos actuales cambiaron. El desembolso autorizado conserva los importes del cálculo aprobado."
+                                        : "Los datos de origen cambiaron desde el cálculo guardado. Revisa las diferencias antes de aprobar."}
+                                </p>
+                            )}
+                            {simulation && (
+                                <div className="mt-3 text-xs text-secondary">
+                                    <p>Estimación con datos actuales: {money(simulation.totalPagar)}. No reemplaza el cálculo guardado.</p>
+                                    <ul className="mt-2 space-y-1">
+                                        {simulation.bloqueos.map((block, index) => (
+                                            <li key={"block-" + index}>{block.mensaje}</li>
+                                        ))}
+                                        {simulation.detalles.map((detail, index) => (
+                                            <li key={"detail-" + index}>
+                                                {detail.conceptoNombre}: {money(detail.importe)}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </CompensacionPanel>
+                    )}
+                    <CompensacionPanel title="Desglose del Sueldo">
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                                <thead className="sticky top-0 z-10 border-b border-secondary bg-secondary">
+                                    <tr>
+                                        {["Concepto", "Origen", "Cálculo", "Importe"].map((title) => (
+                                            <th
+                                                key={title}
+                                                className={`px-3 py-2 text-xs font-medium text-tertiary ${title === "Importe" ? "text-right" : ""}`}
+                                            >
+                                                {title}
+                                            </th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-secondary">
+                                    {!item.detalles.length && (
+                                        <tr>
+                                            <td colSpan={4} className="p-3 text-tertiary">
+                                                No hay desglose guardado para este sueldo.
+                                            </td>
+                                        </tr>
+                                    )}
+                                    {item.detalles.map((detail, index) => (
+                                        <tr key={index}>
+                                            <td className="px-3 py-2">
+                                                <p className="font-medium text-primary">{detail.conceptoNombre}</p>
+                                                <p className="text-tertiary">
+                                                    {humanize(detail.categoria)} · {humanize(detail.naturaleza)}
+                                                </p>
+                                            </td>
+                                            <td className="px-3 py-2">{humanize(detail.tipoOrigen)}</td>
+                                            <td className="px-3 py-2 text-right tabular-nums">
+                                                Cantidad: {detail.cantidad} · Tarifa: {money(detail.tarifa)}
+                                            </td>
+                                            <td className="px-3 py-2 text-right whitespace-nowrap tabular-nums">{money(detail.importe)}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </CompensacionPanel>
+                    {approvals.length > 0 && (
+                        <CompensacionPanel title="Historial de Aprobación">
+                            <div className="space-y-3">
+                                {approvals.map((approval) => (
+                                    <div key={approval.id} className="text-xs text-secondary">
+                                        <p>
+                                            {humanize(approval.decision)} · {approval.usuario}
+                                        </p>
+                                        <CompensacionFechaCell value={approval.fecha} />
+                                        {approval.comentario && <p className="whitespace-pre-wrap">{approval.comentario}</p>}
+                                    </div>
+                                ))}
+                            </div>
+                        </CompensacionPanel>
+                    )}
+                    {payments && payments.movimientos.length > 0 && (
+                        <CompensacionPanel title="Movimientos de Pago">
+                            <div className="space-y-3">
+                                {payments.movimientos.map((payment) => {
+                                    const reversible =
+                                        contextReady &&
+                                        payment.tipoMovimiento === "PAGO" &&
+                                        !payments.movimientos.some((movement) => movement.tipoMovimiento === "REVERSA" && movement.idPagoOrigen === payment.id);
+                                    return (
+                                        <div key={payment.id} className="rounded-lg border border-secondary p-3 text-xs text-secondary">
+                                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                                <div>
+                                                    <p>
+                                                        {humanize(payment.componente)} · {payment.referencia}
+                                                    </p>
+                                                    <CompensacionFechaCell value={payment.fechaPago} />
+                                                    <p>{payment.usuario}</p>
+                                                </div>
+                                                <p className="font-semibold tabular-nums">
+                                                    {payment.tipoMovimiento === "REVERSA" ? "−" : ""}
+                                                    {money(payment.monto)}
+                                                </p>
+                                                {reversible && (
+                                                    <Button
+                                                        size="xs"
+                                                        color="secondary"
+                                                        iconLeading={RefreshCw01}
+                                                        isDisabled={isSaving}
+                                                        onClick={() => {
+                                                            setReversalPaymentId(payment.id);
+                                                            setReversalReference("");
+                                                            setReversalReason("");
+                                                            setConfirmed(false);
+                                                        }}
+                                                    >
+                                                        Reversar pago
+                                                    </Button>
+                                                )}
+                                            </div>
+                                            {reversible && reversalPaymentId === payment.id && (
+                                                <div className="mt-3 space-y-3 border-t border-secondary pt-3">
+                                                    <p>Confirmar reversa de {money(payment.monto)}. El pago original se conserva en el historial.</p>
+                                                    <Input
+                                                        label="Referencia de Reversa"
+                                                        size="sm"
+                                                        value={reversalReference}
+                                                        onChange={setReversalReference}
+                                                        isDisabled={isSaving}
+                                                    />
+                                                    <TextArea
+                                                        label="Motivo de Reversa"
+                                                        size="sm"
+                                                        value={reversalReason}
+                                                        onChange={setReversalReason}
+                                                        isDisabled={isSaving}
+                                                    />
+                                                    <div className="flex justify-end gap-2">
+                                                        <Button
+                                                            size="sm"
+                                                            color="secondary"
+                                                            iconLeading={XClose}
+                                                            isDisabled={isSaving}
+                                                            onClick={() => setReversalPaymentId(null)}
+                                                        >
+                                                            Cancelar
+                                                        </Button>
+                                                        <Button
+                                                            size="sm"
+                                                            color="primary"
+                                                            iconLeading={Save01}
+                                                            isDisabled={isSaving || !reversalReference.trim() || reversalReason.trim().length < 10}
+                                                            onClick={() => reverse(payment.id)}
+                                                        >
+                                                            Confirmar reversa
+                                                        </Button>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </CompensacionPanel>
+                    )}
+                    {!readOnly && ready && (
+                        <TextArea
+                            label="Comentario u Observación"
+                            size="sm"
+                            rows={3}
+                            value={comment}
+                            onChange={(value) => updatePayment(() => setComment(value))}
+                            isDisabled={isSaving}
+                        />
+                    )}
+                    {canPay && (
+                        <CompensacionPanel title="Registrar Pago">
+                            <div className="flex flex-wrap items-end gap-3">
+                                <div className="w-52">
+                                    <Select
+                                        label="Qué se Paga"
+                                        size="sm"
+                                        items={paymentComponents}
+                                        selectedKey={component}
+                                        onSelectionChange={(key) => key !== null && changeComponent(String(key))}
+                                        isDisabled={isSaving}
+                                    >
+                                        {(option) => <Select.Item id={option.id}>{option.label}</Select.Item>}
+                                    </Select>
+                                </div>
+                                <Input
+                                    label="Monto"
+                                    size="sm"
+                                    type="number"
+                                    value={amount}
+                                    onChange={(value) => updatePayment(() => setAmount(value))}
+                                    isDisabled={isSaving}
+                                />
+                                <Input
+                                    label="Fecha/hora (Lima)"
+                                    size="sm"
+                                    type="datetime-local"
+                                    value={paidAt}
+                                    onChange={(value) => updatePayment(() => setPaidAt(value))}
+                                    isDisabled={isSaving}
+                                />
+                                <Input
+                                    label="Referencia"
+                                    size="sm"
+                                    value={reference}
+                                    onChange={(value) => updatePayment(() => setReference(value))}
+                                    isDisabled={isSaving}
+                                />
+                                <Input
+                                    label="Medio de Pago"
+                                    size="sm"
+                                    value={method}
+                                    onChange={(value) => updatePayment(() => setMethod(value))}
+                                    isDisabled={isSaving}
+                                />
+                            </div>
+                            <p className="mt-3 text-xs text-tertiary">
+                                Saldo del componente: {money(componentBalance)}. Destinatario: {item.colaboradorNombre}.
+                            </p>
+                            <Checkbox
+                                label={
+                                    "Confirmo el pago de " +
+                                    money(Number(amount)) +
+                                    " a " +
+                                    item.colaboradorNombre +
+                                    " · " +
+                                    (paymentComponents.find((option) => option.id === component)?.label ?? "")
+                                }
+                                isSelected={confirmed}
+                                onChange={setConfirmed}
+                                isDisabled={!validPayment || isSaving}
+                            />
+                        </CompensacionPanel>
+                    )}
+                </div>
+                <CompensacionDialogFooter>
+                    {payments && ready && !isLoading && ["APROBADA", "PAGO_PARCIAL", "PAGADA"].includes(review?.estado ?? item.estado) && (
+                        <Button
+                            size="sm"
+                            color="secondary"
+                            iconLeading={Eye}
+                            isDisabled={isSaving}
+                            onClick={() => {
+                                try {
+                                    descargarComprobante(item, payments);
+                                } catch (cause) {
+                                    setErrors([message(cause)]);
+                                }
+                            }}
+                        >
+                            Descargar comprobante
+                        </Button>
+                    )}
+                    {contextReady && review?.estado === "OBSERVADA" && simulation?.puedeCalcular && (
+                        <Button
+                            size="sm"
+                            color="primary"
+                            iconLeading={RefreshCw01}
+                            isDisabled={isSaving}
+                            onClick={() =>
+                                void mutate(() => liquidacionesService.calculate(item.idPeriodo, item.idColaborador, comment.trim()), "Cálculo actualizado")
+                            }
+                        >
+                            Recalcular
+                        </Button>
+                    )}
+                    {contextReady &&
+                        (
+                            [
+                                { action: "OBSERVAR", label: "Observar" },
+                                { action: "RECHAZAR", label: "Rechazar" },
+                                { action: "APROBAR", label: "Aprobar" },
+                                { action: "REABRIR", label: "Reabrir revisión" },
+                            ] as const
+                        )
+                            .filter((option) => permissions[option.action])
+                            .map((option) => (
+                                <Button
+                                    key={option.action}
+                                    size="sm"
+                                    color={option.action === "APROBAR" ? "primary" : "secondary"}
+                                    iconLeading={option.action === "APROBAR" ? CheckCircle : option.action === "RECHAZAR" ? XClose : RefreshCw01}
+                                    isDisabled={isSaving || comment.trim().length < 10}
+                                    onClick={() => decide(option.action)}
+                                >
+                                    {option.label}
+                                </Button>
+                            ))}
+                    {canPay && (
+                        <Button size="sm" color="primary" iconLeading={Save01} isDisabled={!validPayment || !confirmed || isSaving} onClick={pay}>
+                            Confirmar Pago
+                        </Button>
+                    )}
+                </CompensacionDialogFooter>
+            </div>
+        </CompensacionSurface>
+    );
 };

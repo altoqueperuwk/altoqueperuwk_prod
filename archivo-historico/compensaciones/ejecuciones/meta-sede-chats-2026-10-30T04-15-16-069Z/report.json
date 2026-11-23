@@ -1,0 +1,18 @@
+{
+  "development": true,
+  "applied": false,
+  "status": "failed",
+  "fixturesReverted": false,
+  "checks": [
+    "compiled_targeted_functions"
+  ],
+  "sourceHashes": {
+    "70.compensaciones_meta_sede_chats.sql": "46b9983c5681bd0e90fdb0e82c16337b22d372dd2af5c37c758a15983c954b2f",
+    "27.compensaciones_evidencias_funciones.sql": "cbede710498b2d2e9e93dfb9f594ec80a7f0258d063842544764dc0152b5cbbf",
+    "30.compensaciones_preliquidacion_funciones.sql": "1a5926fcc7563ce2a08fa5220bc384ba9f7319eb84d50a56210e604b98f38ff3",
+    "53.compensaciones_safetypay_panel_sede.sql": "4f98e002177747ebc0db12bb496d169620ca7c7e1a1dd453abb9afac7c1fef22"
+  },
+  "error": {
+    "message": "Caso fallido: jefatura_no_meta_99_9; No tiene acceso a la opción de Sistema: /compensaciones/otros-bonos/meta_sede_safetypay"
+  }
+}

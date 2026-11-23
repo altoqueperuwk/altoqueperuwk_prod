@@ -1,0 +1,24 @@
+{
+  "perfil": "Administrador",
+  "entorno": "localhost:5173",
+  "rutas": [
+    "/compensaciones/incidencias",
+    "/compensaciones/incidencias?concepto=uniforme",
+    "/compensaciones/incidencias?concepto=indisciplina",
+    "/compensaciones/auditoria-activa",
+    "/compensaciones/resumen?vista=control-pagos"
+  ],
+  "bandejasAuditoria": [
+    "facturacion",
+    "pagos",
+    "jefatura"
+  ],
+  "temaOriginalRestaurado": true,
+  "viewportRestaurado": true,
+  "movil": {
+    "ancho": 390,
+    "documento": 390
+  },
+  "registrosRealesModificados": false,
+  "observacion": "Se verificaron carga, filtros y estados vacios existentes. Las decisiones con datos sinteticos se probaron por SQL con rollback."
+}

@@ -1,0 +1,93 @@
+-- Contratos de Personal: gestion administrativa explicita, sin asignar equipos por sede.
+CREATE OR REPLACE FUNCTION public.f_get_compensacion_personal_catalogos()
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; rutas text[];
+BEGIN
+  -- Catalogos laborales: dependencia tanto de Colaboradores como de Configuracion.
+  SELECT array_agg(x) INTO rutas FROM jsonb_array_elements_text(public.f_get_tb_navegacion_x_usuario((SELECT id FROM public.tb_usuario WHERE auth_user_id=auth.uid() AND id_estado IN(SELECT id FROM public.tb_estado WHERE upper(btrim(nombre))='ACTIVO') LIMIT 1))->'rutas_permitidas') x;
+  IF '/compensaciones/colaboradores'=ANY(rutas) THEN ctx:=public.f_private_compensacion_contexto('COLABORADORES','CONSULTAR');
+  ELSE ctx:=public.f_private_compensacion_contexto('CONFIGURACION','CONSULTAR'); END IF;
+  IF NOT coalesce((ctx->>'es_super_admin')::boolean,false) THEN RAISE EXCEPTION 'Catalogos de gestion exclusivos de Administracion'; END IF;
+  RETURN jsonb_build_object(
+    'cargos',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',id,'codigo',codigo,'nombre',nombre,'id_estado',id_estado) ORDER BY nombre),'[]') FROM public.tb_compensacion_cargo WHERE id_estado IN(SELECT id FROM public.tb_estado WHERE upper(btrim(nombre))='ACTIVO')),
+    'jornadas',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',id,'codigo',codigo,'nombre',nombre,'id_estado',id_estado) ORDER BY nombre),'[]') FROM public.tb_compensacion_jornada WHERE id_estado IN(SELECT id FROM public.tb_estado WHERE upper(btrim(nombre))='ACTIVO')),
+    'planes',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',id,'codigo',codigo,'nombre',nombre,'id_estado',id_estado) ORDER BY nombre),'[]') FROM public.tb_compensacion_plan WHERE id_estado IN(SELECT id FROM public.tb_estado WHERE upper(btrim(nombre))='ACTIVO')),
+    'sedes',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',id,'nombre',nombre,'id_estado',id_estado) ORDER BY nombre),'[]') FROM public.tb_sucursal WHERE id_estado IN(SELECT id FROM public.tb_estado WHERE upper(btrim(nombre))='ACTIVO')));
+END; $$;
+
+CREATE OR REPLACE FUNCTION public.f_get_compensacion_equipo_administracion(p_fecha date,p_id_jefe bigint DEFAULT NULL,p_id_subordinado bigint DEFAULT NULL,p_pagina integer DEFAULT 1,p_tamano integer DEFAULT 20)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; resultado jsonb;
+BEGIN
+ ctx:=public.f_private_compensacion_contexto('COLABORADORES','CONSULTAR');
+ IF NOT coalesce((ctx->>'es_super_admin')::boolean,false) THEN RAISE EXCEPTION 'Solo Administracion consulta la gestion de equipos'; END IF;
+ IF p_fecha IS NULL OR p_pagina IS NULL OR p_pagina<1 OR p_tamano IS NULL OR p_tamano NOT IN(20,50,100) THEN RAISE EXCEPTION 'Fecha o paginacion invalida'; END IF;
+ WITH base AS MATERIALIZED(
+  SELECT eq.id,eq.id_jefe,j.nombre_completo jefe_nombre,eq.id_subordinado,s.nombre_completo subordinado_nombre,eq.fecha_desde,eq.fecha_hasta
+  FROM public.tb_compensacion_equipo_liderazgo eq JOIN public.tb_compensacion_colaborador j ON j.id=eq.id_jefe
+  JOIN public.tb_compensacion_colaborador s ON s.id=eq.id_subordinado
+  WHERE p_fecha BETWEEN eq.fecha_desde AND coalesce(eq.fecha_hasta,'infinity'::date)
+   AND (p_id_jefe IS NULL OR eq.id_jefe=p_id_jefe) AND (p_id_subordinado IS NULL OR eq.id_subordinado=p_id_subordinado)
+ ), pagina AS(SELECT * FROM base ORDER BY jefe_nombre,subordinado_nombre,id LIMIT p_tamano OFFSET (p_pagina::bigint-1)*p_tamano)
+ SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(to_jsonb(pagina)) FROM pagina),'[]'),
+  'total',(SELECT count(*) FROM base),'total_paginas',greatest(1,ceil((SELECT count(*) FROM base)::numeric/p_tamano)::integer),
+  'jefes',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',c.id,'nombre',c.nombre_completo) ORDER BY c.nombre_completo),'[]')
+    FROM public.tb_compensacion_colaborador c JOIN public.tb_estado ec ON ec.id=c.id_estado AND upper(btrim(ec.nombre))='ACTIVO'
+    WHERE c.fecha_ingreso<=p_fecha AND coalesce(c.fecha_cese,'infinity'::date)>=p_fecha AND EXISTS(
+      SELECT 1 FROM public.tb_compensacion_asignacion a JOIN public.tb_compensacion_cargo ca ON ca.id=a.id_cargo AND ca.codigo='JEFE_TIENDA'
+      JOIN public.tb_estado ea ON ea.id=a.id_estado AND upper(btrim(ea.nombre))='ACTIVO'
+      JOIN public.tb_estado eca ON eca.id=ca.id_estado AND upper(btrim(eca.nombre))='ACTIVO'
+      WHERE a.id_colaborador=c.id AND p_fecha BETWEEN a.fecha_inicio AND coalesce(a.fecha_fin,'infinity'::date))),
+  'colaboradores',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',c.id,'nombre',c.nombre_completo) ORDER BY c.nombre_completo),'[]')
+    FROM public.tb_compensacion_colaborador c JOIN public.tb_estado ec ON ec.id=c.id_estado AND upper(btrim(ec.nombre))='ACTIVO'
+    WHERE c.fecha_ingreso<=p_fecha AND coalesce(c.fecha_cese,'infinity'::date)>=p_fecha)) INTO resultado;
+ RETURN resultado;
+END; $$;
+
+CREATE OR REPLACE FUNCTION public.f_put_compensacion_equipo_liderazgo(p_id_jefe bigint,p_id_subordinado bigint,p_desde date,p_hasta date DEFAULT NULL)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; existente public.tb_compensacion_equipo_liderazgo%ROWTYPE; anterior public.tb_compensacion_equipo_liderazgo%ROWTYPE; relacion_id bigint; fin date;
+BEGIN
+ ctx:=public.f_private_compensacion_contexto('COLABORADORES','CONFIGURAR');
+ IF NOT coalesce((ctx->>'es_super_admin')::boolean,false) THEN RAISE EXCEPTION 'Solo Administracion configura equipos'; END IF;
+ IF p_desde IS NULL OR NOT isfinite(p_desde) OR p_desde<>date_trunc('month',p_desde)::date OR
+  (p_hasta IS NOT NULL AND (NOT isfinite(p_hasta) OR p_hasta<p_desde OR p_hasta<>(date_trunc('month',p_hasta)+interval '1 month - 1 day')::date)) THEN RAISE EXCEPTION 'La vigencia debe cubrir meses completos'; END IF;
+ IF p_id_jefe IS NULL OR p_id_subordinado IS NULL OR p_id_jefe=p_id_subordinado THEN RAISE EXCEPTION 'Selecciona jefe y colaborador distintos'; END IF;
+ -- Orden fijo para cambios concurrentes; ninguna prueba debe bloquear el job mensual.
+ PERFORM id FROM public.tb_compensacion_periodo WHERE fecha_fin>=p_desde ORDER BY id FOR UPDATE;
+ PERFORM id FROM public.tb_compensacion_colaborador WHERE id IN(p_id_jefe,p_id_subordinado) ORDER BY id FOR UPDATE;
+ IF (SELECT count(*) FROM public.tb_compensacion_colaborador c JOIN public.tb_estado e ON e.id=c.id_estado AND upper(btrim(e.nombre))='ACTIVO'
+   WHERE c.id IN(p_id_jefe,p_id_subordinado) AND c.fecha_ingreso<=p_desde AND coalesce(c.fecha_cese,'infinity'::date)>=coalesce(p_hasta,p_desde))<>2 THEN RAISE EXCEPTION 'Jefe y colaborador deben estar activos durante la vigencia'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.tb_compensacion_asignacion a JOIN public.tb_compensacion_cargo ca ON ca.id=a.id_cargo AND ca.codigo='JEFE_TIENDA'
+   JOIN public.tb_estado e ON e.id=a.id_estado AND upper(btrim(e.nombre))='ACTIVO'
+   JOIN public.tb_estado ec ON ec.id=ca.id_estado AND upper(btrim(ec.nombre))='ACTIVO'
+   WHERE a.id_colaborador=p_id_jefe AND p_desde BETWEEN a.fecha_inicio AND coalesce(a.fecha_fin,'infinity'::date)
+     AND coalesce(a.fecha_fin,'infinity'::date)>=coalesce(p_hasta,p_desde)) THEN RAISE EXCEPTION 'El responsable no tiene cargo de jefe vigente'; END IF;
+ SELECT * INTO existente FROM public.tb_compensacion_equipo_liderazgo WHERE id_subordinado=p_id_subordinado AND fecha_desde=p_desde FOR UPDATE;
+ IF existente.id IS NOT NULL AND existente.id_jefe=p_id_jefe AND existente.fecha_hasta IS NOT DISTINCT FROM p_hasta THEN RETURN jsonb_build_object('id',existente.id); END IF;
+ SELECT * INTO anterior FROM public.tb_compensacion_equipo_liderazgo WHERE id_subordinado=p_id_subordinado AND fecha_desde<p_desde
+  AND coalesce(fecha_hasta,'infinity'::date)>=p_desde ORDER BY fecha_desde DESC LIMIT 1 FOR UPDATE;
+ fin:=CASE WHEN existente.id IS NOT NULL AND (existente.fecha_hasta IS NULL OR p_hasta IS NULL) THEN 'infinity'::date ELSE greatest(coalesce(p_hasta,'infinity'::date),existente.fecha_hasta) END;
+ IF EXISTS(SELECT 1 FROM public.tb_compensacion_periodo pe WHERE pe.estado_periodo IN('APROBADO','CERRADO')
+   AND daterange(pe.fecha_inicio,pe.fecha_fin,'[]') && daterange(p_desde,fin,'[]')) OR
+ EXISTS(SELECT 1 FROM public.tb_compensacion_liquidacion l JOIN public.tb_compensacion_periodo pe ON pe.id=l.id_periodo
+   WHERE l.id_colaborador IN(p_id_jefe,p_id_subordinado,existente.id_jefe,anterior.id_jefe) AND l.estado_liquidacion IN('APROBADA','PAGO_PARCIAL','PAGADA')
+    AND daterange(pe.fecha_inicio,pe.fecha_fin,'[]') && daterange(p_desde,fin,'[]')) THEN RAISE EXCEPTION 'La vigencia afecta un periodo o sueldo aprobado; usa una vigencia posterior'; END IF;
+ -- Un cambio en un mes posterior termina la relacion previa, conserva el historial.
+ IF EXISTS(SELECT 1 FROM public.tb_compensacion_equipo_liderazgo WHERE id_subordinado=p_id_subordinado AND id<>coalesce(existente.id,0) AND id<>coalesce(anterior.id,0)
+  AND daterange(fecha_desde,coalesce(fecha_hasta,'infinity'::date),'[]') && daterange(p_desde,coalesce(p_hasta,'infinity'::date),'[]')) THEN RAISE EXCEPTION 'Existe otro equipo que se superpone con la vigencia'; END IF;
+ IF EXISTS(WITH RECURSIVE cadena AS(
+  SELECT id_jefe,ARRAY[p_id_subordinado,id_jefe] camino,greatest(fecha_desde,p_desde) inicio,least(coalesce(fecha_hasta,'infinity'::date),coalesce(p_hasta,'infinity'::date)) hasta
+   FROM public.tb_compensacion_equipo_liderazgo WHERE id_subordinado=p_id_jefe
+    AND daterange(fecha_desde,coalesce(fecha_hasta,'infinity'::date),'[]') && daterange(p_desde,coalesce(p_hasta,'infinity'::date),'[]')
+  UNION ALL SELECT e.id_jefe,c.camino||e.id_jefe,greatest(c.inicio,e.fecha_desde),least(c.hasta,coalesce(e.fecha_hasta,'infinity'::date))
+   FROM cadena c JOIN public.tb_compensacion_equipo_liderazgo e ON e.id_subordinado=c.id_jefe
+   WHERE NOT c.id_jefe=ANY(c.camino[1:array_length(c.camino,1)-1])
+    AND daterange(e.fecha_desde,coalesce(e.fecha_hasta,'infinity'::date),'[]') && daterange(c.inicio,c.hasta,'[]')
+ ) SELECT 1 FROM cadena WHERE id_jefe=p_id_subordinado) THEN RAISE EXCEPTION 'La relacion genera un ciclo de jefatura'; END IF;
+ IF anterior.id IS NOT NULL THEN UPDATE public.tb_compensacion_equipo_liderazgo SET fecha_hasta=p_desde-1,id_usuario=(ctx->>'id_usuario')::bigint WHERE id=anterior.id; END IF;
+ INSERT INTO public.tb_compensacion_equipo_liderazgo(id_jefe,id_subordinado,fecha_desde,fecha_hasta,id_usuario)
+ VALUES(p_id_jefe,p_id_subordinado,p_desde,p_hasta,(ctx->>'id_usuario')::bigint)
+ ON CONFLICT(id_subordinado,fecha_desde) DO UPDATE SET id_jefe=excluded.id_jefe,fecha_hasta=excluded.fecha_hasta,id_usuario=excluded.id_usuario RETURNING id INTO relacion_id;
+ RETURN jsonb_build_object('id',relacion_id);
+END; $$;

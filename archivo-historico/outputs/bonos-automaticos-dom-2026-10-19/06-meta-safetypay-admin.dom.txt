@@ -1,0 +1,67 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Otros bonos
+    - generic: Meta sede safetypay
+- main:
+  - heading "Cumplimiento de meta de sede SafetyPay" [level=1]
+  - paragraph: Registra y revisa las evidencias de este bono.
+  - button "Nuevo registro":
+    - generic: Nuevo registro
+  - article:
+    - paragraph: Borradores
+    - paragraph: "0"
+    - paragraph: Pendientes de envío
+  - article:
+    - paragraph: Pendientes
+    - paragraph: "0"
+    - paragraph: Esperando revisión
+  - article:
+    - paragraph: Aprobadas
+    - paragraph: "0"
+    - paragraph: S/ 0.00
+  - article:
+    - paragraph: Rechazadas
+    - paragraph: "0"
+    - paragraph: 0 anulada(s)
+  - heading "Cumplimiento de meta de sede SafetyPay" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: Persona, DNI o detalle
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Desde
+  - textbox "Desde": 2026-10-01
+  - generic: Hasta
+  - textbox "Hasta": 2026-10-31
+  - button "Consultar":
+    - generic: Consultar
+  - button "Limpiar":
+    - generic: Limpiar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Actividad Colaborador Fecha Registrado por Notas Ganancia aprobada Estado Acciones":
+          - columnheader "Actividad"
+          - columnheader "Colaborador"
+          - columnheader "Fecha"
+          - columnheader "Registrado por"
+          - columnheader "Notas"
+          - columnheader "Ganancia aprobada"
+          - columnheader "Estado"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+          - cell "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+            - paragraph: No hay evidencias en el período
+            - paragraph: Cambia los filtros o registra una nueva evidencia.
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

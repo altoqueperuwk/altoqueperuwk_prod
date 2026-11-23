@@ -1,0 +1,22 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "f84e0e666be626a689446374c666d50bfe42115cb042db6242307d93a566f9ac",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Seis tipos y rutas de captura propias; catalogo de persona unica; sin administracion ni acceso directo a tabla/helpers",
+    "Campana idempotente; borrador editable con historial, envio y duplicado bloqueados; una unidad, sin autoaprobacion ni video con umbral incompleto",
+    "Recuperacion: DNI y operacion final pagada, campana anterior, mas de60 dias estrictos; sesenta exactos o atribucion posterior no habilitan",
+    "Alerta: expediente unico, asesor y sede, hora real, sin importe al registrar, menos de20min denegado y revision independiente",
+    "Economia: video unico, recuperacion5 y contrapartida0.50 del mismo expediente; reversa retira fuente provisional y bloquea consolidacion",
+    "Publicacion canonical deduplica variantes YouTube; anulacion administrativa motivada elimina ambas consecuencias no consolidadas",
+    "Uniforme: primer hecho pierde bono sin multa; posterior10, mismo dia0 y orden cronologico independiente de aprobacion; rechazado no habilita multa",
+    "Bandeja y aviso internos idempotentes; Jefe revisa alerta de su equipo con permiso exacto sin capturar ni abrir Videos; Marketing no se autoaprueba",
+    "Hecho unico por conversacion/asesor/dia incluso al cambiar motivo; penalidad equivalente cubre contrapartida y una distinta no; cambio de rol no legitima fuente revertida",
+    "Recuperacion5 y Referido4 sobre la misma operacion valida de1000 al1porciento se acumulan sin duplicar el concepto",
+    "LIVE: alta con evidencia mas pago final habilita1 automatico una sola vez y puede acumular Referido4 del mismo cliente",
+    "Marketing E2E: matriz historica sintetica, asistencia, calculo, aprobador distinto, fuente obsoleta denegada, snapshot congelado, pago parcial/total y reversa autorizada",
+    "Innovacion/Referidos/LIVE propios con evidencia; alta general denegada; sin lectura ajena; datos y storage sinteticos revertidos y permisos intactos"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "applied": true,
+  "fixturesRolledBack": true,
+  "checks": [
+    "registro sin evidencia",
+    "idempotencia",
+    "aprobacion independiente y comision",
+    "autoaprobacion denegada",
+    "Tarjetas conserva evidencia obligatoria",
+    "compatibilidad con adjuntos voluntarios antiguos"
+  ]
+}

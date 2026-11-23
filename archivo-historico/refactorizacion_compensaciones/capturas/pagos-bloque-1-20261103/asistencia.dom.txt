@@ -1,0 +1,101 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Asistencia"
+- main:
+  - heading "Mi Asistencia" [level=1]
+  - paragraph: Consulta tus marcaciones y solicita una corrección cuando corresponda.
+  - article:
+    - heading "Integrantes Detectados" [level=2]
+    - paragraph: "0"
+    - paragraph: 0 jornadas
+  - article:
+    - heading "Tardanzas" [level=2]
+    - paragraph: "0"
+    - paragraph: Luego de la tolerancia
+  - article:
+    - heading "Faltas de Salida" [level=2]
+    - paragraph: "0"
+    - paragraph: Solo entrada detectada
+  - article:
+    - heading "Faltas de Entrada" [level=2]
+    - paragraph: "0"
+    - paragraph: Solo salida detectada
+  - article:
+    - heading "Días Completos" [level=2]
+    - paragraph: "0"
+    - paragraph: Entrada y salida detectadas
+  - heading "Mis Solicitudes" [level=2]
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Fecha Persona Solicitado por Actual Cambio pedido Motivo Estado Resultado de Revisión":
+          - columnheader "Fecha"
+          - columnheader "Persona"
+          - columnheader "Solicitado por"
+          - columnheader "Actual"
+          - columnheader "Cambio pedido"
+          - columnheader "Motivo"
+          - columnheader "Estado"
+          - columnheader "Resultado de Revisión"
+      - rowgroup:
+        - row "No tienes solicitudes en este período Consulta tus solicitudes y el resultado de su revisión en el período seleccionado.":
+          - cell "No tienes solicitudes en este período Consulta tus solicitudes y el resultado de su revisión en el período seleccionado.":
+            - paragraph: No tienes solicitudes en este período
+            - paragraph: Consulta tus solicitudes y el resultado de su revisión en el período seleccionado.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:
+  - heading "Filtros de Búsqueda" [level=2]
+  - generic: Desde
+  - group "Desde":
+    - button "Calendario Desde":
+      - generic: 1 nov. 2026
+  - textbox: 2026-11-01
+  - generic: Hasta
+  - group "Hasta":
+    - button "Calendario Hasta":
+      - generic: 30 nov. 2026
+  - textbox: 2026-11-30
+  - generic: Estado
+  - button "Todos Estado":
+    - paragraph: Todos
+  - combobox
+  - generic: Periodo
+  - 'button "Periodo: noviembre de 2026"':
+    - generic: noviembre de 2026
+  - button "Limpiar":
+    - generic: Limpiar
+  - button "Actualizar":
+    - generic: Actualizar
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Fecha Persona Sede Entrada Estado entrada Salida Estado salida Tardanza Min. extra Estado del día Acciones":
+          - columnheader "Fecha"
+          - columnheader "Persona"
+          - columnheader "Sede"
+          - columnheader "Entrada"
+          - columnheader "Estado entrada"
+          - columnheader "Salida"
+          - columnheader "Estado salida"
+          - columnheader "Tardanza"
+          - columnheader "Min. extra"
+          - columnheader "Estado del día"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No hay jornadas en el período No tienes marcaciones en el período seleccionado.":
+          - cell "No hay jornadas en el período No tienes marcaciones en el período seleccionado.":
+            - paragraph: No hay jornadas en el período
+            - paragraph: No tienes marcaciones en el período seleccionado.
+  - generic: Página 1 de 1
+  - button "20 por página Filas por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

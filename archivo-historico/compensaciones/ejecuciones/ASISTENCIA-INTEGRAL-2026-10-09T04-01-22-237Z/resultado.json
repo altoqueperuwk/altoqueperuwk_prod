@@ -1,0 +1,96 @@
+{
+  "checks": [
+    "administrador_existente",
+    "ocho_colaboradores_existentes",
+    "fecha_sin_asistencia_preexistente",
+    "dieciseis_marcaciones_procesadas",
+    "doce_validas",
+    "una_duplicada",
+    "tres_invalidas_aisladas",
+    "COLABORADOR_NO_IDENTIFICADO",
+    "FECHA_INVALIDA",
+    "COLABORADOR_CONFLICTO",
+    "no_revalidar_carga",
+    "confirmacion_exitosa",
+    "ocho_jornadas_consolidadas",
+    "franco_completo",
+    "junior_tardanza_12_minutos",
+    "laura_primera_ultima_y_extra",
+    "matias_una_marca_pendiente",
+    "andrea_una_marca_pendiente",
+    "danna_ausente_sin_marcas",
+    "luz_falta_salida_tipificada",
+    "nicolle_horario_individual",
+    "confirmacion_idempotente",
+    "panel_ocho_filas",
+    "panel_archivo_vinculado",
+    "panel_horarios_mixtos",
+    "filtro_sur_dos_personas",
+    "feriado_8_octubre_configurado",
+    "feriado_sin_marcas_es_descanso",
+    "duplicados_entre_archivos",
+    "no_confirmar_archivo_sin_validas",
+    "usuario_pagos_sin_acceso_no_modifica_asistencia",
+    "solicitud_correccion_creada",
+    "no_autoaprobar_correccion",
+    "solicitud_pendiente_no_modifica_jornada",
+    "sin_cargas_de_prueba_persistidas",
+    "sin_jornadas_de_prueba_persistidas"
+  ],
+  "pending": [
+    "Aprobación por otro actor y reimportación posterior: falta un segundo administrador habilitado; no se modificaron accesos ni identidades."
+  ],
+  "status": "passed",
+  "rolledBack": true,
+  "date": "2026-10-12",
+  "cases": [
+    {
+      "usuario": "bcp_uno",
+      "estado": "COMPLETO",
+      "tardanza": 12,
+      "trabajados": 468
+    },
+    {
+      "usuario": "jefe_sur",
+      "estado": "FALTA_SALIDA",
+      "tardanza": 0,
+      "trabajados": 0
+    },
+    {
+      "usuario": "jefe_lince",
+      "estado": "AUSENTE",
+      "tardanza": 0,
+      "trabajados": 0
+    },
+    {
+      "usuario": "atc_nicolle",
+      "estado": "COMPLETO",
+      "tardanza": 0,
+      "trabajados": 180
+    },
+    {
+      "usuario": "bcp_dos",
+      "estado": "COMPLETO",
+      "tardanza": 0,
+      "trabajados": 480
+    },
+    {
+      "usuario": "interbank",
+      "estado": "COMPLETO",
+      "tardanza": 0,
+      "trabajados": 491
+    },
+    {
+      "usuario": "scotiabank",
+      "estado": "PENDIENTE",
+      "tardanza": 0,
+      "trabajados": 0
+    },
+    {
+      "usuario": "bbva",
+      "estado": "PENDIENTE",
+      "tardanza": 0,
+      "trabajados": 0
+    }
+  ]
+}

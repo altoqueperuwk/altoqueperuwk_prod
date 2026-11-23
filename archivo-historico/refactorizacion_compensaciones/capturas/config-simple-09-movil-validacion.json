@@ -1,0 +1,77 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "screens": [
+    {
+      "alerts": [],
+      "path": "/compensaciones/resumen",
+      "scrollWidth": 390,
+      "title": "Resumen",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/colaboradores",
+      "scrollWidth": 390,
+      "title": "Colaboradores",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/asistencia",
+      "scrollWidth": 390,
+      "title": "Control de asistencia",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/evidencias",
+      "scrollWidth": 390,
+      "title": "Evidencias",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/incidencias",
+      "scrollWidth": 390,
+      "title": "Incidencias",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/liquidaciones",
+      "scrollWidth": 390,
+      "title": "Sueldos",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/cierres",
+      "scrollWidth": 390,
+      "title": "Cierre mensual",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/reportes",
+      "scrollWidth": 390,
+      "title": "Reportes",
+      "width": 390
+    },
+    {
+      "alerts": [],
+      "path": "/compensaciones/configuracion",
+      "scrollWidth": 390,
+      "title": "Administración",
+      "width": 390
+    }
+  ],
+  "horizontalTable": {
+    "width": 325,
+    "content": 1050,
+    "scrollLeft": 59
+  },
+  "noBusinessDataWritten": true
+}

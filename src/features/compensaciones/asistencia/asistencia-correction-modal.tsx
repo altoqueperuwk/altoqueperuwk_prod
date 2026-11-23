@@ -1,55 +1,101 @@
 import { useEffect, useState } from "react";
-import { Check, X } from "@untitledui/icons";
-import { AnimatePresence, motion } from "motion/react";
+import { Save01, Send01, XClose } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
 import { Select } from "@/components/base/select/select";
-import { TextArea } from "@/components/base/textarea/textarea";
-import { useToast } from "@/providers/toast-provider";
+import { useAlert } from "@/components/shared/alert-center";
+import { CompensacionDialogFooter, CompensacionDialogHeader } from "../shared/compensacion-dialog-chrome";
+import { CompensacionNoteField } from "../shared/compensacion-note-field";
+import { CompensacionSurface } from "../shared/compensacion-surface";
+import { correctionValues, limaTime } from "./asistencia-correction-values";
 import { asistenciaService } from "./asistencia.service";
 import type { AsistenciaJornada } from "./asistencia.types";
 
-interface AsistenciaCorrectionModalProps { isOpen: boolean; onClose: () => void; onSave: () => void; jornada: AsistenciaJornada | null; }
-
-const toLocalInput = (value: string | null) => {
-    if (!value) return "";
-    const date = new Date(value);
-    const parts = new Intl.DateTimeFormat("en-CA", { day: "2-digit", hour: "2-digit", hourCycle: "h23", minute: "2-digit", month: "2-digit", timeZone: "America/Lima", year: "numeric" }).formatToParts(date);
-    const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
-    return `${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}`;
-};
-const toLimaIso = (value: string) => value ? `${value}:00-05:00` : null;
-
-export const AsistenciaCorrectionModal = ({ isOpen, onClose, onSave, jornada }: AsistenciaCorrectionModalProps) => {
-    const { addToast } = useToast();
+interface AsistenciaCorrectionModalProps {
+    personal?: boolean;
+    isOpen: boolean;
+    onClose: () => void;
+    onSave: () => void;
+    jornada: AsistenciaJornada | null;
+}
+const choices = [
+    { id: "no", label: "No" },
+    { id: "si", label: "Sí" },
+];
+export const AsistenciaCorrectionModal = ({ isOpen, onClose, onSave, jornada, personal = false }: AsistenciaCorrectionModalProps) => {
+    const [motivo, setMotivo] = useState("");
+    const notify = useAlert();
     const [entry, setEntry] = useState("");
     const [exit, setExit] = useState("");
-    const [status, setStatus] = useState("PENDIENTE");
-    const [observation, setObservation] = useState("");
-    const [reason, setReason] = useState("");
+    const [flags, setFlags] = useState({ ingreso_justificado: false, salida_justificada: false, dia_justificado: false });
     const [isSaving, setIsSaving] = useState(false);
-
     useEffect(() => {
         if (!isOpen || !jornada) return;
-        setEntry(toLocalInput(jornada.entradaReal));
-        setExit(toLocalInput(jornada.salidaReal));
-        setStatus(jornada.estadoDia);
-        setObservation(jornada.observacion ?? "");
-        setReason("");
+        setMotivo("");
+        setEntry(limaTime(jornada.entradaReal));
+        setExit(limaTime(jornada.salidaReal));
+        setFlags({
+            ingreso_justificado: jornada.ingresoJustificado === true,
+            salida_justificada: jornada.salidaJustificada === true,
+            dia_justificado: jornada.diaJustificado === true,
+        });
     }, [isOpen, jornada]);
-
     const save = async () => {
-        if (!jornada) return;
-        if (!reason.trim()) return addToast("error", "El motivo de la corrección es obligatorio");
+        if (!jornada || isSaving) return;
+        if (personal && !motivo.trim()) return notify("validation", "Indica el motivo de la corrección.");
         setIsSaving(true);
         try {
-            await asistenciaService.createSolicitud(jornada.id, { entrada_real: toLimaIso(entry), salida_real: toLimaIso(exit), estado_dia: status, observacion: observation || null }, reason.trim());
-            addToast("success", "Solicitud de corrección registrada");
+            await asistenciaService.createSolicitud(
+                jornada.id,
+                correctionValues(jornada, entry, exit, flags),
+                personal ? motivo.trim() : "Edición de horas y justificaciones solicitada desde Asistencia.",
+            );
+            notify("success", "Solicitud enviada a revisión.");
             onSave();
         } catch (error) {
-            addToast("error", error instanceof Error ? error.message : "No fue posible registrar la corrección");
-        } finally { setIsSaving(false); }
+            notify("error", error instanceof Error ? error.message : "No fue posible registrar la corrección");
+        } finally {
+            setIsSaving(false);
+        }
     };
-
-    return <AnimatePresence>{isOpen && jornada && <div className="fixed inset-0 z-50 flex items-center justify-center p-4"><motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="absolute inset-0 bg-overlay/70" onClick={onClose} /><motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.15 }} className="relative z-10 w-full max-w-xl rounded-xl bg-primary p-6 shadow-xl"><div className="flex items-start justify-between"><div><h2 className="text-lg font-semibold text-primary">Solicitar corrección</h2><p className="mt-1 text-sm text-tertiary">{jornada.colaboradorNombre} · {jornada.fecha}</p></div><Button size="xs" color="tertiary" iconLeading={X} onClick={onClose} /></div><div className="mt-6 grid gap-4 sm:grid-cols-2"><Input label="Entrada" type="datetime-local" size="sm" value={entry} onChange={setEntry} /><Input label="Salida" type="datetime-local" size="sm" value={exit} onChange={setExit} /><Select label="Estado del día" size="sm" items={["COMPLETO", "FALTA_ENTRADA", "FALTA_SALIDA", "AUSENTE", "DESCANSO", "VACACIONES", "LICENCIA", "JUSTIFICADO", "PENDIENTE"].map((value) => ({ id: value, label: value.replaceAll("_", " ") }))} selectedKey={status} onSelectionChange={(key) => key !== null && setStatus(String(key))}>{(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}</Select><div className="sm:col-span-2"><TextArea label="Observación solicitada" size="sm" rows={2} value={observation} onChange={setObservation} /></div><div className="sm:col-span-2"><TextArea label="Motivo" size="sm" rows={3} isRequired value={reason} onChange={setReason} /></div></div><div className="mt-6 flex justify-end gap-3"><Button size="sm" color="secondary" onClick={onClose}>Cancelar</Button><Button size="sm" color="primary" iconLeading={Check} isLoading={isSaving} onClick={() => void save()}>Enviar solicitud</Button></div></motion.div></div>}</AnimatePresence>;
+    if (!isOpen || !jornada) return null;
+    const justification = (key: keyof typeof flags, label: string) => (
+        <Select
+            label={label}
+            size="sm"
+            items={choices}
+            selectedKey={flags[key] ? "si" : "no"}
+            onSelectionChange={(value) => setFlags((current) => ({ ...current, [key]: value === "si" }))}
+        >
+            {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
+        </Select>
+    );
+    return (
+        <CompensacionSurface title={personal ? "Solicitar Corrección" : "Editar Asistencia"} onClose={onClose} busy={isSaving}>
+            <div className="mx-auto flex w-full max-w-[480px] flex-col overflow-hidden! rounded-xl border border-secondary bg-primary shadow-xl">
+                <CompensacionDialogHeader title={personal ? "Solicitar Corrección" : "Editar Asistencia"} onClose={onClose} busy={isSaving} />
+                <div className="min-h-0 flex-1 shrink! space-y-3 overflow-y-auto p-4">
+                    <Input label={jornada.cargoNombre || "Colaborador"} size="sm" value={jornada.colaboradorNombre} isReadOnly />
+                    <div className="grid grid-cols-2 gap-3">
+                        <Input label="Fecha" size="sm" value={jornada.fecha.slice(0, 10).split("-").reverse().join("/")} isReadOnly />
+                        <Input label="DNI" size="sm" value={jornada.colaboradorDocumento} isReadOnly />
+                        <Input label="Entrada" type="time" size="sm" value={entry} onChange={setEntry} />
+                        <Input label="Salida" type="time" size="sm" value={exit} onChange={setExit} />
+                        {justification("ingreso_justificado", "Ingreso justificado")}
+                        {justification("salida_justificada", "Salida justificada")}
+                    </div>
+                    {justification("dia_justificado", "Día justificado")}
+                    {personal && <CompensacionNoteField label="Motivo de la corrección" isRequired value={motivo} onChange={setMotivo} />}
+                </div>
+                <CompensacionDialogFooter>
+                    <Button size="sm" color="secondary" iconLeading={XClose} onClick={onClose} isDisabled={isSaving}>
+                        Cancelar
+                    </Button>
+                    <Button size="sm" color="primary" iconLeading={personal ? Send01 : Save01} isLoading={isSaving} onClick={() => void save()}>
+                        {personal ? "Enviar solicitud" : "Guardar"}
+                    </Button>
+                </CompensacionDialogFooter>
+            </div>
+        </CompensacionSurface>
+    );
 };

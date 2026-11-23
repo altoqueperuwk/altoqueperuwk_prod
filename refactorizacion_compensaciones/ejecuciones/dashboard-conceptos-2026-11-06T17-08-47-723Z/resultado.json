@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "applied": true,
+  "checks": [
+    "catalogos de seis roles sin cambios de codigos/fuentes",
+    "tabla: solo nombres",
+    "RPC ATC tabla/filtro actualizados e importes intactos",
+    "idempotencia"
+  ],
+  "fixturesRolledBack": true
+}

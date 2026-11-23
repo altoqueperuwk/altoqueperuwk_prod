@@ -1,0 +1,44 @@
+{
+  "environment": "development",
+  "applied": false,
+  "rollback": true,
+  "patches": [
+    {
+      "file": "112.compensaciones_caza_errores_sin_evidencia.sql",
+      "sha256": "ab13a750a84ef766ed4b400c70892a0ecaa213691059af33ce2387d279a36710"
+    },
+    {
+      "file": "113.compensaciones_hallazgos_rutas_directas.sql",
+      "sha256": "efd22a0f145e568966187fc4e499aeb59bbd757bef94aab6008831e934070f3c"
+    }
+  ],
+  "checks": [
+    "Versiones base conocidas",
+    "Tres rutas directas",
+    "IDs/permisos conservados",
+    "Acceso antiguo retirado solo de Jefatura",
+    "Otros perfiles conservados",
+    "Política exacta",
+    "Navegación y catálogo autenticado sin dependencia antigua",
+    "Reaplicación idempotente"
+  ],
+  "managersChecked": 1,
+  "menus": [
+    {
+      "id": "169",
+      "ruta": "/compensaciones/conversacion-al-aire",
+      "nombre": "Conversación al Aire"
+    },
+    {
+      "id": "170",
+      "ruta": "/compensaciones/error-registro-codigo",
+      "nombre": "Error en Registro o Código"
+    },
+    {
+      "id": "168",
+      "ruta": "/compensaciones/mal-flujo-safetypay",
+      "nombre": "Mal Flujo SafetyPay"
+    }
+  ],
+  "artifact": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\hallazgos-rutas-directas-2026-11-12T12-55-26-144Z"
+}

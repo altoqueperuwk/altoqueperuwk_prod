@@ -1,0 +1,40 @@
+{
+  "environment": "development",
+  "rollbackFixtures": true,
+  "installed": true,
+  "file": "backend/backend_implementacion/115.compensaciones_jefatura_seguimiento_expediente.sql",
+  "tests": [
+    {
+      "name": "Cuota, calidad, auditoria y version optimista",
+      "passed": true
+    },
+    {
+      "name": "ATC y otra sede no pueden registrar controles del equipo",
+      "passed": true
+    },
+    {
+      "name": "Periodo cerrado bloquea captura diaria",
+      "passed": true
+    },
+    {
+      "name": "Cantidades negativas y fecha futura se rechazan",
+      "passed": true
+    },
+    {
+      "name": "Liderazgo diario lista solo ATC de la sede sin modificar calculo confirmado",
+      "passed": true
+    },
+    {
+      "name": "Hallazgo: correccion estructurada, privacidad y comision independiente",
+      "passed": true
+    },
+    {
+      "name": "Ningun usuario autenticado tiene acceso directo a las tablas nuevas",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "artifact": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\ejecuciones\\jefatura-seguimiento-2026-11-12T16-34-26-124Z",
+  "sqlSha256": "d336b400361821a48cdf2824794eb8c6650c89069b4a317b895d103128c2401d"
+}

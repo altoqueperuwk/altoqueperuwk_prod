@@ -1,0 +1,29 @@
+{
+  "development": true,
+  "applied": false,
+  "checks": [
+    "permission-migration-idempotent",
+    "atc-permissions-unchanged",
+    "administrator-only-resources-denied",
+    "own-summary-and-store-supervision-separated",
+    "attendance-review-and-foreign-store-denial",
+    "pdf-concepts-and-draft-matrix-visible",
+    "missing-labor-record-fails-closed",
+    "head-own-bonus-summary",
+    "head-new-client-flow",
+    "head-own-qr-eligible",
+    "safetypay-head-store-scope",
+    "incident-catalog-scoped",
+    "presential-published-rate-and-no-double-payment",
+    "uniform-discipline-first-loss-chronology-and-daily-uniqueness",
+    "one-monthly-configured-commission-error-bracket",
+    "explicit-manual-adjustment-not-double-charged",
+    "tiktok-paid-conversion-independent-quota-and-no-manual-money",
+    "head-self-approval-denied",
+    "atc-own-flow-preserved",
+    "administrator-authority-preserved",
+    "no-economic-records-or-matrix-publication-mutated",
+    "authenticated-and-anonymous-boundaries"
+  ],
+  "fixturesReverted": true
+}

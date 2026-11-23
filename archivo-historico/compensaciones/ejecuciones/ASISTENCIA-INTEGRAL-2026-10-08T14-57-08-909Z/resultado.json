@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "ocho_colaboradores_existentes",
+    "fecha_sin_asistencia_preexistente",
+    "dieciseis_marcaciones_procesadas",
+    "doce_validas",
+    "una_duplicada",
+    "tres_invalidas_aisladas",
+    "COLABORADOR_NO_IDENTIFICADO",
+    "FECHA_INVALIDA",
+    "COLABORADOR_CONFLICTO",
+    "no_revalidar_carga",
+    "confirmacion_exitosa",
+    "ocho_jornadas_consolidadas",
+    "franco_completo",
+    "junior_tardanza_12_minutos",
+    "laura_primera_ultima_y_extra",
+    "matias_una_marca_pendiente",
+    "andrea_una_marca_pendiente"
+  ],
+  "status": "failed",
+  "rolledBack": true,
+  "date": "2026-10-08",
+  "error": "danna_ausente_sin_marcas: expected false to be true // Object.is equality"
+}

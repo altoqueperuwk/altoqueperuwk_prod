@@ -1,0 +1,14 @@
+{
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    "compilado_f_private_compensacion_evento_validar_alcance",
+    "compilado_f_post_tb_compensacion_evento_resolver"
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-09-2026-10-05T02-54-37-140Z",
+  "stage": "pruebas-configuracion-simple-09",
+  "status": "failed_rolled_back",
+  "error": {
+    "message": "Caso fallido: cierre_impide_recalcular"
+  }
+}

@@ -356,7 +356,7 @@ AS $$
     FROM public.tb_compensacion_referido r
     JOIN public.tb_compensacion_evento ev ON ev.id = r.id_evento
     LEFT JOIN public.tb_compensacion_referido_operacion ro
-      ON ro.id_referido = r.id AND ro.es_elegible
+      ON ro.id_referido = r.id AND ro.id_evento=r.id_evento AND ro.es_elegible
     WHERE r.estado_referido = 'VALIDADO'
       AND (p_id_periodo IS NULL OR ev.periodo_imputacion = (
         SELECT pe.periodo FROM periodo pe LIMIT 1
@@ -364,6 +364,16 @@ AS $$
     GROUP BY r.id, r.id_evento, ev.importe_aprobado
     HAVING COUNT(ro.id) <> 1
        OR MAX(ro.importe_comision) IS DISTINCT FROM ev.importe_aprobado
+
+    UNION ALL
+
+    SELECT 'ERROR','REFERIDO_EFECTIVIZACION_INCONSISTENTE','tb_compensacion_referido_operacion',ro.id::text,
+      jsonb_build_object('id_evento',ro.id_evento,'importe_operacion',ro.importe_comision,'importe_evento',ev.importe_aprobado)
+    FROM public.tb_compensacion_referido_operacion ro
+    LEFT JOIN public.tb_compensacion_evento ev ON ev.id=ro.id_evento
+    WHERE (p_id_periodo IS NULL OR ev.periodo_imputacion=(SELECT pe.periodo FROM periodo pe LIMIT 1))
+      AND (ev.id IS NULL OR ev.estado_evento NOT IN ('APROBADO','LIQUIDADO')
+        OR ev.importe_aprobado IS DISTINCT FROM ro.importe_comision)
 
     UNION ALL
 
@@ -563,25 +573,22 @@ AS $$
     JOIN public.tb_cliente cli ON true
     JOIN public.tb_usuario u ON u.id = cli.id_usuario
     JOIN LATERAL (
-      SELECT op.id, COALESCE(
-        op.fecha_pagado,
-        op.fecha_deposito_cliente,
-        op.fecha_registro
-      ) AS fecha_atribucion
+      SELECT op.id, (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz AS fecha_atribucion
       FROM public.tb_operacion_proceso op
       WHERE op.id_cliente = cli.id
+        AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'pagada')::boolean
         AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'
         AND NOT EXISTS (
           SELECT 1
           FROM public.tb_operacion_proceso_eliminada oe
           WHERE oe.id_operacion_proceso = op.id
         )
-        AND COALESCE(op.fecha_pagado, op.fecha_deposito_cliente, op.fecha_registro)
+        AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz
           >= cli.fecha_registro
-        AND COALESCE(op.fecha_pagado, op.fecha_deposito_cliente, op.fecha_registro)
+        AND (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz
           <= cli.fecha_registro + INTERVAL '7 days'
       ORDER BY
-        COALESCE(op.fecha_pagado, op.fecha_deposito_cliente, op.fecha_registro),
+        (public.f_private_compensacion_cliente_nuevo_operacion_estado(op.id)->>'fecha_pago')::timestamptz,
         op.id
       LIMIT 1
     ) primera ON (

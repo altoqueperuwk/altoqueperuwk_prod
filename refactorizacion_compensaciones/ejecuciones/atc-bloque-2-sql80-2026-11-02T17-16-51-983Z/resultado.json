@@ -1,0 +1,8 @@
+{
+  "development": true,
+  "applied": true,
+  "rollback": false,
+  "checked": 2,
+  "otherRolesUnchanged": true,
+  "idempotent": true
+}

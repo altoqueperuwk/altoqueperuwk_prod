@@ -1,0 +1,17 @@
+{
+  "development": true,
+  "applied": true,
+  "checks": [
+    "functions-installed",
+    "only-exact-dni-and-eligible-services",
+    "invalid-selection-denied",
+    "mixed-invalid-selection-is-atomic",
+    "pos-excluded-on-server",
+    "debt-before-step-four-excluded",
+    "select-all-atomic-and-idempotent",
+    "no-approval-or-economic-change",
+    "foreign-rating-denied",
+    "anonymous-denied"
+  ],
+  "fixturesReverted": true
+}

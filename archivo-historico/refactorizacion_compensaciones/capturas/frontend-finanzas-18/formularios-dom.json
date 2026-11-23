@@ -1,0 +1,145 @@
+[
+  {
+    "name": "colaborador-nuevo",
+    "height": 796,
+    "scrollAreas": [
+      {
+        "height": 614,
+        "scrollHeight": 1387,
+        "width": 351
+      },
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      },
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      },
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      }
+    ],
+    "scrollWidth": 366,
+    "width": 366
+  },
+  {
+    "name": "asistencia-importacion",
+    "height": 329.8892822265625,
+    "scrollAreas": [
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      }
+    ],
+    "scrollWidth": 366,
+    "width": 365.877197265625
+  },
+  {
+    "name": "asistencia-correccion",
+    "height": 654,
+    "scrollAreas": [
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      },
+      {
+        "height": 64,
+        "scrollHeight": 84,
+        "width": 303
+      }
+    ],
+    "scrollWidth": 366,
+    "width": 366
+  },
+  {
+    "name": "configuracion-meta",
+    "height": 447.9632873535156,
+    "scrollAreas": [
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      }
+    ],
+    "scrollWidth": 366,
+    "width": 365.9700317382813
+  },
+  {
+    "name": "asistencia-importacion-corregida",
+    "height": 329.537841796875,
+    "scrollAreas": [
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      }
+    ],
+    "scrollWidth": 366,
+    "width": 365.4874267578125
+  },
+  {
+    "name": "asistencia-correccion-corregida",
+    "height": 653.4993896484375,
+    "scrollAreas": [
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      },
+      {
+        "height": 64,
+        "scrollHeight": 84,
+        "width": 303
+      }
+    ],
+    "scrollWidth": 366,
+    "width": 365.7198486328125
+  },
+  {
+    "name": "colaborador-editar",
+    "height": 796,
+    "scrollAreas": [
+      {
+        "height": 634,
+        "scrollHeight": 1257,
+        "width": 351
+      },
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      },
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      },
+      {
+        "height": 1,
+        "scrollHeight": 24,
+        "width": 1
+      }
+    ],
+    "scrollWidth": 366,
+    "width": 366
+  },
+  {
+    "name": "colaborador-cuenta",
+    "height": 750,
+    "scrollWidth": 366,
+    "width": 366
+  },
+  {
+    "name": "colaborador-asignacion",
+    "width": 366,
+    "height": 684,
+    "scrollWidth": 366
+  }
+]

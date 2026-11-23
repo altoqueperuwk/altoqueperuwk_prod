@@ -1,0 +1,25 @@
+{
+  "environment": "production",
+  "compare": [
+    {
+      "name": "f_patch_tb_pago_deuda_match",
+      "sameAsTestedBaseline": true
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_pagado",
+      "sameAsTestedBaseline": true
+    },
+    {
+      "name": "f_patch_tb_pago_deuda_salida",
+      "sameAsTestedBaseline": true
+    },
+    {
+      "name": "f_post_tb_operacion_caja_desde_proceso",
+      "sameAsTestedBaseline": true
+    }
+  ],
+  "health": {
+    "blocked": 0,
+    "idle_in_transaction": 0
+  }
+}

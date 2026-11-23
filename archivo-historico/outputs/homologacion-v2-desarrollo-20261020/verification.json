@@ -1,0 +1,85 @@
+{
+  "project": "ouehhtlrcvcixurgonrb",
+  "committed": true,
+  "verifiedAt": "2026-10-20T03:20:46.724Z",
+  "functions": [
+    "f_get_tb_ruta_operacion_gastos_salida_v2",
+    "f_get_tb_ruta_operacion_kpi_operaciones_v2"
+  ],
+  "tests": [
+    {
+      "name": "unknown_route_kpi",
+      "passed": true
+    },
+    {
+      "name": "unknown_route_gastos",
+      "passed": true
+    },
+    {
+      "name": "current_kpi_company_2_unchanged",
+      "passed": true
+    },
+    {
+      "name": "current_gastos_company_2_unchanged",
+      "passed": true
+    },
+    {
+      "name": "current_kpi_company_5_unchanged",
+      "passed": true
+    },
+    {
+      "name": "current_gastos_company_5_unchanged",
+      "passed": true
+    },
+    {
+      "name": "migration_idempotent",
+      "passed": true
+    }
+  ],
+  "dataBefore": [
+    {
+      "scope": "cajas",
+      "n": 29,
+      "hash": "637643086b508fbc94b3fd9a2451d3ef"
+    },
+    {
+      "scope": "kpi",
+      "n": 9,
+      "hash": "25d52e2df7fca05e52a47129b360f679"
+    },
+    {
+      "scope": "movimientos",
+      "n": 0,
+      "hash": null
+    },
+    {
+      "scope": "operaciones",
+      "n": 700,
+      "hash": "b37ae1ed4b731e202e0c214c65a73e60"
+    }
+  ],
+  "dataAfter": [
+    {
+      "scope": "cajas",
+      "n": 29,
+      "hash": "637643086b508fbc94b3fd9a2451d3ef"
+    },
+    {
+      "scope": "kpi",
+      "n": 9,
+      "hash": "25d52e2df7fca05e52a47129b360f679"
+    },
+    {
+      "scope": "movimientos",
+      "n": 0,
+      "hash": null
+    },
+    {
+      "scope": "operaciones",
+      "n": 700,
+      "hash": "b37ae1ed4b731e202e0c214c65a73e60"
+    }
+  ],
+  "productionConnected": false,
+  "currentPreparedValuesUnchanged": true
+}

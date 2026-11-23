@@ -1,0 +1,602 @@
+[
+  {
+    "proname": "f_get_compensacion_atc_bono_seguimiento",
+    "args": "p_codigo text, p_mes date"
+  },
+  {
+    "proname": "f_get_compensacion_atencion_contexto",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_atencion_operaciones",
+    "args": "p_codigo text"
+  },
+  {
+    "proname": "f_get_compensacion_atencion_operaciones",
+    "args": "p_codigo text, p_dni text"
+  },
+  {
+    "proname": "f_get_compensacion_atenciones",
+    "args": "p_mes date, p_pagina integer DEFAULT 1, p_tamano integer DEFAULT 20"
+  },
+  {
+    "proname": "f_get_compensacion_calificacion_asesores",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_calificacion_propia_contexto",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_calificacion_publica",
+    "args": "p_token text"
+  },
+  {
+    "proname": "f_get_compensacion_calificaciones",
+    "args": "p_busqueda character varying DEFAULT NULL::character varying, p_id_asesor bigint DEFAULT NULL::bigint, p_estrellas integer DEFAULT NULL::integer, p_estado character varying DEFAULT NULL::character varying, p_desde date DEFAULT NULL::date, p_hasta date DEFAULT NULL::date, p_pagina integer DEFAULT 1, p_tamano integer DEFAULT 20"
+  },
+  {
+    "proname": "f_get_compensacion_colaborador_importes",
+    "args": "p_id_cargo bigint, p_id_sucursal bigint, p_id_plan bigint, p_fecha date, p_id_colaborador bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_compensacion_evidencia_colaboradores",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_llamada_contexto",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_llamadas_contexto",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_puntualidad",
+    "args": "p_periodo date"
+  },
+  {
+    "proname": "f_get_compensacion_referido_contexto",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_referido_efectivizaciones",
+    "args": "p_id bigint, p_pagina integer DEFAULT 1, p_tamano integer DEFAULT 20"
+  },
+  {
+    "proname": "f_get_compensacion_referido_operacion",
+    "args": "p_id bigint"
+  },
+  {
+    "proname": "f_get_compensacion_referido_operaciones",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_dni character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_get_compensacion_safetypay_operaciones",
+    "args": "p_mes date, p_pagina integer DEFAULT 1, p_tamano integer DEFAULT 20"
+  },
+  {
+    "proname": "f_get_compensacion_safetypay_registro_contexto",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_tarjeta_contexto",
+    "args": ""
+  },
+  {
+    "proname": "f_get_compensacion_tiktok_operaciones",
+    "args": "p_codigo text, p_dni text"
+  },
+  {
+    "proname": "f_get_tb_asistencia_carga",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_estado_carga character varying DEFAULT NULL::character varying, p_fecha_desde date DEFAULT NULL::date, p_fecha_hasta date DEFAULT NULL::date"
+  },
+  {
+    "proname": "f_get_tb_asistencia_jornada",
+    "args": "p_fecha_desde date, p_fecha_hasta date, p_id_colaborador bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_estado_dia character varying DEFAULT NULL::character varying, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_asistencia_marcacion",
+    "args": "p_id_carga bigint, p_estado_validacion character varying DEFAULT NULL::character varying, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_asistencia_panel",
+    "args": "p_fecha_desde date, p_fecha_hasta date, p_id_colaborador bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_estado_dia character varying DEFAULT NULL::character varying, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_asistencia_solicitud",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_estado_solicitud character varying DEFAULT NULL::character varying, p_fecha_desde date DEFAULT NULL::date, p_fecha_hasta date DEFAULT NULL::date, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_compensacion_acceso",
+    "args": "p_id_usuario bigint DEFAULT NULL::bigint, p_recurso character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_ajuste",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_periodo_destino bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_estado_ajuste character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_get_tb_compensacion_ajuste_catalogo",
+    "args": "p_id_periodo_destino bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_asignacion",
+    "args": "p_id_colaborador bigint, p_id bigint DEFAULT NULL::bigint, p_fecha_referencia date DEFAULT CURRENT_DATE"
+  },
+  {
+    "proname": "f_get_tb_compensacion_cargo",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_busqueda character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_cierre",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_periodo bigint DEFAULT NULL::bigint, p_incluir_detalle boolean DEFAULT false"
+  },
+  {
+    "proname": "f_get_tb_compensacion_cierre_prevalidar",
+    "args": "p_id_periodo bigint, p_exigir_pago_total boolean DEFAULT true"
+  },
+  {
+    "proname": "f_get_tb_compensacion_cierre_validar_integridad",
+    "args": "p_id_cierre bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_colaborador",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_busqueda character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_cargo bigint DEFAULT NULL::bigint, p_fecha_referencia date DEFAULT CURRENT_DATE, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 20"
+  },
+  {
+    "proname": "f_get_tb_compensacion_colaborador_ficha",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_busqueda character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_cargo bigint DEFAULT NULL::bigint, p_fecha_referencia date DEFAULT CURRENT_DATE, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 20"
+  },
+  {
+    "proname": "f_get_tb_compensacion_concepto",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_busqueda character varying DEFAULT NULL::character varying, p_categoria character varying DEFAULT NULL::character varying, p_naturaleza character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_conciliacion_periodo",
+    "args": "p_id_periodo bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_solo_diferencias boolean DEFAULT false"
+  },
+  {
+    "proname": "f_get_tb_compensacion_cuenta_pago",
+    "args": "p_id_colaborador bigint, p_id bigint DEFAULT NULL::bigint, p_solo_vigentes boolean DEFAULT false, p_incluir_datos_completos boolean DEFAULT false"
+  },
+  {
+    "proname": "f_get_tb_compensacion_evento",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_categoria character varying DEFAULT NULL::character varying, p_estado_evento character varying DEFAULT NULL::character varying, p_id_tipo_evento bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_fecha_desde date DEFAULT NULL::date, p_fecha_hasta date DEFAULT NULL::date, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_compensacion_evento_tipo",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_categoria character varying DEFAULT NULL::character varying, p_busqueda character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_excepcion",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_id_concepto bigint DEFAULT NULL::bigint, p_estado_aprobacion character varying DEFAULT NULL::character varying, p_fecha_referencia date DEFAULT CURRENT_DATE, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_exportacion",
+    "args": "p_id_periodo bigint, p_tipo_reporte character varying DEFAULT NULL::character varying, p_formato character varying DEFAULT NULL::character varying, p_estado_exportacion character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_limite integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_compensacion_incidencia",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_bandeja character varying DEFAULT 'TODOS'::character varying, p_categoria character varying DEFAULT NULL::character varying, p_estado_evento character varying DEFAULT NULL::character varying, p_id_penalidad_tipo bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_fecha_desde date DEFAULT NULL::date, p_fecha_hasta date DEFAULT NULL::date, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_compensacion_incidencia_catalogo",
+    "args": "p_id_colaborador_responsable bigint DEFAULT NULL::bigint, p_fecha_evento date DEFAULT CURRENT_DATE"
+  },
+  {
+    "proname": "f_get_tb_compensacion_jornada",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_busqueda character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_liquidacion",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_periodo bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_estado_liquidacion character varying DEFAULT NULL::character varying, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_compensacion_liquidacion_aprobacion",
+    "args": "p_id_liquidacion bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_liquidacion_simular",
+    "args": "p_id_periodo bigint, p_id_colaborador bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_meta_sede",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_plan_version bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_codigo_indicador character varying DEFAULT NULL::character varying, p_periodo date DEFAULT NULL::date, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_pago",
+    "args": "p_id_liquidacion bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_pago_pendiente",
+    "args": "p_id_periodo bigint, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 100"
+  },
+  {
+    "proname": "f_get_tb_compensacion_penalidad_tipo",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_plan_version bigint DEFAULT NULL::bigint, p_busqueda character varying DEFAULT NULL::character varying, p_id_cargo bigint DEFAULT NULL::bigint, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_periodo",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_periodo_desde date DEFAULT NULL::date, p_periodo_hasta date DEFAULT NULL::date, p_estado_periodo character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_get_tb_compensacion_plan",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_busqueda character varying DEFAULT NULL::character varying, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_plan_version",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_plan bigint DEFAULT NULL::bigint, p_estado_version character varying DEFAULT NULL::character varying, p_fecha_referencia date DEFAULT NULL::date"
+  },
+  {
+    "proname": "f_get_tb_compensacion_referido",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_colaborador_referente bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_estado_referido character varying DEFAULT NULL::character varying, p_fecha_desde date DEFAULT NULL::date, p_fecha_hasta date DEFAULT NULL::date, p_busqueda character varying DEFAULT NULL::character varying, p_pagina integer DEFAULT 1, p_tamano_pagina integer DEFAULT 50"
+  },
+  {
+    "proname": "f_get_tb_compensacion_regla",
+    "args": "p_id bigint DEFAULT NULL::bigint, p_id_plan_version bigint DEFAULT NULL::bigint, p_id_concepto bigint DEFAULT NULL::bigint, p_id_cargo bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_reporte_asistencia",
+    "args": "p_id_periodo bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_reporte_conceptos",
+    "args": "p_id_periodo bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint, p_categoria character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_get_tb_compensacion_reporte_financiero",
+    "args": "p_id_periodo bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_reporte_pagos",
+    "args": "p_id_periodo bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_reporte_productividad",
+    "args": "p_id_periodo bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_id_colaborador bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_reporte_sedes",
+    "args": "p_id_periodo bigint, p_id_sucursal bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_usuario_acceso",
+    "args": "p_busqueda character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_get_tb_compensacion_usuario_elegible",
+    "args": "p_busqueda character varying DEFAULT NULL::character varying, p_id_colaborador bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_get_tb_compensacion_validacion_integral",
+    "args": "p_id_periodo bigint DEFAULT NULL::bigint, p_incluir_advertencias boolean DEFAULT true"
+  },
+  {
+    "proname": "f_patch_compensacion_atencion_liberar",
+    "args": "p_id bigint, p_motivo text"
+  },
+  {
+    "proname": "f_patch_compensacion_calificacion_administrar",
+    "args": "p_id bigint, p_accion text, p_version timestamp with time zone, p_motivo text, p_estrellas integer DEFAULT NULL::integer, p_dni text DEFAULT NULL::text, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_cargo",
+    "args": "p_id bigint, p_codigo character varying DEFAULT NULL::character varying, p_nombre character varying DEFAULT NULL::character varying, p_descripcion text DEFAULT NULL::text, p_orden integer DEFAULT NULL::integer, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_colaborador",
+    "args": "p_id bigint, p_id_usuario bigint DEFAULT NULL::bigint, p_tipo_documento character varying DEFAULT NULL::character varying, p_numero_documento character varying DEFAULT NULL::character varying, p_nombres character varying DEFAULT NULL::character varying, p_apellido_paterno character varying DEFAULT NULL::character varying, p_apellido_materno character varying DEFAULT NULL::character varying, p_nombre_completo character varying DEFAULT NULL::character varying, p_email character varying DEFAULT NULL::character varying, p_celular character varying DEFAULT NULL::character varying, p_codigo_huellero character varying DEFAULT NULL::character varying, p_fecha_ingreso date DEFAULT NULL::date, p_fecha_cese date DEFAULT NULL::date, p_motivo_cese text DEFAULT NULL::text, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_concepto",
+    "args": "p_id bigint, p_codigo character varying DEFAULT NULL::character varying, p_nombre character varying DEFAULT NULL::character varying, p_categoria character varying DEFAULT NULL::character varying, p_naturaleza character varying DEFAULT NULL::character varying, p_unidad character varying DEFAULT NULL::character varying, p_requiere_evidencia boolean DEFAULT NULL::boolean, p_requiere_aprobacion boolean DEFAULT NULL::boolean, p_permite_excepcion boolean DEFAULT NULL::boolean, p_orden integer DEFAULT NULL::integer, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_cuenta_pago",
+    "args": "p_id bigint, p_id_banco bigint DEFAULT NULL::bigint, p_tipo_cuenta character varying DEFAULT NULL::character varying, p_numero_cuenta character varying DEFAULT NULL::character varying, p_numero_cci character varying DEFAULT NULL::character varying, p_titular character varying DEFAULT NULL::character varying, p_moneda character varying DEFAULT NULL::character varying, p_es_principal boolean DEFAULT NULL::boolean, p_fecha_inicio date DEFAULT NULL::date, p_fecha_fin date DEFAULT NULL::date, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_evento",
+    "args": "p_id bigint, p_titulo character varying DEFAULT NULL::character varying, p_descripcion text DEFAULT NULL::text, p_datos jsonb DEFAULT NULL::jsonb, p_evidencia jsonb DEFAULT NULL::jsonb, p_periodo_imputacion date DEFAULT NULL::date"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_evento_tipo",
+    "args": "p_id bigint, p_codigo character varying DEFAULT NULL::character varying, p_nombre character varying DEFAULT NULL::character varying, p_categoria character varying DEFAULT NULL::character varying, p_id_concepto bigint DEFAULT NULL::bigint, p_limpiar_concepto boolean DEFAULT false, p_requiere_beneficiario boolean DEFAULT NULL::boolean, p_requiere_responsable boolean DEFAULT NULL::boolean, p_requiere_cliente boolean DEFAULT NULL::boolean, p_requiere_operacion boolean DEFAULT NULL::boolean, p_configuracion jsonb DEFAULT NULL::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_excepcion",
+    "args": "p_id bigint, p_id_concepto bigint DEFAULT NULL::bigint, p_tipo_calculo character varying DEFAULT NULL::character varying, p_monto numeric DEFAULT NULL::numeric, p_porcentaje numeric DEFAULT NULL::numeric, p_configuracion jsonb DEFAULT NULL::jsonb, p_fecha_inicio date DEFAULT NULL::date, p_fecha_fin date DEFAULT NULL::date, p_limpiar_fecha_fin boolean DEFAULT false, p_motivo text DEFAULT NULL::text, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_exportacion_anular",
+    "args": "p_id_exportacion bigint, p_motivo text"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_incidencia",
+    "args": "p_id bigint, p_titulo character varying DEFAULT NULL::character varying, p_motivo text DEFAULT NULL::text, p_evidencia jsonb DEFAULT NULL::jsonb"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_jornada",
+    "args": "p_id bigint, p_codigo character varying DEFAULT NULL::character varying, p_nombre character varying DEFAULT NULL::character varying, p_modalidad character varying DEFAULT NULL::character varying, p_hora_entrada time without time zone DEFAULT NULL::time without time zone, p_hora_salida time without time zone DEFAULT NULL::time without time zone, p_minutos_tolerancia integer DEFAULT NULL::integer, p_minutos_descanso integer DEFAULT NULL::integer, p_dias_semana smallint[] DEFAULT NULL::smallint[], p_cruza_medianoche boolean DEFAULT NULL::boolean, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_liquidacion_aprobar",
+    "args": "p_id_liquidacion bigint, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_liquidacion_observar",
+    "args": "p_id_liquidacion bigint, p_comentario text"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_liquidacion_reabrir_revision",
+    "args": "p_id_liquidacion bigint, p_motivo text"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_liquidacion_rechazar",
+    "args": "p_id_liquidacion bigint, p_comentario text"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_meta_sede",
+    "args": "p_id bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_codigo_indicador character varying DEFAULT NULL::character varying, p_periodo date DEFAULT NULL::date, p_valor_meta numeric DEFAULT NULL::numeric, p_unidad character varying DEFAULT NULL::character varying, p_configuracion jsonb DEFAULT NULL::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_penalidad_tipo",
+    "args": "p_id bigint, p_codigo character varying DEFAULT NULL::character varying, p_nombre character varying DEFAULT NULL::character varying, p_descripcion text DEFAULT NULL::text, p_id_cargo bigint DEFAULT NULL::bigint, p_limpiar_cargo boolean DEFAULT false, p_id_concepto_descuento bigint DEFAULT NULL::bigint, p_id_concepto_bono_reportante bigint DEFAULT NULL::bigint, p_limpiar_bono_reportante boolean DEFAULT false, p_monto_referencia numeric DEFAULT NULL::numeric, p_monto_bono_reportante numeric DEFAULT NULL::numeric, p_requiere_respuesta boolean DEFAULT NULL::boolean, p_configuracion jsonb DEFAULT NULL::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_periodo",
+    "args": "p_id bigint, p_nombre character varying DEFAULT NULL::character varying, p_zona_horaria character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_plan",
+    "args": "p_id bigint, p_codigo character varying DEFAULT NULL::character varying, p_nombre character varying DEFAULT NULL::character varying, p_descripcion text DEFAULT NULL::text, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_plan_version",
+    "args": "p_id bigint, p_nombre character varying DEFAULT NULL::character varying, p_fecha_inicio date DEFAULT NULL::date, p_fecha_fin date DEFAULT NULL::date, p_limpiar_fecha_fin boolean DEFAULT false, p_observacion text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_patch_tb_compensacion_regla",
+    "args": "p_id bigint, p_id_concepto bigint DEFAULT NULL::bigint, p_id_cargo bigint DEFAULT NULL::bigint, p_limpiar_cargo boolean DEFAULT false, p_id_sucursal bigint DEFAULT NULL::bigint, p_limpiar_sucursal boolean DEFAULT false, p_tipo_calculo character varying DEFAULT NULL::character varying, p_monto numeric DEFAULT NULL::numeric, p_porcentaje numeric DEFAULT NULL::numeric, p_valor_minimo numeric DEFAULT NULL::numeric, p_valor_maximo numeric DEFAULT NULL::numeric, p_tope_importe numeric DEFAULT NULL::numeric, p_prioridad integer DEFAULT NULL::integer, p_configuracion jsonb DEFAULT NULL::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_compensacion_atencion",
+    "args": "p_id_operacion bigint"
+  },
+  {
+    "proname": "f_post_compensacion_calificacion_enlace",
+    "args": "p_id_colaborador bigint"
+  },
+  {
+    "proname": "f_post_compensacion_calificacion_propia",
+    "args": "p_regenerar boolean DEFAULT false"
+  },
+  {
+    "proname": "f_post_compensacion_calificacion_publica",
+    "args": "p_token text, p_clave uuid, p_estrellas integer, p_dni text, p_comentario text"
+  },
+  {
+    "proname": "f_post_compensacion_colaborador_ficha",
+    "args": "p_datos jsonb, p_importes jsonb, p_id bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_compensacion_configuracion_guardar",
+    "args": "p_id_plan_version bigint, p_cambios jsonb"
+  },
+  {
+    "proname": "f_post_compensacion_configuracion_preparar",
+    "args": ""
+  },
+  {
+    "proname": "f_post_compensacion_llamada",
+    "args": "p_dni character varying, p_nombre character varying, p_clave uuid"
+  },
+  {
+    "proname": "f_post_compensacion_llamada_registrar",
+    "args": "p_dni character varying, p_nombre character varying, p_clave uuid, p_id_colaborador bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_compensacion_meta_jefatura_resolver",
+    "args": "p_id bigint, p_comentario text, p_cuotas_cumplidas boolean, p_calidad_cumplida boolean, p_sin_chats_descuidados boolean"
+  },
+  {
+    "proname": "f_post_compensacion_parametros_guardar",
+    "args": "p_id_plan_version bigint, p_cambios jsonb"
+  },
+  {
+    "proname": "f_post_compensacion_referido",
+    "args": "p_dni character varying, p_notas character varying, p_clave uuid"
+  },
+  {
+    "proname": "f_post_compensacion_referido_declaracion",
+    "args": "p_dni character varying, p_notas character varying, p_clave uuid, p_nombre character varying, p_monto numeric, p_id_banco bigint"
+  },
+  {
+    "proname": "f_post_compensacion_referido_efectivizacion",
+    "args": "p_id bigint, p_id_operacion bigint"
+  },
+  {
+    "proname": "f_post_compensacion_referido_efectivizacion_resolver",
+    "args": "p_id bigint, p_decision character varying, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_compensacion_referido_revertir",
+    "args": "p_id bigint, p_version timestamp with time zone, p_motivo text"
+  },
+  {
+    "proname": "f_post_compensacion_safetypay_operacion",
+    "args": "p_codigo text, p_documento text, p_tipo_documento bigint, p_monto numeric, p_id_comunidad bigint, p_fecha_deposito date"
+  },
+  {
+    "proname": "f_post_compensacion_tarjeta_tercero",
+    "args": "p_dni character varying, p_nombre character varying, p_fecha date, p_notas character varying, p_clave uuid"
+  },
+  {
+    "proname": "f_post_tb_compensacion_ajuste",
+    "args": "p_id_periodo_destino bigint, p_id_colaborador bigint, p_id_concepto bigint, p_naturaleza character varying, p_monto numeric, p_motivo text, p_id_detalle_origen bigint DEFAULT NULL::bigint, p_evidencia jsonb DEFAULT '[]'::jsonb"
+  },
+  {
+    "proname": "f_post_tb_compensacion_ajuste_anular",
+    "args": "p_id_ajuste bigint, p_motivo text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_ajuste_decidir",
+    "args": "p_id_ajuste bigint, p_decision character varying, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_asignacion_cambio",
+    "args": "p_id_colaborador bigint, p_id_cargo bigint, p_id_sucursal bigint, p_id_jornada bigint, p_id_plan bigint, p_fecha_inicio date, p_modalidad character varying DEFAULT 'PRESENCIAL'::character varying, p_observacion text DEFAULT NULL::text, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_cargo",
+    "args": "p_codigo character varying, p_nombre character varying, p_descripcion text DEFAULT NULL::text, p_orden integer DEFAULT 0, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_cierre",
+    "args": "p_id_periodo bigint, p_exigir_pago_total boolean DEFAULT true"
+  },
+  {
+    "proname": "f_post_tb_compensacion_cierre_reabrir",
+    "args": "p_id_periodo bigint, p_motivo text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_colaborador",
+    "args": "p_tipo_documento character varying, p_numero_documento character varying, p_nombres character varying, p_apellido_paterno character varying, p_apellido_materno character varying, p_nombre_completo character varying, p_fecha_ingreso date, p_id_cargo bigint, p_id_sucursal bigint, p_id_jornada bigint, p_id_plan bigint, p_id_usuario bigint DEFAULT NULL::bigint, p_email character varying DEFAULT NULL::character varying, p_celular character varying DEFAULT NULL::character varying, p_codigo_huellero character varying DEFAULT NULL::character varying, p_modalidad character varying DEFAULT 'PRESENCIAL'::character varying, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_concepto",
+    "args": "p_codigo character varying, p_nombre character varying, p_categoria character varying, p_naturaleza character varying, p_unidad character varying DEFAULT 'MONTO'::character varying, p_requiere_evidencia boolean DEFAULT false, p_requiere_aprobacion boolean DEFAULT false, p_permite_excepcion boolean DEFAULT true, p_orden integer DEFAULT 0, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_cuenta_pago",
+    "args": "p_id_colaborador bigint, p_id_banco bigint, p_tipo_cuenta character varying, p_numero_cuenta character varying, p_titular character varying, p_fecha_inicio date, p_numero_cci character varying DEFAULT NULL::character varying, p_moneda character varying DEFAULT 'PEN'::character varying, p_es_principal boolean DEFAULT false, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_evento",
+    "args": "p_id_tipo_evento bigint, p_fecha_evento timestamp with time zone, p_id_colaborador_beneficiario bigint DEFAULT NULL::bigint, p_id_colaborador_responsable bigint DEFAULT NULL::bigint, p_id_sucursal_origen bigint DEFAULT NULL::bigint, p_id_sucursal_responsable bigint DEFAULT NULL::bigint, p_periodo_imputacion date DEFAULT NULL::date, p_fuente character varying DEFAULT 'MANUAL'::character varying, p_clave_origen character varying DEFAULT NULL::character varying, p_titulo character varying DEFAULT NULL::character varying, p_descripcion text DEFAULT NULL::text, p_datos jsonb DEFAULT '{}'::jsonb, p_evidencia jsonb DEFAULT '[]'::jsonb, p_referencias jsonb DEFAULT '[]'::jsonb"
+  },
+  {
+    "proname": "f_post_tb_compensacion_evento_anular",
+    "args": "p_id bigint, p_motivo text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_evento_enviar",
+    "args": "p_id bigint, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_evento_observar",
+    "args": "p_id bigint, p_comentario text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_evento_referencia",
+    "args": "p_id_evento bigint, p_tipo_referencia character varying, p_id_cliente bigint DEFAULT NULL::bigint, p_id_operacion bigint DEFAULT NULL::bigint, p_identificador_externo character varying DEFAULT NULL::character varying, p_datos_snapshot jsonb DEFAULT '{}'::jsonb"
+  },
+  {
+    "proname": "f_post_tb_compensacion_evento_resolver",
+    "args": "p_id bigint, p_decision character varying, p_comentario text DEFAULT NULL::text, p_base_calculo numeric DEFAULT NULL::numeric, p_cantidad numeric DEFAULT NULL::numeric"
+  },
+  {
+    "proname": "f_post_tb_compensacion_evento_tipo",
+    "args": "p_codigo character varying, p_nombre character varying, p_categoria character varying, p_id_concepto bigint DEFAULT NULL::bigint, p_requiere_beneficiario boolean DEFAULT true, p_requiere_responsable boolean DEFAULT false, p_requiere_cliente boolean DEFAULT false, p_requiere_operacion boolean DEFAULT false, p_configuracion jsonb DEFAULT '{}'::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_excepcion",
+    "args": "p_id_colaborador bigint, p_id_concepto bigint, p_tipo_calculo character varying, p_fecha_inicio date, p_motivo text, p_fecha_fin date DEFAULT NULL::date, p_monto numeric DEFAULT NULL::numeric, p_porcentaje numeric DEFAULT NULL::numeric, p_configuracion jsonb DEFAULT '{}'::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_excepcion_decidir",
+    "args": "p_id bigint, p_decision character varying, p_motivo_decision text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_exportacion",
+    "args": "p_id_periodo bigint, p_tipo_reporte character varying, p_formato character varying, p_nombre_archivo character varying, p_filtros jsonb DEFAULT '{}'::jsonb, p_hash_archivo character varying DEFAULT NULL::character varying, p_total_registros integer DEFAULT 0, p_total_reportado numeric DEFAULT NULL::numeric, p_estado_exportacion character varying DEFAULT 'GENERADA'::character varying, p_mensaje_error text DEFAULT NULL::text, p_clave_idempotencia character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_post_tb_compensacion_incidencia",
+    "args": "p_id_tipo_evento bigint, p_id_penalidad_tipo bigint, p_id_colaborador_responsable bigint, p_fecha_evento timestamp with time zone, p_motivo text, p_id_colaborador_reportante bigint DEFAULT NULL::bigint, p_titulo character varying DEFAULT NULL::character varying, p_evidencia jsonb DEFAULT '[]'::jsonb, p_referencias jsonb DEFAULT '[]'::jsonb, p_clave_origen character varying DEFAULT NULL::character varying, p_fuente character varying DEFAULT 'MANUAL'::character varying"
+  },
+  {
+    "proname": "f_post_tb_compensacion_incidencia_anular",
+    "args": "p_id bigint, p_motivo text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_incidencia_descargo",
+    "args": "p_id bigint, p_comentario text, p_evidencia jsonb DEFAULT '[]'::jsonb"
+  },
+  {
+    "proname": "f_post_tb_compensacion_incidencia_enviar",
+    "args": "p_id bigint, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_incidencia_observar",
+    "args": "p_id bigint, p_comentario text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_incidencia_referencia",
+    "args": "p_id_evento bigint, p_tipo_referencia character varying, p_id_cliente bigint DEFAULT NULL::bigint, p_id_operacion bigint DEFAULT NULL::bigint, p_identificador_externo character varying DEFAULT NULL::character varying, p_datos_snapshot jsonb DEFAULT '{}'::jsonb"
+  },
+  {
+    "proname": "f_post_tb_compensacion_incidencia_resolver",
+    "args": "p_id bigint, p_decision character varying, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_jornada",
+    "args": "p_codigo character varying, p_nombre character varying, p_modalidad character varying, p_hora_entrada time without time zone, p_hora_salida time without time zone, p_minutos_tolerancia integer DEFAULT 0, p_minutos_descanso integer DEFAULT 0, p_dias_semana smallint[] DEFAULT ARRAY[(1)::smallint, (2)::smallint, (3)::smallint, (4)::smallint, (5)::smallint], p_cruza_medianoche boolean DEFAULT false, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_liquidacion_calcular",
+    "args": "p_id_periodo bigint, p_id_colaborador bigint, p_observacion text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_liquidacion_calcular_lote",
+    "args": "p_id_periodo bigint, p_ids_colaborador bigint[] DEFAULT NULL::bigint[], p_detener_si_error boolean DEFAULT true, p_observacion text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_meta_sede",
+    "args": "p_id_plan_version bigint, p_id_sucursal bigint, p_codigo_indicador character varying, p_periodo date, p_valor_meta numeric, p_unidad character varying DEFAULT 'MONTO'::character varying, p_configuracion jsonb DEFAULT '{}'::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_pago",
+    "args": "p_id_liquidacion bigint, p_componente character varying, p_monto numeric, p_fecha_pago timestamp with time zone, p_referencia character varying, p_medio_pago character varying DEFAULT NULL::character varying, p_id_cuenta_pago bigint DEFAULT NULL::bigint, p_observacion text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_pago_reversar",
+    "args": "p_id_pago bigint, p_referencia character varying, p_motivo text, p_fecha_reversa timestamp with time zone DEFAULT now()"
+  },
+  {
+    "proname": "f_post_tb_compensacion_penalidad_tipo",
+    "args": "p_id_plan_version bigint, p_codigo character varying, p_nombre character varying, p_id_concepto_descuento bigint, p_monto_referencia numeric, p_descripcion text DEFAULT NULL::text, p_id_cargo bigint DEFAULT NULL::bigint, p_id_concepto_bono_reportante bigint DEFAULT NULL::bigint, p_monto_bono_reportante numeric DEFAULT NULL::numeric, p_requiere_respuesta boolean DEFAULT true, p_configuracion jsonb DEFAULT '{}'::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_periodo_abrir",
+    "args": "p_periodo date, p_nombre character varying DEFAULT NULL::character varying, p_zona_horaria character varying DEFAULT 'America/Lima'::character varying"
+  },
+  {
+    "proname": "f_post_tb_compensacion_plan",
+    "args": "p_codigo character varying, p_nombre character varying, p_descripcion text DEFAULT NULL::text, p_id_estado bigint DEFAULT NULL::bigint"
+  },
+  {
+    "proname": "f_post_tb_compensacion_plan_version",
+    "args": "p_id_plan bigint, p_fecha_inicio date, p_fecha_fin date DEFAULT NULL::date, p_nombre character varying DEFAULT NULL::character varying, p_observacion text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_plan_version_publicar",
+    "args": "p_id bigint, p_observacion text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_referido",
+    "args": "p_id_tipo_evento bigint, p_id_cliente bigint, p_id_colaborador_referente bigint, p_fecha_referencia timestamp with time zone DEFAULT now(), p_observacion text DEFAULT NULL::text, p_evidencia jsonb DEFAULT '[]'::jsonb, p_clave_origen character varying DEFAULT NULL::character varying"
+  },
+  {
+    "proname": "f_post_tb_compensacion_referido_anular",
+    "args": "p_id bigint, p_motivo text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_referido_resolver",
+    "args": "p_id bigint, p_decision character varying, p_id_operacion bigint DEFAULT NULL::bigint, p_comentario text DEFAULT NULL::text"
+  },
+  {
+    "proname": "f_post_tb_compensacion_regla",
+    "args": "p_id_plan_version bigint, p_id_concepto bigint, p_tipo_calculo character varying, p_id_cargo bigint DEFAULT NULL::bigint, p_id_sucursal bigint DEFAULT NULL::bigint, p_monto numeric DEFAULT NULL::numeric, p_porcentaje numeric DEFAULT NULL::numeric, p_valor_minimo numeric DEFAULT NULL::numeric, p_valor_maximo numeric DEFAULT NULL::numeric, p_tope_importe numeric DEFAULT NULL::numeric, p_prioridad integer DEFAULT 0, p_configuracion jsonb DEFAULT '{}'::jsonb, p_id_estado bigint DEFAULT NULL::bigint"
+  }
+]

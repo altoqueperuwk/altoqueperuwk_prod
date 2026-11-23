@@ -1,0 +1,164 @@
+-- Registro de entrega: no duplica caja, no mueve dinero y no permite retrofechar.
+CREATE TABLE IF NOT EXISTS public.tb_compensacion_pagos_entrega (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ id_operacion bigint NOT NULL UNIQUE REFERENCES public.tb_operacion_proceso(id),
+ id_colaborador bigint NOT NULL REFERENCES public.tb_compensacion_colaborador(id),
+ id_usuario bigint NOT NULL REFERENCES public.tb_usuario(id),
+ clave uuid NOT NULL UNIQUE,
+ evidencia text NOT NULL CHECK(length(evidencia)<=2000 AND evidencia ~ '^https://[^[:space:]]+$'),
+ fecha_entrega timestamptz NOT NULL DEFAULT clock_timestamp(),
+ operacion_snapshot jsonb NOT NULL,
+ estado varchar NOT NULL DEFAULT 'PENDIENTE' CHECK(estado IN('PENDIENTE','VALIDADO','OBSERVADO')),
+ id_usuario_revisa bigint REFERENCES public.tb_usuario(id),
+ fecha_revision timestamptz,
+ motivo_revision text,
+ historial jsonb NOT NULL DEFAULT '[]'::jsonb,
+ CHECK(id_usuario_revisa IS NULL OR id_usuario_revisa<>id_usuario)
+);
+ALTER TABLE public.tb_compensacion_pagos_entrega ADD COLUMN IF NOT EXISTS historial jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE public.tb_compensacion_pagos_entrega ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.tb_compensacion_pagos_entrega FROM PUBLIC,anon,authenticated;
+DO $$ BEGIN
+ EXECUTE format('REVOKE ALL ON SEQUENCE %s FROM PUBLIC,anon,authenticated',pg_get_serial_sequence('public.tb_compensacion_pagos_entrega','id'));
+END $$;
+
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_pagos_periodo_editable(p_col bigint,p_mes date)
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+BEGIN
+ PERFORM pe.id FROM public.tb_compensacion_periodo pe WHERE pe.periodo=date_trunc('month',p_mes)::date ORDER BY pe.id FOR UPDATE;
+ IF EXISTS(SELECT 1 FROM public.tb_compensacion_periodo pe WHERE pe.periodo=date_trunc('month',p_mes)::date AND
+  (pe.estado_periodo IN('APROBADO','CERRADO') OR EXISTS(SELECT 1 FROM public.tb_compensacion_liquidacion l WHERE l.id_periodo=pe.id AND l.id_colaborador=p_col AND l.estado_liquidacion IN('APROBADA','PAGO_PARCIAL','PAGADA')))) THEN
+  RAISE EXCEPTION 'Periodo o liquidacion consolidados: corresponde un ajuste autorizado'; END IF;
+END; $$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_pagos_periodo_editable(bigint,date) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_pagos_fuentes(p_col bigint,p_mes date)
+RETURNS SETOF jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ SELECT d||jsonb_build_object('fecha',coalesce((d->>'fecha_pago')::timestamptz,o.fecha_registro),'transferencia',o.monto_transferencia_cliente,
+  'cierre_id',ch.id,'fecha_cierre',ch.fecha_cierre,
+  'limite',(d->>'fecha_pago')::timestamptz+interval '48 hours',
+  'cierre_estado',CASE WHEN NOT coalesce((d->>'pagada')::boolean,false) THEN 'OPERACION_PENDIENTE'
+    WHEN ch.id IS NULL THEN CASE WHEN now()>(d->>'fecha_pago')::timestamptz+interval '48 hours' THEN 'POR_REVISAR' ELSE 'PENDIENTE' END
+    WHEN ch.fecha_cierre>(d->>'fecha_pago')::timestamptz+interval '48 hours' THEN 'FUERA_DE_PLAZO' ELSE 'CERRADO' END,
+  'entrega_id',v.id,'voucher_estado',CASE WHEN v.id IS NULL THEN 'SIN_ENTREGA' ELSE v.estado END,
+  'fecha_entrega',v.fecha_entrega,'entrega_tardia',CASE WHEN v.id IS NULL THEN NULL ELSE v.fecha_entrega>(d->>'fecha_pago')::timestamptz+interval '48 hours' END,
+  'voucher_evidencia',v.evidencia,'motivo_revision',v.motivo_revision)
+ FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario AND u.id_rol=2
+ JOIN public.tb_operacion_proceso o ON coalesce(o.id_usuario_gestor,o.id_usuario)=u.id
+ CROSS JOIN LATERAL public.f_private_compensacion_pagos_operacion(o.id,u.id) d
+ LEFT JOIN public.tb_caja_operativa_cierre ch ON ch.id=coalesce(o.id_caja_cierre_salida,o.id_caja_cierre)
+  AND ch.id_empresa=o.id_empresa_salida AND ch.id_empresa_cuenta_bancaria=o.id_empresa_cuenta_salida AND ch.fecha_cierre>=(d->>'fecha_pago')::timestamptz
+ LEFT JOIN public.tb_compensacion_pagos_entrega v ON v.id_operacion=o.id AND v.id_colaborador=c.id
+ WHERE c.id=p_col AND d IS NOT NULL
+ AND (coalesce((d->>'fecha_pago')::timestamptz,o.fecha_registro) AT TIME ZONE 'America/Lima')::date>=date_trunc('month',p_mes)::date
+ AND (coalesce((d->>'fecha_pago')::timestamptz,o.fecha_registro) AT TIME ZONE 'America/Lima')::date<(date_trunc('month',p_mes)+interval '1 month')::date;
+$$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_pagos_fuentes(bigint,date) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_pagos_cuadre_fuente(p_col bigint,p_mes date)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,public AS $$
+ SELECT jsonb_build_object('operaciones',count(*),'pagadas',count(*) FILTER(WHERE d->>'pagada'='true'),
+ 'cerradas',count(*) FILTER(WHERE d->>'cierre_id' IS NOT NULL),
+ 'vouchers_validados',count(*) FILTER(WHERE d->>'voucher_estado'='VALIDADO'),
+ 'total',coalesce(sum((d->>'monto')::numeric) FILTER(WHERE d->>'pagada'='true'),0),
+ 'huella',md5(coalesce(string_agg(jsonb_build_array(d->>'id',d->>'dni',d->>'monto',d->>'transferencia',d->>'pagada',d->>'fecha_pago',d->>'cierre_id',d->>'voucher_estado')::text,'|' ORDER BY (d->>'id')::bigint),'')),
+ 'mes_cerrado',(now() AT TIME ZONE 'America/Lima')::date>=(date_trunc('month',p_mes)+interval '1 month')::date,
+ 'sin_descuadre',NOT EXISTS(SELECT 1 FROM public.tb_compensacion_evento e LEFT JOIN public.tb_compensacion_penalidad_tipo pt ON pt.id=e.id_penalidad_tipo
+  WHERE e.id_colaborador_responsable=p_col AND e.periodo_imputacion=date_trunc('month',p_mes)::date AND e.estado_evento IN('PENDIENTE','APROBADO','LIQUIDADO')
+  AND coalesce(e.criterios_validacion_snapshot->>'codigo_penalidad',e.datos#>>'{penalidad_tipo_snapshot,codigo}',pt.codigo) ~ '^PAG_[A-Z_]+_DESCUADRE$'))
+ FROM public.f_private_compensacion_pagos_fuentes(p_col,p_mes) d;
+$$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_pagos_cuadre_fuente(bigint,date) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_get_compensacion_pagos_control(p_mes date,p_colaborador bigint DEFAULT NULL,p_pagina integer DEFAULT 1,p_tamano integer DEFAULT 20,p_inc_pagina integer DEFAULT 1)
+RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; col bigint; mes date; resultado jsonb; admin boolean;
+BEGIN
+ ctx:=public.f_private_compensacion_contexto('RESUMEN','CONSULTAR');admin:=coalesce((ctx->>'es_super_admin')::boolean,false);
+ col:=coalesce(p_colaborador,(ctx->>'id_colaborador')::bigint);mes:=date_trunc('month',p_mes)::date;
+ IF NOT admin THEN
+  IF col IS DISTINCT FROM (ctx->>'id_colaborador')::bigint THEN RAISE EXCEPTION 'Consulta exclusiva de tus controles'; END IF;
+  PERFORM public.f_private_compensacion_pagos_perfil(col);
+ END IF;
+ IF p_mes IS NULL OR p_pagina IS NULL OR p_pagina<1 OR p_inc_pagina IS NULL OR p_inc_pagina<1 OR p_tamano IS NULL OR p_tamano NOT IN(20,50,100) THEN RAISE EXCEPTION 'Periodo o paginacion invalida'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario AND u.id_rol=2 WHERE c.id=col) THEN
+  IF NOT admin OR p_colaborador IS NOT NULL THEN RAISE EXCEPTION 'Selecciona un colaborador de Pagos'; END IF;
+  col:=NULL;
+ END IF;
+ WITH fuentes AS MATERIALIZED(SELECT d FROM public.f_private_compensacion_pagos_fuentes(col,mes) d),
+ pagina AS(SELECT d FROM fuentes ORDER BY (d->>'fecha')::timestamptz DESC,(d->>'id')::bigint DESC LIMIT p_tamano OFFSET (p_pagina::bigint-1)*p_tamano)
+ SELECT jsonb_build_object('id_colaborador',col,'es_admin',admin,'mes',mes,'plazo_horas',48,
+ 'total',(SELECT count(*) FROM fuentes),'total_paginas',(SELECT greatest(1,ceil(count(*)::numeric/p_tamano)) FROM fuentes),
+ 'items',coalesce((SELECT jsonb_agg(d) FROM pagina),'[]'),
+ 'resumen',public.f_private_compensacion_pagos_cuadre_fuente(col,mes),
+ 'incidencias_paginas',(SELECT greatest(1,ceil(count(*)::numeric/p_tamano)) FROM public.tb_compensacion_evento ex WHERE ex.id_colaborador_responsable=col AND ex.id_penalidad_tipo IS NOT NULL AND ex.periodo_imputacion=mes AND ex.estado_evento NOT IN('BORRADOR','ANULADO')),
+ 'colaboradores',coalesce((SELECT jsonb_agg(jsonb_build_object('id',c.id,'nombre',c.nombre_completo) ORDER BY c.nombre_completo)
+  FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario AND u.id_rol=2
+  WHERE (admin OR c.id=col) AND EXISTS(SELECT 1 FROM public.tb_estado e WHERE e.id=c.id_estado AND upper(btrim(e.nombre))='ACTIVO')),'[]'),
+ 'incidencias',coalesce((SELECT jsonb_agg(jsonb_build_object('id',e.id,'concepto',pt.nombre,'fecha',e.fecha_evento,'estado',e.estado_evento,
+  'motivo',e.descripcion,'importe',CASE WHEN e.estado_evento IN('APROBADO','LIQUIDADO') THEN e.importe_aprobado END,
+  'puede_descargo',NOT admin AND e.estado_evento='PENDIENTE' AND pt.requiere_respuesta AND NOT EXISTS(
+   SELECT 1 FROM public.tb_compensacion_evento_revision r WHERE r.id_evento=e.id AND r.etapa='DESCARGO'
+    AND r.numero_paso>coalesce((SELECT max(numero_paso) FROM public.tb_compensacion_evento_revision re WHERE re.id_evento=e.id AND re.decision='ENVIADO'),0))) ORDER BY e.fecha_evento DESC,e.id DESC)
+  FROM (SELECT ex.* FROM public.tb_compensacion_evento ex WHERE ex.id_colaborador_responsable=col AND ex.id_penalidad_tipo IS NOT NULL AND ex.periodo_imputacion=mes AND ex.estado_evento NOT IN('BORRADOR','ANULADO') ORDER BY ex.fecha_evento DESC,ex.id DESC LIMIT p_tamano OFFSET (p_inc_pagina::bigint-1)*p_tamano) e JOIN public.tb_compensacion_penalidad_tipo pt ON pt.id=e.id_penalidad_tipo
+  WHERE e.id_colaborador_responsable=col AND e.periodo_imputacion=mes AND e.estado_evento NOT IN('BORRADOR','ANULADO')),'[]'),
+ 'cuadre',coalesce((SELECT jsonb_build_object('estado',CASE WHEN e.estado_evento='APROBADO' AND NOT public.f_private_compensacion_pagos_evento_vigente(e.id) AND NOT EXISTS(SELECT 1 FROM public.tb_compensacion_liquidacion l JOIN public.tb_compensacion_periodo pe ON pe.id=l.id_periodo WHERE l.id_colaborador=col AND pe.periodo=mes AND l.estado_liquidacion IN('APROBADA','PAGO_PARCIAL','PAGADA')) THEN 'EN_REVISION' ELSE e.estado_evento END,
+ 'importe',CASE WHEN e.estado_evento='APROBADO' AND NOT public.f_private_compensacion_pagos_evento_vigente(e.id) AND NOT EXISTS(SELECT 1 FROM public.tb_compensacion_liquidacion l JOIN public.tb_compensacion_periodo pe ON pe.id=l.id_periodo WHERE l.id_colaborador=col AND pe.periodo=mes AND l.estado_liquidacion IN('APROBADA','PAGO_PARCIAL','PAGADA')) THEN NULL ELSE e.importe_aprobado END,'motivo',e.descripcion)
+  FROM public.tb_compensacion_evento e WHERE e.clave_origen='PAGOS_CUADRE:'||col||':'||mes ORDER BY e.id DESC LIMIT 1),'{}')) INTO resultado;
+ RETURN resultado;
+END; $$;
+REVOKE ALL ON FUNCTION public.f_get_compensacion_pagos_control(date,bigint,integer,integer,integer) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_get_compensacion_pagos_control(date,bigint,integer,integer,integer) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_post_compensacion_pagos_voucher(p_operacion bigint,p_evidencia text,p_clave uuid)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; op jsonb; col bigint; actor bigint; r public.tb_compensacion_pagos_entrega%ROWTYPE;
+BEGIN
+ ctx:=public.f_private_compensacion_contexto('RESUMEN','CONSULTAR');col:=(ctx->>'id_colaborador')::bigint;actor:=(ctx->>'id_usuario')::bigint;
+ PERFORM public.f_private_compensacion_pagos_perfil(col);
+ IF p_clave IS NULL OR p_evidencia IS NULL OR length(p_evidencia)>2000 OR p_evidencia !~ '^https://[^[:space:]]+$' THEN RAISE EXCEPTION 'Adjunta evidencia HTTPS y clave de entrega'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended('pagos:voucher:'||p_operacion,0));
+ PERFORM public.f_private_compensacion_pagos_periodo_editable(col,(SELECT (fecha_pagado AT TIME ZONE 'America/Lima')::date FROM public.tb_operacion_proceso WHERE id=p_operacion));
+ PERFORM 1 FROM public.tb_operacion_proceso WHERE id=p_operacion FOR UPDATE;
+ op:=public.f_private_compensacion_pagos_operacion(p_operacion,actor);
+ IF op IS NULL OR NOT coalesce((op->>'pagada')::boolean,false) OR coalesce((op->>'id_usuario_gestor')::bigint,(op->>'id_usuario_registro')::bigint) IS DISTINCT FROM actor THEN
+  RAISE EXCEPTION 'Solo puedes entregar el voucher de tu operacion final pagada'; END IF;
+ PERFORM pe.id FROM public.tb_compensacion_periodo pe WHERE pe.periodo=date_trunc('month',(op->>'fecha_pago')::timestamptz AT TIME ZONE 'America/Lima')::date ORDER BY pe.id FOR UPDATE;
+ IF EXISTS(SELECT 1 FROM public.tb_compensacion_periodo WHERE periodo=date_trunc('month',(op->>'fecha_pago')::timestamptz AT TIME ZONE 'America/Lima')::date AND estado_periodo IN('APROBADO','CERRADO')) THEN RAISE EXCEPTION 'El periodo esta consolidado; requiere ajuste autorizado'; END IF;
+ SELECT * INTO r FROM public.tb_compensacion_pagos_entrega WHERE id_operacion=p_operacion;
+ IF FOUND THEN
+  IF r.id_usuario<>actor THEN RAISE EXCEPTION 'La operacion ya tiene otra entrega'; END IF;
+  IF r.evidencia<>p_evidencia THEN
+    IF r.estado<>'OBSERVADO' OR r.clave=p_clave THEN RAISE EXCEPTION 'La entrega esta en revision o validada; no puedes reemplazarla'; END IF;
+    UPDATE public.tb_compensacion_pagos_entrega SET historial=historial||jsonb_build_array(to_jsonb(r)-'historial'),
+     evidencia=p_evidencia,clave=p_clave,fecha_entrega=clock_timestamp(),operacion_snapshot=op,estado='PENDIENTE',id_usuario_revisa=NULL,fecha_revision=NULL,motivo_revision=NULL WHERE id=r.id RETURNING * INTO r;
+  END IF;
+  RETURN jsonb_build_object('id',r.id,'estado',r.estado,'fecha_entrega',r.fecha_entrega);
+ END IF;
+ INSERT INTO public.tb_compensacion_pagos_entrega(id_operacion,id_colaborador,id_usuario,clave,evidencia,operacion_snapshot)
+ VALUES(p_operacion,col,actor,p_clave,p_evidencia,op) RETURNING * INTO r;
+ RETURN jsonb_build_object('id',r.id,'estado',r.estado,'fecha_entrega',r.fecha_entrega);
+END; $$;
+REVOKE ALL ON FUNCTION public.f_post_compensacion_pagos_voucher(bigint,text,uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_post_compensacion_pagos_voucher(bigint,text,uuid) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_post_compensacion_pagos_voucher_revisar(p_id bigint,p_estado text,p_motivo text)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,auth AS $$
+DECLARE ctx jsonb; r public.tb_compensacion_pagos_entrega%ROWTYPE; op jsonb;
+BEGIN
+ ctx:=public.f_private_compensacion_contexto('AUDITORIA','APROBAR');
+ IF NOT coalesce((ctx->>'es_super_admin')::boolean,false) OR p_estado IS NULL OR p_estado NOT IN('VALIDADO','OBSERVADO') OR coalesce(length(btrim(p_motivo)),0)<10 THEN RAISE EXCEPTION 'Requiere revision administrativa motivada'; END IF;
+ SELECT * INTO r FROM public.tb_compensacion_pagos_entrega WHERE id=p_id;
+ PERFORM public.f_private_compensacion_pagos_periodo_editable(r.id_colaborador,((r.operacion_snapshot->>'fecha_pago')::timestamptz AT TIME ZONE 'America/Lima')::date);
+ PERFORM 1 FROM public.tb_operacion_proceso WHERE id=r.id_operacion FOR UPDATE;
+ SELECT * INTO r FROM public.tb_compensacion_pagos_entrega WHERE id=p_id FOR UPDATE;
+ IF r.id IS NULL OR r.id_usuario=(ctx->>'id_usuario')::bigint THEN RAISE EXCEPTION 'Entrega inexistente o revisor implicado'; END IF;
+ op:=public.f_private_compensacion_pagos_operacion(r.id_operacion,r.id_usuario);
+ IF p_estado='VALIDADO' AND (op IS NULL OR NOT coalesce((op->>'pagada')::boolean,false) OR op->>'dni' IS DISTINCT FROM r.operacion_snapshot->>'dni'
+  OR op->>'monto' IS DISTINCT FROM r.operacion_snapshot->>'monto') THEN RAISE EXCEPTION 'La operacion cambio o fue revertida'; END IF;
+ IF EXISTS(SELECT 1 FROM public.tb_compensacion_periodo WHERE periodo=date_trunc('month',(r.operacion_snapshot->>'fecha_pago')::timestamptz AT TIME ZONE 'America/Lima')::date AND estado_periodo IN('APROBADO','CERRADO')) THEN RAISE EXCEPTION 'Periodo consolidado'; END IF;
+ UPDATE public.tb_compensacion_pagos_entrega SET historial=historial||jsonb_build_array(to_jsonb(r)-'historial'),estado=p_estado,id_usuario_revisa=(ctx->>'id_usuario')::bigint,fecha_revision=clock_timestamp(),motivo_revision=btrim(p_motivo) WHERE id=r.id;
+ RETURN jsonb_build_object('id',r.id,'estado',p_estado);
+END; $$;
+REVOKE ALL ON FUNCTION public.f_post_compensacion_pagos_voucher_revisar(bigint,text,text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.f_post_compensacion_pagos_voucher_revisar(bigint,text,text) TO authenticated;

@@ -1,0 +1,1478 @@
+[
+  {
+    "id": 1,
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "route": "/compensaciones/resumen",
+    "routeState": "Existente; consolidar aquí el resumen personal y funcional",
+    "phase": "F4",
+    "goal": "Una entrada por rol y una tabla de incentivos, sin replicar una pantalla por bono o descuento.",
+    "reuse": [
+      "src/features/compensaciones/resumen/compensaciones-resumen-page.tsx",
+      "src/features/compensaciones/resumen/compensaciones-resumen.service.ts",
+      "src/features/compensaciones/bonos-descuentos/bonos-descuentos-page.tsx",
+      "src/features/compensaciones/bonos-descuentos/bonos-descuentos.service.ts",
+      "src/features/compensaciones/evidencias/liderazgo-page.tsx",
+      "src/features/compensaciones/evidencias/puntualidad-page.tsx"
+    ],
+    "sql": [
+      "59.compensaciones_mis_bonos_descuentos.sql",
+      "63.compensaciones_jefatura.sql",
+      "66.compensaciones_facturacion.sql",
+      "72.compensaciones_liderazgo_seguimiento.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/bonos-descuentos/bonos-descuentos.service.ts",
+      "src/features/compensaciones/resumen/compensaciones-resumen.service.ts"
+    ],
+    "depends": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      21,
+      22,
+      23
+    ],
+    "rules": [
+      "R02",
+      "R03",
+      "R04",
+      "R06",
+      "R18"
+    ],
+    "kpis": "En Seguimiento | Habilitado | En Revisión | Comisiones | Descuentos Confirmados. Mostrar unidades/importe sin inventar tendencia ni salario neto.",
+    "filters": "Tipo | Concepto | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar; sede/equipo solo para alcance supervisor autorizado.",
+    "columns": "Periodo | Tipo | Concepto | Estado | Cantidad | Importe Habilitado | Detalle. Una fila por periodo + concepto + beneficiario; mixto = Parcial con desglose.",
+    "form": "No hay registro manual de bonos. Solo popup de Solicitar Revisión con motivo y evidencia cuando aplica.",
+    "details": "Detalle paginado por fuente: DNI | Cliente antes de operación, importe y estados; para liderazgo listar subordinado, cumplimiento, motivo y aporte. No cargar todos los detalles al entrar.",
+    "workflow": [
+      "Resolver identidad y permisos antes de consultar; ATC ve solo su información, jefatura su ámbito operativo y Admin vista global.",
+      "Agregar incentivos y movimientos desde fuentes validadas; separar elegibilidad de Liquidado/Pagado.",
+      "Calcular liderazgo provisional S/30 por subordinado elegible; resolver equipo desde sede/cargo/vigencia, no exigir grupo manual redundante.",
+      "Abrir detalle bajo demanda y revisión contextual; una denuncia pendiente no descuenta como hecho confirmado.",
+      "Consolidar Mis Bonos y Descuentos y seguimientos de puntualidad/liderazgo; conservar rutas antiguas como alias seguros sin mantener menús duplicados."
+    ],
+    "backend": [
+      "DTO agregado por concepto/periodo con cantidad, habilitado, pendiente, descuento confirmado, estado_dato y fecha de cálculo; no usar un error de fuente como cero.",
+      "Consulta de detalle separada, acotada y paginada; evitar N+1 y consultas de liquidaciones globales desde un perfil personal.",
+      "Lecturas no recalculan ni escriben nóminas; invalidación por evento confirmado y caché por usuario/ámbito/periodo.",
+      "Alias liquidaciones?vista=bonos-descuentos debe ir a resumen personal sin cargar datos ni autorizar RPC administrativos de Sueldos."
+    ],
+    "accept": [
+      "ATC no recibe datos de otro empleado aunque altere IDs o filtros.",
+      "Cuatro subordinados, tres cumplen: liderazgo S/90, detalle identifica al excluido y su causa; no S/0 global.",
+      "Fallo al consultar TikTok se muestra como error recuperable del detalle, no spinner indefinido ni total cero ficticio.",
+      "Cambiar mes invalida respuestas anteriores; importes pendientes no figuran como desembolsados."
+    ],
+    "actions": {
+      "0": "Consulta incentivos propios y pide revisión.",
+      "1": "Consulta propia y seguimiento operativo de ATC asignado; no salarios ajenos.",
+      "2": "Consulta propia y pendientes de auditoría asignados.",
+      "3": "Consulta propia y seguimiento operativo de Pagos asignado.",
+      "4": "Consulta propia.",
+      "5": "Consulta propia.",
+      "6": "Consulta propia sin cargos por minuto.",
+      "7": "Consulta propia y conversiones autorizadas de campaña.",
+      "8": "Consulta global y deriva a gestiones autorizadas; no aprueba sus propios beneficios."
+    }
+  },
+  {
+    "id": 2,
+    "slug": "estadisticas",
+    "name": "Estadísticas",
+    "route": "/compensaciones/estadisticas",
+    "routeState": "Ruta nueva propuesta; absorber la selección administrativa de Colaborador del Mes",
+    "phase": "F3",
+    "goal": "Conservar comparaciones del legacy y resolver los dos premios ATC sin exponerlos como menú de captura al empleado.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/bono-mes-admin-page.tsx",
+      "src/features/compensaciones/evidencias/bono-automatico.service.ts",
+      "src/features/compensaciones/evidencias/calificaciones-chart.tsx",
+      "src/features/compensaciones/reportes/reportes.service.ts"
+    ],
+    "sql": [
+      "46.compensaciones_colaborador_mes_seleccion.sql",
+      "33.compensaciones_reportes_exportaciones_funciones.sql",
+      "40.compensaciones_puntualidad_automatica.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/bono-automatico.service.ts"
+    ],
+    "depends": [
+      3,
+      6,
+      11,
+      12
+    ],
+    "rules": [
+      "R08"
+    ],
+    "kpis": "Atenciones Efectivas | Calificaciones Válidas | Participantes Elegibles | Premios del Mes; diferenciar dato no cargado de cantidad cero.",
+    "filters": "Buscar | Sede autorizada | Criterio | Periodo | Limpiar | Actualizar; pestañas General | Por Sede | Por Colaborador.",
+    "columns": "Colaborador | Sede | Atenciones Pancake | Calificaciones 4/5 | Atenciones Presenciales | Puntualidad/Disciplina | Posición | Premio | Estado.",
+    "form": "Solo Admin: carga controlada de fuente Pancake si no hay integración y adjudicación mensual; no formulario de premio para ATC.",
+    "details": "Dos tablas/rankings por criterio; abrir evidencia y detalle del cómputo. Los desplegables Parámetros del legacy son desgloses, no editores de configuración.",
+    "workflow": [
+      "Obtener eventos únicos de Pancake y calificaciones elegibles con identidad estable del asesor.",
+      "Aplicar elegibilidad mensual de puntualidad/disciplina; casos pendientes retienen revisión.",
+      "Ranking provisional por criterio y ámbito de empresa; jefatura solo consulta equipo autorizado sin inferir un ganador global con datos parciales.",
+      "Admin confirma dos bolsas S/100; empate exacto divide la bolsa, un mismo asesor puede ganar ambos.",
+      "Publicar resultado en Dashboard y generar una línea por criterio/beneficiario sin doble adjudicación."
+    ],
+    "backend": [
+      "Integración o importación verificable con IDs originales, responsable y periodo; no sustituir Pancake por conteo de nuevos registros ERP.",
+      "Dos adjudicaciones independientes, presupuesto S/100 por criterio; distribuir céntimos por orden estable documentado sin exceder la bolsa.",
+      "Idempotencia por criterio/periodo/beneficiario y cierre de fuentes; bloquear cambios de periodo cerrado.",
+      "Cambiar el alcance de consulta no altera la regla de premio global."
+    ],
+    "accept": [
+      "Dos ganadores empatados reciben S/50 cada uno por su criterio.",
+      "El mismo asesor gana dos criterios: total S/200 sin duplicar una adjudicación al reintentar.",
+      "Fuente Pancake ausente = En Revisión, no ranking de ceros con ganador arbitrario.",
+      "Jefe no ve estadísticas económicas de otras sedes ni adjudica un premio propio."
+    ],
+    "actions": {
+      "1": "Consulta comparaciones del equipo comercial de su sede, sin adjudicar.",
+      "8": "Consulta global, incorpora fuente y adjudica criterios con revisión independiente."
+    }
+  },
+  {
+    "id": 3,
+    "slug": "asistencia",
+    "name": "Asistencia",
+    "route": "/compensaciones/asistencia",
+    "routeState": "Existente; homologar y separar consulta propia de gestión",
+    "phase": "F1",
+    "goal": "Marcajes, solicitudes e historial en una ruta; alimentar puntualidad sin menú independiente de tardanzas.",
+    "reuse": [
+      "src/features/compensaciones/asistencia/asistencia-page.tsx",
+      "src/features/compensaciones/asistencia/asistencia-solicitudes-table.tsx",
+      "src/features/compensaciones/asistencia/asistencia-upload-modal.tsx",
+      "src/features/compensaciones/asistencia/asistencia.service.ts"
+    ],
+    "sql": [
+      "18.compensaciones_asistencia_evidencias.sql",
+      "25.compensaciones_asistencia_importacion_funciones.sql",
+      "26.compensaciones_asistencia_correcciones_funciones.sql",
+      "40.compensaciones_puntualidad_automatica.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/asistencia/asistencia.service.ts"
+    ],
+    "depends": [
+      5,
+      17,
+      18
+    ],
+    "rules": [
+      "R04",
+      "R07"
+    ],
+    "kpis": "Días Completos | Tardanzas | Faltas de Entrada | Faltas de Salida | Minutos Extra; propia para empleado y equipo autorizado para supervisor.",
+    "filters": "Buscar | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar; Sede/Colaborador solo en vistas de revisión.",
+    "columns": "Fecha | Colaborador | Entrada | Estado Entrada | Salida | Estado Salida | Tardanza | Minutos Extra | Estado del Día | Acciones. DNI del colaborador como dato secundario sin pill.",
+    "form": "Orden: KPI → Solicitudes de Asistencia → importación/último archivo solo Admin → filtros/tabla. Importar Asistencia sin texto técnico redundante; título mismo text-xs que las cabeceras.",
+    "details": "Resumen | Historial; señales de cambios requieren revisión y no equivalen a fraude. Popup Editar/Solicitar Corrección con horas y motivo; fuente original inmutable.",
+    "workflow": [
+      "Recibir marcajes Zlink o carga validada, preservar origen y deduplicar importaciones.",
+      "Construir jornada con horario/calendario vigente, no una hora 09:00 fija para todo turno.",
+      "Empleado solicita corrección; jefe revisa ATC asignado; propios o superiores escalan a Admin.",
+      "Aplicar corrección aprobada como capa trazable; rechazada conserva original.",
+      "Recalcular elegibilidad abierta y mostrar importe del rol; periodo cerrado genera ajuste autorizado."
+    ],
+    "backend": [
+      "Distinguir solicitud, marcaje original y jornada efectiva. Sin una jornada completa no inferir hora de salida.",
+      "09:05 está dentro de tolerancia; 09:06 equivale a 6 minutos si el turno empieza 09:00. Virtual sin tarifa por minuto; Marketing sin tarifa inventada.",
+      "Integración programada desacoplada de la vista; refresco no debe generar escrituras duplicadas ni repetir carga completa por fila.",
+      "Cadena de revisión y fechas Lima; acceso a archivos importados restringido, no entregar toda la nómina a ATC."
+    ],
+    "accept": [
+      "250 ms de debounce no aplica a este formulario por analogía con DNI; validar aquí contrato de horas/motivo.",
+      "Solicitante no aprueba su cambio; jefe no revisa trabajadores fuera de su asignación.",
+      "Reimportar el mismo archivo no duplica jornada; error de integración no se muestra como ausencias masivas.",
+      "Importación y datos de terceros no aparecen en el rol ATC; el historial es accesible según ámbito."
+    ],
+    "actions": {
+      "0": "Consulta marcajes propios y solicita corrección.",
+      "1": "Consulta propia; revisa solicitudes del ATC asignado, nunca las propias.",
+      "2": "Consulta propia y solicita corrección.",
+      "3": "Consulta propia y ámbito operativo autorizado, sin autoaprobar.",
+      "4": "Consulta propia.",
+      "5": "Consulta propia.",
+      "6": "Consulta propia según jornada remota y descanso jueves.",
+      "7": "Consulta propia.",
+      "8": "Importa/integra, revisa y conserva historial global."
+    }
+  },
+  {
+    "id": 4,
+    "slug": "sueldos",
+    "name": "Sueldos",
+    "route": "/compensaciones/liquidaciones",
+    "routeState": "Ruta existente; etiqueta transversal Sueldos, sin acceso de usuarios ordinarios",
+    "phase": "F4",
+    "goal": "Conservar el módulo administrativo de remuneración del legacy y retirar el uso personal de esta ruta.",
+    "reuse": [
+      "src/features/compensaciones/liquidaciones/liquidaciones-page.tsx",
+      "src/features/compensaciones/liquidaciones/liquidaciones.service.ts",
+      "src/features/compensaciones/liquidaciones/liquidacion-detail-modal.tsx"
+    ],
+    "sql": [
+      "19.compensaciones_liquidaciones_cierres_reportes.sql",
+      "30.compensaciones_preliquidacion_funciones.sql",
+      "31.compensaciones_aprobaciones_pagos_funciones.sql",
+      "61.compensaciones_liquidaciones_admin.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/liquidaciones/liquidaciones.service.ts"
+    ],
+    "depends": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      21,
+      22,
+      23
+    ],
+    "rules": [
+      "R01",
+      "R03",
+      "R06",
+      "R13",
+      "R18",
+      "R19"
+    ],
+    "kpis": "Sueldo | Bonos | Comisiones | Descuentos Confirmados | Total a Pagar; importes del periodo no deben confundirse con transferencias realizadas.",
+    "filters": "Buscar Colaborador | Sede | Cargo | Estado de Liquidación | Periodo | Limpiar | Actualizar.",
+    "columns": "Colaborador | Sede | Sueldo | Bonos | Comisiones | Descuentos | Total | Estado de Pago | Acciones.",
+    "form": "No hay alta libre de liderazgo o puntualidad. Cálculo/simulación, aprobación, pago y ajuste con motivo en acciones administrativas explícitas.",
+    "details": "Mantener Desglose | Asistencia; Detalle de Comisiones y Descuentos, pago de sueldo/comisiones separados donde el modelo lo soporte. Gratificación solo como herramienta existente; CTS fuera de inferencia del esquema.",
+    "workflow": [
+      "Simular con reglas por cargo y vigencia y detallar bloqueos de fuentes.",
+      "Calcular líneas desde eventos habilitados, sin duplicar ajustes manuales legacy con cálculos automáticos.",
+      "Revisión independiente de incidencias y ajustes; no pagar por una mera denuncia.",
+      "Registrar aprobación/pago autorizado conservando medio, referencia y actor; no disparar transferencia bancaria por cargar la pantalla.",
+      "Consumir cierre y snapshots; retroactividad mediante ajuste trazable, no sobrescribir nómina cerrada."
+    ],
+    "backend": [
+      "Reglas económicas viven en backend versionado. La tarifa individual validada no se reemplaza por un default de migración.",
+      "Escalones 30/60/90 como un único ajuste sobre comisiones; fraude confirmado ATC no duplica porcentajes de la misma base.",
+      "Caso crítico: base inferida de comisión individual de operación, mínimo S/40, requiere Gerencia y no toca capital del cliente o sueldo base automáticamente.",
+      "RPC de simulación/consulta sin mutación; distinguir generar liquidación, aprobar y registrar pago con transacción e idempotencia."
+    ],
+    "accept": [
+      "ATC/Fact/Jefe/Pagos/Marketing reciben denegación desde RPC aunque invoquen la ruta directa.",
+      "Recalcular dos veces no duplica comisiones ni liderazgo.",
+      "Importes y reglas históricas cerradas permanecen intactos tras publicar nueva tarifa.",
+      "Un ajuste rechazado o reporte pendiente no reduce el total pagable definitivo."
+    ],
+    "actions": {
+      "8": "Simula, calcula, revisa, liquida y registra pagos/ajustes con segregación de decisión."
+    }
+  },
+  {
+    "id": 5,
+    "slug": "colaboradores",
+    "name": "Colaboradores",
+    "route": "/compensaciones/colaboradores",
+    "routeState": "Existente; ficha completa Admin y ficha operativa limitada para supervisores",
+    "phase": "F1",
+    "goal": "Identidad laboral única y vigencias; evitar formularios complejos para quien solo necesita consultar el equipo.",
+    "reuse": [
+      "src/features/compensaciones/colaboradores/colaboradores-page.tsx",
+      "src/features/compensaciones/colaboradores/colaborador-popup.tsx",
+      "src/features/compensaciones/colaboradores/colaborador-detail-drawer.tsx",
+      "src/features/compensaciones/colaboradores/colaboradores.service.ts"
+    ],
+    "sql": [
+      "17.compensaciones_personal_configuracion.sql",
+      "20.compensaciones_seguridad_personal_funciones.sql",
+      "21.compensaciones_asignaciones_cuentas_funciones.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/colaboradores/colaboradores.service.ts"
+    ],
+    "depends": [
+      17,
+      19
+    ],
+    "rules": [
+      "R01",
+      "R04"
+    ],
+    "kpis": "Activos | Vinculados | Sin Vincular | Datos Incompletos; supervisor solo equipo autorizado.",
+    "filters": "Buscar | Cargo | Sede | Estado | Limpiar | Actualizar; Nuevo solo Admin.",
+    "columns": "Colaborador | Documento | Cargo | Sede | Jornada | Vinculación | Estado | Acciones. Agrupar persona/documento en dos líneas es válido por tratarse de personal.",
+    "form": "Ficha por secciones: Identidad/Vínculo → Laboral → Asignación → Importes vigentes y cuentas solo Admin. Campos técnicos e historial en desplegables, no todo expandido.",
+    "details": "Ver / Editar, historial salarial y cuentas bancarias solo Admin; supervisores no reciben esos campos en el DTO. Usuarios sin ficha es una bandeja de vinculación, no un alta automática de personas.",
+    "workflow": [
+      "Relacionar auth/usuario/colaborador por ID estable; detectar duplicados y cuentas genéricas antes del alta.",
+      "Capturar documento y fecha de ingreso auténticos; no usar fecha de creación del usuario ni datos dummy como hechos laborales.",
+      "Asignar cargo funcional y vigencia; los cuatro perfiles Pagos se diferencian por cargo/función, no por username bancario.",
+      "Registrar cambios de sede/jefe/turno con fecha, preservando historia.",
+      "Entregar a jefatura ficha operativa de ATC y a Superior de Pagos su equipo, sin datos de nómina."
+    ],
+    "backend": [
+      "DTO específico para supervisor sin importes, cuentas, credenciales o edición de permisos.",
+      "Validar solapamientos de asignación, documento, estado y vínculo de identidad en una transacción.",
+      "Cambiar tarifa individual crea vigencia y registra motivo; no altera meses cerrados.",
+      "Separar creación/vinculación de cuenta de autenticación de la ficha laboral y no exponer contraseñas."
+    ],
+    "accept": [
+      "Usuario genérico o documento faltante no genera ficha financiera automática.",
+      "Misma sede no otorga acceso del jefe a Pagos/Facturación como si fueran ATC a cargo.",
+      "Actualizar salario con vigencia conserva valores anteriores y el historial.",
+      "Supervisor no obtiene cuentas/importe por manipular consulta de detalle."
+    ],
+    "actions": {
+      "1": "Consulta ficha operativa de su equipo ATC; no modifica rol, salario ni cuenta.",
+      "3": "Consulta equipo operativo de Pagos y asignaciones autorizadas; no salarios/credenciales.",
+      "8": "Mantiene identidad, ficha, importes, cuentas, vigencias y vinculación."
+    }
+  },
+  {
+    "id": 6,
+    "slug": "calificaciones",
+    "name": "Calificaciones",
+    "route": "/compensaciones/calificaciones",
+    "routeState": "Existente; unificar Mi Enlace y QR y conservar tablas de operaciones vinculadas",
+    "phase": "F2",
+    "goal": "Capturar la respuesta del cliente y su operación elegible en un flujo coherente por rol.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/calificaciones-page.tsx",
+      "src/features/compensaciones/evidencias/calificacion-enlace.tsx",
+      "src/features/compensaciones/evidencias/calificacion-operaciones-modal.tsx",
+      "src/features/compensaciones/evidencias/calificacion-publica-page.tsx",
+      "src/features/compensaciones/evidencias/calificacion-operaciones.service.ts"
+    ],
+    "sql": [
+      "35.compensaciones_calificaciones_publicas.sql",
+      "36.compensaciones_calificaciones_administracion.sql",
+      "62.compensaciones_calificaciones_operaciones.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/calificacion-operaciones.service.ts",
+      "src/features/compensaciones/evidencias/calificacion-publica.service.ts"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R10"
+    ],
+    "kpis": "Recibidas | Pendientes | Aprobadas | Comisión; fila de Ranking / Distribución de Estrellas / Mi Enlace y QR.",
+    "filters": "Buscar | Asesor autorizado | Estrellas | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar; ocultar Asesor cuando solo cabe identidad propia.",
+    "columns": "Fecha | Asesor | Sede | Estrellas | DNI | Cliente cuando esté disponible | Comentario | Estado | Comisión | Operaciones | Acciones; mantener DNI antes de Cliente.",
+    "form": "No alta manual de estrellas del asesor. Panel QR sin repetir nombre, sede o vigencia; Copiar QR y Descargar QR debajo, enlace con Copiar Enlace y Renovar bien alineados.",
+    "details": "Agregar compacto abre popup con selección múltiple de operaciones por DNI; al guardar cambia a Visualizar. Sin input Conversación de Pancake. Revisión de estados con iconos/tooltip; comentario expandible cuando aporta detalle.",
+    "workflow": [
+      "Generar token del asesor autenticado y mostrar URL pública configurada; no enlazar al dominio localhost en una entrega real.",
+      "Cliente abre formulario público con validación, envía estrellas/comentario y queda pendiente.",
+      "Asesor vincula operaciones del mismo cliente: solo Efectivización general 1/2% o Pago Deuda finalizado en paso 4.",
+      "Servidor valida elegibilidad, identidad de atención, no duplicidad y revisión; no multiplicar S/2 por cantidad de operaciones.",
+      "Publicar comisión y estado en Dashboard; S/0.30 por registro/validación real según rol sin duplicar al mismo beneficiario."
+    ],
+    "backend": [
+      "Token con caducidad/renovación, rate limiting y comprobación de captcha donde existe; RPC pública no enumera empleados ni eventos privados.",
+      "Pagar solo 4/5 y servicio/tarifa permitido; POS/Link Web y tarifas preferenciales/comunidades no habilitan este concepto.",
+      "Vinculación/selección de operaciones en transacción con control de propietario, DNI y estado financiero real.",
+      "Rechazar actualización del asesor de estrellas o de identidad del titular; mantener auditoría y revisión independiente."
+    ],
+    "accept": [
+      "Copiar QR copia imagen y Copiar Enlace copia URL; Renovar invalida token previo y actualiza ambos.",
+      "Tres operaciones seleccionadas prueban una atención, no generan tres comisiones.",
+      "Pago Deuda sin comisión cobrada no aparece como operación elegible finalizada.",
+      "Cliente público no accede a tabla privada; persona no se autoaprueba su beneficio."
+    ],
+    "otherActors": "Cliente externo: solo formulario público de token válido; no es un rol interno ni recibe acceso al panel.",
+    "actions": {
+      "0": "Ve QR, respuestas propias y vincula operaciones permitidas; no aprueba su beneficio.",
+      "1": "Atención propia y revisión independiente de ATC de su sede; propios escalan.",
+      "3": "Solo registro/validación presencial asistida y trazable, no beneficio S/2 por ser Pagos.",
+      "4": "Registro/validación presencial real según aporte.",
+      "5": "Registro/validación presencial real según aporte.",
+      "6": "Apoyo remoto documentado a una atención presencial real, sin simular presencia.",
+      "8": "Gestiona políticas, revisión y casos de conflicto; audita token/operaciones."
+    }
+  },
+  {
+    "id": 7,
+    "slug": "safetypay",
+    "name": "SafetyPay",
+    "route": "/compensaciones/otros-bonos/meta_sede_safetypay",
+    "routeState": "Existente; conservar ruta técnica y nombre de menú SafetyPay",
+    "phase": "F2",
+    "goal": "Replicar bloques funcionales del legacy con alcance comercial por sede y registro operativo real en Interbank → SafetyPay.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/safetypay-meta-page.tsx",
+      "src/features/compensaciones/evidencias/safetypay-registro.tsx",
+      "src/features/compensaciones/evidencias/safetypay-pie-chart.tsx",
+      "src/features/compensaciones/evidencias/meta-sede-revision-modal.tsx"
+    ],
+    "sql": [
+      "48.compensaciones_safetypay_registro_atc.sql",
+      "53.compensaciones_safetypay_panel_sede.sql",
+      "54.compensaciones_safetypay_edicion_pendiente.sql",
+      "70.compensaciones_meta_sede_chats.sql",
+      "71.compensaciones_meta_sede_revision.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/safetypay-panel.service.ts",
+      "src/features/compensaciones/evidencias/safetypay-registro.service.ts",
+      "src/features/compensaciones/evidencias/meta-sede-revision.service.ts"
+    ],
+    "depends": [
+      5,
+      17,
+      18,
+      19
+    ],
+    "rules": [
+      "R05"
+    ],
+    "kpis": "Primero Meta de Sede propia; después Códigos Visibles, Duplicados de Riesgo y beneficios separados. Bancos por Monto | Códigos por Monto | Ranking por Cantidad: anillos aprox. 30% menores, leyenda al costado y misma altura, total centrado.",
+    "filters": "Buscar | Banco | Código | Desde | Hasta | Riesgo | Limpiar | Descargar Excel; mes global controla KPI y valores por defecto, rango de tabla no altera KPI silenciosamente.",
+    "columns": "DNI | Cliente | Código Cliente | Tarjeta Enmascarada | Banco | Código/Comunidad | Monto | Operación | Colaborador | Fecha | Estado Operación | Acciones. Código con pill, monto semántico, DNI sin pill; sin ojo redundante.",
+    "form": "KPI arriba → registro inline arriba de tabla. Código de Operación (visual 16) | Documento (DNI8/CE9) | Código Cliente6 | Tarjeta4 | Banco | Monto (<100,000) | Comunidad | Fecha | Guardar. Conservar ceros iniciales.",
+    "details": "Editar popup: Operación/Documento; Código Cliente/Tarjeta/Banco; Monto/Comunidad/Fecha; Guardar y Cancelar a la derecha. En Meta de Sede: Solicitar Revisión | Resultado de Revisión, misma altura; formulario de motivo y resultado enlazados al expediente.",
+    "workflow": [
+      "Consultar contexto/identidad/sede autorizada; ATC ve solo su meta y registros, Jefe sede, Admin global.",
+      "Guardar crea operación operativa en Interbank → SafetyPay, no un evento duplicado desconectado.",
+      "Permitir al ATC editar todos los campos o eliminar solo su operación PENDIENTE; servidor revalida en el instante de escribir.",
+      "Meta suma operaciones realmente pagadas de sede comercial; separar bolsa S/300 al80% de S/200 personal al100%.",
+      "Descuido confirmado afecta bono del jefe, pendiente requiere revisión; mantener fuera cuotas/margen/filtrado.",
+      "Consulta de revisión no concede bono por enviar; resolución independiente y trazable."
+    ],
+    "backend": [
+      "Vínculo estable código-operación-cliente-sede comercial; idempotencia al reintentar guardado.",
+      "Bloqueo de fila/versionado evita que una operación pagada entre validación y edición sea modificada.",
+      "Un código REGISTRADO no equivale a PAGADO; normalizar banco/comunidad por catálogo y conservar campos legacy incompletos como datos por revisar.",
+      "Reparto comercial ATC+jefe con lista elegible vigente congelada al cierre; no aplicar el candado del jefe a la bolsa ATC.",
+      "Exportación con mismo filtro/ámbito, y auditoría de Excel opcional solo para rol autorizado sin modificar silenciosamente la meta."
+    ],
+    "accept": [
+      "ATC intenta editar operación ajena o que pasó a Pagado: denegación y UI actualizada.",
+      "Meta85% habilita bolsa compartida, no S/200; meta100% sin descuido habilita ambos beneficios independientes.",
+      "Código/importe duplicado no se contabiliza dos veces ni se atribuye a sede del operador central.",
+      "Solicitar/Resultado misma altura; formulario no agrega otra fila innecesaria de botones en escritorio."
+    ],
+    "otherActors": "Pagos procesa desde Operaciones/Interbank según cartera; no recibe por ello el menú comercial de meta.",
+    "actions": {
+      "0": "Captura, edita o elimina operación propia solo pendiente; consulta sede y solicita revisión.",
+      "1": "Consulta sede/equipo y su bono; captura propia autorizada, no se autoaprueba revisión.",
+      "8": "Consulta global, metas/configuración y resolución de revisión con independencia."
+    }
+  },
+  {
+    "id": 8,
+    "slug": "referidos",
+    "name": "Referidos",
+    "route": "/compensaciones/referidos",
+    "routeState": "Existente; conservar menú y trazabilidad de efectivizaciones adicionales",
+    "phase": "F2",
+    "goal": "Registrar referente real y vincular cada operación elegible, en lugar de inferir una comisión perpetua por cliente.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/referidos-page.tsx",
+      "src/features/compensaciones/evidencias/referido-form.tsx",
+      "src/features/compensaciones/evidencias/referido-operaciones.tsx",
+      "src/features/compensaciones/evidencias/referido-historial.tsx"
+    ],
+    "sql": [
+      "28.compensaciones_referidos_funciones.sql",
+      "38.compensaciones_referidos_operaciones_consulta.sql",
+      "39.compensaciones_referidos_reversion.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/referidos.service.ts"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R11"
+    ],
+    "kpis": "Pendientes | Aprobados | Rechazados | Comisión; sin presentar monto solicitado como monto pagado.",
+    "filters": "Buscar | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar; usuario/sede solo para gestión autorizada.",
+    "columns": "DNI | Cliente | Referente | Banco | Monto Pagado | Comisión | Estado | Fecha | Acciones.",
+    "form": "Registro inline compacto: Documento | Nombre | Operación/Buscar Operación | Nota | Guardar | Cancelar. Banco y monto vienen de la operación vinculada cuando ya existe; no permitir falsificarlos por inputs libres.",
+    "details": "Agregar Efectivización y Ver Historial con tabla paginada; seleccionar solo operaciones permitidas del documento, no sumar por reescribir una cantidad manual.",
+    "workflow": [
+      "Registrar atribución del referido antes del pago y validar documento/identidad sin exigir que sea cliente nuevo por analogía.",
+      "Buscar operaciones reales elegibles y vincularlas al expediente.",
+      "Calcular 0.40% del monto efectivamente pagado a tarifa general1%; no usar 0.40% de una comisión bancaria por error de base.",
+      "Revisor independiente decide; sincronizar comisión propia con Dashboard.",
+      "Si operación se revierte, revertir beneficio abierto o ajustar periodo posterior si cerrado."
+    ],
+    "backend": [
+      "Relación referido-operación única; guardar referente, timestamp de atribución y tarifa/version.",
+      "Vincular por ID de operación, verificar cliente y pago desde servidor; no confiar en monto declarado.",
+      "Evitar apropiación retroactiva de una operación ya pagada por registrar después un referido.",
+      "Sin regla de siete días que el PDF no impone a Referidos; tampoco propiedad perpetua sobre futuras operaciones."
+    ],
+    "accept": [
+      "OperaciónS/1,000 a tarifa1% => comisión S/4 al referente, una sola vez.",
+      "Tarifa preferencial/no1% no habilita este concepto por analogía.",
+      "Dos reintentos de vincular misma operación no duplican importe.",
+      "Beneficiario no resuelve su propio referido."
+    ],
+    "actions": {
+      "0": "Registra y consulta propios.",
+      "1": "Registra propios y consulta equipo permitido; propios no se autoaprueban.",
+      "2": "Registra y consulta propios.",
+      "3": "Registra y consulta propios.",
+      "4": "Registra y consulta propios.",
+      "5": "Registra y consulta propios.",
+      "6": "Registra y consulta propios.",
+      "7": "Registra y consulta propios.",
+      "8": "Valida/revierte con sustento y conserva historial."
+    }
+  },
+  {
+    "id": 9,
+    "slug": "llamadas",
+    "name": "Llamadas",
+    "route": "/compensaciones/llamadas",
+    "routeState": "Existente; conservar captura simple y comisión pendiente legible",
+    "phase": "F2",
+    "goal": "Premiar llamada entrante contestada y comprobable, no una venta que el concepto no exige.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/llamada-form.tsx",
+      "src/features/compensaciones/evidencias/llamada-actions.tsx",
+      "src/features/compensaciones/evidencias/llamadas-filtros.tsx",
+      "src/features/compensaciones/evidencias/evidencias-page.tsx"
+    ],
+    "sql": [
+      "37.compensaciones_llamadas_roles.sql",
+      "50.compensaciones_llamadas_contacto.sql",
+      "27.compensaciones_evidencias_funciones.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/evidencias.service.ts"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R11"
+    ],
+    "kpis": "Pendientes | Aprobadas | Rechazadas | Comisión, con patrón de dos superficies y títulos discretos.",
+    "filters": "Buscar | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar.",
+    "columns": "DNI | Cliente | Registrado Por | Fecha | Comisión | Estado | Acciones; Pendiente cuando no está habilitada, no S/0 como resultado definitivo.",
+    "form": "Inline: Documento | Nombre | Referencia de Llamada/Evidencia si no llega integrada | Guardar | Cancelar. Sin extender campo de ocho dígitos a media pantalla.",
+    "details": "Detalle solo para evidencia/motivo; aprobadas bloquean edición. Registrar no debe pedir una operación bancaria.",
+    "workflow": [
+      "Integrar o acreditar ID de llamada entrante contestada con responsable y fecha.",
+      "Registrar una vez con estado pendiente, validar posible duplicidad antes de guardar.",
+      "Revisor independiente acredita participación; S/0.20 habilitado según tarifa vigente.",
+      "Rechazo/observación explica motivo y permite revisión sin falsear un éxito.",
+      "Publicar en Dashboard y bloquear edición de aprobadas salvo reversión administrativa trazable."
+    ],
+    "backend": [
+      "Idempotencia por ID externo de llamada + beneficiario/evento; no por nombre del cliente.",
+      "Contrato específico de llamada distinto a bonificación de operación financiera.",
+      "Implementar y probar estados pendientes/rechazados que no tenían casos visibles en la auditoría legacy.",
+      "Control de propia/equipo en consulta y resolución; no dar permiso de aprobación por ser capturador."
+    ],
+    "accept": [
+      "Llamada respondida sin venta posterior puede habilitar S/0.20.",
+      "Repetir ID externo con mismo titular no duplica comisión.",
+      "Rechazo tiene motivo y no se representa con spinner o éxito.",
+      "Aprobada permanece Bloqueada al editar desde cliente o RPC."
+    ],
+    "actions": {
+      "0": "Captura y consulta llamadas propias.",
+      "1": "Captura propia y revisa ATC de sede si no es beneficiario.",
+      "8": "Revisión global y reversión con motivo; sin autoaprobación."
+    }
+  },
+  {
+    "id": 10,
+    "slug": "tarjetas-erroneas",
+    "name": "Tarjetas Erróneas",
+    "route": "/compensaciones/tarjetas-erroneas",
+    "routeState": "Existente; conservar nombre familiar aunque el concepto PDF sea Seguridad Tarjeta",
+    "phase": "F2",
+    "goal": "Registrar detección de tarjeta de tercero con evidencia y operación trazable, sin incentivar completar una operación insegura.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/tarjeta-tercero-form.tsx",
+      "src/features/compensaciones/evidencias/evidencias-page.tsx",
+      "src/features/compensaciones/shared/compensacion-note-field.tsx"
+    ],
+    "sql": [
+      "27.compensaciones_evidencias_funciones.sql",
+      "52.compensaciones_atc_conceptos_trazabilidad.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/evidencias.service.ts"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R11"
+    ],
+    "kpis": "Pendientes | Aprobadas | Rechazadas | Comisión.",
+    "filters": "Buscar | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar.",
+    "columns": "DNI | Cliente | Detectado Por | Fecha | Operación | Comisión | Estado | Notas | Acciones; siempre documento antes de cliente.",
+    "form": "Una fila cuando cabe: Nro. Documento | Nombre | Fecha | Tipo | Nota | Guardar. Tipo derivado si solo admite tarjeta de terceros; campos de tarjeta enmascarados, no número completo. Vínculo de operación mediante selector contextual.",
+    "details": "Nota compacta expandible con CompensacionNoteField, conserva contenido/cursor al abrir y volver; expansión al desbordar según componente real, sin límites de caracteres inventados.",
+    "workflow": [
+      "Capturar cliente, fecha y evidencia de detección; enlazar operación o intento registrado.",
+      "Validar que detectó realmente tarjeta de tercero; no exigir que termine pagándose una operación rechazada por seguridad.",
+      "Jefe revisa ATC de sede o Admin decide conflicto; S/10 por evento distinto confirmado.",
+      "Explicar rechazo y permitir revisión propia desde Dashboard.",
+      "Conservar operación/documento evidenciado e historial; no repetir premio por reabrir la misma nota."
+    ],
+    "backend": [
+      "Exigir referencia operativa cuando esté disponible; si el intento se bloqueó por seguridad, registrar referencia trazable de rechazo.",
+      "No recibir/guardar PAN completo ni secretos de tarjeta; últimos4 como texto.",
+      "Aprobación independiente y clave de origen para deduplicar detecciones del mismo evento.",
+      "Revisar necesidad real del detalle: no poner un ojo si la fila ya muestra todo."
+    ],
+    "accept": [
+      "El orden de tabla es DNI | Cliente, sin pill del documento.",
+      "Escribir nota larga abre expansión sin pérdida de texto y vuelve a la fila original.",
+      "Operación bloqueada por seguridad puede acreditar detección sin pago indebido.",
+      "ATC no cambia a Aprobada ni obtiene S/10 enviando estado o monto en payload."
+    ],
+    "actions": {
+      "0": "Registra y consulta detecciones propias; solicita revisión.",
+      "1": "Revisa ATC de su sede, sin convertirse en beneficiario por revisar.",
+      "8": "Revisa y revierte con sustento y traza."
+    }
+  },
+  {
+    "id": 11,
+    "slug": "todos-los-registros",
+    "name": "Todos los Registros",
+    "route": "/compensaciones/atenciones",
+    "routeState": "Existente; cambiar etiqueta Registro de Clientes por Todos los Registros; integrar canal TikTok",
+    "phase": "F2",
+    "goal": "Un módulo común para cliente nuevo y su conversión pagada en siete días, diferenciando aportes de cada rol.",
+    "reuse": [
+      "src/features/compensaciones/atenciones/atenciones-page.tsx",
+      "src/features/compensaciones/atenciones/clientes-nuevos-page.tsx",
+      "src/features/compensaciones/atenciones/cliente-nuevo-form.tsx",
+      "src/features/compensaciones/atenciones/clientes-nuevos.service.ts",
+      "src/features/compensaciones/evidencias/tiktok-clientes.service.ts"
+    ],
+    "sql": [
+      "55.compensaciones_clientes_nuevos_atc.sql",
+      "56.compensaciones_cliente_nuevo_edicion.sql",
+      "57.compensaciones_cliente_nuevo_operacion_final.sql",
+      "58.compensaciones_tiktok_clientes_seguimiento.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/atenciones/clientes-nuevos.service.ts",
+      "src/features/compensaciones/evidencias/tiktok-clientes.service.ts"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R09",
+      "R15"
+    ],
+    "kpis": "En Seguimiento | Bono Habilitado | No Cumple | Comisión; distinguir Operación Pendiente de Estado Bono.",
+    "filters": "Buscar | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar; sin Tipo Doc. en filtros. Buscar admite documento y nombre.",
+    "columns": "DNI | Cliente | Registro | Vence | Canal | Operación | Monto Operado | Estado Operación | Comisión | Estado Bono | Acciones.",
+    "form": "Registrar Cliente Nuevo inline: Tipo Doc. | Nro. Documento | Nombre | Whatsapp | Comunidad | Guardar | Cancelar. Comunidad ATK1 preseleccionada y editable; sin Estado. Canal LIVE añade evidencia al alta, no otra página.",
+    "details": "Editar Cliente popup: Tipo/Nro; Nombre; Whatsapp/Comunidad; botones a derecha. Solo antes del vínculo/vencimiento. Documento automático: popup Cliente Apto/Ya Existe; éxito de guardado por toast.",
+    "workflow": [
+      "Al completar DNI8/CE9, validar con250ms e invalidar resultados antiguos al cambiar tipo/documento.",
+      "Guardar cliente realmente nuevo con unicidad en servidor; fecha/hora automática y evidencia LIVE cuando corresponda.",
+      "Buscar pago por documento y periodo: Efectivización, POS, Link Web o Pago Deuda con comisión cobrada/paso4.",
+      "Primera operación pagada entre registro y +168h habilita una comisión; conservar operador/beneficiario/canal distintos.",
+      "Mostrar rol y aporte: ATC0.70, Jefe0.30; SuperiorPagos auditoría0.30, otrosPagos captación0.70 solo si realmente captaron. LIVE según tabla PDF por aporte.",
+      "Consolidar tiktok_live como alias/filtro de canal, sin duplicar captación General/LIVE ni contadores."
+    ],
+    "backend": [
+      "Alta/validación atómica contra histórico completo, no solo lista del mes; identidad por tipo/doc/empresa.",
+      "Operación canónica y fecha real de pago, no fecha de registro bancario o pago de nómina.",
+      "Regla inclusiva168h, reversas y tarea de recuperación idempotente; edición no puede apropiarse de operación o cambiar captador tras habilitar.",
+      "Eliminar/retirar candado manual de cuota TikTok no sustentado por las decisiones; evidencia al alta sí se conserva.",
+      "Consultas filtradas/paginadas en servidor e índices por documento/fecha/estado; no escanear todo el mes por cada fila."
+    ],
+    "accept": [
+      "09:00 día1 a09:00 día8 habilita; +1 segundo no. Casos con fecha real de pago documentada se comparan correctamente.",
+      "Registrar DNIexistente o doble alta concurrente no crea dos captaciones.",
+      "Dos operaciones pagadas del mismo cliente no duplican la comisión de captación.",
+      "Validación antigua no habilita Guardar tras cambiar documento; ATK1 se conserva por defecto y permite cambio.",
+      "General/LIVE del mismo beneficiario no suman dos veces por el mismo aporte."
+    ],
+    "actions": {
+      "0": "Registra cliente nuevo propio/canal LIVE, edita antes de vínculo y plazo; consulta.",
+      "1": "Captura propia y revisión de ATC asignado; comisión del captador según rol.",
+      "2": "Audita registros/operaciones autorizados sin apropiarse de captación.",
+      "3": "Audita nuevo registro efectivamente, no recibe0.70 por solo procesar.",
+      "4": "Captura real propia o procesamiento LIVE documentado según aporte.",
+      "5": "Captura real propia o procesamiento LIVE documentado según aporte.",
+      "6": "Captura real propia o apoyo/procesamiento remoto acreditado.",
+      "7": "Atribuye sus campañas/LIVE y consulta conversiones; no recibe captación general no prevista.",
+      "8": "Gestión global, conciliación y ajustes trazables, sin cambiar retrospectivamente el titular."
+    }
+  },
+  {
+    "id": 12,
+    "slug": "reportes-de-penalidad",
+    "name": "Reportes de Penalidad",
+    "route": "/compensaciones/incidencias",
+    "routeState": "Existente; conservar ruta y renombrar menú Incidencias al nombre legacy",
+    "phase": "F3",
+    "goal": "Un expediente de incidencias por causa, con personas reportante/responsable/revisor y efectos por rol claramente separados.",
+    "reuse": [
+      "src/features/compensaciones/incidencias/incidencias-page.tsx",
+      "src/features/compensaciones/incidencias/incidencia-popup.tsx",
+      "src/features/compensaciones/incidencias/incidencia-detail-modal.tsx",
+      "src/features/compensaciones/incidencias/incidencias.service.ts"
+    ],
+    "sql": [
+      "29.compensaciones_incidencias_funciones.sql",
+      "65.compensaciones_jefatura_descuentos.sql",
+      "69.compensaciones_facturacion_descuentos.sql"
+    ],
+    "services": [
+      "src/features/compensaciones/incidencias/incidencias.service.ts"
+    ],
+    "depends": [
+      3,
+      5,
+      17,
+      18,
+      19
+    ],
+    "rules": [
+      "R07",
+      "R12"
+    ],
+    "kpis": "Recibidos Pendientes | Enviados Pendientes | Confirmados | Rechazados; no presentar denuncias como descuentos definitivos.",
+    "filters": "Bandeja Recibidos/Enviados/Historial | Buscar | Tipo | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar.",
+    "columns": "Fecha | Responsable | Sede | Tipo | Motivo | Reportante | Estado | Importe Confirmado | Acciones; documento secundario para personal, DNI | Cliente cuando la tabla sea de clientes.",
+    "form": "Nuevo Reporte: Sede/Responsable autorizados | Tipo | Fecha | Referencia Cliente/Operación según tipo | Motivo expandible | Evidencia | Guardar/Enviar según estado. No importar automáticamente la misma-sede-aprueba del legacy.",
+    "details": "Detalle con evidencia, descargo, antes/después y decisión motivada. Uniforme/indisciplina son tipos, no menús. Revisión del afectado accesible desde Dashboard sin conceder la bandeja completa.",
+    "workflow": [
+      "Capturar hechos y evidencia, resolver responsable/jefe vigentes a fecha del hecho.",
+      "Asignar revisor independiente; mismo origen/sede no aprueba automáticamente multa o bono.",
+      "Validar descargo y tipificar una causa sin duplicar Error Datos/Manual ni multa inicial/recurrente.",
+      "Confirmar efectos permitidos por PDF: afectado, responsabilidad solidaria acreditada y premio del detector cuando aplique.",
+      "Publicar solo efecto confirmado; observación/rechazo no descuentan; reversión abierta o ajuste posterior al cierre."
+    ],
+    "backend": [
+      "Catálogo por rol con tarifas/fases: primer hecho que quita bono y posteriores sanciones distintas.",
+      "Caso raíz + líneas económicas únicas; S/0.50 Marketing se financia del descuento, no suma otra penalidad de la misma causa.",
+      "No propagar toda multa del ATC a su jefe: solo tipos solidarios explícitos y revisión de omisión.",
+      "Autorizar descargo/detalle propio sin abrir listado global; registrar actor, evidencia, decisión y versión."
+    ],
+    "accept": [
+      "Reporte pendiente de abandono no anula por sí solo bono ni descuenta S/2.",
+      "Jefe beneficiario de Caza-Errores no aprueba su premio; Admin independiente resuelve.",
+      "Primer uniforme pierde bono; un duplicado de ese mismo hecho no agrega sanción recurrente.",
+      "Marketing crea alerta propia pero no ve expedientes ajenos ni define el monto del descuento."
+    ],
+    "actions": {
+      "1": "Reporta/revisa ATC asignado; conflictos/propios/solidarios a Admin.",
+      "7": "Registra alerta temprana propia y consulta su resultado, sin decidir ni ver ajenos.",
+      "8": "Gestiona catálogo/decisiones/descargos globales con segregación."
+    }
+  },
+  {
+    "id": 13,
+    "slug": "auditoria-de-pagos",
+    "name": "Auditoría de Pagos",
+    "route": "/compensaciones/auditoria-activa",
+    "routeState": "Existente; homologar nombre visible y ampliar alcance funcional de Pagos",
+    "phase": "F3",
+    "goal": "Unificar hallazgos sobre pagos, registros omitidos y errores corregidos, separando recompensa del detector y responsabilidad del afectado.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/facturacion-auditoria-page.tsx",
+      "src/features/compensaciones/evidencias/facturacion-auditoria-route.tsx",
+      "src/features/compensaciones/evidencias/facturacion-auditoria.service.ts"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/facturacion-auditoria.service.ts"
+    ],
+    "sql": [
+      "67.compensaciones_facturacion_auditoria.sql",
+      "69.compensaciones_facturacion_descuentos.sql",
+      "29.compensaciones_incidencias_funciones.sql"
+    ],
+    "depends": [
+      5,
+      11,
+      17,
+      19
+    ],
+    "rules": [
+      "R12",
+      "R13",
+      "R19"
+    ],
+    "kpis": "Hallazgos Pendientes | Corregidos | Confirmados | Comisión Habilitada; separar sanciones del premio.",
+    "filters": "Buscar | Tipo de Hallazgo | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar; cartera/sede según autorización.",
+    "columns": "Fecha | Operación | DNI | Cliente | Tipo | Detector | Responsable | Estado | Comisión | Acciones.",
+    "form": "Registro inline de hallazgo con operación buscable, tipo, corrección y evidencia; editor/detalle en popup, no registrar una operación bancaria ficticia.",
+    "details": "Línea temporal, datos antes/después, causa raíz, responsable, aportes y resolución independiente. Ocultar cuentas completas y campos privados.",
+    "workflow": [
+      "Buscar operación autorizada y comprobar que el hallazgo no está reportado.",
+      "Guardar evidencia y enviar; el reporte por sí solo no habilita premio ni descuenta al afectado.",
+      "Pagos puede reportar abandono o datos incorrectos corregidos antes de transferir; Facturación detecta errores de pago y operaciones reales omitidas.",
+      "Revisor competente confirma causa, responsabilidad y corrección; conflictos o premios propios pasan a Administración.",
+      "Emitir efectos económicos separados y enlazados al caso; reversión posterior conserva historia."
+    ],
+    "backend": [
+      "Extender catálogo y DTO por función; no reutilizar acceso de Facturación como permiso global para todos los operadores.",
+      "Error crítico: 100% de comisión individual de operación afectada, mínimo S/40, sujeto a Gerencia; base desconocida queda En Revisión, nunca usar capital del cliente.",
+      "Error en cuadro: ajuste mensual único 30/60/90% por 1/2/3+ errores confirmados; no sumar los porcentajes ni aplicarlos al sueldo base.",
+      "Fraude ATC solo con confirmación de Gerencia; 100% sustituye porcentajes concurrentes sobre la misma base. No generar sanción automática por alerta.",
+      "Conservar un caso raíz compartido con Reportes de Penalidad: dos vistas funcionales no producen dos multas por el mismo hecho."
+    ],
+    "accept": [
+      "Un detector no confirma su premio ni la sanción de su propia actuación.",
+      "Tres errores de cuadro producen 90% sobre la base mensual de comisiones, no 180%.",
+      "Error crítico no descuenta el monto transferido al cliente ni convierte la ausencia de base en S/40 automático.",
+      "Una operación omitida ya existente se regulariza sin duplicar operación o premio."
+    ],
+    "actions": {
+      "1": "Reporta/revisa ATC de sede; su premio y su responsabilidad los resuelve Administración.",
+      "2": "Audita operaciones asignadas y presenta hallazgos; no confirma su premio.",
+      "3": "Consulta/reporta y revisa dentro de su cartera sin autoaprobarse.",
+      "4": "Reporta hallazgos de su operación/cartera y consulta resultado.",
+      "5": "Reporta hallazgos propios de cartera.",
+      "6": "Reporta hallazgos de operación remota autorizada.",
+      "8": "Resuelve conflictos, sanciones críticas y premios con evidencia; no autoaprobación."
+    }
+  },
+  {
+    "id": 14,
+    "slug": "cierre-mensual",
+    "name": "Cierre Mensual",
+    "route": "/compensaciones/cierres",
+    "routeState": "Existente; distinguir de cierre diario de carteras",
+    "phase": "F5",
+    "goal": "Cerrar el periodo económico de forma reproducible, controlada y sin perder historia.",
+    "reuse": [
+      "src/features/compensaciones/cierres/cierres-page.tsx",
+      "src/features/compensaciones/cierres/cierre-mes-detalle.tsx",
+      "src/features/compensaciones/cierres/cierre-detail-modal.tsx",
+      "src/features/compensaciones/cierres/ajuste-popup.tsx",
+      "src/features/compensaciones/cierres/cierres.service.ts"
+    ],
+    "services": [
+      "src/features/compensaciones/cierres/cierres.service.ts"
+    ],
+    "sql": [
+      "19.compensaciones_liquidaciones_cierres_reportes.sql",
+      "32.compensaciones_cierres_ajustes_funciones.sql"
+    ],
+    "depends": [
+      4,
+      20
+    ],
+    "rules": [
+      "R01",
+      "R18"
+    ],
+    "kpis": "Periodos Abiertos | Bloqueos | Liquidaciones Validadas | Pagos Registrados.",
+    "filters": "Periodo | Estado | Buscar | Limpiar | Actualizar.",
+    "columns": "Periodo | Versión | Estado | Colaboradores | Total Bonos | Total Descuentos | Pagos | Fecha de Cierre | Acciones.",
+    "form": "Acciones contextuales Prevalidar, Cerrar y Solicitar Ajuste; confirmación con periodo y resumen de bloqueos. Motivo obligatorio para reapertura excepcional.",
+    "details": "Separar incidencias, fuentes sin validar, parámetros sin importe, premios pendientes, pagos y huella de integridad; acceso a Archivo Mensual.",
+    "workflow": [
+      "Prevalidar sin cerrar: reglas completas, fuentes disponibles y casos independientes resueltos.",
+      "Verificar nómina y pagos según el criterio de cierre configurado; los pendientes bloqueantes son visibles.",
+      "Cerrar una versión en transacción y capturar fuentes, reglas, beneficiarios e importes.",
+      "Generar archivo consultable e integridad; repetir la solicitud no duplica cierre ni movimientos.",
+      "Correcciones posteriores generan ajustes trazables en periodo abierto; reapertura excepcional conserva versión anterior."
+    ],
+    "backend": [
+      "Usar periodo/version y bloqueo transaccional para impedir cierre simultáneo o pago concurrente incompatible.",
+      "Snapshot inmutable con hash y referencias a versiones; integridad se comprueba también al exportar.",
+      "No recalcular un mes cerrado al cambiar salario, equipo o tarifa actual.",
+      "Registrar autor, fecha, motivo y aprobación de ajustes/reaperturas; no conceder permiso de cierre por ser jefe de sede."
+    ],
+    "accept": [
+      "ATC, Jefe, Facturación y Pagos reciben denegación del endpoint de cierre aunque conozcan URL/ID.",
+      "Repetir Cerrar devuelve el mismo cierre o un conflicto explicable, sin duplicar pagos.",
+      "Cambiar una tarifa vigente no altera el archivo de un mes cerrado.",
+      "Un ajuste mantiene referencias a la línea original y al periodo que lo reconoce."
+    ],
+    "actions": {
+      "8": "Prevalida, cierra, consulta integridad y gestiona ajustes con segregación de funciones."
+    }
+  },
+  {
+    "id": 15,
+    "slug": "archivo-mensual",
+    "name": "Archivo Mensual",
+    "route": "/compensaciones/archivo-mensual",
+    "routeState": "Ruta propuesta; reutilizar cierres/exportaciones sin duplicar el motor",
+    "phase": "F5",
+    "goal": "Consultar meses cerrados desde un archivo institucional persistente, no solo desde JSON descargado.",
+    "reuse": [
+      "src/features/compensaciones/cierres/cierres.service.ts",
+      "src/features/compensaciones/reportes/reportes-export.ts"
+    ],
+    "services": [
+      "src/features/compensaciones/cierres/cierres.service.ts",
+      "src/features/compensaciones/reportes/reportes.service.ts"
+    ],
+    "sql": [
+      "19.compensaciones_liquidaciones_cierres_reportes.sql",
+      "32.compensaciones_cierres_ajustes_funciones.sql",
+      "33.compensaciones_reportes_exportaciones_funciones.sql"
+    ],
+    "depends": [
+      14,
+      19,
+      20
+    ],
+    "rules": [
+      "R18"
+    ],
+    "kpis": "Meses Archivados | Último Cierre | Integridad | Versiones Disponibles.",
+    "filters": "Año | Periodo | Estado de Integridad | Buscar | Limpiar | Actualizar.",
+    "columns": "Periodo | Versión | Fecha de Archivo | Colaboradores | Total | Integridad | Acciones.",
+    "form": "Sin captura económica. Importar Archivo Legacy es herramienta administrativa de migración, con previsualización y validación antes de confirmar.",
+    "details": "Consulta de snapshot y exportación. Mostrar versión, fuente, fechas y si proviene de migración; nunca sustituir silenciosamente un cierre oficial.",
+    "workflow": [
+      "Leer archivo creado por Cierre Mensual.",
+      "Abrir detalle de versión y verificar integridad.",
+      "Descargar formato autorizado con registro de exportación.",
+      "Para migración, validar estructura, identificadores, importes y periodo en staging; mostrar diferencias.",
+      "Confirmar importación idempotente autorizada, conservar procedencia y separar conflictos para revisión."
+    ],
+    "backend": [
+      "Proponer repositorio de snapshots si el cierre existente no persiste el contenido requerido; evaluar primero tablas actuales.",
+      "JSON importado es dato no confiable: limitar tamaño, validar esquema, sanear contenido y jamás ejecutar expresiones.",
+      "Deduplicar por periodo, origen y huella; archivo no concede permisos por tener un DNI o nombre coincidente.",
+      "No dependencia de localStorage o equipo del administrador para recuperar el mes."
+    ],
+    "accept": [
+      "Un navegador limpio consulta el mismo archivo persistido.",
+      "JSON alterado o de otro ámbito se rechaza sin escritura parcial.",
+      "Misma importación repetida no duplica liquidaciones.",
+      "Se conserva archivo anterior tras nueva versión excepcional."
+    ],
+    "actions": {
+      "8": "Consulta, exporta y realiza migración controlada; sin edición directa del snapshot."
+    }
+  },
+  {
+    "id": 16,
+    "slug": "alertas",
+    "name": "Alertas",
+    "route": "/compensaciones/alertas",
+    "routeState": "Ruta propuesta; reunir alertas existentes sin nuevo menú por incentivo",
+    "phase": "F4",
+    "goal": "Mostrar trabajo pendiente y riesgos con acceso al origen, sin confundir alertas con descuentos confirmados.",
+    "reuse": [
+      "src/features/compensaciones/resumen/compensaciones-resumen.service.ts",
+      "src/features/compensaciones/evidencias/facturacion-auditoria.service.ts",
+      "src/features/compensaciones/incidencias/incidencias.service.ts"
+    ],
+    "services": [
+      "src/features/compensaciones/resumen/compensaciones-resumen.service.ts"
+    ],
+    "sql": [
+      "63.compensaciones_jefatura.sql",
+      "66.compensaciones_facturacion.sql",
+      "34.compensaciones_validacion_integral_funciones.sql"
+    ],
+    "depends": [
+      12,
+      13,
+      17,
+      19,
+      22
+    ],
+    "rules": [
+      "R03",
+      "R12",
+      "R20"
+    ],
+    "kpis": "Por Revisar | Vencen Pronto | Datos Incompletos | Resueltas.",
+    "filters": "Buscar | Tipo | Prioridad | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar.",
+    "columns": "Fecha | Prioridad | Tipo | Ámbito | Motivo | Responsable | Vencimiento | Estado | Acciones.",
+    "form": "Sin registro manual de penalidad; atender/posponer con motivo cuando el caso lo permita.",
+    "details": "Vista previa mínima y Abrir Origen con permisos revalidados; las alertas personales se resumen en Dashboard para roles sin este menú.",
+    "workflow": [
+      "Derivar alerta de una condición real: documento duplicado, fuente ausente, revisión pendiente o vencimiento.",
+      "Asignar destinatario competente y ocultar datos ajenos.",
+      "Abrir el caso fuente y resolver allí, no aprobar un bono desde la notificación.",
+      "Actualizar o cerrar alerta por evento; conservar historial.",
+      "Agrupar repetidos y evitar notificaciones interminables por el mismo hecho."
+    ],
+    "backend": [
+      "Clave idempotente por condición/origen/destinatario y política de actualización; no cron creando copias cada minuto.",
+      "Acceso supervisor restringido al equipo comercial vigente; badge no revela totales globales.",
+      "Acuse de lectura separado de resolución del caso; ninguna alerta crea sanción por sí misma.",
+      "Plazos SLA versionados y alertas de datos faltantes no equivalen a incumplimiento."
+    ],
+    "accept": [
+      "Leer una alerta no cambia la elegibilidad económica.",
+      "Jefe no ve alertas de otra sede ni nóminas.",
+      "Condición repetida actualiza una alerta, no genera cientos.",
+      "El enlace de origen vuelve a comprobar autorización."
+    ],
+    "actions": {
+      "1": "Atiende alertas del equipo comercial de su sede y escala conflictos.",
+      "8": "Gestiona cola global y deriva revisión al responsable competente."
+    }
+  },
+  {
+    "id": 17,
+    "slug": "administracion",
+    "name": "Administración",
+    "route": "/compensaciones/configuracion",
+    "routeState": "Existente; mantener nombre legacy y configuración versionada",
+    "phase": "F0",
+    "goal": "Centralizar parámetros y permisos sin dispersarlos en pantallas operativas.",
+    "reuse": [
+      "src/features/compensaciones/configuracion/configuracion-page.tsx",
+      "src/features/compensaciones/configuracion/configuracion.service.ts",
+      "src/features/compensaciones/configuracion/configuracion-operativa.tsx",
+      "src/features/sistema/permiso-menu/permiso-menu-page.tsx",
+      "src/features/sistema/permiso-usuario/permiso-usuario-page.tsx"
+    ],
+    "services": [
+      "src/features/compensaciones/configuracion/configuracion.service.ts"
+    ],
+    "sql": [
+      "17.compensaciones_personal_configuracion.sql",
+      "20.compensaciones_seguridad_personal_funciones.sql",
+      "22.compensaciones_matriz_funciones.sql",
+      "23.compensaciones_metas_excepciones_penalidades_funciones.sql",
+      "41.compensaciones_menu_permisos_alineacion.sql"
+    ],
+    "depends": [
+      19
+    ],
+    "rules": [
+      "R01",
+      "R02",
+      "R04",
+      "R17"
+    ],
+    "kpis": "Reglas Vigentes | Próximas Vigencias | Configuraciones Incompletas | Cambios Pendientes.",
+    "filters": "Sección | Rol Funcional | Concepto | Vigencia | Estado | Buscar | Limpiar | Actualizar.",
+    "columns": "Concepto | Rol | Tipo | Tarifa/Base | Vigencia | Estado | Versión | Acciones.",
+    "form": "Editor de regla/tarifa con tipo de cálculo, base, ámbito, vigencia y motivo. Catálogos de jornadas, asignaciones y permisos en secciones, no una página inmanejable.",
+    "details": "Comparación antes/después y simulación de impacto sin aplicar cambios al periodo cerrado; validación del catálogo económico completo del PDF.",
+    "workflow": [
+      "Consultar configuración y versiones sin ejecutar preparación o escrituras al abrir la página.",
+      "Crear versión futura y validar coherencia de importe, porcentaje, topes y bases.",
+      "Previsualizar afectados y avisos de datos incompletos.",
+      "Guardar con motivo y auditoría; publicar con vigencia explícita.",
+      "Usar permisos del catálogo global y perfil funcional, manteniendo nombres iguales para todos los roles."
+    ],
+    "backend": [
+      "Separar lectura, preparación de cambios y publicación; revisar RPC actuales que puedan escribir como efecto de consulta.",
+      "Mapear perfiles funcionales por cargo vigente, especialmente cuatro funciones de Pagos; nunca por username o nombre del banco.",
+      "Permisos frontend y backend se derivan de un catálogo común, con denegación por defecto y campos privados protegidos.",
+      "No inferir CTS ni fórmulas legales ausentes del esquema. El bono Virtual Por Evaluar permanece sin importe hasta configuración válida.",
+      "SLA propuesto de cierre: fin de turno +30 min y voucher <=30 min; publicar prospectivamente y mostrar que es inferencia de diseño."
+    ],
+    "accept": [
+      "Cambiar tarifa crea versión y no modifica un mes cerrado.",
+      "Rol desconocido no obtiene menú ni RPC administrativa por fallback.",
+      "Solo cambiar menú no basta para habilitar una mutación en servidor.",
+      "Datos de configuración incompletos bloquean liquidación de la línea correspondiente con explicación."
+    ],
+    "actions": {
+      "8": "Gestiona parámetros, versiones y permisos con motivo; no se autoaprueba un beneficio propio."
+    }
+  },
+  {
+    "id": 18,
+    "slug": "grupos-por-dni",
+    "name": "Grupos por DNI",
+    "route": "/compensaciones/grupos",
+    "routeState": "Ruta propuesta; unificar resolución automática y excepciones de equipos",
+    "phase": "F1",
+    "goal": "Conservar la agrupación legacy sin exigir reconstruir manualmente un equipo que el sistema conoce por sede, cargo y vigencia.",
+    "reuse": [
+      "src/features/compensaciones/colaboradores/colaboradores.service.ts",
+      "src/features/compensaciones/colaboradores/asignacion-popup.tsx",
+      "src/features/compensaciones/evidencias/liderazgo.service.ts"
+    ],
+    "services": [
+      "src/features/compensaciones/colaboradores/colaboradores.service.ts",
+      "src/features/compensaciones/evidencias/liderazgo.service.ts"
+    ],
+    "sql": [
+      "17.compensaciones_personal_configuracion.sql",
+      "21.compensaciones_asignaciones_cuentas_funciones.sql",
+      "29.compensaciones_liderazgo_automatico.sql",
+      "72.compensaciones_liderazgo_seguimiento.sql"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R04",
+      "R06"
+    ],
+    "kpis": "Equipos Resueltos | Personas sin Asignación | Excepciones | Conflictos.",
+    "filters": "Buscar | Sede | Responsable | Periodo | Origen | Estado | Limpiar | Actualizar.",
+    "columns": "DNI | Colaborador | Cargo | Sede | Responsable | Desde | Hasta | Origen | Estado | Acciones.",
+    "form": "Excepción de equipo con persona, jefe, fechas y motivo; sugerencia automática antes de permitir carga manual.",
+    "details": "Equipo comercial del periodo, altas/bajas y conflictos; documento sin pill. No compartir salarios, cuentas o credenciales.",
+    "workflow": [
+      "Resolver colaborador autenticado y cargo/asignaciones vigentes.",
+      "Construir equipo comercial del jefe; excluir Pagos/Facturación de liderazgo comercial aunque compartan local.",
+      "Aplicar excepciones explícitas con vigencia y precedencia documentada.",
+      "Detectar superposiciones o falta de identidad y solicitar revisión.",
+      "Congelar composición relevante al cerrar sin que una reasignación futura reescriba el mes."
+    ],
+    "backend": [
+      "Relacionar por IDs estables; DNI es atributo validado, no clave de autorización ni join por nombre.",
+      "Resolver equipo dinámico e histórico desde tablas existentes antes de añadir otra tabla redundante.",
+      "Excepción no puede crear subordinación duplicada simultánea salvo distribución explícita autorizada.",
+      "Persistir procedencia y snapshot de participantes al liquidar."
+    ],
+    "accept": [
+      "ATC de Lince con asignación válida aparece automáticamente en equipo comercial de su jefa.",
+      "Empleado de Pagos en Lince no genera liderazgo comercial por compartir sede.",
+      "Un cambio a mitad de mes respeta fechas y no modifica periodos cerrados.",
+      "Una cuenta genérica sin ficha válida queda en revisión, sin DNI inventado."
+    ],
+    "actions": {
+      "8": "Revisa resolución automática y autoriza excepciones trazables."
+    }
+  },
+  {
+    "id": 19,
+    "slug": "historial-de-cambios",
+    "name": "Historial de Cambios",
+    "route": "/compensaciones/historial",
+    "routeState": "Ruta propuesta; reutilizar historiales existentes y cubrir todas las mutaciones",
+    "phase": "F0",
+    "goal": "Auditoría transversal de quién cambió qué y por qué, incluyendo Administrador.",
+    "reuse": [
+      "src/features/sistema/usuario/usuario-history-drawer.tsx",
+      "src/features/sistema/permiso-usuario/permiso-usuario-history-drawer.tsx",
+      "src/features/compensaciones/evidencias/referido-historial.tsx"
+    ],
+    "services": [],
+    "sql": [
+      "17.compensaciones_personal_configuracion.sql",
+      "18.compensaciones_asistencia_evidencias.sql",
+      "19.compensaciones_liquidaciones_cierres_reportes.sql"
+    ],
+    "depends": [],
+    "rules": [
+      "R01",
+      "R12",
+      "R18"
+    ],
+    "kpis": "Cambios | Cambios de Reglas | Decisiones Económicas | Exportaciones.",
+    "filters": "Buscar | Actor | Módulo | Acción | Desde | Hasta | Limpiar | Actualizar.",
+    "columns": "Fecha | Actor | Rol Funcional | Módulo | Acción | Referencia | Motivo | Acciones.",
+    "form": "Sin edición de eventos; detalle lateral con diferencias antes/después.",
+    "details": "Reconstruir cadena desde fuente hasta movimiento y liquidación. Enmascarar PII y excluir contraseñas, tokens, PAN o archivos de evidencia completos.",
+    "workflow": [
+      "Registrar auditoría en la misma transacción que la mutación.",
+      "Conservar actor real, función, ámbito, correlación, motivo y referencia de entidad.",
+      "Consultar con filtros y paginación de servidor.",
+      "Abrir diferencias saneadas y navegar al origen si tiene permiso.",
+      "Auditar accesos sensibles, exportación y cambios del propio administrador."
+    ],
+    "backend": [
+      "Inventariar tablas _his existentes, normalizar consulta y añadir cobertura faltante sin duplicar innecesariamente cada evento.",
+      "Impedir UPDATE/DELETE directo de historia por usuario operativo; política explícita de retención y acceso administrativo.",
+      "No excluir actor Admin como ocurre en la brecha detectada en legacy.",
+      "El log no depende solo de código frontend ni almacena secretos."
+    ],
+    "accept": [
+      "Cambio por Admin aparece con el mismo nivel de trazabilidad que otro actor.",
+      "Mutación fallida no deja una entrada que simule éxito.",
+      "Logs/exportaciones no exponen contraseña, token ni tarjeta completa.",
+      "Un usuario operativo no puede borrar o consultar historial global."
+    ],
+    "actions": {
+      "8": "Consulta auditoría global saneada; no elimina ni modifica eventos desde UI."
+    }
+  },
+  {
+    "id": 20,
+    "slug": "reportes",
+    "name": "Reportes",
+    "route": "/compensaciones/reportes",
+    "routeState": "Existente; separar reporte operativo y financiero por permiso",
+    "phase": "F4",
+    "goal": "Mantener análisis y exportaciones legacy con alcance verificable, sin convertir un reporte en vía de acceso a sueldos ajenos.",
+    "reuse": [
+      "src/features/compensaciones/reportes/reportes-page.tsx",
+      "src/features/compensaciones/reportes/reportes.service.ts",
+      "src/features/compensaciones/reportes/reportes-export.ts",
+      "src/features/compensaciones/reportes/reportes-portada.tsx"
+    ],
+    "services": [
+      "src/features/compensaciones/reportes/reportes.service.ts"
+    ],
+    "sql": [
+      "33.compensaciones_reportes_exportaciones_funciones.sql",
+      "34.compensaciones_validacion_integral_funciones.sql"
+    ],
+    "depends": [
+      12,
+      13,
+      22,
+      19
+    ],
+    "rules": [
+      "R02",
+      "R03",
+      "R18"
+    ],
+    "kpis": "Registros del Ámbito | Periodo | Total Operado; indicadores económicos de personal solo con permiso administrativo.",
+    "filters": "Tipo de Reporte | Buscar | Sede/Cartera Autorizada | Desde | Hasta | Periodo | Limpiar | Actualizar | Descargar Excel.",
+    "columns": "Columnas según plantilla: operaciones DNI | Cliente | Operación | Monto | Estado; financiero administrativo Concepto | Rol | Cantidad | Importe | Estado.",
+    "form": "Sin captura de movimientos. Exportar el resultado filtrado con alcance e identificación del corte.",
+    "details": "Plantillas de asistencia, productividad, conceptos y pagos; estados provisionales y cerrados claramente diferenciados.",
+    "workflow": [
+      "Seleccionar plantilla permitida por función.",
+      "Consultar filtros en servidor y presentar fecha de corte y ámbito.",
+      "Abrir detalle autorizado sin consultas globales ocultas.",
+      "Exportar todas las filas filtradas autorizadas, no solo la página visible.",
+      "Registrar exportación y asegurar que el archivo coincide con el filtro y la versión mostrados."
+    ],
+    "backend": [
+      "DTO específico operativo para Facturación/Superior de Pagos, sin campos de nómina o cuentas del personal.",
+      "Mismo predicado de autorización para tabla, resumen y exportación; proteger de inyección de fórmulas en CSV/XLSX.",
+      "Paginar/streaming o proceso de exportación controlado para volúmenes altos, sin 1000 consultas por fila.",
+      "Errores y fuentes incompletas se identifican; no generar un total aparentemente oficial a partir de datos faltantes."
+    ],
+    "accept": [
+      "Facturación exporta su ámbito operativo y no obtiene columnas salariales ocultas.",
+      "Cambiar ID de sede/cartera no amplía permisos.",
+      "Exportación respeta búsqueda y rango igual que la consulta.",
+      "Un texto de cliente que comienza con = no se ejecuta como fórmula al abrir el archivo."
+    ],
+    "actions": {
+      "2": "Reportes operativos de auditoría asignada.",
+      "3": "Reportes de equipo/carteras autorizadas, sin nómina.",
+      "8": "Reportes completos y exportación auditada según permiso."
+    }
+  },
+  {
+    "id": 21,
+    "slug": "propuesta-de-innovacion",
+    "name": "Propuesta de Innovación",
+    "route": "/compensaciones/otros-bonos/propuesta_innovacion",
+    "routeState": "Existente; conservar ruta técnica y nombre transversal",
+    "phase": "F2",
+    "goal": "Capturar ideas compactamente y pagar solo propuestas distintas aprobadas e implementadas.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/evidencias-page.tsx",
+      "src/features/compensaciones/evidencias/evidencia-popup.tsx",
+      "src/features/compensaciones/evidencias/evidencias.service.ts",
+      "src/features/compensaciones/shared/compensacion-note-field.tsx"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/evidencias.service.ts"
+    ],
+    "sql": [
+      "27.compensaciones_evidencias_funciones.sql",
+      "52.compensaciones_atc_conceptos_trazabilidad.sql"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R14"
+    ],
+    "kpis": "Borradores | Pendientes | Aprobadas | Rechazadas; mostrar implementación y Comisión Habilitada sin confundir aprobación con pago.",
+    "filters": "Buscar | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar.",
+    "columns": "Fecha | Propuesta | Descripción | Estado | Implementación | Comisión | Acciones; Usuario solo en vista de equipo autorizada.",
+    "form": "Una fila adaptable Usuario* (nombre completo, ancho objetivo 35ch, ellipsis) | Título* | Descripción* compacta | Fecha* | Borrador | Guardar. Sin Enlace de Evidencia; hora automática.",
+    "details": "Nota expandida conserva texto/cursor; editor de decisión y constancia de implementación en popup administrativo. No incluir un panel anidado Notas y Sustento Adicional.",
+    "workflow": [
+      "Preseleccionar usuario logueado; servidor impide asignar beneficiario ajeno sin permiso.",
+      "Guardar borrador sin comisión o Guardar para enviar propuesta con título y descripción obligatorios.",
+      "Gerencia revisa mérito y duplicidad, con motivo para rechazo u observación.",
+      "Registrar implementación comprobada y fecha; aprobación sola no libera S/50.",
+      "Calcular aporte una sola vez y reflejar Dashboard; Jefatura respeta tope conjunto con meta personal."
+    ],
+    "backend": [
+      "Conservar evidencia histórica existente aunque se retire el input de URL; no DROP COLUMN por un cambio visual.",
+      "Validar título/descripción también en servidor, autoría, transiciones y control de versión de edición.",
+      "Tarifa S/50 por idea distinta; no importar tope de ocho propuestas del legacy si el PDF no lo establece.",
+      "Jefe: meta personal + innovación <=S/400 mensuales; no incluir liderazgo ni participación en bolsa compartida en ese tope.",
+      "Regla antiautorización propia y unicidad por propuesta/beneficiario/concepto, no por solicitud repetida."
+    ],
+    "accept": [
+      "En pantalla grande Usuario no absorbe todo el ancho disponible; nombres largos se truncan solo visualmente.",
+      "Borrador no crea comisión y Guardar rechaza campos obligatorios vacíos en API.",
+      "Aprobada sin implementar sigue sin abono; implementar dos veces no duplica S/50.",
+      "La misma fila permite completar inputs y usar botones alineados; adapta a laptop pequeña sin etiquetas partidas."
+    ],
+    "actions": {
+      "0": "Propone y sigue sus propias ideas.",
+      "1": "Propone propias; consulta lo autorizado y respeta tope económico.",
+      "2": "Propone y consulta propias.",
+      "3": "Propone y consulta propias.",
+      "4": "Propone y consulta propias.",
+      "5": "Propone y consulta propias.",
+      "6": "Propone y consulta propias.",
+      "7": "Propone y consulta propias.",
+      "8": "Evalúa e informa implementación con independencia; su acceso no lo convierte en beneficiario."
+    }
+  },
+  {
+    "id": 22,
+    "slug": "cierre-diario-de-pagos",
+    "name": "Cierre Diario de Pagos",
+    "route": "/compensaciones/cierre-diario-pagos",
+    "routeState": "Ruta propuesta; ampliación funcional del PDF, distinta de Cierre Mensual",
+    "phase": "F2",
+    "goal": "Documentar cuadre y evidencias de la jornada por cartera, habilitando evaluación mensual de Cuadre Perfecto.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/facturacion-auditoria.service.ts",
+      "src/features/compensaciones/shared/compensacion-panel.tsx",
+      "src/features/compensaciones/shared/compensacion-note-field.tsx"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/facturacion-auditoria.service.ts"
+    ],
+    "sql": [
+      "17.compensaciones_personal_configuracion.sql",
+      "18.compensaciones_asistencia_evidencias.sql",
+      "19.compensaciones_liquidaciones_cierres_reportes.sql"
+    ],
+    "depends": [
+      5,
+      17,
+      19
+    ],
+    "rules": [
+      "R12",
+      "R17"
+    ],
+    "kpis": "Jornadas Asignadas | Por Presentar | En Revisión | Conformes | Diferencias.",
+    "filters": "Buscar | Fecha/Jornada | Cartera | Responsable Autorizado | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar.",
+    "columns": "Fecha | Cartera | Responsable | Operaciones | Esperado | Reportado | Diferencia | Vouchers | Estado | Acciones.",
+    "form": "Captura inline de jornada/cartera y saldo reportado; detalle de operaciones y subida de vouchers en popup por jornada. Totales calculados, no teclear sumas duplicadas.",
+    "details": "Checklist de pagos, referencias de evidencia, diferencias y observaciones. Estados Borrador → Presentado → En Revisión → Conforme/Observado, con Subsanado y nueva revisión.",
+    "workflow": [
+      "Resolver carteras/turnos asignados y pagos realmente ejecutados.",
+      "Conciliar esperado frente a reportado; adjuntar comprobantes vinculados, sin copiar datos bancarios sensibles innecesarios.",
+      "Presentar cierre diario idempotente por responsable/cartera/jornada.",
+      "Superior revisa otros operadores, Facturación audita según alcance; el propio cierre del Superior va a revisor independiente.",
+      "Diferencias o retrasos generan caso revisable, no multa automática; Cuadre Perfecto se evalúa una vez por mes."
+    ],
+    "backend": [
+      "Diseñar agregado diario con cabecera, operaciones, evidencias y revisiones si no existe; marcar nuevas tablas como propuestas, ubicarlas en su archivo de creación conforme AGENTS.md.",
+      "SLA propuesto versionado: fin de turno +30min; voucher <=30min tras pago; excluir caídas/justificaciones antes de confirmar incumplimiento.",
+      "Descuento por jornada según PDF, no por cada voucher; no duplicar cierre incompleto y voucher cuando sean la misma causa.",
+      "Cuadre Perfecto: Superior S/100, Alta S/75, Media S/50, Virtual S/50 mensuales, una vez si todos sus cierres exigibles son conformes.",
+      "No guardar pago al cliente desde esta pantalla ni sustituir estado de operación bancaria por estado del cierre."
+    ],
+    "accept": [
+      "Un operador no presenta ni lee otra cartera no asignada.",
+      "Dos presentaciones concurrentes no crean dos cierres de la misma jornada/cartera.",
+      "Incidencia por retraso pendiente no descuenta; falla de sistema justificada no sanciona.",
+      "Varios cierres conformes generan un bono mensual, no uno por día; Facturación no recibe Cuadre Perfecto por auditarlo."
+    ],
+    "actions": {
+      "2": "Audita cierres asignados y evidencia eFac; no ejecuta pagos ni se autoaprueba premios.",
+      "3": "Presenta cierre propio y revisa equipo de Pagos con separación de funciones.",
+      "4": "Presenta/subsana cierre propio de cartera.",
+      "5": "Presenta/subsana cierre propio de cartera.",
+      "6": "Presenta cierre remoto propio según tareas y turno.",
+      "8": "Configura plazos, asigna revisión independiente y resuelve conflictos."
+    }
+  },
+  {
+    "id": 23,
+    "slug": "marketing",
+    "name": "Marketing",
+    "route": "/compensaciones/marketing",
+    "routeState": "Ruta propuesta; ampliación con capturas reutilizadas y conversiones enlazadas",
+    "phase": "F2",
+    "goal": "Reunir videos, campañas y recuperaciones en un módulo funcional, sin un menú por cada bono.",
+    "reuse": [
+      "src/features/compensaciones/evidencias/evidencias-page.tsx",
+      "src/features/compensaciones/evidencias/evidencias.service.ts",
+      "src/features/compensaciones/atenciones/clientes-nuevos.service.ts",
+      "src/features/compensaciones/evidencias/tiktok-clientes.service.ts"
+    ],
+    "services": [
+      "src/features/compensaciones/evidencias/evidencias.service.ts",
+      "src/features/compensaciones/evidencias/tiktok-clientes.service.ts"
+    ],
+    "sql": [
+      "27.compensaciones_evidencias_funciones.sql",
+      "43.compensaciones_atc_bonos_seguimiento.sql",
+      "58.compensaciones_tiktok_clientes_seguimiento.sql"
+    ],
+    "depends": [
+      5,
+      11,
+      17,
+      19
+    ],
+    "rules": [
+      "R15",
+      "R16"
+    ],
+    "kpis": "Campañas Activas | Videos en Revisión | Recuperaciones Válidas | Comisión Habilitada.",
+    "filters": "Buscar | Tipo | Campaña | Estado | Desde | Hasta | Periodo | Limpiar | Actualizar.",
+    "columns": "Videos: Fecha | Publicación | Vistas | Reacciones | Comentarios Reales | Estado | Comisión | Acciones. Recuperaciones: DNI | Cliente | Campaña | Último Pago Previo | Nuevo Pago | Estado | Comisión | Acciones.",
+    "form": "Pestañas Videos y Campañas/Recuperaciones; captura inline compacta según tipo, descripción con NoteField. Alta de cliente LIVE reutiliza Todos los Registros, no crea cliente duplicado.",
+    "details": "Métricas con evidencia de fecha y fuente; atribución previa de campaña, historia de pagos y enlace a registro/op autorizada.",
+    "workflow": [
+      "Crear campaña/publicación propia y registrar evidencias de métricas.",
+      "Validar los tres umbrales del mismo video y mismo mes: 10000 vistas, 500 reacciones y cinco comentarios reales.",
+      "Para recuperación, comprobar >60 días desde pago previo y campaña anterior al regreso pagado.",
+      "Gerencia confirma métricas, causalidad y unicidad del beneficio.",
+      "Mostrar atribución LIVE de registro compartido sin pagar dos veces la misma captación o reactivación."
+    ],
+    "backend": [
+      "S/50 por video original distinto que cumple todos los umbrales; no sumar métricas de varios videos para habilitar uno.",
+      "S/5 por recuperación atribuible una vez por reactivación, no por todas las operaciones posteriores.",
+      "Conservar IDs de publicación/campaña, fecha de medición y evidencia; sin integración externa asumir carga controlada y revisión, no datos inventados.",
+      "Co-fiscalización S/0.50 se gestiona desde Reportes de Penalidad, no como multa nueva en Marketing; se financia de penalidad confirmada existente.",
+      "Proteger clientes/campañas ajenas y no dar a Marketing permiso para confirmar un pago bancario."
+    ],
+    "accept": [
+      "Video con 10000 vistas y 500 reacciones, pero cuatro comentarios reales, no habilita S/50.",
+      "Cliente con exactamente 60 días no cumple >60; nuevo pago sin atribución previa no habilita recuperación.",
+      "Repetir el mismo ID de video o reactivación no duplica comisión.",
+      "Marketing ve conversiones autorizadas propias sin cuentas/salarios de terceros."
+    ],
+    "actions": {
+      "7": "Registra campañas y videos propios, vincula recuperaciones y consulta conversiones.",
+      "8": "Revisa métricas y causalidad; confirma o rechaza con motivo y sin autoaprobación."
+    }
+  }
+]

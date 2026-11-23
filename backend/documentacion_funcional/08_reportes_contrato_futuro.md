@@ -1,64 +1,42 @@
-# 08. Reportes: Contrato Futuro y Estado Actual
+# Reportes y Métricas — Contratos Actuales
 
-## Estado actual (implementado)
+Corte: 12/11/2026, America/Lima. Contraste de código local; no se ejecutó SQL, no se consultó una base ni se certificó producción durante esta revisión documental.
 
-El mapa funcional consolidado esta en
-[`36_mapa_funcional_vigente_2026-09.md`](36_mapa_funcional_vigente_2026-09.md).
+El nombre de archivo se conserva para enlaces existentes. Reportes y métricas ya tienen rutas/componentes implementados; no deben tratarse como un contrato futuro sin desarrollar.
 
-La descarga de reportes de cierre de caja (PDF y Excel) ya esta implementada como feature funcional dentro de `operaciones`. Ver documentacion detallada en:
+## Rutas y fuentes
 
-- `32_operaciones_descarga_reportes.md`
+| Pantalla | Entrada real | Contrato |
+| --- | --- | --- |
+| Cierre de caja | /reportes/cierre-caja → ReporteCierreCajaOperationalPage | Selección de caja/cierre y exportación operativa. |
+| Métricas bancarias | /reportes/metricas-bancarias | Consultas analíticas del dominio bancario, filtros y series. |
+| Pago Deuda / POS / Link Pago | Subrutas de metricas-bancarias | Métricas por servicio; no el mismo cálculo para todos los flujos. |
+| Compensaciones | /compensaciones/reportes | Reportes laborales por alcance; no equivale al cierre comercial de cajas. |
 
-Esta feature cubre:
+## Descarga viva e histórica
 
-- Descarga de KPI + Efectivizaciones Pagadas + Pago Deuda + Movimientos OTRO + Retenciones.
-- Datos alineados con los tabs de la web (mismas tablas, mismas columnas).
-- Modo Hoy (datos en vivo) y modo Historico (cierre congelado).
-- Exportacion Excel con 4 sheets independientes.
-- Componente `BancariaReporteCierrePdf` para impresion directa.
+El servicio de reporte histórico ensambla en paralelo las fuentes de las bandejas: f_get_tb_operacion_bandeja_unificada, f_get_tb_pago_deuda_bandeja y f_get_tb_operacion_caja. Usa lectores KPI/gastos V2 y ganancia especial cuando corresponde.
+La clasificación y agrupación son compartidas con la bandeja: efectivización, derivados, POS, Pago Deuda y movimientos. Excel/PDF deben consumir las mismas colecciones normalizadas.
+f_get_reporte_cierre conserva compatibilidad y usos vivos existentes; no es la única fuente universal de descargas históricas. Tampoco concluir que toda consulta compatible esté obsoleta por existir un ensamblado nuevo.
+El cierre de ingreso y salida puede diferir. Conservar filtros por caja, cuenta, empresa, ruta y fechas; comparar por ese contexto. Retenciones no se agregan indiscriminadamente a Excel/PDF.
 
-POS, Link Pago y Pago Deuda tambien generan PDF y Excel desde sus paginas. Sus
-reportes vuelven a consultar el rango completo y muestran una fecha unica o
-`Desde ... hasta ...`; no dependen de la pagina visible.
+## Métricas actuales
 
-La funcion SQL `f_get_reporte_cierre` fue reescrita para usar las mismas fuentes que los tabs operativos: `tb_operacion_proceso` para Efectivizacion, Pago Deuda y Retenciones; `tb_operacion_caja` solo para Movimientos OTRO.
+SQL13.dashboard_metricas_bancarias.sql y SQL15.dashboard_metricas_servicios_operativos.sql contienen funciones analíticas. Las pantallas y servicios actuales usan contratos concretos para resumen, series, distribución, sedes y desglose.
+Las cifras analíticas no son un pago, un movimiento nuevo ni una liquidación laboral. Mantener la atribución por servicio, cuenta y usuario del contrato; un filtro de usuario no demuestra por sí solo aislamiento de autorización de todas las RPC.
+Las páginas demo y prototipos no son prueba de una fuente productiva. Las rutas implementadas se verifican en main.tsx y los servicios reales, no desde capturas antiguas.
 
-## Objetivo futuro
+## Fuentes actuales
 
-`reportes` concentrara las consultas consolidadas y descargas del sistema en una sola vista.
+- [Rutas](../../src/main.tsx).
+- [Servicio de cierre histórico](../../src/features/reportes/services/reporte-cierre-caja.service.ts).
+- [Descarga compartida](../../src/features/reportes/services/reporte-cierre-caja-download.tsx).
+- [Métricas bancarias](../../src/features/reportes/metricas-bancarias/metricas-bancarias.service.ts).
+- [Métricas por servicio](../../src/features/reportes/metricas-bancarias/servicios/metricas-servicio.service.ts).
+- [SQL de reportes de caja](../backend_implementacion/14.reportes_cierre_caja.sql).
+- [SQL de métricas bancarias](../backend_implementacion/13.dashboard_metricas_bancarias.sql).
+- [SQL de métricas por servicio](../backend_implementacion/15.dashboard_metricas_servicios_operativos.sql).
 
-## Alcance esperado
+## Comprobación y límites
 
-Este dominio debe cubrir:
-
-- exportaciones;
-- cruces entre operaciones y cajas;
-- cruces entre solicitudes y resultados;
-- consolidaciones por rango de fecha;
-- consolidaciones por empresa, cuenta, ruta o estado;
-- vistas listas para descargar.
-
-## Relacion con otros dominios
-
-`reportes` depende de:
-
-- `sistema` para catalogos y relaciones;
-- `operaciones` para transacciones;
-- `seguimientos` para estados operativos;
-- `dashboard` para impactos financieros materializados.
-
-## Estructura frontend sugerida
-
-- `features/reportes/pages/`
-- `features/reportes/components/`
-- `features/reportes/hooks/`
-- `features/reportes/services/`
-- `features/reportes/schemas/`
-
-## Regla documental
-
-Debe quedar claro desde ahora que `reportes`:
-
-- existe como dominio propio;
-- no debe terminar repartido entre modulos aislados;
-- y su UX futura debe centrarse en una sola vista consolidada de consulta y descarga.
+Validar paridad de conjuntos, columnas, totales, filtros, clasificación y snapshots. No deducir que un timeout histórico sigue ocurriendo hoy ni que una descarga se probó en producción por haber actualizado este documento. Los HTML/Excel antiguos fueron reubicados como antecedentes.

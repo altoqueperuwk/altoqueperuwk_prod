@@ -129,6 +129,10 @@ BEGIN
   WITH base AS (
     SELECT
       so.*,
+      so.id_usuario_solicita = (v_contexto ->> 'id_usuario')::bigint AS es_solicitud_propia,
+      (COALESCE((v_contexto ->> 'es_super_admin')::boolean,false) OR (v_alcance='SEDE' AND so.id_colaborador IS DISTINCT FROM v_id_colaborador_actor
+        AND EXISTS(SELECT 1 FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario WHERE c.id=so.id_colaborador AND u.id_rol=4)))
+        AND so.id_usuario_solicita <> (v_contexto ->> 'id_usuario')::bigint AS puede_resolver,
       aj.fecha,
       aj.entrada_real,
       aj.salida_real,
@@ -259,10 +263,17 @@ BEGIN
     SELECT 1
     FROM jsonb_object_keys(p_valores_solicitados) AS claves(clave)
     WHERE clave NOT IN (
-      'entrada_real', 'salida_real', 'estado_dia', 'observacion'
+      'entrada_real', 'salida_real', 'estado_dia', 'observacion',
+      'ingreso_justificado', 'salida_justificada', 'dia_justificado'
     )
   ) THEN
     RAISE EXCEPTION 'La solicitud contiene campos de asistencia no permitidos';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM jsonb_each(p_valores_solicitados) x
+    WHERE x.key IN ('ingreso_justificado','salida_justificada','dia_justificado')
+      AND jsonb_typeof(x.value) <> 'boolean') THEN
+    RAISE EXCEPTION 'Las justificaciones deben ser valores booleanos';
   END IF;
 
   IF NULLIF(TRIM(p_motivo), '') IS NULL THEN
@@ -286,6 +297,9 @@ BEGIN
     'entrada_real', v_jornada.entrada_real,
     'salida_real', v_jornada.salida_real,
     'estado_dia', v_jornada.estado_dia,
+    'ingreso_justificado', v_jornada.ingreso_justificado,
+    'salida_justificada', v_jornada.salida_justificada,
+    'dia_justificado', v_jornada.dia_justificado,
     'minutos_tardanza', v_jornada.minutos_tardanza,
     'minutos_extra', v_jornada.minutos_extra,
     'minutos_trabajados', v_jornada.minutos_trabajados,
@@ -396,6 +410,13 @@ BEGIN
     RAISE EXCEPTION 'El solicitante no puede resolver su propia correccion';
   END IF;
 
+  IF NOT COALESCE((v_contexto ->> 'es_super_admin')::boolean,false) AND NOT (
+      v_contexto->>'alcance'='SEDE' AND v_solicitud.id_colaborador IS DISTINCT FROM (v_contexto->>'id_colaborador')::bigint
+      AND EXISTS(SELECT 1 FROM public.tb_compensacion_colaborador c JOIN public.tb_usuario u ON u.id=c.id_usuario
+        WHERE c.id=v_solicitud.id_colaborador AND u.id_rol=4)) THEN
+    RAISE EXCEPTION 'Solo administracion o Jefatura para su personal ATC puede resolver correcciones';
+  END IF;
+
   IF v_decision = 'APROBADA' AND EXISTS (
     SELECT 1
     FROM public.tb_compensacion_periodo pe
@@ -413,10 +434,12 @@ BEGIN
   END IF;
 
   IF v_decision = 'APROBADA' THEN
-    SELECT j.* INTO v_horario
-    FROM public.tb_compensacion_asignacion a
-    JOIN public.tb_compensacion_jornada j ON j.id = a.id_jornada
-    WHERE a.id = v_jornada.id_asignacion;
+    IF EXISTS (SELECT 1 FROM jsonb_each(v_solicitud.valores_solicitados) x
+      WHERE x.key IN ('ingreso_justificado','salida_justificada','dia_justificado')
+        AND jsonb_typeof(x.value) <> 'boolean') THEN
+      RAISE EXCEPTION 'Las justificaciones deben ser valores booleanos';
+    END IF;
+    v_horario := public.f_private_compensacion_horario_asignacion(v_jornada.id_asignacion,v_jornada.fecha);
 
     IF v_horario.id IS NULL THEN
       RAISE EXCEPTION 'No se encontro el horario de la jornada';
@@ -521,20 +544,9 @@ BEGIN
       v_observacion := v_jornada.observacion;
     END IF;
 
-    v_minutos_tardanza := CASE
-      WHEN v_entrada_real IS NULL THEN 0
-      WHEN v_jornada.entrada_programada IS NULL THEN 0
-      WHEN v_entrada_real <= v_jornada.entrada_programada
-           + make_interval(mins => v_horario.minutos_tolerancia) THEN 0
-      ELSE GREATEST(
-        FLOOR(EXTRACT(EPOCH FROM (
-          v_entrada_real
-          - v_jornada.entrada_programada
-          - make_interval(mins => v_horario.minutos_tolerancia)
-        )) / 60)::integer,
-        0
-      )
-    END;
+    v_minutos_tardanza := public.f_private_asistencia_minutos_tardanza(
+      v_jornada.entrada_programada, v_entrada_real, v_horario.minutos_tolerancia
+    );
 
     v_minutos_trabajados := CASE
       WHEN v_entrada_real IS NULL OR v_salida_real IS NULL THEN 0
@@ -547,9 +559,15 @@ BEGIN
 
     UPDATE public.tb_asistencia_jornada
     SET entrada_real = v_entrada_real,
+        ingreso_justificado = COALESCE((v_solicitud.valores_solicitados ->> 'ingreso_justificado')::boolean, v_jornada.ingreso_justificado),
+        salida_justificada = COALESCE((v_solicitud.valores_solicitados ->> 'salida_justificada')::boolean, v_jornada.salida_justificada),
+        dia_justificado = COALESCE((v_solicitud.valores_solicitados ->> 'dia_justificado')::boolean, v_jornada.dia_justificado),
+        horario_snapshot = COALESCE(horario_snapshot,to_jsonb(v_horario)),
         salida_real = v_salida_real,
         minutos_tardanza = v_minutos_tardanza,
-        minutos_extra = 0,
+        minutos_extra = public.f_private_asistencia_minutos_extra(
+          v_jornada.salida_programada, v_entrada_real, v_salida_real, v_estado_dia
+        ),
         minutos_trabajados = v_minutos_trabajados,
         estado_dia = v_estado_dia,
         fuente = 'CORRECCION',
@@ -765,11 +783,13 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
-  'f_private_asistencia_validar_colaborador',
   'f_get_tb_asistencia_solicitud',
   'f_post_tb_asistencia_solicitud',
-  'f_post_tb_asistencia_solicitud_resolver',
-  'f_post_tb_asistencia_solicitud_anular',
-  'f_post_tb_asistencia_solicitud_resolver_lote'
+  'f_post_tb_asistencia_solicitud_resolver'
 )
 ORDER BY n.nspname, p.proname;
+
+-- Inventario de firmas afectadas por Jefatura; no ejecuta DROP.
+SELECT 'DROP FUNCTION IF EXISTS '||n.nspname||'.'||p.proname||'('||pg_get_function_identity_arguments(p.oid)||');' AS drop_statement
+FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+WHERE p.proname IN('f_get_tb_asistencia_solicitud','f_post_tb_asistencia_solicitud_resolver') ORDER BY n.nspname,p.proname;

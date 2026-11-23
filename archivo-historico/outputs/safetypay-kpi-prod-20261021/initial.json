@@ -1,0 +1,162 @@
+{
+  "functions": [
+    {
+      "proname": "f_get_tb_caja_operativa_cierre",
+      "args": "p_id bigint DEFAULT NULL::bigint, p_id_caja bigint DEFAULT NULL::bigint, p_id_empresa bigint DEFAULT NULL::bigint",
+      "definition": "CREATE OR REPLACE FUNCTION public.f_get_tb_caja_operativa_cierre(p_id bigint DEFAULT NULL::bigint, p_id_caja bigint DEFAULT NULL::bigint, p_id_empresa bigint DEFAULT NULL::bigint)\n RETURNS TABLE(id bigint, id_caja bigint, id_empresa bigint, nombre_empresa character varying, id_empresa_cuenta_bancaria bigint, id_banco bigint, nombre_banco character varying, saldo_inicial numeric, saldo_total numeric, saldo_actual numeric, total_recaudado numeric, ingresos numeric, ingresos_retenido numeric, gastos numeric, ganancia numeric, ganancia_retenido numeric, salida numeric, operaciones integer, id_estado bigint, nombre_estado character varying, id_usuario bigint, nombre_usuario character varying, fecha_apertura timestamp with time zone, fecha_cierre timestamp with time zone, kpi_snapshot jsonb, fecha_registro timestamp with time zone)\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nBEGIN\r\n  RETURN QUERY\r\n  SELECT\r\n    ch.id,\r\n    ch.id_caja,\r\n    ch.id_empresa,\r\n    e.nombre AS nombre_empresa,\r\n    ch.id_empresa_cuenta_bancaria,\r\n    ecb.id_banco,\r\n    b.nombre AS nombre_banco,\r\n    ch.saldo_inicial,\r\n    ch.saldo_total,\r\n    ch.saldo_actual,\r\n    CASE\r\n      WHEN COALESCE(recaudacion.movimientos, 0) > 0\r\n        THEN COALESCE(recaudacion.total_recaudado, 0)\r\n      ELSE COALESCE(\r\n        NULLIF(ch.kpi_snapshot ->> 'total_recaudado', '')::numeric,\r\n        ch.total_recaudado,\r\n        0\r\n      )\r\n    END AS total_recaudado,\r\n    COALESCE(\r\n      NULLIF(ch.kpi_snapshot ->> 'ingresos', '')::numeric,\r\n      ch.ingresos,\r\n      mov.ingresos,\r\n      0\r\n    ) AS ingresos,\r\n    ch.ingresos_retenido,\r\n    ch.gastos,\r\n    ch.ganancia,\r\n    ch.ganancia_retenido,\r\n    ch.salida,\r\n    ch.operaciones,\r\n    ch.id_estado,\r\n    est.nombre AS nombre_estado,\r\n    ch.id_usuario,\r\n    u.nombre AS nombre_usuario,\r\n    ch.fecha_apertura,\r\n    ch.fecha_cierre,\r\n    ch.kpi_snapshot,\r\n    ch.fecha_registro\r\n  FROM public.tb_caja_operativa_cierre ch\r\n  JOIN public.tb_empresa e ON e.id = ch.id_empresa\r\n  JOIN public.tb_empresa_cuenta_bancaria ecb ON ecb.id = ch.id_empresa_cuenta_bancaria\r\n  JOIN public.tb_banco b ON b.id = ecb.id_banco\r\n  JOIN public.tb_estado est ON est.id = ch.id_estado\r\n  LEFT JOIN public.tb_usuario u ON u.id = ch.id_usuario\r\n  LEFT JOIN LATERAL (\r\n    SELECT COALESCE(SUM(COALESCE(oc.monto_ingreso, 0)), 0) AS ingresos\r\n    FROM public.tb_operacion_caja oc\r\n    LEFT JOIN public.tb_operacion_proceso op ON op.id = oc.id_operacion_proceso\r\n    WHERE oc.id_caja_cierre = ch.id\r\n      AND UPPER(BTRIM(COALESCE(oc.tipo_movimiento, ''))) = 'INGRESO'\r\n      AND UPPER(BTRIM(COALESCE(oc.nombre_estado, ''))) <> 'RETENIDO'\r\n      AND COALESCE(op.flag_retenido, false) = false\r\n      AND UPPER(BTRIM(COALESCE(op.tipo_servicio, op.nombre_codigo_servicio, ''))) NOT IN ('EFECTIVIZACION', 'PAGO DEUDA')\r\n      AND UPPER(BTRIM(COALESCE(oc.tipo_origen, ''))) NOT IN (\r\n        'EXCEL',\r\n        'EXCEL_GANANCIA',\r\n        'OPERACION_PROCESO',\r\n        'PAGO_DEUDA',\r\n        'PAGO_DEUDA_RETORNO',\r\n        'PAGO_DEUDA_DIRECTO',\r\n        'PAGO_DEUDA_COMISION'\r\n      )\r\n  ) mov ON true\r\n  LEFT JOIN LATERAL (\r\n    SELECT\r\n      COUNT(*)::integer AS movimientos,\r\n      COALESCE(SUM(\r\n        CASE\r\n          WHEN UPPER(BTRIM(COALESCE(oc.tipo_movimiento, ''))) = 'INGRESO'\r\n            AND UPPER(BTRIM(COALESCE(oc.nombre_estado, ''))) <> 'RETENIDO'\r\n            AND COALESCE(op.flag_retenido, false) = false\r\n            AND UPPER(BTRIM(COALESCE(oc.tipo_origen, ''))) IN (\r\n              'EFECTIVIZACION',\r\n              'PAGO_DEUDA',\r\n              'PAGO_DEUDA_DEVOLUCION',\r\n              'PAGO_DEUDA_COMISION'\r\n            )\r\n          THEN COALESCE(oc.monto_ingreso, 0)\r\n          ELSE 0\r\n        END\r\n      ), 0) AS total_recaudado\r\n    FROM public.tb_operacion_caja oc\r\n    LEFT JOIN public.tb_operacion_proceso op ON op.id = oc.id_operacion_proceso\r\n    WHERE oc.id_caja_cierre = ch.id\r\n  ) recaudacion ON true\r\n  WHERE (p_id IS NULL OR ch.id = p_id)\r\n    AND (p_id_caja IS NULL OR ch.id_caja = p_id_caja)\r\n    AND (p_id_empresa IS NULL OR ch.id_empresa = p_id_empresa)\r\n  ORDER BY ch.fecha_cierre DESC, ch.id DESC;\r\nEND;\r\n$function$\n"
+    },
+    {
+      "proname": "f_get_tb_operacion_bandeja_unificada",
+      "args": "p_tab character varying, p_ruta character varying, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_filtro_estado character varying DEFAULT NULL::character varying, p_codigo_operacion character varying DEFAULT NULL::character varying, p_dni_cliente character varying DEFAULT NULL::character varying, p_fecha_deposito_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_deposito_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone",
+      "definition": "CREATE OR REPLACE FUNCTION public.f_get_tb_operacion_bandeja_unificada(p_tab character varying, p_ruta character varying, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint, p_filtro_estado character varying DEFAULT NULL::character varying, p_codigo_operacion character varying DEFAULT NULL::character varying, p_dni_cliente character varying DEFAULT NULL::character varying, p_fecha_deposito_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_deposito_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_desde timestamp with time zone DEFAULT NULL::timestamp with time zone, p_fecha_caja_cierre_hasta timestamp with time zone DEFAULT NULL::timestamp with time zone)\n RETURNS SETOF jsonb\n LANGUAGE sql\n STABLE SECURITY DEFINER\nAS $function$\n  WITH args AS (\n    SELECT\n      LOWER(BTRIM(COALESCE(p_ruta, ''))) AS ruta,\n      UPPER(BTRIM(COALESCE(p_filtro_estado, 'TODOS'))) AS filtro_estado,\n      (p_fecha_caja_cierre_desde IS NOT NULL OR p_fecha_caja_cierre_hasta IS NOT NULL) AS historico\n  )\n  -- Ordenar filas antes de expandirlas a JSON evita ordenar el payload JSON completo.\n  SELECT to_jsonb(ordered_op)\n  FROM (\n  SELECT op.*\n  FROM public.tb_operacion_proceso op\n  CROSS JOIN args a\n  WHERE\n    (\n      (\n        NOT a.historico\n        AND COALESCE(op.id_estado, 0) <> 10\n        AND op.id_caja_cierre IS NULL\n      )\n      OR (\n        a.historico\n        AND (\n          EXISTS (\n            SELECT 1\n            FROM public.tb_caja_operativa_cierre ch\n            WHERE ch.id = COALESCE(op.id_caja_cierre_salida, op.id_caja_cierre)\n              AND (p_fecha_caja_cierre_desde IS NULL OR ch.fecha_cierre >= p_fecha_caja_cierre_desde)\n              AND (p_fecha_caja_cierre_hasta IS NULL OR ch.fecha_cierre <= p_fecha_caja_cierre_hasta)\n          )\n        )\n        AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) NOT IN (\n          'PENDIENTE', 'RECHAZADO', 'SOLICITADO', 'PROCESADO'\n        )\n      )\n    )\n    AND (\n      p_codigo_operacion IS NULL\n      OR COALESCE(op.codigo_operacion_deposito_cliente, '') ILIKE '%' || p_codigo_operacion || '%'\n    )\n    AND (\n      p_dni_cliente IS NULL\n      OR COALESCE(op.dni_cliente, '') ILIKE '%' || p_dni_cliente || '%'\n    )\n    AND (p_fecha_deposito_desde IS NULL OR op.fecha_deposito_cliente >= p_fecha_deposito_desde)\n    AND (p_fecha_deposito_hasta IS NULL OR op.fecha_deposito_cliente <= p_fecha_deposito_hasta)\n    AND UPPER(BTRIM(COALESCE(op.tipo_flujo_pago_deuda, ''))) <> 'DIRECTO_CAJA'\n    AND (\n      a.filtro_estado = 'TODOS'\n      OR UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = a.filtro_estado\n    )\n    AND (\n      (\n        UPPER(COALESCE(op.tipo_servicio, '')) = 'EFECTIVIZACION'\n        AND COALESCE(op.flag_derivado, false) = false\n        AND LOWER(COALESCE(op.ruta_destino, '')) = a.ruta\n        AND (p_id_empresa IS NULL OR op.id_empresa_salida = p_id_empresa)\n        AND (p_id_empresa_cuenta_bancaria IS NULL OR op.id_empresa_cuenta_salida = p_id_empresa_cuenta_bancaria)\n      )\n      OR (\n        COALESCE(op.flag_derivado, false) = true\n        AND LOWER(COALESCE(op.ruta_destino, '')) = a.ruta\n        AND (p_id_empresa IS NULL OR op.id_empresa_salida = p_id_empresa)\n        AND (p_id_empresa_cuenta_bancaria IS NULL OR op.id_empresa_cuenta_salida = p_id_empresa_cuenta_bancaria)\n      )\n      OR (\n        COALESCE(op.flag_derivado, false) = true\n        AND LOWER(COALESCE(op.ruta_origen, '')) = a.ruta\n        AND (p_id_empresa IS NULL OR COALESCE(op.id_empresa_salida_origen, op.id_empresa_salida) = p_id_empresa)\n        AND (p_id_empresa_cuenta_bancaria IS NULL OR COALESCE(op.id_empresa_cuenta_salida_origen, op.id_empresa_cuenta_salida) = p_id_empresa_cuenta_bancaria)\n      )\n      OR (\n        LOWER(COALESCE(op.ruta_origen, '')) = 'pos'\n        AND LOWER(COALESCE(op.ruta_destino, '')) = a.ruta\n        AND (p_id_empresa IS NULL OR op.id_empresa_salida = p_id_empresa)\n        AND (p_id_empresa_cuenta_bancaria IS NULL OR op.id_empresa_cuenta_salida = p_id_empresa_cuenta_bancaria)\n      )\n    )\n  ORDER BY\n    COALESCE(op.fecha_deposito_cliente, op.fecha_registro) ASC,\n    op.fecha_registro ASC,\n    op.id ASC\n  OFFSET 0\n  ) ordered_op;\n$function$\n"
+    },
+    {
+      "proname": "f_get_tb_ruta_operacion_kpi_safetypay",
+      "args": "p_id_caja bigint, p_id_caja_cierre bigint DEFAULT NULL::bigint, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint",
+      "definition": "CREATE OR REPLACE FUNCTION public.f_get_tb_ruta_operacion_kpi_safetypay(p_id_caja bigint, p_id_caja_cierre bigint DEFAULT NULL::bigint, p_id_empresa bigint DEFAULT NULL::bigint, p_id_empresa_cuenta_bancaria bigint DEFAULT NULL::bigint)\n RETURNS jsonb\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\r\nWITH caja AS (\r\n  SELECT\r\n    c.id,\r\n    c.id_empresa,\r\n    c.id_empresa_cuenta_bancaria\r\n  FROM public.tb_caja_operativa c\r\n  WHERE c.id = p_id_caja\r\n    AND (p_id_empresa IS NULL OR c.id_empresa = p_id_empresa)\r\n    AND (\r\n      p_id_empresa_cuenta_bancaria IS NULL\r\n      OR c.id_empresa_cuenta_bancaria = p_id_empresa_cuenta_bancaria\r\n    )\r\n), operaciones AS (\r\n  SELECT op.*\r\n  FROM public.tb_operacion_proceso op\r\n  JOIN caja c\r\n    ON c.id_empresa = op.id_empresa_ingreso\r\n   AND c.id_empresa_cuenta_bancaria = op.id_empresa_cuenta_ingreso\r\n  WHERE COALESCE(op.id_estado, 0) <> 10\r\n    AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) <> 'ELIMINADO'\r\n    AND UPPER(BTRIM(COALESCE(op.tipo_servicio, ''))) = 'EFECTIVIZACION'\r\n    AND COALESCE(op.flag_retenido, false) = false\r\n    AND UPPER(BTRIM(COALESCE(op.tipo_flujo_pago_deuda, ''))) NOT IN (\r\n      'DIRECTO_CAJA', 'RETORNO', 'RETORNO_DIRECTO'\r\n    )\r\n    AND (\r\n      (\r\n        p_id_caja_cierre IS NULL\r\n        AND op.id_caja_cierre_ingreso IS NULL\r\n        AND (\r\n          op.id_caja_cierre IS NULL\r\n          OR COALESCE(op.flag_derivado, false) = true\r\n        )\r\n      )\r\n      OR (\r\n        p_id_caja_cierre IS NOT NULL\r\n        AND (\r\n          op.id_caja_cierre = p_id_caja_cierre\r\n          OR op.id_caja_cierre_ingreso = p_id_caja_cierre\r\n          OR op.id_caja_cierre_salida = p_id_caja_cierre\r\n          -- A reintento/reapertura puede dejar la operacion con el ID de\r\n          -- otro cierre del mismo dia. La consulta historica del frontend\r\n          -- es por fecha, por lo que conservamos esas operaciones.\r\n          OR EXISTS (\r\n            SELECT 1\r\n            FROM public.tb_caja_operativa_cierre ch\r\n            WHERE ch.id = p_id_caja_cierre\r\n              AND ch.id_caja = p_id_caja\r\n              AND op.fecha_caja_cierre IS NOT NULL\r\n              AND (op.fecha_caja_cierre AT TIME ZONE 'America/Lima')::date =\r\n                  (ch.fecha_cierre AT TIME ZONE 'America/Lima')::date\r\n          )\r\n        )\r\n      )\r\n    )\r\n), metricas AS (\r\n  SELECT\r\n    COALESCE(SUM(CASE\r\n      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')\r\n      THEN COALESCE(op.monto_deposito_cliente, 0)\r\n      ELSE 0\r\n    END), 0)::numeric AS caja_recaudacion,\r\n    COALESCE(SUM(CASE\r\n      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')\r\n      THEN COALESCE(op.monto_deposito_cliente, 0)\r\n        - COALESCE(op.monto_transferencia_cliente, 0)\r\n        - COALESCE(op.resultado_comision_banco_ingreso, 0)\r\n        - COALESCE(op.resultado_comision_banco_salida, 0)\r\n      ELSE 0\r\n    END), 0)::numeric AS ganancias,\r\n    COALESCE(SUM(CASE\r\n      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'\r\n       AND COALESCE(op.monto_transferencia_cliente, 0) > 0\r\n      THEN COALESCE(op.monto_transferencia_cliente, 0)\r\n      ELSE 0\r\n    END), 0)::numeric AS salidas,\r\n    (\r\n      COALESCE(SUM(CASE\r\n        WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) IN ('PENDIENTE', 'PAGADO')\r\n        THEN COALESCE(op.resultado_comision_banco_ingreso, 0)\r\n        ELSE 0\r\n      END), 0)\r\n      + COALESCE(SUM(CASE\r\n        WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'\r\n        THEN COALESCE(op.resultado_comision_banco_salida, 0)\r\n        ELSE 0\r\n      END), 0)\r\n    )::numeric AS gastos_operacionales,\r\n    COALESCE(SUM(CASE\r\n      WHEN UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) NOT IN (\r\n        'ELIMINADO', 'PAGADO', 'PROCESADO', 'DEVUELTO', 'RECHAZADO'\r\n      )\r\n       AND COALESCE(op.monto_transferencia_cliente, 0) > 0\r\n      THEN COALESCE(op.monto_transferencia_cliente, 0)\r\n      ELSE 0\r\n    END), 0)::numeric AS pendiente_transferencia,\r\n    COUNT(*) FILTER (\r\n      WHERE UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'\r\n        AND COALESCE(op.monto_transferencia_cliente, 0) > 0\r\n    )::integer AS total_transferencia\r\n  FROM operaciones op\r\n), empresas AS (\r\n  SELECT COALESCE(\r\n    jsonb_agg(\r\n      jsonb_build_object(\r\n        'empresa', empresa,\r\n        'cuenta', cuenta,\r\n        'monto', monto\r\n      )\r\n      ORDER BY empresa, cuenta\r\n    ),\r\n    '[]'::jsonb\r\n  ) AS empresas_derivadas\r\n  FROM (\r\n    SELECT\r\n      COALESCE(NULLIF(BTRIM(op.nombre_empresa_salida), ''), '-') AS empresa,\r\n      COALESCE(NULLIF(BTRIM(op.nombre_banco_empresa_cuenta_salida), ''), '-') AS cuenta,\r\n      SUM(COALESCE(op.monto_transferencia_cliente, 0))::numeric AS monto\r\n    FROM operaciones op\r\n    WHERE op.flag_derivado = true\r\n      AND UPPER(BTRIM(COALESCE(op.nombre_estado, ''))) = 'PAGADO'\r\n      AND COALESCE(op.monto_transferencia_cliente, 0) > 0\r\n    GROUP BY\r\n      COALESCE(NULLIF(BTRIM(op.nombre_empresa_salida), ''), '-'),\r\n      COALESCE(NULLIF(BTRIM(op.nombre_banco_empresa_cuenta_salida), ''), '-')\r\n  ) grouped\r\n)\r\nSELECT jsonb_build_object(\r\n  'caja_recaudacion', metricas.caja_recaudacion,\r\n  'ganancias', metricas.ganancias,\r\n  'salidas', metricas.salidas,\r\n  'gastos_operacionales', metricas.gastos_operacionales,\r\n  'pendiente_transferencia', metricas.pendiente_transferencia,\r\n  'empresas_derivadas', empresas.empresas_derivadas,\r\n  'total_transferencia', metricas.total_transferencia\r\n)\r\nFROM metricas\r\nCROSS JOIN empresas;\r\n$function$\n"
+    },
+    {
+      "proname": "f_post_tb_caja_operativa_cierre_ruta",
+      "args": "p_rutas character varying[], p_id_usuario bigint DEFAULT NULL::bigint",
+      "definition": "CREATE OR REPLACE FUNCTION public.f_post_tb_caja_operativa_cierre_ruta(p_rutas character varying[], p_id_usuario bigint DEFAULT NULL::bigint)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\r\nDECLARE\r\n  v_caja record;\r\n  v_cierre jsonb;\r\n  v_cierres jsonb := '[]'::jsonb;\r\n  v_cajas_cerradas integer := 0;\r\n  v_cajas_idempotentes integer := 0;\r\n  v_rutas_cierre character varying[];\r\nBEGIN\r\n  IF COALESCE(array_length(p_rutas, 1), 0) = 0 THEN\r\n    RETURN jsonb_build_object('error', 'No se especificaron rutas para cerrar.');\r\n  END IF;\r\n\r\n  -- Interbank y SafetyPay comparten el mismo espacio operativo en frontend.\r\n  -- Esto mantiene compatibles a clientes antiguos que envien solo Interbank.\r\n  SELECT ARRAY_AGG(ruta ORDER BY ruta)\r\n  INTO v_rutas_cierre\r\n  FROM (\r\n    SELECT DISTINCT LOWER(BTRIM(ruta))::character varying AS ruta\r\n    FROM unnest(p_rutas) AS rutas(ruta)\r\n    WHERE NULLIF(BTRIM(ruta), '') IS NOT NULL\r\n\r\n    UNION\r\n\r\n    SELECT 'safetypay'::character varying\r\n    WHERE EXISTS (\r\n      SELECT 1\r\n      FROM unnest(p_rutas) AS rutas(ruta)\r\n      WHERE LOWER(BTRIM(ruta)) = 'interbank'\r\n    )\r\n  ) rutas_normalizadas;\r\n\r\n  FOR v_caja IN\r\n    SELECT c.id AS id_caja\r\n    FROM public.tb_caja_operativa c\r\n    JOIN public.tb_ruta_operacion_caja rc\r\n      ON rc.id_empresa = c.id_empresa\r\n     AND rc.id_empresa_cuenta_bancaria = c.id_empresa_cuenta_bancaria\r\n    WHERE c.id_estado = 1\r\n      AND rc.id_estado = 1\r\n      AND LOWER(BTRIM(rc.ruta)) IN (\r\n        SELECT LOWER(BTRIM(ruta))\r\n        FROM unnest(v_rutas_cierre) AS rutas(ruta)\r\n      )\r\n    GROUP BY c.id\r\n    ORDER BY c.id\r\n  LOOP\r\n    v_cierre := public.f_post_tb_caja_operativa_cierre(\r\n      p_id_caja := v_caja.id_caja,\r\n      p_id_usuario := p_id_usuario,\r\n      p_kpi_snapshot := NULL\r\n    );\r\n\r\n    IF v_cierre ? 'error' THEN\r\n      RAISE EXCEPTION 'No se pudo cerrar la caja %: %', v_caja.id_caja, v_cierre->>'error';\r\n    END IF;\r\n\r\n    v_cierres := v_cierres || jsonb_build_array(v_cierre);\r\n    v_cajas_cerradas := v_cajas_cerradas + 1;\r\n    IF COALESCE((v_cierre->>'idempotente')::boolean, false) THEN\r\n      v_cajas_idempotentes := v_cajas_idempotentes + 1;\r\n    END IF;\r\n  END LOOP;\r\n\r\n  IF v_cajas_cerradas = 0 THEN\r\n    RETURN jsonb_build_object(\r\n      'error', 'No existen cajas operativas activas para las rutas indicadas.'\r\n    );\r\n  END IF;\r\n\r\n  RETURN jsonb_build_object(\r\n    'rutas', to_jsonb(v_rutas_cierre),\r\n    'cajas_cerradas', v_cajas_cerradas,\r\n    'cajas_idempotentes', v_cajas_idempotentes,\r\n    'cierres', v_cierres\r\n  );\r\nEND;\r\n$function$\n"
+    }
+  ],
+  "boxes": [
+    {
+      "ruta": "safetypay",
+      "id": "23",
+      "id_empresa": "14",
+      "id_empresa_cuenta_bancaria": "24",
+      "saldo_inicial": "0",
+      "saldo_actual": "0",
+      "total_recaudado": "0",
+      "ingresos": "0",
+      "ingresos_retenido": "0",
+      "gastos": "0",
+      "ganancia": "0",
+      "ganancia_retenido": "0",
+      "salida": "0",
+      "operaciones": 0,
+      "flag_retencion": true,
+      "id_estado": "1",
+      "id_usuario": "8",
+      "fecha_apertura": "2026-10-21T03:30:00.215Z",
+      "fecha_registro": "2026-07-24T16:06:35.857Z",
+      "saldo_total": "0",
+      "fuera_horario": "0",
+      "empresa": "SafetyPay"
+    }
+  ],
+  "tables": [
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "id",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "id_caja",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "id_empresa",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "id_empresa_cuenta_bancaria",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "saldo_inicial",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "saldo_actual",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "total_recaudado",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "ingresos",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "ingresos_retenido",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "gastos",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "ganancia",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "ganancia_retenido",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "salida",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "operaciones",
+      "data_type": "integer"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "id_estado",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "id_usuario",
+      "data_type": "bigint"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "fecha_apertura",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "fecha_cierre",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "kpi_snapshot",
+      "data_type": "jsonb"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "fecha_registro",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "saldo_total",
+      "data_type": "numeric"
+    },
+    {
+      "table_name": "tb_caja_operativa_cierre",
+      "column_name": "fuera_horario",
+      "data_type": "numeric"
+    }
+  ]
+}

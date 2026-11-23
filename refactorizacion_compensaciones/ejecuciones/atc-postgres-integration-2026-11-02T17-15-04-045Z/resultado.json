@@ -1,0 +1,101 @@
+{
+  "engine": "PostgreSQL desarrollo real",
+  "transaction": "ROLLBACK verificado",
+  "production": false,
+  "payrollWrites": false,
+  "listaRole": "authenticated con JWT ATC; motor/helper como propietario",
+  "definitions": [
+    {
+      "proname": "f_private_compensacion_liquidacion_simular",
+      "huella": "86a4b154f904e176b2955ff18ed165a8"
+    },
+    {
+      "proname": "f_get_compensacion_clientes_nuevos",
+      "huella": "11882cda48603fcbd2777d925b5091f2"
+    },
+    {
+      "proname": "f_private_compensacion_cliente_nuevo_operacion_estado",
+      "huella": "ab38a7a19c201faceec09ebbf3c1a64d"
+    }
+  ],
+  "cron": [
+    {
+      "jobid": "7",
+      "active": true
+    }
+  ],
+  "tests": [
+    {
+      "name": "POS: pendiente, pagado y reversa",
+      "ok": true,
+      "helper": "Pagado",
+      "lista": "BONO_HABILITADO",
+      "importe": 0.7
+    },
+    {
+      "name": "LINK_WEB: pendiente, pagado y reversa",
+      "ok": true,
+      "helper": "Pagado",
+      "lista": "BONO_HABILITADO",
+      "importe": 0.7
+    },
+    {
+      "name": "EFECTIVIZACION: pendiente, pagado y reversa",
+      "ok": true,
+      "helper": "Pagado",
+      "lista": "BONO_HABILITADO",
+      "importe": 0.7
+    },
+    {
+      "name": "segunda operacion pagada no duplica captacion",
+      "ok": true,
+      "helper": "Pagado",
+      "lista": "BONO_HABILITADO",
+      "importe": 0.7
+    },
+    {
+      "name": "168 horas inclusivas aun consultando despues del vencimiento",
+      "ok": true,
+      "helper": "Pagado",
+      "lista": "BONO_HABILITADO",
+      "importe": 0.7
+    },
+    {
+      "name": "168 horas mas un segundo no habilita",
+      "ok": true,
+      "helper": "Pagado",
+      "lista": "BLOQUEADO",
+      "importe": null
+    },
+    {
+      "name": "vencido sin pago elegible",
+      "ok": true,
+      "helper": "PENDIENTE",
+      "lista": "BLOQUEADO",
+      "importe": null
+    },
+    {
+      "name": "PAGADO sin fecha exige revision y no da comision",
+      "ok": true,
+      "helper": "PAGADO",
+      "lista": "EN_REVISION",
+      "importe": null
+    },
+    {
+      "name": "Pago Deuda: retorno excluido, banco final exige comision completa, reversa cobro",
+      "ok": true,
+      "helper": "Pagado",
+      "lista": "BONO_HABILITADO",
+      "importe": 0.7
+    },
+    {
+      "name": "authenticated sin acceso directo al worker ni helper privado",
+      "ok": true
+    }
+  ],
+  "limitations": [
+    "Fixtures directos con constraints; no RPC de pago bancario ni UI",
+    "No ejecuta worker remoto ni instala 78/79",
+    "Secuencias de triggers pueden avanzar aun con rollback"
+  ]
+}

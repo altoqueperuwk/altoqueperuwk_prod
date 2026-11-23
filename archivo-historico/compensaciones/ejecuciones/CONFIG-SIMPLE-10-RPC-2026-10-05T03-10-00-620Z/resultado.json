@@ -1,0 +1,78 @@
+{
+  "environment": "development",
+  "checks": [
+    "rpc_2_iniciadas_antes_de_liberar",
+    "rpc_2_solo_una_aprobacion",
+    "rpc_2_duplicados_rechazados",
+    "rpc_2_importe_unico_persistido",
+    "rpc_2_declaracion_fallida_revertida",
+    "rpc_6_iniciadas_antes_de_liberar",
+    "rpc_6_solo_una_aprobacion",
+    "rpc_6_duplicados_rechazados",
+    "rpc_6_importe_unico_persistido",
+    "rpc_6_declaracion_fallida_revertida"
+  ],
+  "races": [
+    {
+      "month": "2028-02",
+      "count": 2,
+      "blocked": 2,
+      "results": [
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 874
+        },
+        {
+          "approved": true,
+          "elapsedMs": 752
+        }
+      ]
+    },
+    {
+      "month": "2028-03",
+      "count": 6,
+      "blocked": 6,
+      "results": [
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 848
+        },
+        {
+          "approved": true,
+          "elapsedMs": 727
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 858
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 869
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 885
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 842
+        }
+      ]
+    }
+  ],
+  "fixturesCommitted": true,
+  "cleaned": true,
+  "status": "passed"
+}

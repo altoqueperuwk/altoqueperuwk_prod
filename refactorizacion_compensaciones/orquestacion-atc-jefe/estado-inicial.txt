@@ -1,0 +1,630 @@
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M backend/CONTEXTO_GENERAL_BACKEND.md
+ M backend/backend_implementacion/00.indice_backend_implementacion.md
+ M backend/backend_implementacion/01.core_catalogos_permisos.sql
+ M backend/backend_implementacion/02.core_clientes_servicios_empresas_reglas.sql
+ M backend/backend_implementacion/03.operacion_proceso_y_excel.sql
+ M backend/backend_implementacion/04.pago_deuda.sql
+ M backend/backend_implementacion/05.ruta_operacion_y_cajas.sql
+ M backend/backend_implementacion/07.limpieza_operaciones_global.sql
+ M backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql
+ M backend/backend_implementacion/11.operaciones_asistidas_pos_linkpago.sql
+ M backend/backend_implementacion/12.recaudacion_cortes_abonos.sql
+ M backend/backend_implementacion/15.dashboard_metricas_servicios_operativos.sql
+ M backend/backend_implementacion/17.compensaciones_personal_configuracion.sql
+ M backend/backend_implementacion/18.compensaciones_asistencia_evidencias.sql
+ M backend/backend_implementacion/19.compensaciones_liquidaciones_cierres_reportes.sql
+ M backend/backend_implementacion/20.compensaciones_seguridad_personal_funciones.sql
+ M backend/backend_implementacion/21.compensaciones_asignaciones_cuentas_funciones.sql
+ M backend/backend_implementacion/22.compensaciones_matriz_funciones.sql
+ M backend/backend_implementacion/23.compensaciones_metas_excepciones_penalidades_funciones.sql
+ M backend/backend_implementacion/25.compensaciones_asistencia_importacion_funciones.sql
+ M backend/backend_implementacion/26.compensaciones_asistencia_correcciones_funciones.sql
+ M backend/backend_implementacion/27.compensaciones_evidencias_funciones.sql
+ M backend/backend_implementacion/28.compensaciones_referidos_funciones.sql
+ M backend/backend_implementacion/29.compensaciones_incidencias_funciones.sql
+ M backend/backend_implementacion/30.compensaciones_preliquidacion_funciones.sql
+ M backend/backend_implementacion/31.compensaciones_aprobaciones_pagos_funciones.sql
+ M backend/backend_implementacion/32.compensaciones_cierres_ajustes_funciones.sql
+ M backend/backend_implementacion/33.compensaciones_reportes_exportaciones_funciones.sql
+ M backend/backend_implementacion/34.compensaciones_validacion_integral_funciones.sql
+ M backend/backend_pruebas/15.validar_metricas_servicios_operativos.sql
+ M backend/documentacion_funcional/00_orden_de_lectura.md
+ M backend/documentacion_funcional/01_sistema_tablas_core_y_patron_crud.md
+ M backend/documentacion_funcional/02_operaciones_vision_general.md
+ M backend/documentacion_funcional/03_operaciones_efectivizacion_bancaria.md
+ M backend/documentacion_funcional/04_operaciones_efectivizacion_asistida.md
+ M backend/documentacion_funcional/05_operaciones_pago_deuda.md
+ M backend/documentacion_funcional/08_reportes_contrato_futuro.md
+ M backend/documentacion_funcional/28_operaciones_flujo_negocio_actual.md
+ M backend/documentacion_funcional/29_operaciones_frontend_interaccion_actual.md
+ M backend/documentacion_funcional/30_operaciones_pruebas_retenciones_y_cierres.md
+ M backend/documentacion_funcional/32_operaciones_descarga_reportes.md
+ M backend/documentacion_funcional/33_manual_global_operaciones_pago_deuda_safetypay.md
+ M backend/documentacion_funcional/34_cajas_operativas_modal_y_cierre.md
+ M backend/documentacion_funcional/36_mapa_funcional_vigente_2026-09.md
+ M backend/documentacion_funcional/37_unificacion_cierre_historico_bandejas_reportes.md
+ M backend/documentacion_funcional/38_creacion_usuarios_supabase_auth.md
+ M backend/documentacion_funcional/39_sistema_compensaciones_bonos_penalidades.md
+ M backend/documentacion_funcional/40_metricas_kpi_operaciones_bancarias.md
+ M backend/documentacion_funcional/41_propuesta_dashboard_historicos_estadisticas_bancarias.md
+ M backend/documentacion_funcional/42_metricas_servicios_operativos.md
+ M backend/documentacion_funcional/43_especificacion_tecnica_metricas_servicios_operativos.md
+ M backend/documentacion_funcional/44_levantamiento_legacy_compensaciones.md
+ M backend/documentacion_funcional/45_levantamiento_legacy_menu_personal.md
+ M backend/documentacion_funcional/46_levantamiento_legacy_menu_operaciones.md
+ M backend/documentacion_funcional/47_levantamiento_legacy_menu_control.md
+ M backend/documentacion_funcional/48_levantamiento_legacy_matriz_madre_y_reportes.md
+ M backend/documentacion_funcional/49_plan_trabajo_compensaciones_integrado.md
+ M backend/documentacion_funcional/53_plan_bandeja_observaciones_operativas.md
+ D backend/hueso_cash_s_a_bcp_06092026(6).xlsx
+ D implementacion_esquema/ESQUEMA_9.md
+ D implementacion_esquema/gemini-code-1789349311096.md
+ D implementacion_reportes/cascaron_reporte_cierre_excel_hoja1_linea_total_normal.html
+ D implementacion_reportes/hueso_cash_s_a_bcp_28072026.xlsx
+ D implementacion_reportes/reporte_cierre_caja_A4_vertical_linea_total_normal.html
+ M package-lock.json
+ M package.json
+ D sesion_chat/chat_codex_gpt.md
+ D sesion_chat/refactorizacion_logica_abonos.md
+ M src/components/application/app-layout.tsx
+ M src/components/application/app-navigation/base-components/nav-item.tsx
+ M src/components/application/app-navigation/base-components/nav-list.tsx
+ M src/components/application/app-navigation/config.ts
+ M src/components/application/breadcrumb.tsx
+ M src/components/application/date-picker/basic-date-picker.tsx
+ M src/components/application/file-upload/file-upload-base.tsx
+ M src/components/application/sidebar-navigation.tsx
+ M src/components/base/badges/badges.tsx
+ M src/components/base/buttons/button.tsx
+ M src/components/base/input/input.tsx
+ M src/components/shared/data-table.tsx
+ M src/components/shared/filter-bar.tsx
+ M src/features/atencion/cliente/atencion-cliente-page.tsx
+ M src/features/compensaciones/asistencia/asistencia-correction-modal.tsx
+ M src/features/compensaciones/asistencia/asistencia-excel-parser.test.ts
+ M src/features/compensaciones/asistencia/asistencia-excel-parser.ts
+ M src/features/compensaciones/asistencia/asistencia-page.tsx
+ M src/features/compensaciones/asistencia/asistencia-upload-modal.tsx
+ M src/features/compensaciones/asistencia/asistencia.service.ts
+ M src/features/compensaciones/asistencia/asistencia.types.ts
+ M src/features/compensaciones/asistencia/solicitud-resolver-modal.tsx
+ M src/features/compensaciones/cierres/ajuste-popup.tsx
+ M src/features/compensaciones/cierres/cierre-detail-modal.tsx
+ M src/features/compensaciones/cierres/cierres-page.tsx
+ M src/features/compensaciones/cierres/cierres.service.ts
+ M src/features/compensaciones/cierres/cierres.types.ts
+ M src/features/compensaciones/colaboradores/asignacion-popup.tsx
+ D src/features/compensaciones/colaboradores/colaborador-detail-drawer.tsx
+ M src/features/compensaciones/colaboradores/colaborador-popup.tsx
+ M src/features/compensaciones/colaboradores/colaboradores-page.tsx
+ M src/features/compensaciones/colaboradores/colaboradores.service.ts
+ M src/features/compensaciones/colaboradores/colaboradores.types.ts
+ M src/features/compensaciones/colaboradores/cuenta-pago-popup.tsx
+ M src/features/compensaciones/configuracion/configuracion-page.tsx
+ M src/features/compensaciones/configuracion/configuracion-popup.tsx
+ M src/features/compensaciones/configuracion/configuracion.service.ts
+ M src/features/compensaciones/configuracion/configuracion.types.ts
+ M src/features/compensaciones/evidencias/evidencia-detail-modal.tsx
+ M src/features/compensaciones/evidencias/evidencia-popup.tsx
+ M src/features/compensaciones/evidencias/evidencias-page.tsx
+ M src/features/compensaciones/evidencias/evidencias.service.ts
+ M src/features/compensaciones/evidencias/evidencias.types.ts
+ M src/features/compensaciones/incidencias/incidencia-detail-modal.tsx
+ M src/features/compensaciones/incidencias/incidencia-popup.tsx
+ M src/features/compensaciones/incidencias/incidencias-page.tsx
+ M src/features/compensaciones/incidencias/incidencias.service.ts
+ M src/features/compensaciones/incidencias/incidencias.types.ts
+ M src/features/compensaciones/liquidaciones/liquidacion-detail-modal.tsx
+ M src/features/compensaciones/liquidaciones/liquidaciones-page.tsx
+ M src/features/compensaciones/liquidaciones/liquidaciones.service.ts
+ M src/features/compensaciones/liquidaciones/liquidaciones.types.ts
+ M src/features/compensaciones/reportes/reportes-export.ts
+ M src/features/compensaciones/reportes/reportes-page.tsx
+ M src/features/compensaciones/resumen/compensaciones-resumen-page.tsx
+ M src/features/operaciones/efectivizacion/asistida/components/asistida-operational-board.tsx
+ M src/features/operaciones/efectivizacion/asistida/hooks/use-cliente-lookup.ts
+ M src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx
+ M src/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs.tsx
+ M src/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial.tsx
+ M src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts
+ M src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.ts
+ M src/features/operaciones/efectivizacion/bancaria/pages/bancaria-page.tsx
+ M src/features/operaciones/efectivizacion/bancaria/utils/saldo-banco.ts
+ M src/features/operaciones/efectivizacion/shared/components/compact-table-primitives.tsx
+ M src/features/operaciones/efectivizacion/shared/components/operacion-confirm-modal.tsx
+ M src/features/operaciones/efectivizacion/shared/components/operation-table.tsx
+ M src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.ts
+ M src/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service.ts
+ M src/features/operaciones/efectivizacion/shared/types/operaciones.types.ts
+ M src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
+ M src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
+ M src/features/operaciones/pago-deuda/services/pago-deuda.service.ts
+ M src/features/reportes/metricas-bancarias/servicios/metricas-pago-deuda-page.tsx
+ M src/features/reportes/metricas-bancarias/servicios/metricas-servicio.service.ts
+ M src/features/reportes/metricas-bancarias/servicios/metricas-servicio.types.ts
+ M src/features/reportes/services/reporte-cierre-caja-download.tsx
+ M src/features/reportes/services/reporte-cierre-caja.service.test.ts
+ M src/features/sistema/permiso-usuario/permiso-usuario-tree-popup.tsx
+ M src/main.tsx
+ M src/pages/home-page.tsx
+ M src/providers/auth-provider.tsx
+ M src/providers/session-cache-provider.tsx
+ M src/services/permiso-usuario.service.ts
+ M src/styles/globals.css
+ M src/types/html2pdf.d.ts
+ M vite.config.ts
+?? .claude/
+?? .ignore
+?? PROMPT_COMPLETAR_LECTURA_COMPENSACIONES.md
+?? PROMPT_CONFIGURAR_SQL_DESARROLLO.md
+?? PROMPT_LECTURA_GENERAL_PROYECTO.md
+?? archivo-historico/
+?? backend/backend_implementacion/100.compensaciones_captaciones_conceptos_referidos.sql
+?? backend/backend_implementacion/101.compensaciones_nombres_conceptos.sql
+?? backend/backend_implementacion/102.compensaciones_llamadas_sin_evidencia_obligatoria.sql
+?? backend/backend_implementacion/103.compensaciones_revision_directa.sql
+?? backend/backend_implementacion/104.compensaciones_tarjetas_archivos_privados.sql
+?? backend/backend_implementacion/105.compensaciones_colaborador_usuario_cuentas.sql
+?? backend/backend_implementacion/106.compensaciones_colaboradores_resumen.sql
+?? backend/backend_implementacion/107.compensaciones_periodo_automatico.sql
+?? backend/backend_implementacion/108.compensaciones_dashboard_tardanza.sql
+?? backend/backend_implementacion/109.compensaciones_equipo_visible_sede.sql
+?? backend/backend_implementacion/110.compensaciones_jefatura_alcance_pdf.sql
+?? backend/backend_implementacion/111.compensaciones_jefatura_caza_errores.sql
+?? backend/backend_implementacion/112.compensaciones_caza_errores_sin_evidencia.sql
+?? backend/backend_implementacion/113.compensaciones_hallazgos_rutas_directas.sql
+?? backend/backend_implementacion/114.compensaciones_hallazgos_registro_reintento.sql
+?? backend/backend_implementacion/115.compensaciones_jefatura_seguimiento_expediente.sql
+?? backend/backend_implementacion/116.compensaciones_calidad_diaria_cuota_configuracion.sql
+?? backend/backend_implementacion/117.compensaciones_queja_tardia_excepcion_independencia.sql
+?? backend/backend_implementacion/118.compensaciones_tolerancia_tardanza_por_cargo.sql
+?? backend/backend_implementacion/119.compensaciones_calificacion_comunidades_elegibles.sql
+?? backend/backend_implementacion/120.compensaciones_innovacion_jefe_importe_variable.sql
+?? backend/backend_implementacion/121.compensaciones_liderazgo_mes_actual.sql
+?? backend/backend_implementacion/122.compensaciones_chats_dni.sql
+?? backend/backend_implementacion/123.compensaciones_tolerancia_cero_digital.sql
+?? backend/backend_implementacion/124.compensaciones_incidencias_equipo_jefe.sql
+?? backend/backend_implementacion/125.compensaciones_incidencias_equipo_filtros.sql
+?? backend/backend_implementacion/126.compensaciones_incidencias_personal_sin_enlace.sql
+?? backend/backend_implementacion/127.compensaciones_registro_nuevo_filtros_separados.sql
+?? backend/backend_implementacion/128.compensaciones_referidos_busqueda_documento_exacto.sql
+?? backend/backend_implementacion/129.compensaciones_llamadas_busqueda_documento_exacto.sql
+?? backend/backend_implementacion/130.compensaciones_tarjetas_busqueda_documento_exacto.sql
+?? backend/backend_implementacion/131.compensaciones_incidencias_equipo_documento_exacto.sql
+?? backend/backend_implementacion/29.compensaciones_liderazgo_automatico.sql
+?? backend/backend_implementacion/35.compensaciones_calificaciones_publicas.sql
+?? backend/backend_implementacion/36.compensaciones_calificaciones_administracion.sql
+?? backend/backend_implementacion/37.compensaciones_llamadas_roles.sql
+?? backend/backend_implementacion/38.compensaciones_referidos_operaciones_consulta.sql
+?? backend/backend_implementacion/39.compensaciones_referidos_reversion.sql
+?? backend/backend_implementacion/40.compensaciones_puntualidad_automatica.sql
+?? backend/backend_implementacion/41.compensaciones_menu_permisos_alineacion.sql
+?? backend/backend_implementacion/42.compensaciones_atc_perfil_permisos.sql
+?? backend/backend_implementacion/43.compensaciones_atc_bonos_seguimiento.sql
+?? backend/backend_implementacion/44.compensaciones_atenciones.sql
+?? backend/backend_implementacion/45.compensaciones_tiktok_evidencia_storage.sql
+?? backend/backend_implementacion/46.compensaciones_colaborador_mes_seleccion.sql
+?? backend/backend_implementacion/47.compensaciones_atenciones_safetypay_auto.sql
+?? backend/backend_implementacion/48.compensaciones_safetypay_registro_atc.sql
+?? backend/backend_implementacion/49.compensaciones_atc_retirar_incidencias.sql
+?? backend/backend_implementacion/50.compensaciones_llamadas_contacto.sql
+?? backend/backend_implementacion/51.seguridad_catalogos_usuario_admin.sql
+?? backend/backend_implementacion/52.compensaciones_atc_conceptos_trazabilidad.sql
+?? backend/backend_implementacion/53.compensaciones_safetypay_panel_sede.sql
+?? backend/backend_implementacion/54.compensaciones_safetypay_edicion_pendiente.sql
+?? backend/backend_implementacion/55.compensaciones_clientes_nuevos_atc.sql
+?? backend/backend_implementacion/56.compensaciones_cliente_nuevo_edicion.sql
+?? backend/backend_implementacion/57.compensaciones_cliente_nuevo_operacion_final.sql
+?? backend/backend_implementacion/58.compensaciones_tiktok_clientes_seguimiento.sql
+?? backend/backend_implementacion/59.compensaciones_mis_bonos_descuentos.sql
+?? backend/backend_implementacion/60.compensaciones_atc_alcance_personal.sql
+?? backend/backend_implementacion/61.compensaciones_liquidaciones_admin.sql
+?? backend/backend_implementacion/62.compensaciones_calificaciones_operaciones.sql
+?? backend/backend_implementacion/63.compensaciones_jefatura.sql
+?? backend/backend_implementacion/64.compensaciones_jefatura_permisos.sql
+?? backend/backend_implementacion/65.compensaciones_jefatura_descuentos.sql
+?? backend/backend_implementacion/66.compensaciones_facturacion.sql
+?? backend/backend_implementacion/67.compensaciones_facturacion_auditoria.sql
+?? backend/backend_implementacion/68.compensaciones_facturacion_permisos.sql
+?? backend/backend_implementacion/69.compensaciones_facturacion_descuentos.sql
+?? backend/backend_implementacion/70.compensaciones_meta_sede_chats.sql
+?? backend/backend_implementacion/71.compensaciones_meta_sede_revision.sql
+?? backend/backend_implementacion/72.compensaciones_liderazgo_seguimiento.sql
+?? backend/backend_implementacion/73.compensaciones_atc_navegacion_consolidada.sql
+?? backend/backend_implementacion/74.compensaciones_clientes_nuevos_motor.sql
+?? backend/backend_implementacion/75.compensaciones_seguimiento_automatico.sql
+?? backend/backend_implementacion/76.compensaciones_dashboard_filtros.sql
+?? backend/backend_implementacion/77.compensaciones_innovacion_implementacion.sql
+?? backend/backend_implementacion/78.compensaciones_trazabilidad_atc.sql
+?? backend/backend_implementacion/79.compensaciones_pancake_adjudicacion.sql
+?? backend/backend_implementacion/80.compensaciones_atc_tiktok_opcion.sql
+?? backend/backend_implementacion/81.compensaciones_atc_innovacion_registro.sql
+?? backend/backend_implementacion/82.compensaciones_jefatura_equipo.sql
+?? backend/backend_implementacion/83.compensaciones_jefatura_registro_personal.sql
+?? backend/backend_implementacion/84.compensaciones_jefatura_supervision_comercial.sql
+?? backend/backend_implementacion/85.compensaciones_jefatura_bonos_propios.sql
+?? backend/backend_implementacion/86.compensaciones_facturacion_auditoria_operativa.sql
+?? backend/backend_implementacion/87.compensaciones_facturacion_bonos_consolidacion.sql
+?? backend/backend_implementacion/88.compensaciones_pagos_accesos_personales.sql
+?? backend/backend_implementacion/89.compensaciones_pagos_actividad_detecciones.sql
+?? backend/backend_implementacion/90.compensaciones_pagos_control_consolidacion.sql
+?? backend/backend_implementacion/91.compensaciones_marketing_accesos_personales.sql
+?? backend/backend_implementacion/92.compensaciones_marketing_campanas_capturas.sql
+?? backend/backend_implementacion/93.compensaciones_marketing_economia_revision.sql
+?? backend/backend_implementacion/94.compensaciones_administracion_accesos_dashboard.sql
+?? backend/backend_implementacion/95.compensaciones_administracion_personal_reglas.sql
+?? backend/backend_implementacion/96.compensaciones_administracion_registros_revision.sql
+?? backend/backend_implementacion/97.compensaciones_administracion_incidencias_auditoria.sql
+?? backend/backend_implementacion/98.compensaciones_administracion_sueldos_cierre.sql
+?? backend/backend_implementacion/99.compensaciones_captacion_revision.sql
+?? backend/backend_migraciones/
+?? backend/backend_pruebas/21.validar_compensaciones_menu_permisos.sql
+?? backend/backend_pruebas/22.validar_bonos_automaticos.sql
+?? backend/backend_pruebas/23.validar_atenciones_safetypay_auto.sql
+?? backend/backend_pruebas/24.validar_safetypay_registro_atc.sql
+?? backend/backend_pruebas/67.facturacion_auditoria.test.mjs
+?? backend/backend_pruebas/73.atc-contexto-live.test.mjs
+?? backend/backend_pruebas/73.validar_atc_permisos_navegacion.sql
+?? backend/backend_pruebas/75.seguimiento-automatico.test.mjs
+?? backend/backend_pruebas/79.pancake-adjudicacion.test.mjs
+?? backend/backend_pruebas/80.atc-tiktok-opcion.test.mjs
+?? backend/backend_pruebas/administracion-bloque-5-integration.cjs
+?? backend/backend_pruebas/atc-bloque-2-integration.cjs
+?? backend/backend_pruebas/atc-postgres-concurrency.cjs
+?? backend/backend_pruebas/atc-postgres-integration.cjs
+?? backend/backend_pruebas/atc-referidos-integration.cjs
+?? backend/backend_pruebas/atc-trazabilidad-integration.cjs
+?? backend/backend_pruebas/clientes-nuevos-atc.test.mjs
+?? backend/backend_pruebas/facturacion-descuentos.test.mjs
+?? backend/backend_pruebas/facturacion-mis-bonos.test.mjs
+?? backend/backend_pruebas/jefatura-descuentos.test.mjs
+?? backend/backend_pruebas/jefatura-resumen-personal.test.mjs
+?? backend/backend_pruebas/safetypay-panel-seguridad.test.mjs
+?? backend/documentacion_funcional/41_linkpago_eliminacion_y_entrega_git.md
+?? backend/documentacion_funcional/42_compensaciones_menu_permisos_alineacion.md
+?? backend/documentacion_funcional/42_incidente_produccion_2026_10_19.md
+?? backend/documentacion_funcional/43_filtros_estados_operaciones_2026_10_19.md
+?? backend/documentacion_funcional/54_matriz_integral_pdf12_legacy_sistema_actual.md
+?? backend/documentacion_funcional/55_refactor_visual_compensaciones.md
+?? backend/documentacion_funcional/56_atencion_cliente_dom_accesos_vistas.md
+?? backend/documentacion_funcional/57_atencion_cliente_implementacion_avance.md
+?? backend/documentacion_funcional/58_atencion_cliente_backend_permisos.md
+?? backend/documentacion_funcional/59_atc_bonos_seguimiento_comprobante.md
+?? backend/documentacion_funcional/60_atenciones_operaciones_pagadas.md
+?? backend/documentacion_funcional/61_atenciones_safetypay_automaticas.md
+?? backend/documentacion_funcional/62_safetypay_registro_desde_meta_atc.md
+?? backend/documentacion_funcional/63_atc_retiro_incidencias.md
+?? backend/documentacion_funcional/64_compensaciones_registro_visible_global.md
+?? backend/documentacion_funcional/65_llamadas_registro_contacto_filtros.md
+?? backend/documentacion_funcional/66_plan_rendimiento_rutas_bancarias.md
+?? backend/documentacion_funcional/67_hotfix_bloqueos_cajas_2026_10_20.md
+?? backend/documentacion_funcional/68_reintento_automatico_pagos_55p03.md
+?? backend/documentacion_funcional/69_homologacion_hotfix_desarrollo_2026_10_20.md
+?? backend/documentacion_funcional/70_linea_base_f5_bcp_800_operaciones.md
+?? backend/documentacion_funcional/71_sql_rendimiento_y_dom_desarrollo.md
+?? backend/documentacion_funcional/72_desacoplamiento_pagos_resumen_kpi.md
+?? backend/documentacion_funcional/73_scroll_virtualizado_bcp.md
+?? backend/documentacion_funcional/74_release_rendimiento_produccion_20261020.md
+?? backend/documentacion_funcional/75_validacion_estados_dom_desarrollo_20261020.md
+?? backend/documentacion_funcional/76_mapa_entrega_estados_frontend_20261020.md
+?? backend/documentacion_funcional/77_match_pago_deuda_concurrencia_desarrollo_20261021.md
+?? backend/documentacion_funcional/78_release_match_produccion_20261021.md
+?? backend/documentacion_funcional/79_diagnostico_kpi_safetypay_produccion_20261021.md
+?? backend/documentacion_funcional/80_plan_politicas_recaudacion_por_cuenta.md
+?? backend/documentacion_funcional/81_filtro_pendientes_pos_bandeja_bancaria_desarrollo.md
+?? backend/documentacion_funcional/82_ganancias_pago_deuda_por_cuenta_receptora_20261023.md
+?? backend/documentacion_funcional/83_match_multiple_pago_deuda_desarrollo_20261028.md
+?? backend/documentacion_funcional/README.md
+?? backend/documentacion_funcional/alcance-personal-atc.md
+?? backend/documentacion_funcional/atc-clientes-nuevos-patch-20261101.md
+?? backend/documentacion_funcional/atc-seguimiento-automatico-20261101.md
+?? backend/documentacion_funcional/auditoria_operaciones_20261107/
+?? backend/documentacion_funcional/bcp_excel_historico_serviprest_desarrollo_20261106.md
+?? backend/documentacion_funcional/calificaciones-operaciones-atc.md
+?? backend/documentacion_funcional/clientes-nuevos-atc.md
+?? backend/documentacion_funcional/compensaciones-estado-vigente.md
+?? backend/documentacion_funcional/facturacion-auditoria-contratos.md
+?? backend/documentacion_funcional/facturacion-cambios-sql.md
+?? backend/documentacion_funcional/facturacion-perfil.md
+?? backend/documentacion_funcional/jefatura-cambios-sql.md
+?? backend/documentacion_funcional/jefatura-descuentos.md
+?? backend/documentacion_funcional/jefatura-resumen-personal.md
+?? backend/documentacion_funcional/jefatura-tienda-implementacion.md
+?? backend/documentacion_funcional/liquidaciones-exclusivas-admin.md
+?? backend/documentacion_funcional/mis-bonos-descuentos.md
+?? backend/documentacion_funcional/pagos-levantamiento-y-decisiones.md
+?? backend/documentacion_funcional/plan_bcp_txt_documento_ocho_digitos_20261104.md
+?? backend/documentacion_funcional/pos_pagado_eliminacion_desarrollo_20261104.md
+?? backend/documentacion_funcional/recaudacion-estado-vigente.md
+?? backend/documentacion_funcional/safetypay-meta-jefatura-chats.md
+?? backend/documentacion_funcional/safetypay-meta-sede-atc.md
+?? backend/documentacion_funcional/safetypay-panel-seguridad-instalacion.md
+?? backend/documentacion_funcional/seguimientos-estado-vigente.md
+?? backend/documentacion_funcional/tiktok-clientes-seguimiento.md
+?? backend/documentacion_funcional/verificacion-y-despliegue-vigentes.md
+?? docs/
+?? refactorizacion_compensaciones/
+?? scripts/
+?? src/components/application/app-layout.test.tsx
+?? src/components/application/app-navigation/base-components/nav-item.test.tsx
+?? src/components/application/app-navigation/base-components/nav-list.test.tsx
+?? src/components/application/date-picker/month-picker.tsx
+?? src/components/shared/alert-center.test.tsx
+?? src/components/shared/alert-center.tsx
+?? src/components/shared/data-table.test.tsx
+?? src/components/shared/inline-alert.tsx
+?? src/components/shared/status-badge.tsx
+?? src/components/shared/validation-alert.tsx
+?? src/features/atencion/mi-enlace-qr/
+?? src/features/compensaciones/administracion/
+?? src/features/compensaciones/asistencia/asistencia-bulk-review.test.ts
+?? src/features/compensaciones/asistencia/asistencia-bulk-review.ts
+?? src/features/compensaciones/asistencia/asistencia-correction-modal.test.tsx
+?? src/features/compensaciones/asistencia/asistencia-correction-values.test.ts
+?? src/features/compensaciones/asistencia/asistencia-correction-values.ts
+?? src/features/compensaciones/asistencia/asistencia-header.tsx
+?? src/features/compensaciones/asistencia/asistencia-huellero-backend.test.ts
+?? src/features/compensaciones/asistencia/asistencia-integral-backend.test.ts
+?? src/features/compensaciones/asistencia/asistencia-page.test.tsx
+?? src/features/compensaciones/asistencia/asistencia-solicitudes-table.test.tsx
+?? src/features/compensaciones/asistencia/asistencia-solicitudes-table.tsx
+?? src/features/compensaciones/asistencia/asistencia-status-badge.test.tsx
+?? src/features/compensaciones/asistencia/asistencia-status-badge.tsx
+?? src/features/compensaciones/asistencia/asistencia-upload-labels.test.tsx
+?? src/features/compensaciones/asistencia/asistencia.service.test.ts
+?? src/features/compensaciones/atenciones/
+?? src/features/compensaciones/bonos-descuentos/
+?? src/features/compensaciones/centro-trabajo/
+?? src/features/compensaciones/chats-dni/
+?? src/features/compensaciones/cierres/ajuste-popup.test.tsx
+?? src/features/compensaciones/cierres/cierre-detail-modal.test.tsx
+?? src/features/compensaciones/cierres/cierre-mes-detalle.test.tsx
+?? src/features/compensaciones/cierres/cierre-mes-detalle.tsx
+?? src/features/compensaciones/cierres/cierres-page.test.tsx
+?? src/features/compensaciones/cierres/cierres.service.test.ts
+?? src/features/compensaciones/colaboradores/colaborador-auth-backend.test.ts
+?? src/features/compensaciones/colaboradores/colaborador-card.test.tsx
+?? src/features/compensaciones/colaboradores/colaborador-card.tsx
+?? src/features/compensaciones/colaboradores/colaborador-ficha-layout.tsx
+?? src/features/compensaciones/colaboradores/colaborador-ficha-popup.test.tsx
+?? src/features/compensaciones/colaboradores/colaborador-ficha-popup.tsx
+?? src/features/compensaciones/colaboradores/colaborador-popup.test.tsx
+?? src/features/compensaciones/colaboradores/colaboradores-page.test.tsx
+?? src/features/compensaciones/colaboradores/colaboradores.service.test.ts
+?? src/features/compensaciones/colaboradores/cuentas-deposito-dialog.tsx
+?? src/features/compensaciones/colaboradores/cuentas-ficha.tsx
+?? src/features/compensaciones/colaboradores/equipos-panel.test.tsx
+?? src/features/compensaciones/colaboradores/equipos-panel.tsx
+?? src/features/compensaciones/colaboradores/plan-operativo.test.ts
+?? src/features/compensaciones/colaboradores/plan-operativo.ts
+?? src/features/compensaciones/configuracion/configuracion-calificaciones.test.tsx
+?? src/features/compensaciones/configuracion/configuracion-calificaciones.tsx
+?? src/features/compensaciones/configuracion/configuracion-comunidades-calificacion.test.tsx
+?? src/features/compensaciones/configuracion/configuracion-comunidades-calificacion.tsx
+?? src/features/compensaciones/configuracion/configuracion-cuota.test.ts
+?? src/features/compensaciones/configuracion/configuracion-cuota.ts
+?? src/features/compensaciones/configuracion/configuracion-operativa.test.tsx
+?? src/features/compensaciones/configuracion/configuracion-operativa.tsx
+?? src/features/compensaciones/configuracion/configuracion-page.test.tsx
+?? src/features/compensaciones/configuracion/configuracion-parametros.test.ts
+?? src/features/compensaciones/configuracion/configuracion-parametros.ts
+?? src/features/compensaciones/configuracion/configuracion-permisos.test.tsx
+?? src/features/compensaciones/configuracion/configuracion-permisos.tsx
+?? src/features/compensaciones/configuracion/configuracion-popup.test.tsx
+?? src/features/compensaciones/configuracion/configuracion-section-heading.tsx
+?? src/features/compensaciones/configuracion/configuracion.service.test.ts
+?? src/features/compensaciones/evidencias/actividad-session.test.tsx
+?? src/features/compensaciones/evidencias/admin-revision-modal.test.tsx
+?? src/features/compensaciones/evidencias/bandejas-operativas.test.tsx
+?? src/features/compensaciones/evidencias/bono-automatico-page.test.tsx
+?? src/features/compensaciones/evidencias/bono-automatico-page.tsx
+?? src/features/compensaciones/evidencias/bono-automatico.service.ts
+?? src/features/compensaciones/evidencias/bono-mes-admin-page.test.tsx
+?? src/features/compensaciones/evidencias/bono-mes-admin-page.tsx
+?? src/features/compensaciones/evidencias/calidad-diaria-panel.tsx
+?? src/features/compensaciones/evidencias/calificacion-actions.test.tsx
+?? src/features/compensaciones/evidencias/calificacion-actions.tsx
+?? src/features/compensaciones/evidencias/calificacion-administracion-backend.test.ts
+?? src/features/compensaciones/evidencias/calificacion-atc-flujo.test.tsx
+?? src/features/compensaciones/evidencias/calificacion-captcha.tsx
+?? src/features/compensaciones/evidencias/calificacion-edge.test.ts
+?? src/features/compensaciones/evidencias/calificacion-enlace.tsx
+?? src/features/compensaciones/evidencias/calificacion-operaciones-modal.test.tsx
+?? src/features/compensaciones/evidencias/calificacion-operaciones-modal.tsx
+?? src/features/compensaciones/evidencias/calificacion-operaciones.service.test.ts
+?? src/features/compensaciones/evidencias/calificacion-operaciones.service.ts
+?? src/features/compensaciones/evidencias/calificacion-publica-backend.test.ts
+?? src/features/compensaciones/evidencias/calificacion-publica-page.tsx
+?? src/features/compensaciones/evidencias/calificacion-publica.service.ts
+?? src/features/compensaciones/evidencias/calificacion-publica.test.tsx
+?? src/features/compensaciones/evidencias/calificacion-validez.tsx
+?? src/features/compensaciones/evidencias/calificaciones-chart.tsx
+?? src/features/compensaciones/evidencias/calificaciones-page.test.tsx
+?? src/features/compensaciones/evidencias/calificaciones-page.tsx
+?? src/features/compensaciones/evidencias/cliente-autocompletar.test.tsx
+?? src/features/compensaciones/evidencias/colaborador-mes-personal-page.tsx
+?? src/features/compensaciones/evidencias/evidencia-columns.tsx
+?? src/features/compensaciones/evidencias/evidencia-compact-detail.test.tsx
+?? src/features/compensaciones/evidencias/evidencia-compact-detail.tsx
+?? src/features/compensaciones/evidencias/evidencia-detail-modal.test.tsx
+?? src/features/compensaciones/evidencias/evidencia-jefatura.test.tsx
+?? src/features/compensaciones/evidencias/evidencia-popup-atc.test.tsx
+?? src/features/compensaciones/evidencias/evidencia-tarifa.test.ts
+?? src/features/compensaciones/evidencias/evidencia-tarifa.ts
+?? src/features/compensaciones/evidencias/evidencias-navigation.test.ts
+?? src/features/compensaciones/evidencias/evidencias-navigation.ts
+?? src/features/compensaciones/evidencias/evidencias-ux-scope.test.tsx
+?? src/features/compensaciones/evidencias/facturacion-auditoria-page.test.tsx
+?? src/features/compensaciones/evidencias/facturacion-auditoria-page.tsx
+?? src/features/compensaciones/evidencias/facturacion-auditoria-route.tsx
+?? src/features/compensaciones/evidencias/facturacion-auditoria.service.test.ts
+?? src/features/compensaciones/evidencias/facturacion-auditoria.service.ts
+?? src/features/compensaciones/evidencias/innovacion-fecha.test.ts
+?? src/features/compensaciones/evidencias/innovacion-fecha.ts
+?? src/features/compensaciones/evidencias/innovacion-implementacion.test.tsx
+?? src/features/compensaciones/evidencias/innovacion-page.test.tsx
+?? src/features/compensaciones/evidencias/innovacion-postgres-tests.mjs
+?? src/features/compensaciones/evidencias/innovacion-propuesta-dialog.test.tsx
+?? src/features/compensaciones/evidencias/innovacion-propuesta-dialog.tsx
+?? src/features/compensaciones/evidencias/innovacion-service.test.ts
+?? src/features/compensaciones/evidencias/jefatura-detalles.test.tsx
+?? src/features/compensaciones/evidencias/liderazgo-detail-dialog.tsx
+?? src/features/compensaciones/evidencias/liderazgo-page.test.tsx
+?? src/features/compensaciones/evidencias/liderazgo-page.tsx
+?? src/features/compensaciones/evidencias/liderazgo.service.ts
+?? src/features/compensaciones/evidencias/llamada-actions.test.tsx
+?? src/features/compensaciones/evidencias/llamada-actions.tsx
+?? src/features/compensaciones/evidencias/llamada-form.tsx
+?? src/features/compensaciones/evidencias/llamada-simple.test.tsx
+?? src/features/compensaciones/evidencias/llamadas-filtros.test.tsx
+?? src/features/compensaciones/evidencias/llamadas-filtros.tsx
+?? src/features/compensaciones/evidencias/llamadas-page-ui.test.tsx
+?? src/features/compensaciones/evidencias/llamadas-roles-backend.test.ts
+?? src/features/compensaciones/evidencias/llamadas-trazabilidad-postgres-tests.mjs
+?? src/features/compensaciones/evidencias/llamadas-trazabilidad.service.test.ts
+?? src/features/compensaciones/evidencias/meta-jefatura.service.test.ts
+?? src/features/compensaciones/evidencias/meta-sede-revision-modal.test.tsx
+?? src/features/compensaciones/evidencias/meta-sede-revision-modal.tsx
+?? src/features/compensaciones/evidencias/meta-sede-revision.service.test.ts
+?? src/features/compensaciones/evidencias/meta-sede-revision.service.ts
+?? src/features/compensaciones/evidencias/operacion-trazabilidad.tsx
+?? src/features/compensaciones/evidencias/otros-bonos-navigation.test.ts
+?? src/features/compensaciones/evidencias/otros-bonos-navigation.ts
+?? src/features/compensaciones/evidencias/otros-bonos-page.test.tsx
+?? src/features/compensaciones/evidencias/otros-bonos-page.tsx
+?? src/features/compensaciones/evidencias/pagos-detecciones-page.test.tsx
+?? src/features/compensaciones/evidencias/pagos-detecciones-page.tsx
+?? src/features/compensaciones/evidencias/pagos-detecciones.service.ts
+?? src/features/compensaciones/evidencias/puntualidad-importacion-backend.test.ts
+?? src/features/compensaciones/evidencias/puntualidad-page.test.tsx
+?? src/features/compensaciones/evidencias/puntualidad-page.tsx
+?? src/features/compensaciones/evidencias/puntualidad.service.ts
+?? src/features/compensaciones/evidencias/referido-bcp.test.tsx
+?? src/features/compensaciones/evidencias/referido-form.tsx
+?? src/features/compensaciones/evidencias/referido-historial.test.tsx
+?? src/features/compensaciones/evidencias/referido-historial.tsx
+?? src/features/compensaciones/evidencias/referido-operaciones.test.tsx
+?? src/features/compensaciones/evidencias/referido-operaciones.tsx
+?? src/features/compensaciones/evidencias/referido-permissions.ts
+?? src/features/compensaciones/evidencias/referido-review.tsx
+?? src/features/compensaciones/evidencias/referido-row-actions.tsx
+?? src/features/compensaciones/evidencias/referido-trazabilidad.tsx
+?? src/features/compensaciones/evidencias/referidos-page.test.tsx
+?? src/features/compensaciones/evidencias/referidos-page.tsx
+?? src/features/compensaciones/evidencias/referidos.service.test.ts
+?? src/features/compensaciones/evidencias/referidos.service.ts
+?? src/features/compensaciones/evidencias/referidos.test.tsx
+?? src/features/compensaciones/evidencias/revision-directa.service.test.ts
+?? src/features/compensaciones/evidencias/safetypay-meta-page.test.tsx
+?? src/features/compensaciones/evidencias/safetypay-meta-page.tsx
+?? src/features/compensaciones/evidencias/safetypay-panel.service.test.ts
+?? src/features/compensaciones/evidencias/safetypay-panel.service.ts
+?? src/features/compensaciones/evidencias/safetypay-pie-chart.tsx
+?? src/features/compensaciones/evidencias/safetypay-registro-backend.test.ts
+?? src/features/compensaciones/evidencias/safetypay-registro.service.test.ts
+?? src/features/compensaciones/evidencias/safetypay-registro.service.ts
+?? src/features/compensaciones/evidencias/safetypay-registro.test.tsx
+?? src/features/compensaciones/evidencias/safetypay-registro.tsx
+?? src/features/compensaciones/evidencias/tablas-operativas.test.tsx
+?? src/features/compensaciones/evidencias/tardanza-personal-page.tsx
+?? src/features/compensaciones/evidencias/tarjeta-adjuntar-popup.tsx
+?? src/features/compensaciones/evidencias/tarjeta-tercero-form.tsx
+?? src/features/compensaciones/evidencias/tarjeta-tercero-simple.test.tsx
+?? src/features/compensaciones/evidencias/tarjetas-evidence.service.ts
+?? src/features/compensaciones/evidencias/tiktok-clientes-page.test.tsx
+?? src/features/compensaciones/evidencias/tiktok-clientes.service.test.ts
+?? src/features/compensaciones/evidencias/tiktok-clientes.service.ts
+?? src/features/compensaciones/evidencias/tiktok-cuota-modal.test.tsx
+?? src/features/compensaciones/evidencias/tiktok-cuota.service.test.ts
+?? src/features/compensaciones/evidencias/tiktok-plazo-backend.test.ts
+?? src/features/compensaciones/incidencias/admin-incidencia-review.test.tsx
+?? src/features/compensaciones/incidencias/caza-errores-form.test.tsx
+?? src/features/compensaciones/incidencias/caza-errores-form.tsx
+?? src/features/compensaciones/incidencias/caza-errores-option-page.tsx
+?? src/features/compensaciones/incidencias/caza-errores-policy.ts
+?? src/features/compensaciones/incidencias/conversacion-proceso-form.tsx
+?? src/features/compensaciones/incidencias/error-registro-form.tsx
+?? src/features/compensaciones/incidencias/hallazgo-expediente-dialog.test.tsx
+?? src/features/compensaciones/incidencias/hallazgo-expediente-dialog.tsx
+?? src/features/compensaciones/incidencias/incidencia-atc.test.tsx
+?? src/features/compensaciones/incidencias/incidencia-columns.tsx
+?? src/features/compensaciones/incidencias/incidencia-equipo-form.test.tsx
+?? src/features/compensaciones/incidencias/incidencia-equipo-form.tsx
+?? src/features/compensaciones/incidencias/incidencia-formulario.test.tsx
+?? src/features/compensaciones/incidencias/incidencia-personal-policy.ts
+?? src/features/compensaciones/incidencias/incidencias-equipo-page.test.tsx
+?? src/features/compensaciones/incidencias/incidencias-equipo-page.tsx
+?? src/features/compensaciones/incidencias/incidencias-page.test.tsx
+?? src/features/compensaciones/incidencias/incidencias.service.test.ts
+?? src/features/compensaciones/incidencias/mal-flujo-safetypay-form.tsx
+?? src/features/compensaciones/incidencias/operaciones-adjuntar-dialog.tsx
+?? src/features/compensaciones/liquidaciones/comprobante-sueldo.test.ts
+?? src/features/compensaciones/liquidaciones/comprobante-sueldo.ts
+?? src/features/compensaciones/liquidaciones/conciliacion-motor-backend.test.ts
+?? src/features/compensaciones/liquidaciones/descuento-personal-facturacion.test.tsx
+?? src/features/compensaciones/liquidaciones/descuento-personal-page.tsx
+?? src/features/compensaciones/liquidaciones/descuento-personal-table.test.tsx
+?? src/features/compensaciones/liquidaciones/descuento-personal-table.tsx
+?? src/features/compensaciones/liquidaciones/finanzas-visuales.test.tsx
+?? src/features/compensaciones/liquidaciones/liquidacion-columns.tsx
+?? src/features/compensaciones/liquidaciones/liquidacion-detail-modal.test.tsx
+?? src/features/compensaciones/liquidaciones/liquidaciones-page.test.tsx
+?? src/features/compensaciones/liquidaciones/liquidaciones.service.test.ts
+?? src/features/compensaciones/liquidaciones/pago-fecha.test.ts
+?? src/features/compensaciones/liquidaciones/pago-fecha.ts
+?? src/features/compensaciones/liquidaciones/sueldo-revision.service.test.ts
+?? src/features/compensaciones/marketing/
+?? src/features/compensaciones/pagos/
+?? src/features/compensaciones/pancake-adjudicacion/
+?? src/features/compensaciones/reportes/conciliacion-inferida.test.ts
+?? src/features/compensaciones/reportes/reporte-columns.tsx
+?? src/features/compensaciones/reportes/reportes-export.test.ts
+?? src/features/compensaciones/reportes/reportes-page.test.tsx
+?? src/features/compensaciones/reportes/reportes-portada.tsx
+?? src/features/compensaciones/resumen/compensaciones-resumen-route.test.tsx
+?? src/features/compensaciones/resumen/compensaciones-resumen-route.tsx
+?? src/features/compensaciones/resumen/dashboard-personal.tsx
+?? src/features/compensaciones/resumen/facturacion-page.test.tsx
+?? src/features/compensaciones/resumen/facturacion-page.tsx
+?? src/features/compensaciones/resumen/jefatura-page.test.tsx
+?? src/features/compensaciones/resumen/jefatura-page.tsx
+?? src/features/compensaciones/resumen/resumen-personal.test.tsx
+?? src/features/compensaciones/resumen/resumen-personal.tsx
+?? src/features/compensaciones/shared/
+?? src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.test.tsx
+?? src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.tsx
+?? src/features/operaciones/efectivizacion/asistida/utils/
+?? src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.test.ts
+?? src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-tab-badges.test.ts
+?? src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts
+?? src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts
+?? src/features/operaciones/efectivizacion/bancaria/utils/saldo-banco.test.ts
+?? src/features/operaciones/efectivizacion/shared/components/virtual-table-body.test.tsx
+?? src/features/operaciones/efectivizacion/shared/components/virtual-table-body.tsx
+?? src/features/operaciones/efectivizacion/shared/hooks/use-virtual-table-rows.test.ts
+?? src/features/operaciones/pago-deuda/components/pago-deuda-devolucion.test.tsx
+?? src/features/operaciones/pago-deuda/components/pago-deuda-devolucion.tsx
+?? src/features/operaciones/pago-deuda/utils/
+?? src/features/reportes/services/reporte-pos-export.test.tsx
+?? src/features/sistema/admin-route-guard.test.tsx
+?? src/features/sistema/admin-route-guard.tsx
+?? src/features/sistema/permiso-usuario/permiso-usuario-tree-popup.test.tsx
+?? src/hooks/use-atk-brand.ts
+?? src/lib/rpc-lock-retry.test.ts
+?? src/lib/rpc-lock-retry.ts
+?? src/lib/rpc-performance-diagnostics.test.ts
+?? src/lib/rpc-performance-diagnostics.ts
+?? src/pages/home-page.test.tsx
+?? src/providers/auth-provider.test.tsx
+?? src/providers/router-provider.test.tsx
+?? src/providers/session-cache-provider.test.tsx
+?? src/styles/atk-brand.css
+?? supabase/.temp/
+?? supabase/config.toml
+?? supabase/deno.json
+?? supabase/deno.lock
+?? supabase/functions/calificacion-publica/
+?? tmp/

@@ -1,0 +1,23 @@
+{
+  "applied": false,
+  "environment": "development",
+  "checks": [
+    "rechazo_0",
+    "rechazo_1",
+    "idempotencia",
+    "derivada_no_duplica",
+    "rechazo_4",
+    "rechazo_5",
+    "aislamiento",
+    "rechazo_7",
+    "rechazo_8",
+    "historial_nueva_vinculacion",
+    "liberacion_no_cuenta",
+    "anulada_no_cuenta",
+    "contador_mensual_fuente_web",
+    "contador_mensual_concilia"
+  ],
+  "sha256": "78d35986b236bbcf8311bbd7021d4e21c6f1a94db5ecc4913e2592266b5e3b26",
+  "grants": [],
+  "status": "validated_rolled_back"
+}

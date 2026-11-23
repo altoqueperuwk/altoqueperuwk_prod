@@ -1,0 +1,27 @@
+{
+  "installed": true,
+  "environment": "development",
+  "systemIdentifier": "7666007964130682852",
+  "menus": [
+    {
+      "ruta": "/compensaciones/auditoria-activa/conversacion-proceso",
+      "nombre": "Conversación / Proceso al Aire",
+      "usuarios_con_permiso": 1
+    },
+    {
+      "ruta": "/compensaciones/auditoria-activa/error-registro",
+      "nombre": "Error en Registro Manual o Código",
+      "usuarios_con_permiso": 1
+    },
+    {
+      "ruta": "/compensaciones/auditoria-activa/mal-flujo-safetypay",
+      "nombre": "Mal Flujo SafetyPay",
+      "usuarios_con_permiso": 1
+    }
+  ],
+  "routes": [
+    "/compensaciones/auditoria-activa/mal-flujo-safetypay",
+    "/compensaciones/auditoria-activa/conversacion-proceso",
+    "/compensaciones/auditoria-activa/error-registro"
+  ]
+}

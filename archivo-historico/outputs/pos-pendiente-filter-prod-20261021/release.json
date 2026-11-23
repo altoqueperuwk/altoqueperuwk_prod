@@ -1,0 +1,12 @@
+{
+  "base": "043bed29f5c863f6dc4fa98dd1e623d9f87838a7",
+  "commit": "bc5334ff3baab6370cf459ae8596e14a56784ab1",
+  "files": [
+    "backend/backend_implementacion/10.retenciones_scotiabank_banbif.sql",
+    "backend/documentacion_funcional/81_filtro_pendientes_pos_bandeja_bancaria_desarrollo.md",
+    "src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.test.ts",
+    "src/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja.ts",
+    "src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.test.ts",
+    "src/features/operaciones/efectivizacion/bancaria/utils/bancaria-estado-label.ts"
+  ]
+}

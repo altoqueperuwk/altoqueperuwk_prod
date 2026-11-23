@@ -1,0 +1,8 @@
+const fs=require('fs'),assert=require('assert/strict');
+const names=['f_post_tb_operacion_proceso','f_post_tb_operacion_proceso_excel','f_post_tb_operacion_proceso_excel_ganancia'];
+function patch(source){let s=source.replace(/\r\n/g,'\n');assert.ok(!s.includes('v_es_safetypay'),'Already patched; inspect separately');
+assert.equal((s.match(/v_codigo_duplicidad character varying;/g)||[]).length,1);s=s.replace('  v_codigo_duplicidad character varying;','  v_codigo_duplicidad character varying;\n  v_es_safetypay boolean := false;');
+s=s.replace('\nBEGIN\n',()=>`\nBEGIN\n  SELECT EXISTS (\n    SELECT 1 FROM public.tb_codigo_servicio cs\n    WHERE cs.id = p_id_codigo_servicio\n      AND LOWER(BTRIM(cs.nombre)) = 'safetypay'\n  ) INTO v_es_safetypay;\n`);
+let assignments=0;s=s.replace(/v_codigo_duplicidad := NULLIF\(BTRIM\(COALESCE\((?:p_codigo_operacion_deposito_cliente|v_fila.codigo_operacion), ''\)\), ''\);/g,m=>{assignments++;return m+`\n    -- Solo se normaliza la clave; se guarda el código original.\n    IF v_es_safetypay AND v_codigo_duplicidad ~ '^[0-9]+$' THEN\n      v_codigo_duplicidad := COALESCE(NULLIF(LTRIM(v_codigo_duplicidad, '0'), ''), '0');\n    END IF;`;});assert.equal(assignments,1);
+const c="UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, ''))) = UPPER(v_codigo_duplicidad)";assert.ok(s.includes(c));s=s.split(c).join(`(CASE\n            WHEN v_es_safetypay AND BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')) ~ '^[0-9]+$'\n              THEN COALESCE(NULLIF(LTRIM(BTRIM(codigo_operacion_deposito_cliente), '0'), ''), '0')\n            ELSE UPPER(BTRIM(COALESCE(codigo_operacion_deposito_cliente, '')))\n          END) = UPPER(v_codigo_duplicidad)`);return s;}
+module.exports={names,patch};

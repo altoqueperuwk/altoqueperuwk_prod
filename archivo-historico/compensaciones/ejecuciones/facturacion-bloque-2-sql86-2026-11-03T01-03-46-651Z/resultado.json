@@ -1,0 +1,15 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "75bcc1841904806d4b043c7fadd4b8a2ab7962287fb1cb09523dd67304c2f186",
+  "fixturesRolledBack": true,
+  "debtBankMenuAssigned": false,
+  "debtAuditVerified": true,
+  "tests": [
+    "Consulta funcional por DNI exige permiso de Auditoria; no concede banca; Pago Deuda excluye solicitud/retorno y no declara pago sin comision",
+    "Deteccion atomica con clave estable, sin doble expediente por operacion, sin autoaprobacion ni acceso de otro rol",
+    "Listado muestra pago y reversa actuales conservando la evidencia declarada antes del pago",
+    "Operacion Extra rechaza codigos existentes incluso en ruta bancaria no asignada; regularizacion conserva reporte y revision administrativa independiente",
+    "Catalogo operativo excluye supervision laboral y sanciones gerenciales; requiere fuente, conserva un expediente y no autoriza descuentos propios"
+  ]
+}

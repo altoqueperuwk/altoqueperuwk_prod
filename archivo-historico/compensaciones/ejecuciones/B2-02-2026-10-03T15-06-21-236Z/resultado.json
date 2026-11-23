@@ -1,0 +1,40 @@
+{
+  "block": "B2-02",
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    {
+      "name": "acl_f_private_asistencia_estados_visualizacion_anon",
+      "actual": false
+    },
+    {
+      "name": "acl_f_private_asistencia_estados_visualizacion_authenticated",
+      "actual": false
+    },
+    {
+      "name": "acl_f_get_tb_asistencia_panel_anon",
+      "actual": false
+    },
+    {
+      "name": "acl_f_get_tb_asistencia_panel_authenticated",
+      "actual": true
+    }
+  ],
+  "changes": [
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_private_asistencia_estados_visualizacion",
+      "sha256": "bc493d6ff0cae675910060e50aa683ca6ad2a9938157ae721ba81fb03d0f47cf"
+    },
+    {
+      "file": "25.compensaciones_asistencia_importacion_funciones.sql",
+      "name": "f_get_tb_asistencia_panel",
+      "sha256": "cf2d26391f3551a8a6e0e777da2108962d91c08eb5d6256cf447770d214b58ee"
+    }
+  ],
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\B2-02-2026-10-03T15-06-21-236Z",
+  "status": "failed_rolled_back",
+  "error": {
+    "message": "Caso estados_a_tiempo: {\"estado_salida\":\"A_TIEMPO\",\"estado_entrada\":\"A_TIEMPO\"} != {\"estado_entrada\":\"A_TIEMPO\",\"estado_salida\":\"A_TIEMPO\"}"
+  }
+}

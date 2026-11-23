@@ -64,12 +64,33 @@ CREATE TABLE IF NOT EXISTS public.tb_compensacion_periodo (
     CHECK (estado_periodo <> 'CERRADO' OR fecha_cierre IS NOT NULL)
 );
 
+-- INICIO EVOLUCION APERTURA AUTOMATICA (107)
+-- Apertura de sistema sin atribuirla a una persona; las aperturas previas se conservan.
+ALTER TABLE public.tb_compensacion_periodo
+  ADD COLUMN IF NOT EXISTS apertura_automatica boolean NOT NULL DEFAULT false;
+ALTER TABLE public.tb_compensacion_periodo ALTER COLUMN id_usuario_abre DROP NOT NULL;
+DO $apertura_constraint$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='public.tb_compensacion_periodo'::regclass
+                 AND conname='tb_compensacion_periodo_actor_ck') THEN
+    ALTER TABLE public.tb_compensacion_periodo ADD CONSTRAINT tb_compensacion_periodo_actor_ck
+      CHECK (id_usuario_abre IS NOT NULL OR apertura_automatica);
+  END IF;
+END;
+$apertura_constraint$;
+-- FIN EVOLUCION APERTURA AUTOMATICA (107)
+
 CREATE INDEX IF NOT EXISTS idx_compensacion_periodo_estado
   ON public.tb_compensacion_periodo (estado_periodo, periodo);
 
 CREATE TABLE IF NOT EXISTS public.tb_compensacion_periodo_his AS
 TABLE public.tb_compensacion_periodo
 WITH NO DATA;
+
+-- INICIO EVOLUCION HISTORIAL AUTOMATICO (107)
+ALTER TABLE public.tb_compensacion_periodo_his
+  ADD COLUMN IF NOT EXISTS apertura_automatica boolean NOT NULL DEFAULT false;
+-- FIN EVOLUCION HISTORIAL AUTOMATICO (107)
 
 DROP TRIGGER IF EXISTS trg_tb_compensacion_periodo_his
   ON public.tb_compensacion_periodo;

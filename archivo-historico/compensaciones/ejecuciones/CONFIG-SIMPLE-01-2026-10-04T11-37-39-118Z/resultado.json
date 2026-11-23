@@ -1,0 +1,21 @@
+{
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    "acl_anon",
+    "acl_authenticated",
+    "sin_cambios",
+    "mismo_valor",
+    "duplicados",
+    "importe_negativo",
+    "conflicto_anterior",
+    "campo_no_permitido",
+    "reversion_total",
+    "meta_conservada_tras_error",
+    "guardado_multiple",
+    "sin_autenticacion"
+  ],
+  "sha256": "6756706c4762e064fbbbdd27e3d07a5fe746ceb8301b36a6ab0f726be71bd869",
+  "artifacts": "refactorizacion_compensaciones\\ejecuciones\\CONFIG-SIMPLE-01-2026-10-04T11-37-39-118Z",
+  "status": "validated_rolled_back"
+}

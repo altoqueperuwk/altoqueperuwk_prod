@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-28T11:57:23.147Z",
+  "environment": "production",
+  "committed": true,
+  "names": [
+    "f_get_tb_pago_deuda_tiene_cierre",
+    "f_get_tb_pago_deuda",
+    "f_get_tb_pago_deuda_bandeja",
+    "f_patch_tb_pago_deuda_match_multiple"
+  ],
+  "checks": [
+    {
+      "kind": "bank",
+      "route": "bcp",
+      "rows": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "bank",
+      "route": "bbva",
+      "rows": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "bank",
+      "route": "interbank",
+      "rows": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "bank",
+      "route": "scotiabank",
+      "rows": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "bank",
+      "route": "banbif",
+      "rows": 0,
+      "unchanged": true
+    },
+    {
+      "kind": "global",
+      "rows": 0,
+      "unchanged": true
+    }
+  ],
+  "permissions": {
+    "anon": false,
+    "authenticated": true,
+    "direct_read": false,
+    "rls": true
+  },
+  "newTableEmpty": true,
+  "noFinancialActions": true
+}

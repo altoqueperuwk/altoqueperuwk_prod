@@ -1,0 +1,57 @@
+[
+  {
+    "actorConnections": 3,
+    "outside": [],
+    "page": "01 · Centro de Trabajo"
+  },
+  {
+    "actorConnections": 7,
+    "outside": [],
+    "page": "02 · Dashboard"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "03 · Asistencia"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "04 · Registro de Clientes"
+  },
+  {
+    "actorConnections": 4,
+    "outside": [],
+    "page": "05 · TikTok Live"
+  },
+  {
+    "actorConnections": 6,
+    "outside": [],
+    "page": "06 · Calificaciones"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "07 · SafetyPay"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "08 · Referidos"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "09 · Llamadas"
+  },
+  {
+    "actorConnections": 5,
+    "outside": [],
+    "page": "10 · Tarjetas Erróneas"
+  },
+  {
+    "actorConnections": 3,
+    "outside": [],
+    "page": "11 · Propuesta de Innovación"
+  }
+]

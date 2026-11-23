@@ -1,0 +1,24 @@
+{
+  "base": "bc5334ff3baab6370cf459ae8596e14a56784ab1",
+  "commit": "d296f5d20593387fc03757acc04c111224d92e78",
+  "files": [
+    "backend/backend_implementacion/04.pago_deuda.sql",
+    "backend/documentacion_funcional/83_match_multiple_pago_deuda_desarrollo_20261028.md",
+    "src/features/operaciones/efectivizacion/bancaria/components/bancaria-efectivizacion-table.tsx",
+    "src/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs.tsx",
+    "src/features/operaciones/efectivizacion/shared/types/operaciones.types.ts",
+    "src/features/operaciones/pago-deuda/components/pago-deuda-devolucion.test.tsx",
+    "src/features/operaciones/pago-deuda/components/pago-deuda-devolucion.tsx",
+    "src/features/operaciones/pago-deuda/services/pago-deuda.service.ts",
+    "src/features/operaciones/pago-deuda/utils/match-distribution.test.ts",
+    "src/features/operaciones/pago-deuda/utils/match-distribution.ts",
+    "src/lib/rpc-lock-retry.test.ts",
+    "src/lib/rpc-lock-retry.ts"
+  ],
+  "verified": true,
+  "branches": [
+    "develop",
+    "main"
+  ],
+  "at": "2026-10-28T12:01:00.041Z"
+}

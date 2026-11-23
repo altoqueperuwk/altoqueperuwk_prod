@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Resumen",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Resumen",
+      "Avance del período",
+      "Pendientes operativos",
+      "Períodos recientes"
+    ]
+  },
+  {
+    "name": "Colaboradores",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Colaboradores",
+      "Colaboradores (5)",
+      "[FICTICIO DOM] General Puntual",
+      "Información laboral",
+      "Compensación",
+      "Jornada",
+      "Cuentas para depósito",
+      "[FICTICIO DOM] Operador Tarde",
+      "Información laboral",
+      "Compensación",
+      "Jornada",
+      "Cuentas para depósito",
+      "[FICTICIO DOM] Part Time Mañana",
+      "Información laboral",
+      "Compensación",
+      "Jornada",
+      "Cuentas para depósito",
+      "[FICTICIO DOM] Part Time Tarde",
+      "Información laboral",
+      "Compensación",
+      "Jornada",
+      "Cuentas para depósito",
+      "[FICTICIO DOM] Virtual sin Marcación",
+      "Información laboral",
+      "Compensación",
+      "Jornada",
+      "Cuentas para depósito"
+    ]
+  },
+  {
+    "name": "Asistencia",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Asistencia",
+      "Asistencia por día (110)"
+    ]
+  },
+  {
+    "name": "Evidencias",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Bonos y comisiones",
+      "Todas las evidencias"
+    ]
+  },
+  {
+    "name": "Incidencias",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Penalidades y auditoría"
+    ]
+  },
+  {
+    "name": "Sueldos",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Sueldos",
+      "Pagos de [FICTICIO DOM] Octubre 2026 — prueba financiera"
+    ]
+  },
+  {
+    "name": "Cierres",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Cierre mensual",
+      "Pendientes antes de cerrar",
+      "Resumen aprobado",
+      "Detalle del mes"
+    ]
+  },
+  {
+    "name": "Configuración",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Administración",
+      "Parámetros generales de pago",
+      "Bonos de jefatura y SafetyPay",
+      "Metas SafetyPay por sede",
+      "Valores por cargo",
+      "Penalidades por cargo"
+    ]
+  },
+  {
+    "name": "Reportes",
+    "height": 844,
+    "scrollWidth": 390,
+    "width": 390,
+    "headings": [
+      "Reportes",
+      "Registro y efectivización",
+      "Productividad por sede",
+      "Resumen financiero por sede",
+      "Productividad por colaborador",
+      "General financiero"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "environment": "production",
+  "committed": true,
+  "at": "2026-10-21T17:34:21.313Z",
+  "report": [
+    {
+      "route": "banbif",
+      "company": "7",
+      "account": "16",
+      "all": 1,
+      "paid": 0,
+      "pendingBefore": 1,
+      "pendingAfter": 1,
+      "added": 0
+    },
+    {
+      "route": "bbva",
+      "company": "6",
+      "account": "35",
+      "all": 10,
+      "paid": 9,
+      "pendingBefore": 1,
+      "pendingAfter": 1,
+      "added": 0
+    },
+    {
+      "route": "bbva",
+      "company": "7",
+      "account": "6",
+      "all": 0,
+      "paid": 0,
+      "pendingBefore": 0,
+      "pendingAfter": 0,
+      "added": 0
+    },
+    {
+      "route": "bbva",
+      "company": "12",
+      "account": "36",
+      "all": 2,
+      "paid": 1,
+      "pendingBefore": 1,
+      "pendingAfter": 1,
+      "added": 0
+    },
+    {
+      "route": "bcp",
+      "company": "2",
+      "account": "1",
+      "all": 1,
+      "paid": 0,
+      "pendingBefore": 1,
+      "pendingAfter": 1,
+      "added": 0
+    },
+    {
+      "route": "bcp",
+      "company": "4",
+      "account": "3",
+      "all": 144,
+      "paid": 103,
+      "pendingBefore": 41,
+      "pendingAfter": 41,
+      "added": 0
+    },
+    {
+      "route": "bcp",
+      "company": "12",
+      "account": "14",
+      "all": 4,
+      "paid": 0,
+      "pendingBefore": 0,
+      "pendingAfter": 4,
+      "added": 4
+    },
+    {
+      "route": "interbank",
+      "company": "3",
+      "account": "20",
+      "all": 119,
+      "paid": 59,
+      "pendingBefore": 58,
+      "pendingAfter": 59,
+      "added": 1
+    },
+    {
+      "route": "interbank",
+      "company": "4",
+      "account": "22",
+      "all": 4,
+      "paid": 0,
+      "pendingBefore": 3,
+      "pendingAfter": 4,
+      "added": 1
+    },
+    {
+      "route": "interbank",
+      "company": "7",
+      "account": "9",
+      "all": 0,
+      "paid": 0,
+      "pendingBefore": 0,
+      "pendingAfter": 0,
+      "added": 0
+    },
+    {
+      "route": "interbank",
+      "company": "10",
+      "account": "10",
+      "all": 0,
+      "paid": 0,
+      "pendingBefore": 0,
+      "pendingAfter": 0,
+      "added": 0
+    }
+  ],
+  "historicalTodosUnchanged": true,
+  "contractPreserved": true
+}

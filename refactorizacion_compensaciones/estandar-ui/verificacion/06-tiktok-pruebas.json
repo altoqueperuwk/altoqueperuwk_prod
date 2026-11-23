@@ -1,0 +1,62 @@
+{
+    "date": "2026-11-17",
+    "route": "/compensaciones/otros-bonos/tiktok_live",
+    "brand": "unchanged",
+    "directedRun": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+    },
+    "folderAndComponentsInitialRun": {
+        "passed": 605,
+        "failed": 1,
+        "skipped": 8
+    },
+    "failure": {
+        "file": "safetypay-registro.test.tsx",
+        "reason": "Visibility assertion ran before alert animation completed",
+        "unchangedIsolatedControl": {
+            "passed": 9,
+            "failed": 0
+        },
+        "fix": "Wait for actual alert visibility; no SafetyPay application change"
+    },
+    "affectedSuiteAfterFix": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+    },
+    "typescript": {
+        "root": true,
+        "app": true
+    },
+    "backend": {
+        "environment": "development",
+        "readOnly": true,
+        "tiktokMatchesSql127": true,
+        "collaboratorExactDocumentPresent": true,
+        "ddlExecuted": false,
+        "businessRowsWritten": false
+    },
+    "browser": {
+        "profile": "Atención al Cliente",
+        "darkWidth": 1280,
+        "lightWidth": 1024,
+        "noPageOverflow": true,
+        "documentWidth": 144,
+        "mainButtonHeight": 36,
+        "emptySaveValidationVerified": true,
+        "cancelResetsInvalidFields": true,
+        "infoAndAttachmentEscapeClose": true,
+        "periodChangeAndClearVerified": true,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "businessRowsWritten": false
+    },
+    "protectedBaseline": {
+        "files": 225,
+        "changed": 0
+    },
+    "remaining": ["Real query was empty; success/error and actual registration covered by mocks only", "Other profiles remain pending visual review"],
+    "pendingFailures": 0
+}

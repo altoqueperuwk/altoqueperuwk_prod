@@ -1,0 +1,12 @@
+Browser tab: 1, Title: "Al Toque Peru - Sistema de Gestion Operativa", URL: "http://localhost:5173/403".
+1 AXWebArea Al Toque Peru - Sistema de Gestion Operativa, URL: localhost:5173/403
+	2 container root
+		3 container
+			4 text 403 error
+			5 heading No tienes permisos para acceder a esta pagina, Value: 1
+				6 text No tienes permisos para acceder a esta pagina
+			7 text Lo sentimos, no cuentas con los permisos necesarios para acceder a este recurso.
+			8 button Volver, ID: react-aria8288295489-_r_g_
+			9 button Ir al inicio, ID: react-aria8288295489-_r_i_
+
+The focused UI element is 1 AXWebArea Al Toque Peru - Sistema de Gestion Operativa, URL: localhost:5173/403

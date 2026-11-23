@@ -626,11 +626,22 @@ BEGIN
       COALESCE(NULLIF(BTRIM(op.dni_cliente), ''), NULLIF(BTRIM(cl.numero_documento), ''), '-')::character varying AS dni,
       COALESCE(NULLIF(BTRIM(op.nombre_cliente), ''), NULLIF(BTRIM(cl.nombre), ''), 'Sin nombre')::character varying AS nombre_completo,
       COALESCE(op.comision_servicio, 0)::numeric AS comision_porcentaje,
+      op.id_empresa_cuenta_ingreso AS id_cuenta_comision,
+      CASE
+        WHEN NULLIF(BTRIM(op.nombre_banco_empresa_cuenta_ingreso), '') IS NULL THEN 'Sin cuenta'
+        WHEN NULLIF(BTRIM(cfg_comision.billetera_digital), '') IS NULL
+          THEN BTRIM(op.nombre_banco_empresa_cuenta_ingreso)
+        ELSE BTRIM(op.nombre_banco_empresa_cuenta_ingreso)
+          || ' (' || BTRIM(cfg_comision.billetera_digital) || ')'
+      END::character varying AS cuenta_comision,
       COALESCE(NULLIF(BTRIM(cm.nombre), ''), 'Sin comunidad')::character varying AS comunidad_cliente
     FROM hechos h
     JOIN public.tb_operacion_proceso op ON op.id = h.id_operacion
     LEFT JOIN public.tb_cliente cl ON cl.id = h.id_cliente
     LEFT JOIN public.tb_comunidad cm ON cm.id = cl.id_comunidad
+    LEFT JOIN public.tb_pago_deuda_empresa_comision cfg_comision
+      ON cfg_comision.id_empresa_cuenta_bancaria = op.id_empresa_cuenta_ingreso
+     AND cfg_comision.id_estado = 1
   ), resumen AS (
     SELECT jsonb_build_object(
       'operaciones', COUNT(*)::bigint,
@@ -654,6 +665,8 @@ BEGIN
   ), comisiones_filas AS (
     SELECT
       comision_porcentaje AS porcentaje,
+      id_cuenta_comision,
+      cuenta_comision,
       COUNT(*)::bigint AS operaciones,
       COUNT(*) FILTER (WHERE atendida)::bigint AS atendidas,
       COUNT(*) FILTER (WHERE NOT atendida)::bigint AS pendientes,
@@ -665,7 +678,7 @@ BEGIN
       COUNT(DISTINCT id_cliente) FILTER (WHERE cliente_nuevo)::bigint AS clientes_nuevos,
       CASE WHEN COUNT(*) > 0 THEN ROUND(COUNT(*) FILTER (WHERE atendida)::numeric / COUNT(*) * 100, 2) ELSE 0 END AS tasa_atencion
     FROM detalle
-    GROUP BY comision_porcentaje
+    GROUP BY comision_porcentaje, id_cuenta_comision, cuenta_comision
   ), comunidades_filas AS (
     SELECT
       id_comunidad,
@@ -800,7 +813,7 @@ BEGIN
       FROM serie_filas
     ), '[]'::jsonb),
     'comisiones', COALESCE((
-      SELECT jsonb_agg(to_jsonb(c) ORDER BY porcentaje)
+      SELECT jsonb_agg(to_jsonb(c) ORDER BY porcentaje, cuenta_comision)
       FROM comisiones_filas c
     ), '[]'::jsonb),
     'comunidades', COALESCE((
@@ -854,8 +867,6 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE p.proname IN (
-  'f_get_dashboard_metricas_servicios_resumen',
-  'f_get_dashboard_metricas_servicios_distribucion',
   'f_get_dashboard_metricas_pago_deuda_analitica'
 )
 ORDER BY n.nspname, p.proname;

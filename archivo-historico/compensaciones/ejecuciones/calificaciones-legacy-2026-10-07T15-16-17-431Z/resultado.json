@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "name": "politica_capturada",
+      "ok": true
+    },
+    {
+      "name": "politica_nueva",
+      "ok": true
+    },
+    {
+      "name": "snapshot_anterior_conservado",
+      "ok": true
+    },
+    {
+      "name": "snapshot_nuevo_exige_comentario",
+      "ok": true
+    },
+    {
+      "name": "no_exige_dni_si_desactivado",
+      "ok": true
+    },
+    {
+      "name": "estrellas_invalidas_1",
+      "ok": true
+    },
+    {
+      "name": "estrellas_invalidas_2",
+      "ok": true
+    },
+    {
+      "name": "estrellas_invalidas_3",
+      "ok": true
+    },
+    {
+      "name": "estrellas_invalidas_6",
+      "ok": true
+    },
+    {
+      "name": "estrellas_invalidas_muchas",
+      "ok": true
+    },
+    {
+      "name": "estrellas_invalidas_null",
+      "ok": true
+    },
+    {
+      "name": "total_sin_recorte_200",
+      "ok": true
+    },
+    {
+      "name": "pagina_20",
+      "ok": true
+    },
+    {
+      "name": "paginas_11",
+      "ok": true
+    },
+    {
+      "name": "ranking_completo",
+      "ok": true
+    },
+    {
+      "name": "importe_completo",
+      "ok": true
+    },
+    {
+      "name": "distribucion_completa",
+      "ok": true
+    },
+    {
+      "name": "ultima_pagina",
+      "ok": true
+    },
+    {
+      "name": "filtro_estrellas",
+      "ok": true
+    },
+    {
+      "name": "no_validas",
+      "ok": true
+    },
+    {
+      "name": "aprobar_3_estrellas",
+      "ok": true
+    },
+    {
+      "name": "servidor_bloquea_3_estrellas",
+      "ok": true
+    },
+    {
+      "name": "aprobacion_2",
+      "ok": true
+    },
+    {
+      "name": "propio_no_filtra_personal_ajeno",
+      "ok": true
+    },
+    {
+      "name": "politica_sin_permiso",
+      "ok": true
+    },
+    {
+      "name": "anon_denegado",
+      "ok": true
+    }
+  ],
+  "fixtureChecks": 25,
+  "fixturesRolledBack": true,
+  "environment": "development"
+}

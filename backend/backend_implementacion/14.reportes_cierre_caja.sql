@@ -105,13 +105,160 @@ AS $$
   ORDER BY e.nombre, b.nombre, ecb.id;
 $$;
 
+-- Conciliación de recaudaciones SafetyPay para un cierre de ingreso exacto.
+CREATE OR REPLACE FUNCTION public.f_get_tb_reporte_conciliacion_cierre(
+  p_id_caja_cierre bigint
+)
+RETURNS TABLE (
+  id_operacion bigint,
+  codigo_operacion text,
+  dni text,
+  fecha_deposito timestamptz,
+  monto_bruto text,
+  comision text,
+  transferencia text,
+  id_caja_cierre bigint,
+  fecha_cierre timestamptz,
+  id_empresa bigint,
+  id_empresa_cuenta_bancaria bigint
+)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog
+AS $$
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.f_private_sistema_es_admin_actual() THEN
+    RAISE EXCEPTION 'La conciliación requiere un perfil de administración activo.'
+      USING ERRCODE = '42501';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM public.tb_caja_operativa_cierre ch
+    WHERE ch.id = p_id_caja_cierre
+      AND EXISTS (
+        SELECT 1
+        FROM public.tb_ruta_operacion_caja rc
+        WHERE rc.id_empresa = ch.id_empresa
+          AND rc.id_empresa_cuenta_bancaria = ch.id_empresa_cuenta_bancaria
+          AND lower(btrim(rc.ruta)) = 'safetypay'
+      )
+  ) THEN
+    RAISE EXCEPTION 'Selecciona un cierre de SafetyPay válido.'
+      USING ERRCODE = '22023';
+  END IF;
+
+  RETURN QUERY
+  SELECT op.id,
+         op.codigo_operacion_deposito_cliente::text,
+         op.dni_cliente::text,
+         op.fecha_deposito_cliente,
+         op.monto_deposito_cliente::text,
+         op.resultado_comision_servicio::text,
+         op.monto_transferencia_cliente::text,
+         ch.id,
+         ch.fecha_cierre,
+         ch.id_empresa,
+         ch.id_empresa_cuenta_bancaria
+  FROM public.tb_caja_operativa_cierre ch
+  JOIN public.tb_operacion_proceso op
+    ON op.id_empresa_ingreso = ch.id_empresa
+   AND op.id_empresa_cuenta_ingreso = ch.id_empresa_cuenta_bancaria
+  JOIN public.tb_codigo_servicio cs ON cs.id = op.id_codigo_servicio
+  WHERE ch.id = p_id_caja_cierre
+    AND lower(btrim(cs.nombre)) = 'safetypay'
+    AND upper(btrim(op.tipo_servicio)) = 'EFECTIVIZACION'
+    AND upper(btrim(op.nombre_estado)) = 'PAGADO'
+    AND op.id_estado IS DISTINCT FROM 10
+    AND (
+      op.id_caja_cierre_ingreso = ch.id
+      OR (
+        op.id_caja_cierre_ingreso IS NULL
+        AND op.id_caja_cierre_salida IS NULL
+        AND op.id_caja_cierre = ch.id
+      )
+    )
+  ORDER BY op.fecha_deposito_cliente NULLS LAST, op.id;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.f_get_tb_reporte_conciliacion_cierre(bigint)
+  FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.f_get_tb_reporte_conciliacion_cierre(bigint)
+  TO authenticated;
+
+CREATE TABLE IF NOT EXISTS public.tb_reporte_conciliacion_revision (
+  id_caja_cierre bigint NOT NULL REFERENCES public.tb_caja_operativa_cierre(id) ON DELETE CASCADE,
+  huella_archivo text NOT NULL CHECK (huella_archivo ~ '^[0-9a-f]{64}$'),
+  clave_fila text NOT NULL CHECK (clave_fila ~ '^(cierre|archivo):[1-9][0-9]{0,18}$'),
+  revisado_por uuid NOT NULL,
+  fecha_revision timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (id_caja_cierre, huella_archivo, clave_fila)
+);
+
+ALTER TABLE public.tb_reporte_conciliacion_revision ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE public.tb_reporte_conciliacion_revision FROM PUBLIC, anon, authenticated, service_role;
+
+-- Con clave guarda la primera revisión de una fila. Sin clave lista las revisiones del archivo.
+CREATE OR REPLACE FUNCTION public.f_reporte_conciliacion_revisiones(
+  p_id_caja_cierre bigint,
+  p_huella_archivo text,
+  p_clave_fila text DEFAULT NULL
+)
+RETURNS TABLE (clave_fila text, fecha_revision timestamptz)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog
+AS $$
+DECLARE
+  v_actor uuid := auth.uid();
+BEGIN
+  IF v_actor IS NULL OR NOT public.f_private_sistema_es_admin_actual() THEN
+    RAISE EXCEPTION 'La revisión requiere un perfil de administración activo.' USING ERRCODE = '42501';
+  END IF;
+
+  IF p_huella_archivo IS NULL OR p_huella_archivo !~ '^[0-9a-f]{64}$'
+     OR (p_clave_fila IS NOT NULL AND p_clave_fila !~ '^(cierre|archivo):[1-9][0-9]{0,18}$')
+     OR NOT EXISTS (
+       SELECT 1
+       FROM public.tb_caja_operativa_cierre ch
+       JOIN public.tb_ruta_operacion_caja rc USING (id_empresa, id_empresa_cuenta_bancaria)
+       WHERE ch.id = p_id_caja_cierre AND lower(btrim(rc.ruta)) = 'safetypay'
+     ) THEN
+    RAISE EXCEPTION 'La referencia de revisión no es válida.' USING ERRCODE = '22023';
+  END IF;
+
+  IF p_clave_fila LIKE 'cierre:%' AND NOT EXISTS (
+    SELECT 1 FROM public.f_get_tb_reporte_conciliacion_cierre(p_id_caja_cierre) op
+    WHERE op.id_operacion::text = split_part(p_clave_fila, ':', 2)
+  ) THEN
+    RAISE EXCEPTION 'La operación no pertenece al cierre seleccionado.' USING ERRCODE = '22023';
+  END IF;
+
+  IF p_clave_fila IS NOT NULL THEN
+    INSERT INTO public.tb_reporte_conciliacion_revision (id_caja_cierre, huella_archivo, clave_fila, revisado_por)
+    VALUES (p_id_caja_cierre, p_huella_archivo, p_clave_fila, v_actor)
+    ON CONFLICT ON CONSTRAINT tb_reporte_conciliacion_revision_pkey DO NOTHING;
+  END IF;
+
+  RETURN QUERY
+  SELECT r.clave_fila, r.fecha_revision
+  FROM public.tb_reporte_conciliacion_revision r
+  WHERE r.id_caja_cierre = p_id_caja_cierre AND r.huella_archivo = p_huella_archivo
+    AND (p_clave_fila IS NULL OR r.clave_fila = p_clave_fila);
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.f_reporte_conciliacion_revisiones(bigint, text, text)
+  FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.f_reporte_conciliacion_revisiones(bigint, text, text) TO authenticated;
+
 SELECT 'DROP FUNCTION IF EXISTS ' ||
        n.nspname || '.' ||
        p.proname || '(' ||
        pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
-WHERE p.proname IN (
-    'f_get_tb_reporte_cierre_caja_bandeja'
-)
+WHERE p.proname IN ('f_reporte_conciliacion_revisiones')
 ORDER BY n.nspname, p.proname;

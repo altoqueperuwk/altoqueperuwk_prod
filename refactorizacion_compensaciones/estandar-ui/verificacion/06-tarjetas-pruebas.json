@@ -1,0 +1,62 @@
+{
+    "date": "2026-11-17",
+    "route": "/compensaciones/tarjetas-erroneas",
+    "brand": "unchanged",
+    "directedRun": {
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+    },
+    "folderAndComponentsRun": {
+        "passed": 548,
+        "failed": 0,
+        "skipped": 7
+    },
+    "typescript": {
+        "root": true,
+        "app": true
+    },
+    "sql130": {
+        "environment": "development",
+        "mode": "verify",
+        "predicateCases": 24,
+        "queryAnalyzed": true,
+        "contractPreserved": true,
+        "rollbackVerified": true,
+        "persistentFunctionChange": false,
+        "businessRowsWritten": false,
+        "installationPendingUserConfirmation": false
+    },
+    "browser": {
+        "profile": "Atención al Cliente",
+        "darkWidth": 1280,
+        "lightWidth": 1024,
+        "noPageOverflow": true,
+        "documentWidth": 144,
+        "mainButtonHeight": 36,
+        "emptySaveValidationVerified": true,
+        "cancelResetsInvalidFields": true,
+        "attachmentPopupEscapeCloses": true,
+        "periodChangeAndClearVerified": true,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "businessRowsWritten": false
+    },
+    "protectedBaseline": {
+        "files": 225,
+        "changed": 0
+    },
+    "remaining": ["Real query was empty; row states, success and error covered by automated tests only", "Other routes and profiles remain pending"],
+    "installation": {
+        "date": "2026-11-17",
+        "userApproved": true,
+        "environment": "development",
+        "mode": "apply",
+        "predicateCases": 24,
+        "queryAnalyzed": true,
+        "contractPreserved": true,
+        "persistentFunctionChange": true,
+        "businessRowsWritten": false,
+        "independentReadOnlyConnectionConfirmed": true
+    }
+}

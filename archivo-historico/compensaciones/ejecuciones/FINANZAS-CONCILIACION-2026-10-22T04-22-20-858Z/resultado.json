@@ -1,0 +1,49 @@
+{
+  "environment": "development",
+  "readOnly": true,
+  "checks": [
+    {
+      "name": "periodo_30_cantidad",
+      "passed": true
+    },
+    {
+      "name": "periodo_30_total_pagar_resumen",
+      "passed": true
+    },
+    {
+      "name": "periodo_30_total_pagar_sedes",
+      "passed": true
+    },
+    {
+      "name": "periodo_30_total_pagado_resumen",
+      "passed": true
+    },
+    {
+      "name": "periodo_30_total_pagado_sedes",
+      "passed": true
+    },
+    {
+      "name": "periodo_30_total_pendiente_resumen",
+      "passed": true
+    },
+    {
+      "name": "periodo_30_total_pendiente_sedes",
+      "passed": true
+    }
+  ],
+  "periods": [
+    {
+      "id": "30",
+      "fixture": false,
+      "source": "VIGENTE",
+      "rows": 0,
+      "total": 0,
+      "paid": 0,
+      "pending": 0,
+      "status": "reconciled"
+    }
+  ],
+  "realPeriodsAvailable": 1,
+  "realPayrollAcceptance": false,
+  "status": "read_only_ok"
+}

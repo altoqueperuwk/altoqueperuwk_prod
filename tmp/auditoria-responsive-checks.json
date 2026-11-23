@@ -1,0 +1,30 @@
+[
+  {
+    "controlsOutsidePanel": 1,
+    "fieldRows": 2,
+    "formOverflow": false,
+    "pageOverflow": false,
+    "width": 1366
+  },
+  {
+    "controlsOutsidePanel": 1,
+    "fieldRows": 2,
+    "formOverflow": false,
+    "pageOverflow": false,
+    "width": 1110
+  },
+  {
+    "controlsOutsidePanel": 1,
+    "fieldRows": 4,
+    "formOverflow": false,
+    "pageOverflow": false,
+    "width": 768
+  },
+  {
+    "controlsOutsidePanel": 1,
+    "fieldRows": 9,
+    "formOverflow": false,
+    "pageOverflow": false,
+    "width": 390
+  }
+]

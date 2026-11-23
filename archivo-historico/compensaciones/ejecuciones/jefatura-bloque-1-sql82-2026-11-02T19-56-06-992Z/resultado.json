@@ -1,0 +1,13 @@
+{
+  "development": true,
+  "applied": false,
+  "fixturesRolledBack": true,
+  "sqlHash": "6de8585d5e21f5dcc2136465841109f63a0702eee9e6325482e16b741154264e",
+  "tests": [
+    "SQL82 compila sin alterar tablas ni crear efectos económicos",
+    "Asignado visible; ajeno y asignación aún no vigente excluidos; no autorreporte",
+    "RPC lista/detalle y catálogo protegen equipo y rechazan ID ajeno",
+    "Consultas de asistencia, solicitudes e incidencias específicas ejecutan con authenticated",
+    "Helper privado no expuesto a authenticated"
+  ]
+}

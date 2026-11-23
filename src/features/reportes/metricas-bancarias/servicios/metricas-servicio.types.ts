@@ -135,6 +135,8 @@ export interface MetricasPagoDeudaSerie {
 
 export interface MetricasPagoDeudaComision {
     porcentaje: number;
+    idCuentaComision?: number | null;
+    cuentaComision?: string;
     operaciones: number;
     atendidas: number;
     pendientes: number;

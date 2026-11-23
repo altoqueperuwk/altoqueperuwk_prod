@@ -1,0 +1,20 @@
+{
+  "development": true,
+  "applied": true,
+  "fixturesRolledBack": true,
+  "sqlHash": "2f09077af92ee758e8a08fbd5846b51e186c49a8834fc9e5c33a79d0db1569f7",
+  "tests": [
+    "SQL82 compila sin alterar tablas ni crear efectos económicos",
+    "Asignado visible; ajeno y asignación aún no vigente excluidos; no autorreporte",
+    "Compartir sede no concede acceso y la fecha de fin del equipo se respeta",
+    "RPC lista/detalle y catálogo protegen equipo y rechazan ID ajeno",
+    "Ficha B2_01 conserva contrato y detalle laboral ajeno queda protegido",
+    "ATC no hereda acceso al equipo y Administración conserva consulta global",
+    "Uniforme/indisciplina guardan un caso pendiente con evidencia; sin importe y sin autoaprobación",
+    "Filtrado por concepto ocurre en servidor; autorreporte y reporte sobre ajenos rechazados",
+    "Corrección propia del miembro aprobada por jefe; autorrevisión y jornada ajena rechazadas",
+    "Tabla/KPI de asistencia excluyen ajenos y las pruebas no generan liquidaciones",
+    "Consultas de asistencia, solicitudes e incidencias específicas ejecutan con authenticated",
+    "Helper privado no expuesto a authenticated"
+  ]
+}

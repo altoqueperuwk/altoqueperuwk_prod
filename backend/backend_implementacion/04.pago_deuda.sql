@@ -25,6 +25,22 @@ CREATE TABLE IF NOT EXISTS public.tb_pago_deuda_empresa_comision (
 CREATE UNIQUE INDEX IF NOT EXISTS tb_pago_deuda_empresa_comision_uk_cuenta
 ON public.tb_pago_deuda_empresa_comision (id_empresa_cuenta_bancaria);
 
+-- Una devolución bancaria puede conciliar varias solicitudes sin duplicar caja.
+CREATE TABLE IF NOT EXISTS public.tb_pago_deuda_match_distribucion (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  id_operacion_retorno bigint NOT NULL REFERENCES public.tb_operacion_proceso(id),
+  id_pago_deuda bigint NOT NULL REFERENCES public.tb_operacion_proceso(id),
+  monto numeric(18,2) NOT NULL CHECK (monto > 0),
+  id_usuario bigint,
+  fecha_registro timestamp with time zone NOT NULL DEFAULT now(),
+  UNIQUE (id_operacion_retorno, id_pago_deuda),
+  CHECK (id_operacion_retorno <> id_pago_deuda)
+);
+CREATE INDEX IF NOT EXISTS idx_pago_deuda_match_distribucion_deuda
+  ON public.tb_pago_deuda_match_distribucion(id_pago_deuda);
+ALTER TABLE public.tb_pago_deuda_match_distribucion ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tb_pago_deuda_match_distribucion FROM anon, authenticated;
+
 /*
 Funcion: f_get_tb_pago_deuda_empresa_comision
 Objetivo:
@@ -192,6 +208,11 @@ AS $$
       FROM public.tb_operacion_proceso
       WHERE id_operacion_padre IN (SELECT id FROM raiz)
     )
+    UNION
+    SELECT a.id_operacion_retorno
+    FROM public.tb_pago_deuda_match_distribucion a
+    JOIN public.tb_operacion_proceso d ON d.id=a.id_pago_deuda
+    JOIN raiz r ON r.id=COALESCE(d.id_operacion_padre,d.id)
   )
   SELECT EXISTS (
     SELECT 1
@@ -289,7 +310,8 @@ BEGIN
     NULLIF(BTRIM(COALESCE(op.codigo_operacion_deposito_cliente, '')), ''),
     'flag_cerrada_caja',
     (
-      op.id_caja_cierre IS NOT NULL
+      public.f_get_tb_pago_deuda_tiene_cierre(op.id)
+      OR op.id_caja_cierre IS NOT NULL
       OR op.id_caja_cierre_ingreso IS NOT NULL
       OR op.id_caja_cierre_salida IS NOT NULL
       OR EXISTS (
@@ -340,6 +362,10 @@ BEGIN
     op_retorno.nombre_empresa_ingreso,
     'pd_retorno_nombre_banco_empresa_cuenta_ingreso',
     op_retorno.nombre_banco_empresa_cuenta_ingreso,
+    'pd_match_multiple',
+    EXISTS (SELECT 1 FROM public.tb_pago_deuda_match_distribucion a
+      JOIN public.tb_operacion_proceso d ON d.id=a.id_pago_deuda
+      WHERE d.id=op.id OR d.id_operacion_padre=op.id),
     'pd_retorno_monto_devolucion',
     op_retorno.monto_devolucion,
     'pd_retorno_empresas_cuentas',
@@ -353,23 +379,28 @@ BEGIN
       (ARRAY_AGG(r.id_empresa_cuenta_ingreso ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id))[1] AS id_empresa_cuenta_ingreso,
       (ARRAY_AGG(r.nombre_empresa_ingreso ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id))[1] AS nombre_empresa_ingreso,
       (ARRAY_AGG(r.nombre_banco_empresa_cuenta_ingreso ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id))[1] AS nombre_banco_empresa_cuenta_ingreso,
-      SUM(GREATEST(
+      SUM(COALESCE(reparto.monto, GREATEST(
         COALESCE(r.monto_deposito_cliente, 0),
         COALESCE(r.monto_transferencia_cliente, 0)
-      )) AS monto_devolucion,
+      ))) AS monto_devolucion,
       JSONB_AGG(
         jsonb_build_object(
           'empresa', r.nombre_empresa_ingreso,
           'cuenta', r.nombre_banco_empresa_cuenta_ingreso,
           'codigo', r.codigo_operacion_deposito_cliente,
-          'monto', GREATEST(
+          'monto', COALESCE(reparto.monto, GREATEST(
             COALESCE(r.monto_deposito_cliente, 0),
             COALESCE(r.monto_transferencia_cliente, 0)
-          )
+          ))
         )
         ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id
       ) AS empresas_cuentas
     FROM public.tb_operacion_proceso r
+    LEFT JOIN LATERAL (
+      SELECT SUM(a.monto) AS monto FROM public.tb_pago_deuda_match_distribucion a
+      JOIN public.tb_operacion_proceso d ON d.id=a.id_pago_deuda
+      WHERE a.id_operacion_retorno=r.id AND (d.id=op.id OR d.id_operacion_padre=op.id)
+    ) reparto ON true
     WHERE UPPER(COALESCE(r.tipo_flujo_pago_deuda, '')) IN ('RETORNO', 'RETORNO_DIRECTO')
       AND (
         r.id = op.id_operacion_match
@@ -825,6 +856,8 @@ AS $$
       op.fecha_deposito_cliente
     FROM public.tb_operacion_proceso op
     INNER JOIN ids ON ids.id = op.id
+    -- Solo evaluar origenes operativos; conservar PROCESADO en el candidato de Pago Deuda.
+    WHERE op.id_estado IN (3, 4)
   )
   SELECT jsonb_build_object(
     'id_operacion_efectivizacion', origen.id,
@@ -832,6 +865,7 @@ AS $$
       SELECT 1
       FROM public.tb_operacion_proceso candidato
       WHERE candidato.dni_cliente = origen.dni_cliente
+        AND candidato.id_estado <> 10
         AND UPPER(COALESCE(candidato.tipo_servicio, '')) LIKE '%PAGO%DEUDA%'
         AND UPPER(COALESCE(candidato.tipo_flujo_pago_deuda, '')) = 'BANCO'
         AND UPPER(COALESCE(candidato.nombre_estado, '')) = 'PROCESADO'
@@ -912,6 +946,8 @@ AS $$
     op_retorno.nombre_empresa_ingreso,
     'pd_retorno_nombre_banco_empresa_cuenta_ingreso',
     op_retorno.nombre_banco_empresa_cuenta_ingreso,
+    'pd_match_multiple',
+    EXISTS (SELECT 1 FROM public.tb_pago_deuda_match_distribucion a WHERE a.id_pago_deuda=op.id),
     'pd_retorno_monto_devolucion',
     op_retorno.monto_devolucion,
     'pd_retorno_codigos_operacion',
@@ -934,18 +970,20 @@ AS $$
       (ARRAY_AGG(r.id_empresa_cuenta_ingreso ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id))[1] AS id_empresa_cuenta_ingreso,
       (ARRAY_AGG(r.nombre_empresa_ingreso ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id))[1] AS nombre_empresa_ingreso,
       (ARRAY_AGG(r.nombre_banco_empresa_cuenta_ingreso ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id))[1] AS nombre_banco_empresa_cuenta_ingreso,
-      SUM(COALESCE(r.monto_deposito_cliente, r.monto_transferencia_cliente, 0)) AS monto_devolucion,
+      SUM(COALESCE(reparto.monto, r.monto_deposito_cliente, r.monto_transferencia_cliente, 0)) AS monto_devolucion,
       STRING_AGG(NULLIF(BTRIM(COALESCE(r.codigo_operacion_deposito_cliente, '')), ''), E'\n' ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id) AS codigos_operacion,
       JSONB_AGG(
         jsonb_build_object(
           'empresa', r.nombre_empresa_ingreso,
           'cuenta', r.nombre_banco_empresa_cuenta_ingreso,
           'codigo', r.codigo_operacion_deposito_cliente,
-          'monto', COALESCE(r.monto_deposito_cliente, r.monto_transferencia_cliente, 0)
+          'monto', COALESCE(reparto.monto, r.monto_deposito_cliente, r.monto_transferencia_cliente, 0)
         )
         ORDER BY r.fecha_deposito_cliente NULLS LAST, r.fecha_registro NULLS LAST, r.id
       ) AS empresas_cuentas
     FROM public.tb_operacion_proceso r
+    LEFT JOIN public.tb_pago_deuda_match_distribucion reparto
+      ON reparto.id_operacion_retorno=r.id AND reparto.id_pago_deuda=op.id
     WHERE UPPER(COALESCE(r.tipo_flujo_pago_deuda, '')) IN ('RETORNO', 'RETORNO_DIRECTO')
       AND (
         r.id = op.id_operacion_match
@@ -2154,6 +2192,8 @@ DECLARE
   v_id_empresa_cuenta_salida_final bigint;
   v_caja_salida record;
 BEGIN
+  PERFORM public.f_lock_tb_pago_deuda_familia(p_id_operacion);
+
   SELECT *
   INTO v_input
   FROM public.tb_operacion_proceso
@@ -2223,6 +2263,15 @@ BEGIN
   );
 
   /* Mantener el lock y validar que exista la caja, sin bloquear por saldo. */
+  PERFORM public.f_lock_tb_cajas_operativas(ARRAY(
+    SELECT c.id FROM public.tb_caja_operativa c
+    WHERE (c.id_empresa = v_id_empresa_salida_final
+           AND c.id_empresa_cuenta_bancaria = v_id_empresa_cuenta_salida_final)
+       OR c.id IN (
+         SELECT oc.id_caja FROM public.tb_operacion_caja oc
+         WHERE oc.id_operacion_proceso = v_op.id AND oc.id_caja_cierre IS NULL
+       )
+  ));
   SELECT c.id, c.saldo_actual
   INTO v_caja_salida
   FROM public.tb_caja_operativa c
@@ -2284,7 +2333,7 @@ BEGIN
   );
 
   IF v_caja_result ? 'error' THEN
-    RETURN v_caja_result;
+    RAISE EXCEPTION USING MESSAGE = v_caja_result->>'error';
   END IF;
 
   v_ruta_kpi_final := COALESCE(p_ruta_destino, v_op.ruta_destino, v_op.ruta_origen);
@@ -2520,6 +2569,31 @@ Diseno compacto:
   - no anula la efectivizacion original
   - solo congela el snapshot que necesita la solicitud de pago de deuda
 */
+-- Serializar una familia de deuda, no toda la ruta. El timeout se restaura
+-- al salir de la funcion; 55P03 debe propagarse para rollback completo.
+CREATE OR REPLACE FUNCTION public.f_lock_tb_pago_deuda_familia(
+  p_id_operacion bigint,
+  p_id_retorno bigint DEFAULT NULL
+)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+SET lock_timeout = '1500ms'
+AS $$
+DECLARE
+  v_root bigint;
+BEGIN
+  SELECT COALESCE(op.id_operacion_padre, op.id) INTO v_root
+  FROM public.tb_operacion_proceso op WHERE op.id = p_id_operacion;
+  PERFORM op.id FROM public.tb_operacion_proceso op
+  WHERE op.id = v_root OR op.id_operacion_padre = v_root OR op.id = p_id_retorno
+  ORDER BY op.id FOR UPDATE OF op;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_lock_tb_pago_deuda_familia(bigint,bigint)
+FROM PUBLIC, anon, authenticated;
+
 CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_match(
   p_id_pago_deuda bigint,
   p_id_operacion_efectivizacion bigint,
@@ -2542,6 +2616,8 @@ DECLARE
   v_ingreso_result jsonb;
   v_monto_devuelto numeric;
 BEGIN
+  PERFORM public.f_lock_tb_pago_deuda_familia(p_id_pago_deuda, p_id_operacion_efectivizacion);
+
   SELECT *
   INTO v_input
   FROM public.tb_operacion_proceso
@@ -2646,6 +2722,14 @@ BEGIN
   v_monto_devuelto :=
     COALESCE(v_op_deuda.monto_devuelto, 0) + COALESCE(v_op_efect.monto_deposito_cliente, 0);
 
+  -- Reservar solo las cajas realmente involucradas antes de mutar saldos.
+  PERFORM public.f_lock_tb_cajas_operativas(ARRAY(
+    SELECT c.id FROM public.tb_caja_operativa c
+    WHERE c.id = v_movimiento_efect.id_caja
+       OR (c.id_empresa = v_op_efect.id_empresa_ingreso
+           AND c.id_empresa_cuenta_bancaria = v_op_efect.id_empresa_cuenta_ingreso)
+  ));
+
   UPDATE public.tb_operacion_proceso
   SET fecha_deposito_cliente = v_op_efect.fecha_deposito_cliente,
       monto_devuelto = v_monto_devuelto,
@@ -2733,13 +2817,9 @@ BEGIN
         id_usuario = COALESCE(p_id_usuario_gestor, id_usuario)
     WHERE id = v_movimiento_efect.id_caja;
 
-    PERFORM public.f_sync_tb_ruta_operacion_kpi_caja(rc.ruta, p_id_usuario_gestor)
-    FROM public.tb_ruta_operacion_caja rc
-    JOIN public.tb_caja_operativa c
-      ON c.id_empresa = rc.id_empresa
-     AND c.id_empresa_cuenta_bancaria = rc.id_empresa_cuenta_bancaria
-    WHERE c.id = v_movimiento_efect.id_caja
-      AND rc.id_estado = 1;
+    PERFORM public.f_sync_tb_caja_operativa_despues_movimiento(
+      v_movimiento_efect.id_caja, p_id_usuario_gestor
+    );
   ELSE
     v_ingreso_result := public.f_post_tb_operacion_caja_desde_proceso(
       p_id_operacion_proceso := v_op_efect.id,
@@ -2751,7 +2831,7 @@ BEGIN
     );
 
     IF v_ingreso_result ? 'error' THEN
-      RETURN v_ingreso_result;
+      RAISE EXCEPTION USING MESSAGE = v_ingreso_result->>'error';
     END IF;
   END IF;
 
@@ -2763,12 +2843,121 @@ BEGIN
 END;
 $$;
 
-/*
-Funcion: f_patch_tb_pago_deuda_pagado
-Objetivo:
-  Finalizar una operacion bancaria de Pago Deuda. Asegura SALIDA, INGRESO de
-  retorno e INGRESO de comision sin duplicar movimientos.
-*/
+/* Conciliar un retorno con varias solicitudes; un ingreso y reparto trazable. */
+CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_match_multiple(
+  p_ids_pago_deuda bigint[],
+  p_id_operacion_efectivizacion bigint,
+  p_id_usuario_gestor bigint DEFAULT NULL,
+  p_nombre_usuario_gestor character varying DEFAULT NULL
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+SET lock_timeout = '1500ms'
+AS $$
+DECLARE
+  v_ids bigint[];
+  v_existing bigint[];
+  v_source record;
+  v_debt record;
+  v_first record;
+  v_total numeric := 0;
+  v_result jsonb;
+BEGIN
+  IF cardinality(p_ids_pago_deuda) IS NULL OR cardinality(p_ids_pago_deuda) NOT BETWEEN 2 AND 20
+     OR array_position(p_ids_pago_deuda, NULL) IS NOT NULL THEN
+    RAISE EXCEPTION 'Selecciona entre 2 y 20 operaciones bancarias de Pago Deuda.';
+  END IF;
+  SELECT array_agg(DISTINCT x ORDER BY x) INTO v_ids FROM unnest(p_ids_pago_deuda) x;
+  IF cardinality(v_ids) <> cardinality(p_ids_pago_deuda) THEN
+    RAISE EXCEPTION 'No se permiten operaciones repetidas.';
+  END IF;
+  -- Reservar todas las familias y el retorno de una sola vez, en orden estable.
+  PERFORM op.id FROM public.tb_operacion_proceso op
+  WHERE op.id = p_id_operacion_efectivizacion OR op.id = ANY(v_ids)
+     OR op.id IN (SELECT d.id_operacion_padre FROM public.tb_operacion_proceso d WHERE d.id = ANY(v_ids))
+     OR op.id_operacion_padre IN (SELECT COALESCE(d.id_operacion_padre, d.id) FROM public.tb_operacion_proceso d WHERE d.id = ANY(v_ids))
+  ORDER BY op.id FOR UPDATE;
+
+  SELECT * INTO v_source FROM public.tb_operacion_proceso WHERE id = p_id_operacion_efectivizacion;
+  IF v_source.id IS NULL THEN RAISE EXCEPTION 'Operacion de retorno no encontrada.'; END IF;
+  SELECT array_agg(id_pago_deuda ORDER BY id_pago_deuda) INTO v_existing
+  FROM public.tb_pago_deuda_match_distribucion WHERE id_operacion_retorno = v_source.id;
+  IF v_existing IS NOT NULL THEN
+    IF v_existing IS DISTINCT FROM v_ids THEN RAISE EXCEPTION 'El retorno ya esta conciliado con otras operaciones.'; END IF;
+    RETURN (SELECT x FROM public.f_get_tb_operacion_proceso(p_id := v_source.id) x LIMIT 1);
+  END IF;
+  IF UPPER(BTRIM(COALESCE(v_source.tipo_servicio, ''))) <> 'EFECTIVIZACION'
+     OR UPPER(BTRIM(COALESCE(v_source.nombre_estado, ''))) <> 'PENDIENTE'
+     OR v_source.id_operacion_match IS NOT NULL
+     OR COALESCE(v_source.monto_deposito_cliente,0) <= 0
+     OR v_source.fecha_deposito_cliente IS NULL
+     OR public.f_get_tb_pago_deuda_tiene_cierre(v_source.id) THEN
+    RAISE EXCEPTION 'El retorno ya no esta disponible para conciliar.';
+  END IF;
+  IF (SELECT count(*) FROM public.tb_operacion_proceso WHERE id = ANY(v_ids)) <> cardinality(v_ids) THEN
+    RAISE EXCEPTION 'Una de las operaciones seleccionadas no existe.';
+  END IF;
+  IF (SELECT count(DISTINCT COALESCE(id_operacion_padre,id)) FROM public.tb_operacion_proceso WHERE id=ANY(v_ids)) <> cardinality(v_ids) THEN
+    RAISE EXCEPTION 'Selecciona operaciones de solicitudes distintas, sin repetir la misma familia.';
+  END IF;
+  IF v_source.monto_deposito_cliente <> round(v_source.monto_deposito_cliente,2) THEN
+    RAISE EXCEPTION 'El retorno debe tener como maximo dos decimales.';
+  END IF;
+  FOR v_debt IN SELECT * FROM public.tb_operacion_proceso WHERE id = ANY(v_ids) ORDER BY id LOOP
+    IF UPPER(BTRIM(COALESCE(v_debt.tipo_servicio,''))) <> 'PAGO DEUDA'
+       OR UPPER(BTRIM(COALESCE(v_debt.tipo_flujo_pago_deuda,''))) <> 'BANCO'
+       OR UPPER(BTRIM(COALESCE(v_debt.nombre_estado,''))) <> 'PROCESADO'
+       OR public.f_get_tb_pago_deuda_tiene_cierre(v_debt.id)
+       OR COALESCE(v_debt.monto_deposito_cliente,0) - COALESCE(v_debt.monto_devuelto,0) <= 0 THEN
+      RAISE EXCEPTION 'Una de las deudas ya no esta disponible o pertenece a un cierre.';
+    END IF;
+    IF COALESCE(v_debt.dni_cliente,'') = '' OR v_debt.dni_cliente IS DISTINCT FROM v_source.dni_cliente THEN
+      RAISE EXCEPTION 'Todas las deudas deben pertenecer al mismo DNI del retorno.';
+    END IF;
+    IF COALESCE(v_debt.monto_devuelto,0) < 0 OR
+       (v_debt.monto_deposito_cliente-COALESCE(v_debt.monto_devuelto,0)) <> round(v_debt.monto_deposito_cliente-COALESCE(v_debt.monto_devuelto,0),2) THEN
+      RAISE EXCEPTION 'El saldo pendiente de una deuda no es valido.';
+    END IF;
+    IF COALESCE(v_debt.id_banco_empresa_cuenta_salida,v_debt.id_banco_cliente) IS DISTINCT FROM v_source.id_banco_empresa_cuenta_ingreso THEN
+      RAISE EXCEPTION 'Todas las deudas deben corresponder al banco del retorno.';
+    END IF;
+    IF COALESCE(v_debt.fecha_pendiente,v_debt.fecha_registro) IS NULL
+       OR abs(extract(epoch FROM (v_source.fecha_deposito_cliente - COALESCE(v_debt.fecha_pendiente,v_debt.fecha_registro)))) > 86400 THEN
+      RAISE EXCEPTION 'Una de las deudas excede el rango de 24 horas.';
+    END IF;
+    v_total := v_total + v_debt.monto_deposito_cliente - COALESCE(v_debt.monto_devuelto,0);
+  END LOOP;
+  IF v_total <> v_source.monto_deposito_cliente THEN
+    RAISE EXCEPTION 'La suma pendiente seleccionada (%) debe coincidir con el retorno (%).', v_total, v_source.monto_deposito_cliente;
+  END IF;
+  -- Reutilizar una sola vez el flujo contable ya probado: un ingreso por retorno.
+  SELECT * INTO v_first FROM public.tb_operacion_proceso WHERE id = v_ids[1];
+  v_result := public.f_patch_tb_pago_deuda_match(v_first.id, v_source.id, p_id_usuario_gestor, p_nombre_usuario_gestor);
+  IF v_result ? 'error' THEN RAISE EXCEPTION '%', v_result->>'error'; END IF;
+  -- La atribución temporal del primer enlace se redistribuye dentro de la misma
+  -- transacción. Nunca se publica un retorno completo en cada deuda.
+  FOR v_debt IN SELECT * FROM public.tb_operacion_proceso WHERE id = ANY(v_ids) ORDER BY id LOOP
+    INSERT INTO public.tb_pago_deuda_match_distribucion(id_operacion_retorno,id_pago_deuda,monto,id_usuario)
+    VALUES(v_source.id,v_debt.id,
+      CASE WHEN v_debt.id=v_first.id THEN v_first.monto_deposito_cliente-COALESCE(v_first.monto_devuelto,0)
+           ELSE v_debt.monto_deposito_cliente-COALESCE(v_debt.monto_devuelto,0) END,p_id_usuario_gestor);
+    UPDATE public.tb_operacion_proceso
+    SET monto_devuelto = v_debt.monto_deposito_cliente,
+        fecha_deposito_cliente = v_source.fecha_deposito_cliente,
+        id_operacion_match = v_source.id,
+        id_usuario_gestor = COALESCE(p_id_usuario_gestor,id_usuario_gestor),
+        nombre_usuario_gestor = COALESCE(p_nombre_usuario_gestor,nombre_usuario_gestor)
+    WHERE id = v_debt.id OR id = v_debt.id_operacion_padre;
+  END LOOP;
+  RETURN (SELECT x FROM public.f_get_tb_operacion_proceso(p_id := v_source.id) x LIMIT 1);
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_patch_tb_pago_deuda_match_multiple(bigint[],bigint,bigint,character varying) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.f_patch_tb_pago_deuda_match_multiple(bigint[],bigint,bigint,character varying) TO authenticated, service_role;
+
+/* Finalizar cada deuda sin duplicar salida, retorno ni comisión. */
 CREATE OR REPLACE FUNCTION public.f_patch_tb_pago_deuda_pagado(
   p_id_operacion bigint,
   p_resultado_comision_servicio numeric DEFAULT NULL,
@@ -2791,6 +2980,8 @@ DECLARE
   v_salida_result jsonb;
   v_comision_result jsonb;
 BEGIN
+  PERFORM public.f_lock_tb_pago_deuda_familia(p_id_operacion);
+
   SELECT *
   INTO v_input
   FROM public.tb_operacion_proceso
@@ -2925,6 +3116,20 @@ BEGIN
     RETURN jsonb_build_object('error', 'No existe caja inicial para la empresa y cuenta de salida seleccionada.');
   END IF;
 
+  -- Bloquear cajas vieja/nueva de salida y comision en un orden unico.
+  PERFORM public.f_lock_tb_cajas_operativas(ARRAY(
+    SELECT c.id FROM public.tb_caja_operativa c
+    WHERE (c.id_empresa = v_op.id_empresa_salida
+           AND c.id_empresa_cuenta_bancaria = v_op.id_empresa_cuenta_salida)
+       OR (c.id_empresa = v_root.id_empresa_ingreso
+           AND c.id_empresa_cuenta_bancaria = v_root.id_empresa_cuenta_ingreso)
+       OR c.id IN (
+         SELECT oc.id_caja FROM public.tb_operacion_caja oc
+         WHERE oc.id_operacion_proceso IN (v_op.id, v_root.id)
+           AND oc.id_caja_cierre IS NULL
+       )
+  ));
+
   UPDATE public.tb_operacion_proceso
   SET id_empresa_ingreso = v_root.id_empresa_ingreso,
       nombre_empresa_ingreso = v_cuenta_comision.empresa_nombre,
@@ -2975,7 +3180,7 @@ BEGIN
   );
 
   IF v_salida_result ? 'error' THEN
-    RETURN v_salida_result;
+    RAISE EXCEPTION USING MESSAGE = v_salida_result->>'error';
   END IF;
 
   v_comision_result := public.f_sync_tb_pago_deuda_comision_caja(
@@ -2989,7 +3194,7 @@ BEGIN
   );
 
   IF v_comision_result ? 'error' THEN
-    RETURN v_comision_result;
+    RAISE EXCEPTION USING MESSAGE = v_comision_result->>'error';
   END IF;
 
   v_ruta_kpi := COALESCE(v_op.ruta_destino, v_op.ruta_origen);
@@ -3470,5 +3675,5 @@ SELECT 'DROP FUNCTION IF EXISTS ' ||
 FROM pg_proc p
 JOIN pg_namespace n ON n.oid = p.pronamespace
 WHERE n.nspname = 'public'
-  AND p.proname IN ('f_patch_tb_pago_deuda_match')
+  AND p.proname IN ('f_get_tb_pago_deuda_tiene_cierre', 'f_get_tb_pago_deuda', 'f_get_tb_pago_deuda_bandeja', 'f_patch_tb_pago_deuda_match_multiple')
 ORDER BY n.nspname, p.proname, pg_get_function_identity_arguments(p.oid);

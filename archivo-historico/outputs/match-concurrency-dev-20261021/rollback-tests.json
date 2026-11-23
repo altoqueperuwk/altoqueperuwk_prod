@@ -1,0 +1,36 @@
+[
+  {
+    "test": "financial-baseline-and-idempotence",
+    "company": "7",
+    "equal": true
+  },
+  {
+    "test": "financial-baseline-and-idempotence",
+    "company": "12",
+    "equal": true
+  },
+  {
+    "test": "different-companies-while-A-uncommitted",
+    "ms": 145,
+    "passed": true
+  },
+  {
+    "test": "same-box-released-after-300ms",
+    "ms": 422,
+    "passed": true
+  },
+  {
+    "test": "same-box-timeout-rollback",
+    "ms": 1707,
+    "code": "55P03",
+    "passed": true
+  },
+  {
+    "test": "same-match-concurrent",
+    "passed": true
+  },
+  {
+    "test": "all-rollback-fingerprints-unchanged",
+    "passed": true
+  }
+]

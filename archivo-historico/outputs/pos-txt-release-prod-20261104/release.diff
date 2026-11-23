@@ -1,0 +1,701 @@
+diff --git a/backend/backend_implementacion/03.operacion_proceso_y_excel.sql b/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
+index e400e4b..81392e5 100644
+--- a/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
++++ b/backend/backend_implementacion/03.operacion_proceso_y_excel.sql
+@@ -863,18 +863,15 @@ CREATE TABLE IF NOT EXISTS public.tb_operacion_proceso_eliminada (
+ /*
+ Funcion: f_patch_tb_operacion_proceso_eliminar
+ Objetivo:
+-  Aplicar soft delete conservando un snapshot para restaurar. Link Pago admite
+-  Pagado exclusivamente para administrador o jefe de tienda autenticados.
++  Aplicar soft delete conservando un snapshot para restaurar. Link Pago y POS
++  pagado admiten administrador o jefe de tienda autenticados.
+   Las demas rutas conservan sus validaciones y reversiones de caja.
+ */
+-CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_eliminar(
+-  p_id bigint,
+-  p_id_usuario bigint DEFAULT NULL
+-)
+-RETURNS jsonb
+-LANGUAGE plpgsql
+-SECURITY DEFINER
+-AS $$
++CREATE OR REPLACE FUNCTION public.f_patch_tb_operacion_proceso_eliminar(p_id bigint, p_id_usuario bigint DEFAULT NULL::bigint)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++AS $pos_release$
+ DECLARE
+   v_actual record;
+   v_mov record;
+@@ -884,6 +881,7 @@ DECLARE
+   v_usuario bigint;
+   v_ruta character varying;
+   v_es_linkpago boolean := false;
++  v_es_pos_pagado boolean := false;
+   v_actor_id bigint;
+   v_actor_autorizado boolean := false;
+   v_saldo_caja numeric;
+@@ -903,12 +901,15 @@ BEGIN
+   END IF;
+ 
+   v_es_linkpago := LOWER(COALESCE(v_actual.ruta_origen, '')) = 'linkpago';
+-  v_es_operacion_pendiente := UPPER(BTRIM(COALESCE(v_actual.nombre_estado, ''))) IN ('PENDIENTE', 'RECHAZADO');
++  v_es_pos_pagado := LOWER(COALESCE(v_actual.ruta_origen, '')) = 'pos'
++    AND (v_actual.id_estado = 4 OR UPPER(BTRIM(COALESCE(v_actual.nombre_estado, ''))) = 'PAGADO');
++  v_es_operacion_pendiente := NOT v_es_pos_pagado
++    AND UPPER(BTRIM(COALESCE(v_actual.nombre_estado, ''))) IN ('PENDIENTE', 'RECHAZADO');
+   v_usuario := COALESCE(p_id_usuario, v_actual.id_usuario_gestor, v_actual.id_usuario);
+ 
+-  IF v_es_linkpago THEN
++  IF v_es_linkpago OR v_es_pos_pagado THEN
+     IF auth.uid() IS NULL THEN
+-      RETURN jsonb_build_object('error', 'Sesion autenticada requerida para eliminar Link Pago.');
++      RETURN jsonb_build_object('error', 'Sesion autenticada requerida para eliminar Link Pago o POS pagado.');
+     END IF;
+ 
+     SELECT u.id,
+@@ -929,7 +930,7 @@ BEGIN
+     LIMIT 1;
+ 
+     IF NOT COALESCE(v_actor_autorizado, false) THEN
+-      RETURN jsonb_build_object('error', 'Solo administrador o jefe de tienda activo puede eliminar Link Pago.');
++      RETURN jsonb_build_object('error', 'Solo administrador o jefe de tienda activo puede eliminar Link Pago o POS pagado.');
+     END IF;
+     IF p_id_usuario IS NOT NULL AND p_id_usuario IS DISTINCT FROM v_actor_id THEN
+       RETURN jsonb_build_object('error', 'El usuario indicado no corresponde a la sesion autenticada.');
+@@ -938,6 +939,7 @@ BEGIN
+   END IF;
+ 
+   IF LOWER(COALESCE(v_actual.ruta_origen, '')) = 'pos'
++     AND NOT v_es_pos_pagado
+      AND EXISTS (
+        SELECT 1
+        FROM public.tb_usuario u
+@@ -958,12 +960,16 @@ BEGIN
+   IF COALESCE(v_actual.id_estado, 0) = 10
+      OR UPPER(COALESCE(v_actual.nombre_estado, '')) = 'ELIMINADO'
+      OR (
+-       UPPER(COALESCE(v_actual.nombre_estado, '')) = 'PAGADO'
+-       AND NOT v_es_linkpago
++       (v_actual.id_estado = 4 OR UPPER(COALESCE(v_actual.nombre_estado, '')) = 'PAGADO')
++       AND NOT (v_es_linkpago OR v_es_pos_pagado)
+      ) THEN
+     RETURN jsonb_build_object('error', 'No se puede eliminar una operacion Pagada o Eliminada.');
+   END IF;
+ 
++  IF v_es_pos_pagado AND v_actual.id_caja_cierre IS NOT NULL THEN
++    RETURN jsonb_build_object('error', 'No se puede eliminar una operacion incluida en un cierre de caja.');
++  END IF;
++
+   IF EXISTS (
+     SELECT 1
+     FROM public.tb_operacion_caja c
+@@ -1124,7 +1130,7 @@ BEGIN
+   SET id_estado = v_estado_eliminado_id,
+       nombre_estado = v_estado_eliminado_nombre,
+       flag_retenido = false,
+-      id_usuario_gestor = COALESCE(p_id_usuario, id_usuario_gestor),
++      id_usuario_gestor = CASE WHEN v_es_pos_pagado THEN v_usuario ELSE COALESCE(p_id_usuario, id_usuario_gestor) END,
+       fecha_retencion = NULL,
+       id_usuario_retiene = NULL,
+       nombre_usuario_retiene = NULL,
+@@ -1144,7 +1150,7 @@ BEGIN
+     'movimientos_historicos_conservados', v_movimientos_cerrados_conservados
+   );
+ END;
+-$$;
++$pos_release$;
+ 
+ /*
+ Funcion: f_patch_tb_operacion_proceso_restaurar
+@@ -6501,7 +6507,11 @@ END;
+ $$;
+ 
+ 
+-SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+-FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+-WHERE p.proname IN ('f_patch_tb_operacion_proceso_pagado_lote')
+-ORDER BY n.nspname,p.proname;
++SELECT 'DROP FUNCTION IF EXISTS ' ||
++       n.nspname || '.' ||
++       p.proname || '(' ||
++       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
++FROM pg_proc p
++JOIN pg_namespace n ON n.oid = p.pronamespace
++WHERE p.proname IN ('f_patch_tb_operacion_proceso_eliminar')
++ORDER BY n.nspname, p.proname;
+diff --git a/backend/documentacion_funcional/plan_bcp_txt_documento_ocho_digitos_20261104.md b/backend/documentacion_funcional/plan_bcp_txt_documento_ocho_digitos_20261104.md
+new file mode 100644
+index 0000000..1f83cba
+--- /dev/null
++++ b/backend/documentacion_funcional/plan_bcp_txt_documento_ocho_digitos_20261104.md
+@@ -0,0 +1,218 @@
++# Plan: documento de ocho dígitos en TXT BCP
++
++Fecha: 04/11/2026. Estado actual: implementado y validado en desarrollo.
++Las secciones del plan conservan las decisiones de la fase previa; el resultado
++de la ejecución se documenta al final.
++
++## Objetivo y alcance
++
++Permitir, exclusivamente en la lectura del TXT de BCP, tratar los dos casos
++observados: documento numérico de nueve dígitos y documento de ocho dígitos con
++espacios de relleno y sufijo literal `I`. Conservar las filas que hoy se aceptan
++y los demás campos. Alcance ampliado por solicitud del usuario el 04/11/2026.
++
++La fase inicial creó solo este documento. Posteriormente el usuario autorizó
++implementar el plan en desarrollo; véase el resultado al final.
++
++## Evidencia del archivo ampliado
++
++Archivo analizado: `Reporte de cobros-CREP-COBRANZAS-2026-10-30.txt`.
++Numeración física, desde 1 e incluyendo la cabecera:
++
++| Concepto | Resultado |
++|---|---:|
++| Cabeceras CC | 1 |
++| Movimientos DD | 113 |
++| Movimientos aceptados por el parser actual | 111 |
++| Documentos de nueve dígitos | 1 |
++| Otro movimiento rechazado por estructura | 1 |
++| Suma de todos los movimientos DD | S/626,723.00 |
++| Suma de filas que el parser actual acepta | S/619,443.00 |
++
++La fila 114 tiene el campo de documento `00000414236225`, documento normalizado
++`414236225`, monto S/6,280.00 y código de operación `02059216`.
++Fecha, hora, monto y referencia cumplen las comprobaciones actuales.
++El rechazo se produce por exigir exactamente ocho dígitos al documento.
++
++La fila 90 tiene el mismo campo `     70413425I` en las posiciones humanas
++14–27 y 139–152. Falla la expresión que exige `DD` seguido de 25 dígitos.
++Su monto es S/1,000.00 y su código de operación `01798650`. Los ocho dígitos
++son `70413425`; la `I` es un sufijo, no parte del DNI. No se atribuye un
++significado bancario a esa letra, porque el archivo no lo documenta.
++Este caso también forma parte del cambio solicitado.
++
++La primera línea `CC` se excluye por ser cabecera; no representa un movimiento
++perdido. Las 111 filas de la precarga son las 113 líneas DD menos los dos casos
++descritos. El contador «Omitidos: 0» corresponde al procesamiento posterior y
++no informa estas exclusiones de la precarga.
++
++## Decisión necesaria: cuáles ocho dígitos
++
++La propuesta es conservar los **últimos ocho dígitos**, respetando la alineación
++a la derecha del campo numérico actual. En el ejemplo:
++
++| Campo | Valor |
++|---|---|
++| Campo completo de 14 caracteres | `00000414236225` |
++| Documento observado | `414236225` |
++| Propuesta: últimos ocho | `14236225` |
++| Alternativa: primeros ocho del documento observado | `41423622` |
++
++El TXT, por sí solo, no demuestra que el primer dígito sea un prefijo descartable
++ni acredita cuál de esos documentos corresponde al cliente. Antes de implementar,
++confirmar con el responsable de la trama o una referencia fiable del movimiento
++que `14236225` es el resultado esperado. No interpretar automáticamente todos los
++documentos de nueve dígitos del sistema como DNI: otros flujos admiten CE.
++
++Esta confirmación define la regla de extracción; no exige modificar el contrato
++del backend ni crear un nuevo tipo documental.
++
++## Cambio propuesto
++
++Archivo de lógica:
++`src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts`.
++
++Única función afectada: `parseBcpTxtRows`.
++
++1. Mantener la lectura del campo documento en índice 138 y longitud 14
++   (posiciones humanas 139–152), sin desplazar otros campos de la trama.
++2. Mantener el resultado actual para documentos normalizados de ocho dígitos,
++   incluidos los ceros iniciales, por ejemplo `03286502`.
++3. Solo para el caso numérico de nueve dígitos y una trama válida, aplicar la
++   extracción aprobada. Si se confirma la propuesta, tomar los últimos ocho.
++   La autorización posterior de implementar este plan se aplicó con la propuesta
++   de los últimos ocho dígitos. No constituye una certificación de identidad.
++4. No usar un truncamiento general de cualquier longitud: documentos con más
++   de nueve dígitos deben conservar su rechazo actual.
++5. Para el caso `I`, separar la validación del prefijo `DD` y los 11 dígitos
++   siguientes de la validación del campo de documento de 14 caracteres.
++   Conservar la ruta de validación actual para los registros numéricos.
++   Añadir una alternativa acotada que admita únicamente espacios de relleno
++   a la izquierda, exactamente ocho dígitos y una `I` mayúscula final.
++   Aplicar esa alternativa a ambos campos documentales y exigir que sus ocho
++   dígitos coincidan en este nuevo caso. Extraer `70413425`, sin convertirlo
++   a número ni usar el sufijo como dígito.
++6. Mantener la validación final de exactamente ocho dígitos y las comprobaciones
++   actuales de monto, fecha, hora y referencia. No admitir letras arbitrarias,
++   letras dentro del DNI, sufijos distintos, documentos vacíos ni campos
++   documentales inconsistentes por ampliar este caso.
++7. Conservar el contrato `dni: EFECTIVO000000<ocho dígitos>`, el código extraído
++   de la referencia, los importes y todos los demás valores del objeto ExcelRow.
++8. No modificar el parser de Excel/HTML, las rutas de otros bancos ni las
++   validaciones generales de DNI/CE del sistema.
++
++La implementación no debe usar Number/parseInt para reconstruir el DNI ni
++eliminar dígitos del código de operación por confundirlo con el documento.
++
++## Pruebas previstas
++
++Archivo:
++`src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts`.
++
++- Regresión con los ejemplos BCP actuales, tanto BM como TERMIB.
++- Documento válido de ocho dígitos sin cambios.
++- Documento de ocho dígitos con cero inicial conservado.
++- Campo observado de nueve dígitos: salida exacta según la regla aprobada.
++- Documentos de más de nueve dígitos y campos malformados: conservar rechazo.
++- Tramas con referencia, fecha o monto inválido: no admitirlas por normalizar DNI.
++- Fila 90 del reporte: aceptar el caso exacto `     70413425I` y producir
++  `EFECTIVO00000070413425`, S/1,000.00 y código `01798650`.
++- Sufijo `I` con un DNI que comienza en cero: conservar los ocho dígitos.
++- Casos negativos: sufijo `X`, `I` intermedia, siete/nueve dígitos con `I`,
++  discrepancia entre campos y prefijo bancario malformado deben rechazarse.
++- Archivo de tres líneas: pasar de una fila detectada a dos; conservar montos
++  S/3,000.00 y S/6,280.00 y códigos `00344470` y `02059216`.
++- Archivo ampliado: 113 filas detectadas si se aprueba tomar los últimos ocho
++  del caso numérico de nueve dígitos y se incorpora el caso `I`;
++  las 111 filas actuales deben coincidir campo por campo y en el mismo orden.
++- Comprobar colisiones: distintos documentos originales que terminen en los
++  mismos ocho dígitos no deben interpretarse como evidencia de identidad.
++  En el archivo ampliado no se observaron colisiones entre documentos originales
++  distintos bajo la propuesta. La garantía no se extiende a otros archivos.
++
++Usar fixtures sintéticos o mínimos para las pruebas versionadas, evitando copiar
++el reporte completo de clientes al repositorio.
++
++## Simulación realizada, sin editar el código
++
++Se ejecutó el parser actual y una variante exclusivamente en memoria que toma
++los últimos ocho dígitos solo cuando el documento normalizado tiene nueve.
++
++| Métrica | Actual | Simulación |
++|---|---:|---:|
++| Filas detectadas | 111 | 112 |
++| Suma de montos detectados | S/619,443.00 | S/625,723.00 |
++| Filas previamente aceptadas que cambian | — | 0 |
++
++La única incorporación sería el código `02059216`, monto S/6,280.00,
++documento enviado `EFECTIVO00000014236225`. Quedaría pendiente la fila 90,
++por S/1,000.00, que explica la diferencia con el total del reporte.
++Esta simulación inicial cubrió solamente nueve dígitos y sirve como comparación;
++el alcance ampliado debe cubrir las dos filas.
++
++### Criterio de aceptación ampliado
++
++| Métrica | Actual | Objetivo con ambos casos |
++|---|---:|---:|
++| Cabeceras excluidas | 1 | 1 |
++| Movimientos detectados | 111 | 113 |
++| Suma de montos detectados | S/619,443.00 | S/626,723.00 |
++| Filas previamente aceptadas que cambian | — | 0 |
++
++El objetivo de 113 filas es un criterio pendiente de implementación y prueba,
++no el resultado de una modificación ya aplicada. Se incorporan exclusivamente
++los códigos `02059216` y `01798650`, conservando el orden del reporte.
++
++Esta simulación acredita la diferencia de parsing, no la identidad del cliente
++ni el éxito de registrar la operación en la base de datos.
++
++## Validación posterior en desarrollo
++
++1. Confirmar la regla de ocho dígitos e implementar el cambio acotado.
++2. Ejecutar los tests del parser y comprobación TypeScript.
++3. En `/operaciones/bcp`, cargar ambos TXT y validar por DOM los contadores:
++   dos filas para el archivo reducido y 113 para el ampliado.
++4. Validar el documento, código y monto de la fila nueva antes de procesar.
++   La prueba de detección no requiere pulsar Procesar ni crear operaciones.
++5. Si se requiere una prueba de registro, usar un caso controlado en desarrollo
++   y comprobar cliente asociado, regla de comisión, duplicidad y monto; es una
++   verificación posterior distinta del conteo del parser.
++6. Preparar diff únicamente del parser y sus pruebas. El despliegue queda para
++   una instrucción posterior; este plan no autoriza publicar en producción.
++
++## Backend y entrega
++
++No se prevén cambios de SQL, tablas, RPC ni firmas de request/response.
++No habría funciones que compilar por este ajuste. El backend recibe el mismo
++contrato documental de ocho dígitos que ya procesa para BCP.
++
++La mejora de informar filas descartadas durante la precarga y sus motivos queda
++como propuesta adicional. El soporte acotado del sufijo `I` de la fila 90 sí
++queda incluido en este plan actualizado.
++
++## Implementación ejecutada en desarrollo
++
++El usuario autorizó implementar ambos casos después de revisar el plan.
++Se modificaron exclusivamente `excel-parser.ts` y `excel-parser.test.ts`, además
++de actualizar este documento. No hubo cambios de SQL ni funciones compiladas.
++
++- Documento numérico normalizado de nueve dígitos: últimos ocho.
++- Sufijo `I`: exactamente cinco espacios, ocho dígitos y `I` final, con ambos
++  campos documentales idénticos y prefijo bancario numérico válido.
++- No se admiten otros sufijos ni documentos numéricos de diez o más dígitos.
++- Contrato, importes, referencia y orden de las filas conservados.
++
++Verificación realizada:
++
++- 31 pruebas del importador aprobadas, incluyendo el recorrido de carga de File
++  TXT y el rechazo de ese formato en una ruta distinta de BCP.
++- Reporte real ampliado: 113 filas, total S/626,723.00.
++- Las 111 filas aceptadas antes del cambio son idénticas y mantienen el orden
++  (comparación de hashes SHA-256 por fila contra la línea base previa).
++- Archivo reducido real: dos filas detectadas.
++- DOM en localhost BCP: precarga muestra «113 filas detectadas», procesados 0,
++  omitidos 0 y errores 0. No se pulsó Procesar ni se crearon operaciones.
++
++Evidencia local:
++`outputs/bcp-txt-document-dev-20261104/verification.json` y `preload-113.png`.
++Producción no se actualizó; no se realizó commit ni push en esta tarea.
+diff --git a/backend/documentacion_funcional/pos_pagado_eliminacion_desarrollo_20261104.md b/backend/documentacion_funcional/pos_pagado_eliminacion_desarrollo_20261104.md
+new file mode 100644
+index 0000000..5a09c41
+--- /dev/null
++++ b/backend/documentacion_funcional/pos_pagado_eliminacion_desarrollo_20261104.md
+@@ -0,0 +1,65 @@
++# Eliminación de POS pagado — desarrollo, 04/11/2026
++
++## Directiva
++
++Administrador y jefe de tienda activos pueden eliminar un POS pagado, incluso
++cuando la solicitud pertenece a otro usuario. El permiso se valida en frontend
++y en backend a partir de la sesión autenticada; no basta enviar un ID de usuario.
++Los POS pendientes y Link Pago conservan sus reglas anteriores.
++
++## Confirmación
++
++Antes de enviar la eliminación, el popup informa que el POS está pagado y muestra
++POS, Empresa, Cod. Operacion, Entidad Tarjeta, DNI y Monto Deposito de la fila
++seleccionada. Explica la reversión interna de movimientos abiertos y que no se
++cancela el pago en el proveedor ni se devuelve dinero al cliente.
++
++Cancelar conserva el registro. Confirmar utiliza la misma RPC existente.
++
++## Backend
++
++Archivo: `backend/backend_implementacion/03.operacion_proceso_y_excel.sql`.
++Única función modificada por este ajuste:
++`f_patch_tb_operacion_proceso_eliminar(bigint,bigint)`.
++
++- Reconoce POS pagado por estado 4 o etiqueta Pagado.
++- Comprueba usuario activo, perfil permitido y correspondencia con JWT.
++- Conserva soft delete y snapshot de los movimientos para recuperación.
++- Revierte movimientos abiertos mediante el mecanismo existente.
++- Rechaza cierres en la operación o sus movimientos y saldo insuficiente.
++- Registra al actor autenticado como gestor del POS eliminado.
++- Mantiene firma de request y response; sin cambios estructurales de tablas.
++- Consulta generadora de DROP al final del archivo; no se ejecutó DROP FUNCTION.
++
++Se compiló exclusivamente esta función en la base de desarrollo. El respaldo
++anterior está en `outputs/pos-paid-delete-dev-20261104/before.sql`.
++Producción no fue actualizada y no se realizó commit ni push en esta tarea.
++
++## Frontend afectado
++
++- `src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.ts`
++- `src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.test.ts`
++- `src/features/operaciones/efectivizacion/asistida/components/asistida-operational-board.tsx`
++- `src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.tsx`
++- `src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.test.tsx`
++- `src/features/operaciones/efectivizacion/shared/components/operacion-confirm-modal.tsx`
++
++El modal compartido admite contenido adicional; otros consumidores conservan su
++comportamiento. Hay otros cambios previos en el workspace: una futura entrega
++debe seleccionar únicamente estos fragmentos, no el SQL completo sin revisión.
++
++## Verificación
++
++- 13 pruebas de frontend: permisos por perfil/estado y resumen de seis campos.
++- TypeScript: `npx tsc --noEmit -p tsconfig.app.json`, sin errores.
++- 14 comprobaciones SQL con `node scripts/dev-pos-paid-delete.cjs --test`:
++  permisos, usuario inactivo, suplantación, estado por ID, otras rutas protegidas,
++  soft delete/snapshot, reversión de saldo, cierres y saldo insuficiente.
++- Las pruebas SQL usan SAVEPOINT y ROLLBACK; fingerprints de operaciones,
++  movimientos y cajas idénticos antes/después. No se conservaron eliminaciones.
++- DOM: sesión de administrador en localhost, POS pagado CULQI, código 456456465,
++  monto S/1,000.00. Se verificó acción habilitada, alerta y datos, y se canceló.
++  No se confirmó la eliminación desde el navegador.
++- Evidencia: `outputs/pos-paid-delete-dev-20261104/confirmation.png` y `tests.json`.
++
++No se ejecutó build de Vite ni se desplegó frontend a producción.
+diff --git a/src/features/operaciones/efectivizacion/asistida/components/asistida-operational-board.tsx b/src/features/operaciones/efectivizacion/asistida/components/asistida-operational-board.tsx
+index 87c8103..c608968 100644
+--- a/src/features/operaciones/efectivizacion/asistida/components/asistida-operational-board.tsx
++++ b/src/features/operaciones/efectivizacion/asistida/components/asistida-operational-board.tsx
+@@ -7,6 +7,7 @@ import { Input } from "@/components/base/input/input";
+ import { NativeSelect } from "@/components/base/select/select-native";
+ import { isAdministrator, isJefeTienda, useAuth } from "@/providers/auth-provider";
+ import { canDeleteAssistedOperation } from "../utils/asistida-delete-permission";
++import { PosDeleteSummary } from "./pos-delete-summary";
+ import { useToast } from "@/providers/toast-provider";
+ import { bancoService } from "@/services/banco.service";
+ import { estadoService } from "@/services/estado.service";
+@@ -761,15 +762,17 @@ export const AsistidaOperationalBoard = ({ onChanged, refreshKey = 0, ruta, date
+             <OperacionConfirmModal
+                 isOpen={!!deleteOperation}
+                 title="Eliminar operación"
+-                description={ruta === "linkpago"
+-                    ? "La operación pasará a Eliminado y se conservará en los reportes."
+-                    : "La operación pasará a Eliminado y se conservará en los reportes. Esta acción no está disponible para operaciones pagadas."}
++                description={ruta === "pos" && deleteOperation && (isPagado(deleteOperation) || deleteOperation.id_estado === 4)
++                    ? <>Atención: este POS está en estado <span className="font-semibold text-concept-transferencia">PAGADO</span>. Si eliminas la operación, no podrás revertir esta acción.</>
++                    : "La operación pasará a Eliminado y se conservará en los reportes."}
+                 confirmLabel="Eliminar"
+                 intent="destructive"
+                 isLoading={isApplyingAction}
+                 onClose={() => setDeleteOperation(null)}
+                 onConfirm={() => void handleDelete()}
+-            />
++            >
++                {ruta === "pos" && deleteOperation && <PosDeleteSummary operation={deleteOperation} />}
++            </OperacionConfirmModal>
+         </motion.section>
+     );
+ };
+diff --git a/src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.test.tsx b/src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.test.tsx
+new file mode 100644
+index 0000000..2d05851
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.test.tsx
+@@ -0,0 +1,23 @@
++// @vitest-environment jsdom
++import { render, screen, cleanup } from "@testing-library/react";
++import { afterEach, expect, it } from "vitest";
++import { PosDeleteSummary } from "./pos-delete-summary";
++import type { OperacionProceso } from "../../shared/types/operaciones.types";
++
++afterEach(cleanup);
++it("muestra los seis datos del POS seleccionado, conservando código y DNI", () => {
++    render(<PosDeleteSummary operation={{
++        nombre_pos: "NIUBIZ", nombre_empresa_pos: "Empresa de prueba",
++        codigo_operacion_deposito_cliente: "001234", nombre_banco_cliente: "CMR",
++        dni_cliente: "01234567", monto_deposito_cliente: 110,
++    } as OperacionProceso} />);
++    for (const label of ["POS", "Empresa", "Cod. Operacion", "Entidad Tarjeta", "DNI", "Monto Deposito"])
++        expect(screen.getByText(label)).toBeTruthy();
++    for (const value of ["NIUBIZ", "Empresa de prueba", "001234", "CMR", "01234567"])
++        expect(screen.getByText(value)).toBeTruthy();
++    expect(screen.getByText(/110\.00/)).toBeTruthy();
++});
++it("muestra un reemplazo legible para datos faltantes", () => {
++    render(<PosDeleteSummary operation={{ monto_deposito_cliente: 0 } as OperacionProceso} />);
++    expect(screen.getAllByText("—")).toHaveLength(5);
++});
+diff --git a/src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.tsx b/src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.tsx
+new file mode 100644
+index 0000000..2743f9e
+--- /dev/null
++++ b/src/features/operaciones/efectivizacion/asistida/components/pos-delete-summary.tsx
+@@ -0,0 +1,20 @@
++import type { OperacionProceso } from "../../shared/types/operaciones.types";
++import { formatMoney } from "../../shared/utils/money";
++
++export const PosDeleteSummary = ({ operation }: { operation: OperacionProceso }) => (
++    <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 rounded-lg border border-secondary bg-secondary p-3 text-sm">
++        {[
++            ["POS", operation.nombre_pos],
++            ["Empresa", operation.nombre_empresa_pos],
++            ["Cod. Operacion", operation.codigo_operacion_deposito_cliente],
++            ["Entidad Tarjeta", operation.nombre_banco_cliente],
++            ["DNI", operation.dni_cliente],
++            ["Monto Deposito", formatMoney(operation.monto_deposito_cliente)],
++        ].map(([label, value]) => (
++            <div key={label} className="min-w-0">
++                <dt className="text-xs font-medium text-tertiary">{label}</dt>
++                <dd className="break-words font-medium text-primary">{value || "—"}</dd>
++            </div>
++        ))}
++    </dl>
++);
+diff --git a/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.test.ts b/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.test.ts
+index bd3e047..666aacb 100644
+--- a/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.test.ts
++++ b/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.test.ts
+@@ -17,8 +17,15 @@ describe("eliminación de operaciones asistidas", () => {
+         expect(canDeleteAssistedOperation({ ...base, isAdministrator: true, estado: " ELIMINADO " })).toBe(false);
+         expect(canDeleteAssistedOperation({ ...base, isJefeTienda: true, idEstado: 10 })).toBe(false);
+     });
+-    it("conserva el bloqueo de POS pagado para administrador", () => {
+-        expect(canDeleteAssistedOperation({ ...base, ruta: "pos", isAdministrator: true, canManage: true })).toBe(false);
++    it.each(["isAdministrator", "isJefeTienda"] as const)("permite POS pagado a %s incluso de otro solicitante", (profile) => {
++        expect(canDeleteAssistedOperation({ ...base, ruta: "pos", [profile]: true })).toBe(true);
++        expect(canDeleteAssistedOperation({ ...base, ruta: "pos", estado: "", idEstado: 4, [profile]: true })).toBe(true);
++    });
++    it("niega POS pagado a otros perfiles aunque puedan gestionar la solicitud", () => {
++        expect(canDeleteAssistedOperation({ ...base, ruta: "pos", canManage: true })).toBe(false);
++    });
++    it("niega POS eliminado a perfiles autorizados", () => {
++        expect(canDeleteAssistedOperation({ ...base, ruta: "pos", isAdministrator: true, idEstado: 10 })).toBe(false);
+     });
+     it("conserva POS pendiente gestionable y bloquea el ajeno", () => {
+         expect(canDeleteAssistedOperation({ ...base, ruta: "pos", estado: "Pendiente", canManage: true })).toBe(true);
+diff --git a/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.ts b/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.ts
+index a351bad..6ba838a 100644
+--- a/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.ts
++++ b/src/features/operaciones/efectivizacion/asistida/utils/asistida-delete-permission.ts
+@@ -11,5 +11,7 @@ export const canDeleteAssistedOperation = (context: DeleteContext) => {
+     const state = String(context.estado ?? "").trim().toUpperCase();
+     if (context.idEstado === 10 || state === "ELIMINADO") return false;
+     if (context.ruta === "linkpago") return context.isAdministrator || context.isJefeTienda;
+-    return context.canManage && state !== "PAGADO";
++    const isPaid = context.idEstado === 4 || state === "PAGADO";
++    if (context.ruta === "pos" && isPaid) return context.isAdministrator || context.isJefeTienda;
++    return context.canManage && !isPaid;
+ };
+diff --git a/src/features/operaciones/efectivizacion/shared/components/operacion-confirm-modal.tsx b/src/features/operaciones/efectivizacion/shared/components/operacion-confirm-modal.tsx
+index bd108b3..40cc08f 100644
+--- a/src/features/operaciones/efectivizacion/shared/components/operacion-confirm-modal.tsx
++++ b/src/features/operaciones/efectivizacion/shared/components/operacion-confirm-modal.tsx
+@@ -1,10 +1,12 @@
++import type { ReactNode } from "react";
+ import { Dialog, Modal, ModalOverlay } from "@/components/application/modals/modal";
+ import { Button } from "@/components/base/buttons/button";
+ 
+ interface OperacionConfirmModalProps {
++    children?: ReactNode;
+     cancelLabel?: string;
+     confirmLabel?: string;
+-    description: string;
++    description: ReactNode;
+     intent?: "primary" | "destructive";
+     isLoading?: boolean;
+     isOpen: boolean;
+@@ -14,6 +16,7 @@ interface OperacionConfirmModalProps {
+ }
+ 
+ export const OperacionConfirmModal = ({
++    children,
+     cancelLabel = "Cancelar",
+     confirmLabel = "Confirmar",
+     description,
+@@ -32,6 +35,7 @@ export const OperacionConfirmModal = ({
+                         <h2 className="text-lg font-semibold text-primary">{title}</h2>
+                         <p className="text-sm text-tertiary">{description}</p>
+                     </div>
++                    {children}
+                     <div className="mt-6 flex justify-end gap-2">
+                         <Button color="secondary" isDisabled={isLoading} onClick={onClose}>
+                             {cancelLabel}
+diff --git a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
+index 6b97531..506f238 100644
+--- a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
++++ b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.test.ts
+@@ -3,6 +3,84 @@ import JSZip from "jszip";
+ import * as XLSX from "xlsx";
+ import { findExcelHeaderIndex, getExcelAliases, mapExcelRows, normalizeExcelHeader, parseBcpTxtRows, readExcelRowsFromFile } from "./excel-parser";
+ 
++// Trama sintética de ancho fijo; no contiene datos del reporte de clientes.
++const bcpDocumentRow = (document: string, secondDocument = document) => {
++    const line = " ".repeat(203).split("");
++    const put = (start: number, value: string) => line.splice(start, value.length, ...value);
++    put(0, "DD19100000000");
++    put(13, document);
++    put(57, "20261030");
++    put(73, "000000000100000");
++    put(130, "EFECTIVO");
++    put(138, secondDocument);
++    put(152, "    BM          ");
++    put(168, "103924");
++    put(187, "0100000000000123");
++    return line.join("");
++};
++
++describe("documentos de TXT BCP", () => {
++    it.each([
++        ["00000012345678", "12345678"],
++        ["00000001234567", "01234567"],
++        ["00000412345678", "12345678"],
++        ["00000101234567", "01234567"],
++        ["     12345678I", "12345678"],
++        ["     01234567I", "01234567"],
++    ])("normaliza %s sin alterar los demás datos de la operación", (document, expected) => {
++        const rows = parseBcpTxtRows(bcpDocumentRow(document));
++        expect(rows).toEqual([{
++            dni: `EFECTIVO000000${expected}`,
++            monto: "1000", codigo_operacion: "00000123",
++            fecha_pago: "2026-10-30 00:00:00", hora_proceso: "10:39:24",
++            nombre_cliente_banco_ingreso: "BCP", estado: "",
++        }]);
++    });
++
++    it.each([
++        "00001234567890", // Diez dígitos significativos: no truncar indiscriminadamente.
++        "     12345678X",
++        "     12345678i",
++        "     123I56789",
++        "      1234567I",
++        "    123456789I",
++        "              ",
++    ])("rechaza el documento no contemplado %s", (document) => {
++        expect(parseBcpTxtRows(bcpDocumentRow(document))).toEqual([]);
++    });
++
++    it("rechaza campos discordantes en el caso con I", () => {
++        expect(parseBcpTxtRows(bcpDocumentRow("     12345678I", "     87654321I"))).toEqual([]);
++        expect(parseBcpTxtRows(bcpDocumentRow("00000012345678", "     12345678I"))).toEqual([]);
++    });
++
++    it.each([0, 2, 57, 73, 168, 187])("mantiene la validación de la trama en la posición %s", (position) => {
++        const line = bcpDocumentRow("     12345678I");
++        expect(parseBcpTxtRows(line.slice(0, position) + "X" + line.slice(position + 1))).toEqual([]);
++    });
++
++    it("excluye la cabecera y mantiene el orden de los tres formatos válidos", () => {
++        const rows = parseBcpTxtRows([
++            "CC19100000000P20261030",
++            bcpDocumentRow("00000012345678"),
++            bcpDocumentRow("00000412345679"),
++            bcpDocumentRow("     12345680I"),
++        ].join("\r\n"));
++        expect(rows.map((row) => row.dni)).toEqual([
++            "EFECTIVO00000012345678", "EFECTIVO00000012345679", "EFECTIVO00000012345680",
++        ]);
++    });
++
++    it("lee un archivo TXT con ambos casos mediante el mismo contrato de carga", async () => {
++        const content = ["CC19100000000", bcpDocumentRow("00000412345678"), bcpDocumentRow("     12345679I")].join("\n");
++        const bytes = new TextEncoder().encode(content);
++        const file = { name: "reporte-bcp.txt", arrayBuffer: async () => bytes.buffer } as File;
++        const rows = await readExcelRowsFromFile(file, "bcp");
++        expect(rows.map((row) => row.dni)).toEqual(["EFECTIVO00000012345678", "EFECTIVO00000012345679"]);
++        await expect(readExcelRowsFromFile(file, "bbva")).rejects.toThrow("solo esta soportado para BCP");
++    });
++});
++
+ describe("excel-parser", () => {
+     it("normalizes accents, separators and spaces", () => {
+         expect(normalizeExcelHeader("  Código_Operación  ")).toBe("codigo operacion");
+diff --git a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
+index 09c8092..11c1ec6 100644
+--- a/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
++++ b/src/features/operaciones/efectivizacion/shared/utils/excel-parser.ts
+@@ -381,13 +381,25 @@ export const parseBcpTxtRows = (content: string): ExcelRow[] => {
+             BCP_TXT_POSITIONS.referenceStart,
+             BCP_TXT_POSITIONS.referenceStart + BCP_TXT_POSITIONS.referenceLength,
+         );
+-        const dni = dniField.replace(/\D/g, "").replace(/^0+/, "").padStart(8, "0");
++        const numericHeader = /^DD\d{25}$/.test(trimmed.slice(0, 27));
++        const documentWithSuffix = /^ {5}(\d{8})I$/.exec(dniField);
++        const suffixHeader = documentWithSuffix !== null
++            && /^DD\d{11}$/.test(trimmed.slice(0, 13))
++            && trimmed.slice(13, 27) === dniField;
++        // Solo TXT BCP: nueve dígitos significativos conservan los últimos ocho.
++        // El sufijo literal I se admite únicamente en ambos campos coincidentes.
++        const numericDocument = /^\d{14}$/.test(dniField)
++            ? dniField.replace(/^0+/, "").padStart(8, "0")
++            : "";
++        const dni = suffixHeader
++            ? documentWithSuffix![1]
++            : numericDocument.length === 9 ? numericDocument.slice(-8) : numericDocument;
+         const codigoOperacion = referencia.replace(/\D/g, "").slice(-8);
+         const horaProceso = formatBcpTxtTime(horaRaw);
+         const monto = Number(montoRaw) / 100;
+ 
+         if (
+-            !/^DD\d{25}$/.test(trimmed.slice(0, 27)) ||
++            !(numericHeader || suffixHeader) ||
+             !/^\d{8}$/.test(fechaRaw) ||
+             !horaProceso ||
+             !/^\d{15}$/.test(montoRaw) ||

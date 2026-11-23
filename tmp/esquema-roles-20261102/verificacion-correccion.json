@@ -1,0 +1,50 @@
+{
+  "changed_cells": [
+    [
+      "Menú final",
+      "D8",
+      "No (metas automáticas)",
+      "Sí (códigos SafetyPay)"
+    ],
+    [
+      "Menú final",
+      "E8",
+      "—",
+      "Atención al Cliente y Jefe de Tienda"
+    ],
+    [
+      "Menú final",
+      "F8",
+      "Candado de calidad del jefe y reparto de la bolsa entre elegibles.",
+      "Registro de códigos SafetyPay. Candado de calidad del jefe y reparto de la bolsa entre elegibles."
+    ],
+    [
+      "Menú final",
+      "H8",
+      null,
+      "El registro de códigos es manual; el cálculo de la meta y del bono es automático."
+    ],
+    [
+      "Resumen por rol",
+      "G2",
+      "Calificaciones, Llamadas, Propuesta de innovación, Referidos, Registro nuevo y efectivización, Tarjetas erróneas, TikTok Live",
+      "Calificaciones, Llamadas, Propuesta de innovación, Referidos, Registro nuevo y efectivización, Safetypay, Tarjetas erróneas, TikTok Live"
+    ],
+    [
+      "Resumen por rol",
+      "G3",
+      "Auditoría de pagos, Calificaciones, Llamadas, Propuesta de innovación, Referidos, Registro nuevo y efectivización, TikTok Live",
+      "Auditoría de pagos, Calificaciones, Llamadas, Propuesta de innovación, Referidos, Registro nuevo y efectivización, Safetypay, TikTok Live"
+    ]
+  ],
+  "changed_package_parts": [
+    "xl/worksheets/sheet3.xml",
+    "xl/worksheets/sheet5.xml"
+  ],
+  "original_unchanged": true,
+  "all_original_styles_filters_formulas_and_unaffected_caches_preserved": true,
+  "formula_errors": 0,
+  "sheets": 8,
+  "options": 26,
+  "output": "D:\\empresa\\altoqueperuwk_prod\\outputs\\esquema-roles-safetypay-20261102\\Esquema_Roles_Conceptos_corregido.xlsx"
+}

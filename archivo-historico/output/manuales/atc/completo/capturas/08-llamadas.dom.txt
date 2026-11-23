@@ -1,0 +1,90 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic "Compensaciones"
+    - generic "Llamadas"
+- main:
+  - heading "Llamadas" [level=1]
+  - article:
+    - heading "Pendientes" [level=2]
+    - paragraph: "0"
+    - paragraph: Esperando revisión
+  - article:
+    - heading "Aprobadas" [level=2]
+    - paragraph: "0"
+    - paragraph: S/ 0.00
+  - article:
+    - heading "Rechazadas" [level=2]
+    - paragraph: "0"
+    - paragraph: Con motivo
+  - heading "Registrar Llamada" [level=2]
+  - generic: Nro. Documento
+  - textbox "Nro. Documento":
+    - /placeholder: 8 dígitos
+  - generic: Nombre
+  - textbox "Nombre":
+    - /placeholder: Nombre del cliente
+  - generic: Celular
+  - textbox "Celular":
+    - /placeholder: Opcional
+  - text: Evidencia
+  - generic: "*"
+  - textbox "Evidencia *":
+    - /placeholder: Enlace HTTPS del contacto
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - region "Llamadas registradas":
+    - heading "Filtros de Búsqueda" [level=2]
+    - generic: Buscar
+    - textbox "Buscar":
+      - /placeholder: DNI, cliente o usuario
+    - generic: Estado
+    - button "Todo estado Estado":
+      - paragraph: Todo estado
+    - combobox
+    - generic: Desde
+    - group "Desde":
+      - button "Calendario Desde":
+        - generic: 1 nov. 2026
+    - textbox: 2026-11-01
+    - generic: Hasta
+    - group "Hasta":
+      - button "Calendario Hasta":
+        - generic: 30 nov. 2026
+    - textbox: 2026-11-30
+    - generic: Periodo
+    - 'button "Periodo: noviembre de 2026"':
+      - generic: noviembre de 2026
+    - generic: Rango
+    - button "Todo tiempo Rango":
+      - paragraph: Todo tiempo
+    - combobox
+    - button "Limpiar":
+      - generic: Limpiar
+    - button "Actualizar":
+      - generic: Actualizar
+    - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+      - table:
+        - rowgroup:
+          - row "DNI Cliente Registrado por Fecha Comisión Estado Acciones":
+            - columnheader "DNI"
+            - columnheader "Cliente"
+            - columnheader "Registrado por"
+            - columnheader "Fecha"
+            - columnheader "Comisión"
+            - columnheader "Estado"
+            - columnheader "Acciones"
+        - rowgroup:
+          - row "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+            - cell "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+              - paragraph: No hay evidencias en el período
+              - paragraph: Cambia los filtros o registra una nueva evidencia.
+    - generic: Página 1 de 1
+    - button "20 por página Filas por página":
+      - paragraph: 20 por página
+    - combobox
+    - button "Página anterior" [disabled]:
+    - button "Página siguiente" [disabled]:

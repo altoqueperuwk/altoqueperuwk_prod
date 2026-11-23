@@ -1,0 +1,232 @@
+{
+  "status": "verified",
+  "rows": [
+    {
+      "id": "21924",
+      "dni_cliente": "99861001",
+      "nombre_cliente": "[PRUEBA DOM] DEUDA 01",
+      "ruta_origen": "deuda",
+      "ruta_destino": "deuda",
+      "nombre_estado": "Pendiente",
+      "monto_deposito_cliente": "100.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "BBVA",
+      "banco_destino": "BBVA"
+    },
+    {
+      "id": "21926",
+      "dni_cliente": "99861002",
+      "nombre_cliente": "[PRUEBA DOM] DEUDA 02",
+      "ruta_origen": "deuda",
+      "ruta_destino": "deuda",
+      "nombre_estado": "Pendiente",
+      "monto_deposito_cliente": "200.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "BCP",
+      "banco_destino": "BCP"
+    },
+    {
+      "id": "21928",
+      "dni_cliente": "99861003",
+      "nombre_cliente": "[PRUEBA DOM] DEUDA 03",
+      "ruta_origen": "deuda",
+      "ruta_destino": "deuda",
+      "nombre_estado": "Pendiente",
+      "monto_deposito_cliente": "300.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Scotiabank",
+      "banco_destino": "Scotiabank"
+    },
+    {
+      "id": "21930",
+      "dni_cliente": "99861004",
+      "nombre_cliente": "[PRUEBA DOM] DEUDA 04",
+      "ruta_origen": "deuda",
+      "ruta_destino": "deuda",
+      "nombre_estado": "Pendiente",
+      "monto_deposito_cliente": "400.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Banbif",
+      "banco_destino": "Banbif"
+    },
+    {
+      "id": "21932",
+      "dni_cliente": "99861005",
+      "nombre_cliente": "[PRUEBA DOM] DEUDA 05",
+      "ruta_origen": "deuda",
+      "ruta_destino": "deuda",
+      "nombre_estado": "Pendiente",
+      "monto_deposito_cliente": "500.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Interbank",
+      "banco_destino": "Interbank"
+    },
+    {
+      "id": "21934",
+      "dni_cliente": "99862001",
+      "nombre_cliente": "[PRUEBA DOM] POS 01",
+      "ruta_origen": "pos",
+      "ruta_destino": "bbva",
+      "nombre_estado": "Solicitado",
+      "monto_deposito_cliente": "110.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "CMR Falabella",
+      "banco_destino": "BBVA"
+    },
+    {
+      "id": "21935",
+      "dni_cliente": "99862002",
+      "nombre_cliente": "[PRUEBA DOM] POS 02",
+      "ruta_origen": "pos",
+      "ruta_destino": "bcp",
+      "nombre_estado": "Solicitado",
+      "monto_deposito_cliente": "220.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Tarjetas Comerciales",
+      "banco_destino": "BCP"
+    },
+    {
+      "id": "21936",
+      "dni_cliente": "99862003",
+      "nombre_cliente": "[PRUEBA DOM] POS 03",
+      "ruta_origen": "pos",
+      "ruta_destino": "scotiabank",
+      "nombre_estado": "Solicitado",
+      "monto_deposito_cliente": "330.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Oh!",
+      "banco_destino": "Scotiabank"
+    },
+    {
+      "id": "21937",
+      "dni_cliente": "99862004",
+      "nombre_cliente": "[PRUEBA DOM] POS 04",
+      "ruta_origen": "pos",
+      "ruta_destino": "banbif",
+      "nombre_estado": "Solicitado",
+      "monto_deposito_cliente": "440.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Cencosud",
+      "banco_destino": "Banbif"
+    },
+    {
+      "id": "21938",
+      "dni_cliente": "99862005",
+      "nombre_cliente": "[PRUEBA DOM] POS 05",
+      "ruta_origen": "pos",
+      "ruta_destino": "interbank",
+      "nombre_estado": "Solicitado",
+      "monto_deposito_cliente": "550.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Ripley",
+      "banco_destino": "Interbank"
+    },
+    {
+      "id": "21939",
+      "dni_cliente": "99863001",
+      "nombre_cliente": "[PRUEBA DOM] LINK 01",
+      "ruta_origen": "linkpago",
+      "ruta_destino": "linkpago",
+      "nombre_estado": "Pagado",
+      "monto_deposito_cliente": "120.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Tarjetas Comerciales",
+      "banco_destino": "Tarjetas Comerciales"
+    },
+    {
+      "id": "21940",
+      "dni_cliente": "99863002",
+      "nombre_cliente": "[PRUEBA DOM] LINK 02",
+      "ruta_origen": "linkpago",
+      "ruta_destino": "linkpago",
+      "nombre_estado": "Pagado",
+      "monto_deposito_cliente": "240.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Diners Club",
+      "banco_destino": "Diners Club"
+    },
+    {
+      "id": "21941",
+      "dni_cliente": "99863003",
+      "nombre_cliente": "[PRUEBA DOM] LINK 03",
+      "ruta_origen": "linkpago",
+      "ruta_destino": "linkpago",
+      "nombre_estado": "Pagado",
+      "monto_deposito_cliente": "360.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Tarjetas Comerciales",
+      "banco_destino": "Tarjetas Comerciales"
+    },
+    {
+      "id": "21942",
+      "dni_cliente": "99863004",
+      "nombre_cliente": "[PRUEBA DOM] LINK 04",
+      "ruta_origen": "linkpago",
+      "ruta_destino": "linkpago",
+      "nombre_estado": "Pagado",
+      "monto_deposito_cliente": "480.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Diners Club",
+      "banco_destino": "Diners Club"
+    },
+    {
+      "id": "21943",
+      "dni_cliente": "99863005",
+      "nombre_cliente": "[PRUEBA DOM] LINK 05",
+      "ruta_origen": "linkpago",
+      "ruta_destino": "linkpago",
+      "nombre_estado": "Pagado",
+      "monto_deposito_cliente": "600.00",
+      "id_usuario_gestor": "15",
+      "username": "jefe_lince",
+      "entidad": "Tarjetas Comerciales",
+      "banco_destino": "Tarjetas Comerciales"
+    }
+  ],
+  "children": [
+    {
+      "id": "21925",
+      "id_operacion_padre": "21924",
+      "dni_cliente": "99861001",
+      "ruta_origen": "deuda"
+    },
+    {
+      "id": "21927",
+      "id_operacion_padre": "21926",
+      "dni_cliente": "99861002",
+      "ruta_origen": "deuda"
+    },
+    {
+      "id": "21929",
+      "id_operacion_padre": "21928",
+      "dni_cliente": "99861003",
+      "ruta_origen": "deuda"
+    },
+    {
+      "id": "21931",
+      "id_operacion_padre": "21930",
+      "dni_cliente": "99861004",
+      "ruta_origen": "deuda"
+    },
+    {
+      "id": "21933",
+      "id_operacion_padre": "21932",
+      "dni_cliente": "99861005",
+      "ruta_origen": "deuda"
+    }
+  ]
+}

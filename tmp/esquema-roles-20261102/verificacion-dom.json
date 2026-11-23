@@ -1,0 +1,21 @@
+{
+  "output": "D:\\empresa\\altoqueperuwk_prod\\outputs\\esquema-roles-dom-20261102\\Esquema_Roles_Conceptos_DOM_revisado.xlsx",
+  "text_changes": 199,
+  "formulas_preserved": 1659,
+  "dependent_caches_changed": 84,
+  "sheets": 8,
+  "menu_options": 26,
+  "concepts": 40,
+  "cached_formula_errors": 0,
+  "pdf_source_135_rows_preserved": true,
+  "original_and_input_copy_unchanged": true,
+  "all_filters_styles_formulas_and_other_package_parts_preserved": true,
+  "changed_parts": [
+    "xl/worksheets/sheet3.xml",
+    "xl/worksheets/sheet4.xml",
+    "xl/worksheets/sheet5.xml",
+    "xl/worksheets/sheet6.xml",
+    "xl/worksheets/sheet8.xml",
+    "xl/worksheets/sheet1.xml"
+  ]
+}

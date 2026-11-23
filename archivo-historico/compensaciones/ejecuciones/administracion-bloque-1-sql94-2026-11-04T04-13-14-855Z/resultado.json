@@ -1,0 +1,12 @@
+{
+  "development": true,
+  "applied": false,
+  "sqlHash": "9b0753799a0bd70194e86a794664690f5077069f7e6c7abd377f0e065a8edd3a",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Solo Administracion activa y Dashboard asignado; roles2/3/4/5/6 denegados; sin importes salariales ni datos de cuentas",
+    "Pendientes agrupados por tipo/sede/rol, autor requiere otro revisor, filtrado y paginacion sin aprobar ni registrar desde consultas",
+    "Retirar acceso oculta contador y tareas; retirar Dashboard deniega RPC incluso para rol Administrador"
+  ]
+}

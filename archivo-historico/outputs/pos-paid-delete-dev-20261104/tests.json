@@ -1,0 +1,21 @@
+{
+  "environment": "development",
+  "at": "2026-11-04T12:33:23.650Z",
+  "checks": [
+    "Administrador puede eliminar POS pagado de otro solicitante",
+    "Jefe de tienda puede eliminar POS pagado de otro solicitante",
+    "Otro perfil no puede eliminar POS pagado",
+    "Se rechaza sesión ausente",
+    "Se rechaza suplantación de p_id_usuario",
+    "Administrador no puede atribuir la eliminación a otro usuario",
+    "Un administrador inactivo no puede eliminar POS pagado",
+    "El estado Pagado también se protege por ID aunque la etiqueta sea inconsistente",
+    "No se habilita eliminación de pagados en otras rutas bancarias",
+    "No elimina una operación que ya está Eliminada",
+    "POS pagado con movimiento abierto revierte saldo y conserva snapshot",
+    "Un POS pagado con movimientos cerrados sigue protegido",
+    "El cierre de la operación también impide eliminar aunque no tenga movimientos",
+    "Saldo insuficiente para reversión devuelve error sin eliminar"
+  ],
+  "financialRollbackVerified": true
+}

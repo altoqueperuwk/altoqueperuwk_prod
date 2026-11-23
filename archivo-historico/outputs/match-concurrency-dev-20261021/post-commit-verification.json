@@ -1,0 +1,112 @@
+{
+  "pairs": 10,
+  "exactlyOneReturnEach": true,
+  "rootAndBankAccumulatorsCorrect": true,
+  "replayUnchanged": true,
+  "returns": [
+    {
+      "id_caja": "3",
+      "count": 5,
+      "amount": "25000.00",
+      "expenses": "31.25"
+    },
+    {
+      "id_caja": "35",
+      "count": 5,
+      "amount": "25000.00",
+      "expenses": "31.25"
+    }
+  ],
+  "boxesBefore": [
+    {
+      "id": "3",
+      "id_empresa": "7",
+      "id_empresa_cuenta_bancaria": "6",
+      "saldo_inicial": "0",
+      "saldo_actual": "-29500.00",
+      "total_recaudado": "4400.00",
+      "ingresos": "1000",
+      "ingresos_retenido": "0",
+      "gastos": "13.85",
+      "ganancia": "0",
+      "ganancia_retenido": "0",
+      "salida": "34900.00",
+      "operaciones": 10,
+      "flag_retencion": false,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_apertura": "2026-10-06T04:53:15.687Z",
+      "fecha_registro": "2026-07-15T04:40:54.025Z",
+      "saldo_total": "-29500.00",
+      "fuera_horario": "0"
+    },
+    {
+      "id": "35",
+      "id_empresa": "12",
+      "id_empresa_cuenta_bancaria": "36",
+      "saldo_inicial": "0",
+      "saldo_actual": "-25000.00",
+      "total_recaudado": "0",
+      "ingresos": "0",
+      "ingresos_retenido": "0",
+      "gastos": "1.25",
+      "ganancia": "0",
+      "ganancia_retenido": "0",
+      "salida": "25000.00",
+      "operaciones": 5,
+      "flag_retencion": false,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_apertura": "2026-10-06T04:53:15.687Z",
+      "fecha_registro": "2026-08-12T07:42:05.558Z",
+      "saldo_total": "-25000.00",
+      "fuera_horario": "0"
+    }
+  ],
+  "boxesAfter": [
+    {
+      "id": "3",
+      "id_empresa": "7",
+      "id_empresa_cuenta_bancaria": "6",
+      "saldo_inicial": "0",
+      "saldo_actual": "-4500.00",
+      "total_recaudado": "29400.00",
+      "ingresos": "1000",
+      "ingresos_retenido": "0",
+      "gastos": "45.10",
+      "ganancia": "0",
+      "ganancia_retenido": "0",
+      "salida": "34900.00",
+      "operaciones": 15,
+      "flag_retencion": false,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_apertura": "2026-10-06T04:53:15.687Z",
+      "fecha_registro": "2026-07-15T04:40:54.025Z",
+      "saldo_total": "-4500.00",
+      "fuera_horario": "0"
+    },
+    {
+      "id": "35",
+      "id_empresa": "12",
+      "id_empresa_cuenta_bancaria": "36",
+      "saldo_inicial": "0",
+      "saldo_actual": "0.00",
+      "total_recaudado": "25000.00",
+      "ingresos": "0",
+      "ingresos_retenido": "0",
+      "gastos": "32.50",
+      "ganancia": "0",
+      "ganancia_retenido": "0",
+      "salida": "25000.00",
+      "operaciones": 10,
+      "flag_retencion": false,
+      "id_estado": "1",
+      "id_usuario": "1",
+      "fecha_apertura": "2026-10-06T04:53:15.687Z",
+      "fecha_registro": "2026-08-12T07:42:05.558Z",
+      "saldo_total": "0.00",
+      "fuera_horario": "0"
+    }
+  ]
+}

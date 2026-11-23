@@ -1,6 +1,8 @@
+import { isDerivedOriginForContext } from "../utils/derivation-context";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Tabs } from "@/components/application/tabs/tabs";
+import { PagoDeudaDevolucion } from "@/features/operaciones/pago-deuda/components/pago-deuda-devolucion";
 import { useAuth } from "@/providers/auth-provider";
 import { useToast } from "@/providers/toast-provider";
 import { estadoService } from "@/services/estado.service";
@@ -430,20 +432,6 @@ const getUnifiedOperationFlow = (row: Pick<OperacionProceso, "flag_derivado" | "
     if (row.flag_derivado) return "Derivado" as const;
     if (String(row.ruta_origen ?? "").toLowerCase() === "pos") return "POS" as const;
     return "Efectivizacion" as const;
-};
-const isDerivedOriginForContext = (
-    row: OperacionProceso,
-    activeCompanyId: number | null,
-    activeAccountId: number | null,
-) => {
-    if (!row.flag_derivado || activeCompanyId == null || row.id_empresa_salida_origen == null) return false;
-    if (Number(row.id_empresa_salida_origen) !== Number(activeCompanyId)) return false;
-
-    return (
-        activeAccountId == null ||
-        row.id_empresa_cuenta_salida_origen == null ||
-        Number(row.id_empresa_cuenta_salida_origen) === Number(activeAccountId)
-    );
 };
 const isPagoDeudaDerivable = (row: OperacionProceso) => getPagoDeudaEstadoVisual(row).action === "transferencia";
 const quickActionRuleTabs: BancariaTab[] = ["Efectivizacion", "Unificado", "Derivados", "POS"];
@@ -1116,7 +1104,7 @@ export const BancariaOperationalTabs = ({
                 headerClassName: "min-w-48",
                 cellClassName: "min-w-48 max-w-56 whitespace-normal",
             },
-            { key: "monto_devuelto", label: "Monto\nDevolucion", headerClassName: "min-w-32 whitespace-pre-line", render: (row: OperacionProceso) => formatMoney(row.pd_retorno_monto_devolucion ?? row.monto_devuelto ?? 0) },
+            { key: "monto_devuelto", label: "Monto\nDevolucion", headerClassName: "min-w-32 whitespace-pre-line", render: (row: OperacionProceso) => <PagoDeudaDevolucion row={row} /> },
             ...(presentation === "plain" ? [] : [
                 { key: "estado_visual", label: "Estado", render: (row: OperacionProceso) => (
                     <PagoDeudaEstadoButton

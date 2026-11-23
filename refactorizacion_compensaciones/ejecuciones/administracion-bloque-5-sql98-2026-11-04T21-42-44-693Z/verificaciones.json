@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-04T23:05:52.907Z",
+  "sql": "ca61e95937ba2826fd384f13fe48b0e1c3e8ae758f6499ebddf70a9c6441218b",
+  "frontend": {
+    "directed": {
+      "passed": 120,
+      "failed": 0,
+      "skipped": 1,
+      "total": 121,
+      "file": "frontend-final-dirigida.json"
+    },
+    "regression": {
+      "passed": 1250,
+      "failed": 2,
+      "skipped": 14,
+      "total": 1266,
+      "file": "frontend-regresion-final.json"
+    },
+    "isolatedRetry": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "total": 16,
+      "file": "frontend-reintento-aislado.json"
+    },
+    "note": "Dos fallos en la ejecución con seis workers pasaron en repetición aislada de los mismos archivos, sin editar sus módulos de producción."
+  },
+  "typescript": {
+    "command": "node node_modules/typescript/bin/tsc -b --pretty false",
+    "exitCode": 0
+  },
+  "build": {
+    "command": "node node_modules/vite/bin/vite.js build",
+    "exitCode": 0,
+    "warning": "Aviso de bundles grandes existente"
+  },
+  "domDirectory": "../administracion-bloque-5-dom-20261104",
+  "productionApplied": false,
+  "realFinancialActions": false
+}

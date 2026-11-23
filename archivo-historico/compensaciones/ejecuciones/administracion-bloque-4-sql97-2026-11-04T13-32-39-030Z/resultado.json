@@ -1,0 +1,21 @@
+{
+  "development": true,
+  "applied": true,
+  "sqlHash": "b6ceb6fcaacf2bfc2b33eb32974cba1f5847b9c5530ddf44fabb81c35cd969df",
+  "fixturesRolledBack": true,
+  "permissionsChanged": false,
+  "tests": [
+    "Revision administrativa exclusiva, primera incidencia afecta bono sin descuento adicional",
+    "Administracion no observa sus propios reportes ni suplanta al responsable en el descargo",
+    "Decision versionada con motivo, rechazo de cambios concurrentes y doble envio sin revision duplicada",
+    "Recurrencia cronologica entre uniforme e indisciplina; uniforme del mismo dia no duplica descuento",
+    "Descargo requerido del responsable; nuevo descargo invalida revision abierta, sin aprobacion automatica",
+    "Permisos exactos de Incidencias y Auditoria exigidos en consulta y Control de Pagos",
+    "Sin evidencia verificable no se aprueba, incluso en RPC anterior",
+    "Captura y envio idempotentes por clave; contenido diferente no reutiliza la misma solicitud",
+    "Auditoria versionada rechaza reporte obsoleto y al revisor responsable, tambien por RPC anterior",
+    "El mismo concepto, responsable y operacion no abre otro expediente aunque cambie la clave",
+    "Voucher: revision independiente y reintento identico no duplica historial",
+    "Periodo aprobado bloquea decisiones y descargos tardios; historico no se reescribe"
+  ]
+}

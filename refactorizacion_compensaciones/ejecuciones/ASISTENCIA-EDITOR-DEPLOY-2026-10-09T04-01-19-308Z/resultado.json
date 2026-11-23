@@ -1,0 +1,14 @@
+{
+  "environment": "development",
+  "functions": [
+    "f_get_tb_asistencia_solicitud",
+    "f_post_tb_asistencia_solicitud",
+    "f_post_tb_asistencia_solicitud_resolver"
+  ],
+  "columns": [
+    "ingreso_justificado",
+    "salida_justificada",
+    "dia_justificado"
+  ],
+  "committed": true
+}

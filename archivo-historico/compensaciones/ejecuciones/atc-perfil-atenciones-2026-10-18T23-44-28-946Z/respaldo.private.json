@@ -1,0 +1,6 @@
+[
+  {
+    "definition": "CREATE OR REPLACE FUNCTION public.f_private_compensacion_atc_ruta_permitida(p_ruta text)\n RETURNS boolean\n LANGUAGE sql\n IMMUTABLE\n SET search_path TO 'public'\nAS $function$\n  SELECT COALESCE(p_ruta NOT LIKE '/compensaciones/%' OR p_ruta = ANY(ARRAY[\n    '/compensaciones/resumen','/compensaciones/colaboradores','/compensaciones/asistencia',\n    '/compensaciones/calificaciones','/compensaciones/otros-bonos/bono_puntualidad',\n    '/compensaciones/otros-bonos/colaborador_mes_atenciones','/compensaciones/llamadas',\n    '/compensaciones/referidos','/compensaciones/tarjetas-erroneas',\n    '/compensaciones/otros-bonos/meta_sede_safetypay','/compensaciones/otros-bonos/propuesta_innovacion',\n    '/compensaciones/otros-bonos/tiktok_live','/compensaciones/incidencias',\n    '/compensaciones/evidencias','/compensaciones/liquidaciones'\n  ]::text[]), false);\n$function$\n",
+    "proacl": "{postgres=X/postgres,service_role=X/postgres}"
+  }
+]

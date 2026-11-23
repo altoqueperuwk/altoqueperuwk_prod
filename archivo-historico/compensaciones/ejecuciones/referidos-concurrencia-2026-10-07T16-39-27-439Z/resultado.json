@@ -1,0 +1,250 @@
+{
+  "environment": "development",
+  "checks": [
+    "id_libre_user",
+    "id_libre_collaborator",
+    "id_libre_plan",
+    "id_libre_version",
+    "id_libre_assignment",
+    "id_libre_rule",
+    "id_libre_client",
+    "operaciones_libres",
+    "catalogos_disponibles",
+    "primera_validacion_solapamiento_confirmado",
+    "primera_validacion_sin_deadlock_timeout",
+    "primera_una_aprobacion",
+    "alta_idempotente_solapamiento_confirmado",
+    "alta_idempotente_sin_deadlock_timeout",
+    "alta_todos_mismo_evento",
+    "aprobacion_adicional_solapamiento_confirmado",
+    "aprobacion_adicional_sin_deadlock_timeout",
+    "adicional_una_aprobacion",
+    "aprobar_contra_rechazar_solapamiento_confirmado",
+    "aprobar_contra_rechazar_sin_deadlock_timeout",
+    "decision_terminal_unica",
+    "historial_cinco_eventos",
+    "historial_un_pendiente",
+    "snapshots_solo_aprobados",
+    "mes_cierre_libre",
+    "mes_cierre_sin_eventos_ajenos",
+    "limpieza_tb_operacion_proceso",
+    "limpieza_tb_cliente",
+    "limpieza_tb_compensacion_asignacion",
+    "limpieza_tb_compensacion_colaborador",
+    "limpieza_tb_compensacion_regla",
+    "limpieza_tb_compensacion_plan_version",
+    "limpieza_tb_compensacion_plan",
+    "limpieza_tb_usuario"
+  ],
+  "races": [
+    {
+      "name": "primera_validacion",
+      "connections": 6,
+      "blockedBeforeRelease": 6,
+      "results": [
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver referidos pendientes y enviados"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver referidos pendientes y enviados"
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 230,
+            "mensaje": "Evento aprobado y valorizado",
+            "id_referido": 40,
+            "id_operacion": -451011,
+            "estado_evento": "APROBADO",
+            "importe_aprobado": 4
+          }
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver referidos pendientes y enviados"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver referidos pendientes y enviados"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver referidos pendientes y enviados"
+        }
+      ]
+    },
+    {
+      "name": "alta_idempotente",
+      "connections": 6,
+      "blockedBeforeRelease": 6,
+      "results": [
+        {
+          "ok": true,
+          "result": {
+            "id": 231,
+            "reintento": true
+          }
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 231,
+            "reintento": true
+          }
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 231,
+            "reintento": true
+          }
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 231,
+            "reintento": true
+          }
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 231,
+            "mensaje": "Evento enviado a revision",
+            "estado_evento": "PENDIENTE"
+          }
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 231,
+            "reintento": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "aprobacion_adicional",
+      "connections": 6,
+      "blockedBeforeRelease": 6,
+      "results": [
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 231,
+            "mensaje": "Evento aprobado y valorizado",
+            "estado_evento": "APROBADO",
+            "importe_aprobado": 8
+          }
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        }
+      ]
+    },
+    {
+      "name": "aprobar_contra_rechazar",
+      "connections": 6,
+      "blockedBeforeRelease": 6,
+      "results": [
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": true,
+          "result": {
+            "id": 232,
+            "mensaje": "Evento aprobado y valorizado",
+            "estado_evento": "APROBADO",
+            "importe_aprobado": 12
+          }
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        },
+        {
+          "ok": false,
+          "code": "P0001",
+          "message": "Solo se pueden resolver eventos pendientes"
+        }
+      ]
+    }
+  ],
+  "fixtureCommitted": true,
+  "cleaned": true,
+  "month": "2026-10-01",
+  "fixture": {
+    "id": 40,
+    "mensaje": "Referido registrado como borrador",
+    "id_evento": 230,
+    "estado_evento": "BORRADOR",
+    "estado_referido": "PENDIENTE",
+    "user": -451001,
+    "collaborator": -451002,
+    "plan": -451003,
+    "version": -451004,
+    "assignment": -451005,
+    "rule": -451006,
+    "client": -451007,
+    "operationIds": [
+      -451011,
+      -451012,
+      -451013,
+      -451014,
+      -451015
+    ]
+  },
+  "commission": 24,
+  "closeIsolation": {
+    "existingAssignmentsTemporarilyEnded": 0,
+    "rolledBack": true
+  },
+  "status": "failed",
+  "error": {
+    "message": "invalid input syntax for type interval: \"1 month-1 day\"",
+    "code": "22007"
+  }
+}

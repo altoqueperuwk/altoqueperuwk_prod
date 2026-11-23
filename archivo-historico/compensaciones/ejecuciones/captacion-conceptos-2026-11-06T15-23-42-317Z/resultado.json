@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "LIVE y Registro: 0.70 propio, decisiones independientes, dos lineas de sueldo (1.40 total), permisos, duplicado y reversas",
+    "Referido nuevo/antiguo y recurrente; idempotencia; match DNI/monto/banco/pago/1%/168h; ambiguo sin elegir; 0.40%=4; operacion no duplicada; Registro pendiente independiente"
+  ],
+  "fixturesRolledBack": true,
+  "applied": false
+}

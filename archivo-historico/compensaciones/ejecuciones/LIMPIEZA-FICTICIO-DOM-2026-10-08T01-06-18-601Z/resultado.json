@@ -1,0 +1,34 @@
+{
+  "environment": "development",
+  "committed": false,
+  "checks": [
+    "cinco_fichas_originales",
+    "identidad_fixture_verificada",
+    "plan_original",
+    "mes_original",
+    "liquidaciones_solo_fixture_sin_aprobacion",
+    "asignaciones_originales",
+    "jornadas_sinteticas",
+    "cuentas_sinteticas",
+    "version_original",
+    "reglas_originales"
+  ],
+  "counts": {
+    "tb_compensacion_liquidacion_detalle": 3,
+    "tb_compensacion_liquidacion_tramo": 3,
+    "tb_compensacion_liquidacion": 3,
+    "tb_compensacion_periodo": 1,
+    "tb_asistencia_jornada": 110,
+    "tb_asistencia_carga": 2,
+    "tb_compensacion_cuenta_pago": 5,
+    "tb_compensacion_asignacion": 5,
+    "tb_compensacion_colaborador": 5,
+    "tb_compensacion_regla": 13,
+    "tb_compensacion_plan_version": 1,
+    "tb_compensacion_plan": 1
+  },
+  "error": {
+    "message": "f.child_columns.map is not a function"
+  },
+  "status": "failed_rolled_back"
+}

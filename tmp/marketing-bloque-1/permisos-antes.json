@@ -1,0 +1,152 @@
+[
+  {
+    "ruta": "/compensaciones/asistencia",
+    "nombre": "Asistencia",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/atenciones",
+    "nombre": "Mis atenciones",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/auditoria-activa",
+    "nombre": "Auditoria Activa",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/calificaciones",
+    "nombre": "Calificaciones",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/cierres",
+    "nombre": "Cierres",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/colaboradores",
+    "nombre": "Colaboradores",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/configuracion",
+    "nombre": "Configuración",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/evidencias",
+    "nombre": "Todos los registros",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/incidencias",
+    "nombre": "Incidencias",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/liquidaciones",
+    "nombre": "Liquidaciones",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/llamadas",
+    "nombre": "Llamadas",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/mis-bonos-descuentos",
+    "nombre": "Mis Bonos y Descuentos",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/alerta_temprana",
+    "nombre": "Alertas tempranas",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/bono_puntualidad",
+    "nombre": "Puntualidad",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/colaborador_mes_atenciones",
+    "nombre": "Colaborador del mes",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/liderazgo_subordinado",
+    "nombre": "Equipo puntual",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/meta_sede_safetypay",
+    "nombre": "Meta SafetyPay",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/propuesta_innovacion",
+    "nombre": "Ideas de mejora",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/recuperacion_cliente",
+    "nombre": "Clientes recuperados",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/reporte_abandono",
+    "nombre": "Abandono comercial",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/tiktok_live",
+    "nombre": "TikTok Live",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/otros-bonos/video_viral",
+    "nombre": "Videos virales",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/referidos",
+    "nombre": "Referidos",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/reportes",
+    "nombre": "Reportes",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/resumen",
+    "nombre": "Resumen",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/compensaciones/tarjetas-erroneas",
+    "nombre": "Tarjetas erróneas",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/dashboard",
+    "nombre": "Dashboard",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/reportes",
+    "nombre": "Reportes",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/reportes/cierre-caja",
+    "nombre": "Cierre de Caja",
+    "id_estado": "1"
+  },
+  {
+    "ruta": "/reportes/metricas-bancarias",
+    "nombre": "Metricas Bancarias",
+    "id_estado": "1"
+  }
+]

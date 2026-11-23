@@ -1,0 +1,42 @@
+{
+  "source": "D:\\empresa\\altoqueperuwk_prod\\output\\pdf\\compensaciones-multipagina-verificacion.pdf",
+  "sha256": "c63f2b417928e6289dbc0e4b65d34a8b6d717554119f660b1d975a91db9b83c5",
+  "pages": [
+    {
+      "page": 1,
+      "width": 1684,
+      "height": 1191,
+      "png": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\capturas\\frontend-finanzas-17\\pdf-pagina-01.png"
+    },
+    {
+      "page": 2,
+      "width": 1684,
+      "height": 1191,
+      "png": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\capturas\\frontend-finanzas-17\\pdf-pagina-02.png"
+    },
+    {
+      "page": 3,
+      "width": 1684,
+      "height": 1191,
+      "png": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\capturas\\frontend-finanzas-17\\pdf-pagina-03.png"
+    },
+    {
+      "page": 4,
+      "width": 1684,
+      "height": 1191,
+      "png": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\capturas\\frontend-finanzas-17\\pdf-pagina-04.png"
+    },
+    {
+      "page": 5,
+      "width": 1684,
+      "height": 1191,
+      "png": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\capturas\\frontend-finanzas-17\\pdf-pagina-05.png"
+    },
+    {
+      "page": 6,
+      "width": 1684,
+      "height": 1191,
+      "png": "D:\\empresa\\altoqueperuwk_prod\\refactorizacion_compensaciones\\capturas\\frontend-finanzas-17\\pdf-pagina-06.png"
+    }
+  ]
+}

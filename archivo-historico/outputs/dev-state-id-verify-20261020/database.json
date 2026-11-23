@@ -1,0 +1,44 @@
+{
+  "captured": "2026-10-20T16:06:49.242Z",
+  "environment": "development",
+  "database": [
+    {
+      "id": "23305",
+      "id_estado": "7",
+      "nombre_estado": "Solicitado",
+      "catalogo_estado": "Solicitado",
+      "ruta_origen": "pos",
+      "ruta_destino": "bbva",
+      "codigo_operacion_deposito_cliente": "5456456456",
+      "id_empresa_salida": "7",
+      "id_empresa_cuenta_salida": "6"
+    },
+    {
+      "id": "23306",
+      "id_estado": "10",
+      "nombre_estado": "Eliminado",
+      "catalogo_estado": "Eliminado",
+      "ruta_origen": "bbva",
+      "ruta_destino": "bbva",
+      "codigo_operacion_deposito_cliente": "784865656",
+      "id_empresa_salida": "7",
+      "id_empresa_cuenta_salida": "6"
+    }
+  ],
+  "posRpc": [
+    {
+      "id": 23305,
+      "id_estado": 7,
+      "nombre_estado": "Solicitado",
+      "codigo": "5456456456"
+    }
+  ],
+  "deletedRpc": [
+    {
+      "id": 23306,
+      "id_estado": 10,
+      "nombre_estado": "Eliminado",
+      "codigo": "784865656"
+    }
+  ]
+}

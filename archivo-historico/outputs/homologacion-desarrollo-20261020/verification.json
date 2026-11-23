@@ -1,0 +1,98 @@
+{
+  "project": "ouehhtlrcvcixurgonrb",
+  "committed": true,
+  "verifiedAt": "2026-10-20T03:10:31.982Z",
+  "signatures": 5,
+  "tests": [
+    {
+      "name": "movement_missing_box",
+      "passed": true,
+      "sqlstate": null
+    },
+    {
+      "name": "delta_missing_box",
+      "passed": true,
+      "sqlstate": "P0001"
+    },
+    {
+      "name": "box_empty_route",
+      "passed": true,
+      "sqlstate": null
+    },
+    {
+      "name": "operations_2args_empty_route",
+      "passed": true,
+      "sqlstate": null
+    },
+    {
+      "name": "operations_3args_empty_route",
+      "passed": true,
+      "sqlstate": null
+    },
+    {
+      "name": "migration_idempotent",
+      "passed": true
+    },
+    {
+      "name": "box_route_conflict",
+      "passed": true,
+      "sqlstate": "55P03"
+    },
+    {
+      "name": "operations_2args_route_conflict",
+      "passed": true,
+      "sqlstate": "55P03"
+    },
+    {
+      "name": "operations_3args_route_conflict",
+      "passed": true,
+      "sqlstate": "55P03"
+    }
+  ],
+  "dataBefore": [
+    {
+      "scope": "cajas",
+      "rows": "29",
+      "fingerprint": "637643086b508fbc94b3fd9a2451d3ef"
+    },
+    {
+      "scope": "kpi",
+      "rows": "9",
+      "fingerprint": "25d52e2df7fca05e52a47129b360f679"
+    },
+    {
+      "scope": "movimientos_preparacion",
+      "rows": "0",
+      "fingerprint": null
+    },
+    {
+      "scope": "operaciones_preparadas",
+      "rows": "700",
+      "fingerprint": "faac0ef90278fff43c992300e9abda6d"
+    }
+  ],
+  "dataAfter": [
+    {
+      "scope": "cajas",
+      "rows": "29",
+      "fingerprint": "637643086b508fbc94b3fd9a2451d3ef"
+    },
+    {
+      "scope": "kpi",
+      "rows": "9",
+      "fingerprint": "25d52e2df7fca05e52a47129b360f679"
+    },
+    {
+      "scope": "movimientos_preparacion",
+      "rows": "0",
+      "fingerprint": null
+    },
+    {
+      "scope": "operaciones_preparadas",
+      "rows": "700",
+      "fingerprint": "faac0ef90278fff43c992300e9abda6d"
+    }
+  ],
+  "productionConnected": false,
+  "financialPaymentsExecuted": false
+}

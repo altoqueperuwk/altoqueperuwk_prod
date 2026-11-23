@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import type { CambioParametro } from "./configuracion-parametros";
 import type {
     Acceso,
     Cargo,
@@ -26,7 +27,35 @@ const rpc = async <T>(name: string, params: JsonRecord): Promise<T> => {
     return data as T;
 };
 
+export interface ComunidadCalificacion {
+    id: number;
+    nombre: string;
+    elegible: boolean;
+}
+export interface ComunidadesCalificacion {
+    /** false: la lista aún no se configuró y no se restringe por comunidad. */
+    configurado: boolean;
+    comunidades: ComunidadCalificacion[];
+}
+const comunidadesCalificacion = (value: unknown): ComunidadesCalificacion => {
+    const data = recordValue(value);
+    if (typeof data.configurado !== "boolean" || !Array.isArray(data.comunidades))
+        throw new Error("No se pudo verificar la lista de comunidades. Actualiza antes de guardar.");
+    return {
+        configurado: data.configurado,
+        comunidades: arrayValue(data.comunidades).map((row) => ({ id: numberValue(row.id), nombre: stringValue(row.nombre), elegible: row.elegible === true })),
+    };
+};
+
 export const configuracionService = {
+    getRatingCommunities: async () => comunidadesCalificacion(await rpc<unknown>("f_get_compensacion_calificacion_comunidades", {})),
+    saveRatingCommunities: async (ids: number[]) => comunidadesCalificacion(await rpc<unknown>("f_put_compensacion_calificacion_comunidades", { p_ids: ids })),
+    prepareConfiguration: () => rpc<{ id_configuracion: number; creada: boolean }>("f_post_compensacion_configuracion_preparar", {}),
+    saveParameters: (versionId: number, changes: CambioParametro[]) =>
+        rpc<{ parametros_guardados: number; tarifas_desde?: string }>("f_post_compensacion_configuracion_guardar", {
+            p_id_plan_version: versionId,
+            p_cambios: changes,
+        }),
     async getCatalogs(): Promise<ConfiguracionCatalogos> {
         const [states, branches] = await Promise.all([rpc<unknown[]>("f_get_tb_estado", { p_id: null }), rpc<unknown[]>("f_get_tb_sucursal", { p_id: null })]);
         return {
@@ -147,6 +176,7 @@ export const configuracionService = {
             orden: numberValue(row.orden),
             idEstado: numberValue(row.id_estado),
             estado: stringValue(row.estado_nombre),
+            minutosTolerancia: row.minutos_tolerancia == null ? null : numberValue(row.minutos_tolerancia),
         }));
     },
     saveCargo: (id: number | null, value: JsonRecord) =>
@@ -368,6 +398,7 @@ export const configuracionService = {
             periodo: stringValue(row.periodo),
             valorMeta: numberValue(row.valor_meta),
             unidad: stringValue(row.unidad),
+            configuracion: recordValue(row.configuracion),
             idEstado: numberValue(row.id_estado),
             estado: stringValue(row.estado_nombre),
         }));
@@ -376,7 +407,7 @@ export const configuracionService = {
         rpc(id ? "f_patch_tb_compensacion_meta_sede" : "f_post_tb_compensacion_meta_sede", {
             ...(id ? { p_id: id } : { p_id_plan_version: value.idPlanVersion }),
             p_codigo_indicador: value.codigoIndicador,
-            p_configuracion: {},
+            p_configuracion: typeof value.configuracionOriginal === "string" ? recordValue(JSON.parse(value.configuracionOriginal || "{}")) : {},
             p_id_estado: value.idEstado || null,
             p_id_sucursal: value.idSucursal,
             p_periodo: `${value.periodo}-01`,
@@ -409,6 +440,7 @@ export const configuracionService = {
             montoReferencia: numberValue(row.monto_referencia),
             montoBono: nullableNumber(row.monto_bono_reportante),
             requiereRespuesta: Boolean(row.requiere_respuesta),
+            configuracion: recordValue(row.configuracion),
             idEstado: numberValue(row.id_estado),
             estado: stringValue(row.estado_nombre),
         }));
@@ -419,7 +451,7 @@ export const configuracionService = {
                 ? { p_id: id, p_limpiar_bono_reportante: !value.idConceptoBono, p_limpiar_cargo: !value.idCargo }
                 : { p_id_plan_version: value.idPlanVersion }),
             p_codigo: value.codigo,
-            p_configuracion: {},
+            p_configuracion: typeof value.configuracionOriginal === "string" ? recordValue(JSON.parse(value.configuracionOriginal || "{}")) : {},
             p_descripcion: value.descripcion || null,
             p_id_cargo: value.idCargo || null,
             p_id_concepto_bono_reportante: value.idConceptoBono || null,

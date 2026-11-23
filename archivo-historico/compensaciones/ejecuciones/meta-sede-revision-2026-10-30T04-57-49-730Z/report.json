@@ -1,0 +1,18 @@
+{
+  "development": true,
+  "status": "passed",
+  "applied": false,
+  "fixturesReverted": true,
+  "sourceHash": "b672cac8b8e7f983e8a871a68e02055fa5206358254a4f9c17fe6270fcc18d98",
+  "checks": [
+    "compiled_functions",
+    "requires_reason",
+    "validates_optional_link",
+    "request_created_and_sent_atomically",
+    "prevents_duplicate_pending_request",
+    "own_pending_result",
+    "returns_actual_reviewer_response",
+    "validates_pagination",
+    "atc_cannot_request_or_read"
+  ]
+}

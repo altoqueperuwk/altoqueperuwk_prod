@@ -1555,6 +1555,36 @@ AS $$
   ORDER BY t.fecha_registro, t.id;
 $$;
 
+-- Politica ATC compartida con la autorizacion de Compensaciones. No concede rutas.
+CREATE OR REPLACE FUNCTION public.f_private_compensacion_atc_ruta_permitida(p_ruta text)
+RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path=public
+AS $$
+  SELECT COALESCE(p_ruta NOT LIKE '/compensaciones/%' OR p_ruta = ANY(ARRAY[
+    '/compensaciones/resumen','/compensaciones/colaboradores','/compensaciones/asistencia',
+    '/compensaciones/calificaciones','/compensaciones/otros-bonos/bono_puntualidad',
+    '/compensaciones/llamadas',
+    '/compensaciones/referidos','/compensaciones/tarjetas-erroneas','/compensaciones/atenciones',
+    '/compensaciones/otros-bonos/meta_sede_safetypay','/compensaciones/otros-bonos/propuesta_innovacion',
+    '/compensaciones/otros-bonos/tiktok_live',
+    '/compensaciones/mis-bonos-descuentos'
+  ]::text[]), false);
+$$;
+REVOKE ALL ON FUNCTION public.f_private_compensacion_atc_ruta_permitida(text) FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.f_private_permiso_usuario_atc_validar(p_id_usuario bigint, p_ids_menu bigint[])
+RETURNS void LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public,auth
+AS $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM public.tb_usuario u JOIN public.tb_permiso_menu pm ON pm.id=ANY(p_ids_menu)
+    WHERE u.id=p_id_usuario AND u.id_rol=4 AND NOT COALESCE(u.flag_super_admin,false)
+      AND pm.ruta LIKE '/compensaciones/%'
+      AND NOT public.f_private_compensacion_atc_ruta_permitida(pm.ruta::text)
+  ) THEN RAISE EXCEPTION 'La ruta de Compensaciones no corresponde al perfil Atencion al Cliente'; END IF;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.f_private_permiso_usuario_atc_validar(bigint,bigint[]) FROM PUBLIC,anon,authenticated;
+
 CREATE OR REPLACE FUNCTION public.f_post_tb_permiso_usuario(
   p_id_usuario bigint,
   p_id_permiso_menu bigint,
@@ -1572,6 +1602,7 @@ DECLARE
   v_target public.tb_usuario%ROWTYPE;
   v_usuario_registra bigint := p_id_usuario_registra;
 BEGIN
+  IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Se requiere una sesion autenticada para asignar permisos'; END IF;
   IF auth.uid() IS NOT NULL THEN
     SELECT u.* INTO v_actor
     FROM public.tb_usuario u
@@ -1591,6 +1622,9 @@ BEGIN
       RAISE EXCEPTION 'El usuario que registra el permiso no coincide con la sesion';
     END IF;
     v_usuario_registra := v_actor.id;
+    IF NOT COALESCE(v_actor.flag_super_admin,false) AND COALESCE(v_actor.id_rol,0) NOT IN(1,3) THEN
+      RAISE EXCEPTION 'Solo el administrador o un jefe autorizado puede asignar permisos';
+    END IF;
 
     IF v_actor.id_rol = 3 AND NOT COALESCE(v_actor.flag_super_admin, false) THEN
       SELECT * INTO v_target FROM public.tb_usuario WHERE id = p_id_usuario;
@@ -1604,6 +1638,7 @@ BEGIN
         FROM public.tb_permiso_menu pm
         JOIN public.tb_estado em ON em.id = pm.id_estado
         WHERE pm.id = p_id_permiso_menu
+          AND pm.ruta IN('/operaciones/pagodeuda','/operaciones/linkpago','/operaciones/pos','/atencion/cliente')
           AND UPPER(em.nombre) = 'ACTIVO'
           AND NOT EXISTS (
             SELECT 1
@@ -1615,6 +1650,10 @@ BEGIN
         RAISE EXCEPTION 'Solo puede asignar permisos de menus activos';
       END IF;
     END IF;
+  END IF;
+
+  IF EXISTS(SELECT 1 FROM public.tb_estado WHERE id=COALESCE(p_id_estado,(SELECT id FROM public.tb_estado WHERE upper(nombre)='ACTIVO' LIMIT 1)) AND upper(nombre)='ACTIVO') THEN
+    PERFORM public.f_private_permiso_usuario_atc_validar(p_id_usuario,ARRAY[p_id_permiso_menu]);
   END IF;
 
   INSERT INTO public.tb_permiso_usuario (
@@ -1656,6 +1695,7 @@ DECLARE
   v_target_id bigint;
   v_usuario_registra bigint := p_id_usuario_registra;
 BEGIN
+  IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Se requiere una sesion autenticada para asignar permisos'; END IF;
   IF auth.uid() IS NOT NULL THEN
     SELECT u.* INTO v_actor
     FROM public.tb_usuario u
@@ -1675,11 +1715,18 @@ BEGIN
       RAISE EXCEPTION 'El usuario que registra el permiso no coincide con la sesion';
     END IF;
     v_usuario_registra := v_actor.id;
+    IF NOT COALESCE(v_actor.flag_super_admin,false) AND COALESCE(v_actor.id_rol,0) NOT IN(1,3) THEN
+      RAISE EXCEPTION 'Solo el administrador o un jefe autorizado puede asignar permisos';
+    END IF;
 
     IF v_actor.id_rol = 3 AND NOT COALESCE(v_actor.flag_super_admin, false) THEN
       SELECT * INTO v_current FROM public.tb_permiso_usuario WHERE id = p_id;
       IF v_current.id IS NULL THEN
         RAISE EXCEPTION 'El permiso de usuario no existe';
+      END IF;
+      IF NOT EXISTS(SELECT 1 FROM public.tb_permiso_menu pm WHERE pm.id=v_current.id_permiso_menu
+        AND pm.ruta IN('/operaciones/pagodeuda','/operaciones/linkpago','/operaciones/pos','/atencion/cliente')) THEN
+        RAISE EXCEPTION 'El jefe solo puede cambiar las rutas delegadas de su sede';
       END IF;
       SELECT * INTO v_current_target FROM public.tb_usuario WHERE id = v_current.id_usuario;
       IF v_current_target.id IS NULL
@@ -1699,6 +1746,7 @@ BEGIN
         FROM public.tb_permiso_menu pm
         JOIN public.tb_estado em ON em.id = pm.id_estado
         WHERE pm.id = p_id_permiso_menu
+          AND pm.ruta IN('/operaciones/pagodeuda','/operaciones/linkpago','/operaciones/pos','/atencion/cliente')
           AND UPPER(em.nombre) = 'ACTIVO'
           AND NOT EXISTS (
             SELECT 1
@@ -1710,6 +1758,12 @@ BEGIN
         RAISE EXCEPTION 'Solo puede asignar permisos de menus activos';
       END IF;
     END IF;
+  END IF;
+
+  -- Tambien comprueba reactivaciones y cambios de usuario/menu; desactivar sigue permitido.
+  SELECT * INTO v_current FROM public.tb_permiso_usuario WHERE id=p_id FOR UPDATE;
+  IF EXISTS(SELECT 1 FROM public.tb_estado WHERE id=COALESCE(p_id_estado,v_current.id_estado) AND upper(nombre)='ACTIVO') THEN
+    PERFORM public.f_private_permiso_usuario_atc_validar(COALESCE(p_id_usuario,v_current.id_usuario),ARRAY[COALESCE(p_id_permiso_menu,v_current.id_permiso_menu)]);
   END IF;
 
   UPDATE public.tb_permiso_usuario
@@ -1753,6 +1807,9 @@ DECLARE
   v_target public.tb_usuario%ROWTYPE;
   v_usuario_registra bigint := p_id_usuario_registra;
 BEGIN
+  IF auth.uid() IS NULL THEN
+    RAISE EXCEPTION 'Se requiere una sesion autenticada para asignar permisos';
+  END IF;
   IF auth.uid() IS NOT NULL THEN
     SELECT u.* INTO v_actor
     FROM public.tb_usuario u
@@ -1773,6 +1830,10 @@ BEGIN
     END IF;
     v_usuario_registra := v_actor.id;
 
+    IF NOT COALESCE(v_actor.flag_super_admin,false) AND COALESCE(v_actor.id_rol,0) NOT IN (1,3) THEN
+      RAISE EXCEPTION 'Solo el administrador o un jefe autorizado puede asignar permisos';
+    END IF;
+
     IF v_actor.id_rol = 3 AND NOT COALESCE(v_actor.flag_super_admin, false) THEN
       SELECT * INTO v_target FROM public.tb_usuario WHERE id = p_id_usuario;
       IF v_target.id IS NULL
@@ -1791,6 +1852,27 @@ BEGIN
 
   v_estado_activo_id := COALESCE(v_estado_activo_id, 1);
 
+  -- Serializa asignaciones del mismo usuario y valida antes de reemplazar.
+  PERFORM id FROM public.tb_usuario WHERE id=p_id_usuario FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'El usuario destino no existe'; END IF;
+  PERFORM public.f_private_permiso_usuario_atc_validar(p_id_usuario,p_ids_permiso_menu);
+  IF EXISTS (
+    SELECT 1 FROM unnest(p_ids_permiso_menu) requested(id)
+    WHERE requested.id IS NULL OR NOT EXISTS (
+      SELECT 1 FROM public.tb_permiso_menu pm WHERE pm.id=requested.id AND pm.id_estado=v_estado_activo_id
+        AND pm.ruta IS NOT NULL
+        AND NOT EXISTS(SELECT 1 FROM public.tb_permiso_menu child WHERE child.id_padre=pm.id AND child.id_estado=v_estado_activo_id))
+  ) THEN RAISE EXCEPTION 'Solo se pueden asignar rutas activas del catalogo'; END IF;
+
+  IF v_actor.id_rol=3 AND NOT COALESCE(v_actor.flag_super_admin,false) AND EXISTS (
+    SELECT 1 FROM public.tb_permiso_menu pm WHERE pm.id_estado=v_estado_activo_id
+      AND pm.ruta IS NOT NULL
+      AND pm.ruta NOT IN('/operaciones/pagodeuda','/operaciones/linkpago','/operaciones/pos','/atencion/cliente')
+      AND (coalesce(pm.id=ANY(p_ids_permiso_menu),false) IS DISTINCT FROM EXISTS(
+        SELECT 1 FROM public.tb_permiso_usuario pu
+        WHERE pu.id_usuario=p_id_usuario AND pu.id_permiso_menu=pm.id AND pu.id_estado=v_estado_activo_id))
+  ) THEN RAISE EXCEPTION 'El jefe solo puede cambiar las rutas delegadas de su sede'; END IF;
+
   DELETE FROM public.tb_permiso_usuario
   WHERE id_usuario = p_id_usuario;
 
@@ -1801,7 +1883,7 @@ BEGIN
       id_estado,
       id_usuario_registra
     )
-    SELECT
+    SELECT DISTINCT
       p_id_usuario,
       pm.id,
       v_estado_activo_id,
@@ -2005,4 +2087,19 @@ WHERE p.proname IN (
     'f_get_tb_navegacion_x_usuario'
 )
 ORDER BY n.nspname, p.proname;
+
+-- Inventario de firmas afectadas por la politica ATC (no ejecuta DROP).
+SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' ||
+       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+WHERE p.proname IN ('f_private_compensacion_atc_ruta_permitida',
+  'f_private_permiso_usuario_atc_validar','f_post_tb_permiso_usuario',
+  'f_patch_tb_permiso_usuario','f_put_tb_permiso_usuario_lote')
+ORDER BY n.nspname,p.proname;
+
+SELECT 'DROP FUNCTION IF EXISTS ' || n.nspname || '.' || p.proname || '(' ||
+       pg_get_function_identity_arguments(p.oid) || ');' AS drop_statement
+FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+WHERE p.proname IN ('f_private_compensacion_atc_ruta_permitida')
+ORDER BY n.nspname,p.proname;
 

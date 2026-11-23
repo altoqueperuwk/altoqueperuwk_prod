@@ -1,0 +1,70 @@
+- banner:
+  - button "Abrir menu":
+  - navigation "Breadcrumb":
+    - generic: Home
+    - generic: Compensaciones
+    - generic: Llamadas
+- main:
+  - heading "Llamadas" [level=1]
+  - paragraph: Registra llamadas contestadas. Si el jefe lo aprueba, suma S/ 0.20 al colaborador.
+  - article:
+    - paragraph: Pendientes
+    - paragraph: "0"
+    - paragraph: Esperando revisión
+  - article:
+    - paragraph: Aprobadas
+    - paragraph: "0"
+    - paragraph: S/ 0.00
+  - article:
+    - paragraph: Rechazadas
+    - paragraph: "0"
+    - paragraph: Con motivo
+  - heading "Registrar llamada" [level=2]
+  - generic: DNI del cliente
+  - textbox "DNI del cliente"
+  - generic: Nombre del cliente
+  - textbox "Nombre del cliente"
+  - generic: Celular
+  - textbox "Celular":
+    - /placeholder: Opcional
+  - button "Guardar":
+    - generic: Guardar
+  - button "Cancelar":
+    - generic: Cancelar
+  - heading "Llamadas registradas" [level=2]
+  - generic: Buscar
+  - textbox "Buscar":
+    - /placeholder: DNI, cliente o usuario
+  - generic: Estado
+  - button "Todo estado Estado":
+    - paragraph: Todo estado
+  - combobox
+  - generic: Período
+  - button "Todo tiempo Período":
+    - paragraph: Todo tiempo
+  - combobox
+  - generic: Mes
+  - 'button "Mes: setiembre de 2025" [active]':
+    - generic: setiembre de 2025
+  - 'region "Tabla: desplázate horizontalmente para ver todas las columnas"':
+    - table:
+      - rowgroup:
+        - row "Cliente DNI Registrado por Fecha Comisión Estado Acciones":
+          - columnheader "Cliente"
+          - columnheader "DNI"
+          - columnheader "Registrado por"
+          - columnheader "Fecha"
+          - columnheader "Comisión"
+          - columnheader "Estado"
+          - columnheader "Acciones"
+      - rowgroup:
+        - row "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+          - cell "No hay evidencias en el período Cambia los filtros o registra una nueva evidencia.":
+            - paragraph: No hay evidencias en el período
+            - paragraph: Cambia los filtros o registra una nueva evidencia.
+  - generic: Página 1 de 1
+  - button "20 por página":
+    - paragraph: 20 por página
+  - combobox
+  - button "Página anterior" [disabled]:
+  - button "Página siguiente" [disabled]:

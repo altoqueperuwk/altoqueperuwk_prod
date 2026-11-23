@@ -1,0 +1,43 @@
+{
+  "rows": 124,
+  "roles": [
+    {
+      "role": "Atención al Cliente",
+      "conceptos": 19
+    },
+    {
+      "role": "Jefe de Tienda",
+      "conceptos": 18
+    },
+    {
+      "role": "Facturación",
+      "conceptos": 10
+    },
+    {
+      "role": "Jefe Superior de Pagos",
+      "conceptos": 17
+    },
+    {
+      "role": "Operador de Alta Demanda",
+      "conceptos": 17
+    },
+    {
+      "role": "Encargada de Cartera Media",
+      "conceptos": 17
+    },
+    {
+      "role": "Asistente Virtual de Pagos",
+      "conceptos": 17
+    },
+    {
+      "role": "Diseño y Marketing",
+      "conceptos": 9
+    }
+  ],
+  "layout": {
+    "columns": 5,
+    "first": 9,
+    "last": 132
+  },
+  "source": "ESQUEMA 12.pdf"
+}

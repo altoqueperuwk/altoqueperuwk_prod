@@ -1,0 +1,24 @@
+{
+  "environment": "development",
+  "applied": false,
+  "checks": [
+    "denegacion_0",
+    "estado_24_META_SEDE_SAFETYPAY",
+    "sin_terceros_24_META_SEDE_SAFETYPAY",
+    "estado_24_COLABORADOR_MES_ATENCIONES",
+    "sin_terceros_24_COLABORADOR_MES_ATENCIONES",
+    "sin_ganador_inferido_24",
+    "denegacion_6",
+    "denegacion_7",
+    "estado_30_META_SEDE_SAFETYPAY",
+    "sin_terceros_30_META_SEDE_SAFETYPAY",
+    "estado_30_COLABORADOR_MES_ATENCIONES",
+    "sin_terceros_30_COLABORADOR_MES_ATENCIONES",
+    "sin_ganador_inferido_30",
+    "denegacion_13",
+    "denegacion_14",
+    "denegacion_15"
+  ],
+  "sha256": "b6e319caeca72d9958bd7c3a53ccc372847989f0e1199715a3c15cea7535f90f",
+  "status": "validated_rolled_back"
+}

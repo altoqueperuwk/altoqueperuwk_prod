@@ -91,6 +91,19 @@ SELECT
     ] AS tiene_detalle_completo
 FROM muestras;
 
+-- Verifica que la distribucion de comisiones identifique la cuenta receptora.
+WITH dashboard AS (
+    SELECT public.f_get_dashboard_metricas_pago_deuda_analitica(
+        DATE '2026-09-01', DATE '2026-09-30', 1, NULL, NULL, NULL
+    ) AS data
+)
+SELECT
+    fila->>'porcentaje' AS porcentaje,
+    fila->>'id_cuenta_comision' AS id_cuenta_comision,
+    fila->>'cuenta_comision' AS cuenta_comision
+FROM dashboard
+CROSS JOIN LATERAL jsonb_array_elements(data->'comisiones') AS fila;
+
 SELECT to_regprocedure(
     'public.f_get_dashboard_metricas_pago_deuda_analitica(date,date,bigint,bigint,bigint,bigint)'
 ) IS NOT NULL AS existe_pago_deuda_analitica;

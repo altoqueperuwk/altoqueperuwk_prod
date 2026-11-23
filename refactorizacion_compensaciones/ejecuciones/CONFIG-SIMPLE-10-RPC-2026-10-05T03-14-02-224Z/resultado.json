@@ -1,0 +1,79 @@
+{
+  "environment": "development",
+  "checks": [
+    "rpc_2_iniciadas_antes_de_liberar",
+    "rpc_2_solo_una_aprobacion",
+    "rpc_2_duplicados_rechazados",
+    "rpc_2_importe_unico_persistido",
+    "rpc_2_declaracion_fallida_revertida",
+    "rpc_6_iniciadas_antes_de_liberar",
+    "rpc_6_solo_una_aprobacion",
+    "rpc_6_duplicados_rechazados",
+    "rpc_6_importe_unico_persistido",
+    "rpc_6_declaracion_fallida_revertida"
+  ],
+  "races": [
+    {
+      "month": "2028-02",
+      "count": 2,
+      "blocked": 2,
+      "results": [
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 970
+        },
+        {
+          "approved": true,
+          "elapsedMs": 858
+        }
+      ]
+    },
+    {
+      "month": "2028-03",
+      "count": 6,
+      "blocked": 6,
+      "results": [
+        {
+          "approved": true,
+          "elapsedMs": 770
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 885
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 892
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 885
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 917
+        },
+        {
+          "approved": false,
+          "code": "P0001",
+          "message": "El bono de jefatura ya fue aprobado para este mes",
+          "elapsedMs": 908
+        }
+      ]
+    }
+  ],
+  "fixturesCommitted": true,
+  "cleaned": true,
+  "status": "passed",
+  "cleanupVerified": true
+}

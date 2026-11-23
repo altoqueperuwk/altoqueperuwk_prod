@@ -1,0 +1,268 @@
+{
+  "date": "2026-10-31",
+  "source": "https://registros-atk.vercel.app/",
+  "session": "Admin General",
+  "method": "DOM, scroll nativo y apertura de vistas, desplegables y formularios de consulta en las 20 opciones. Se verificó el pie o que el panel no tuviera desbordamiento. No se ingresaron datos ni se ejecutaron decisiones, pagos, cierres, eliminaciones o subidas.",
+  "coverage": "20 opciones; no todos los registros ni todos los roles. Las acciones que modifican datos solo se identificaron. Los casos vacíos limitan la comprobación del flujo.",
+  "audited": [
+    {
+      "legacy": "Dashboard",
+      "system": "Dashboard",
+      "description": "Día/Semana, sedes, pendientes y comisiones; el detalle del colaborador abre sus registros, asistencia, calificaciones, reportes y llamadas. No reemplaza Sueldos.",
+      "opened": [
+        "Día y Semana",
+        "Comisiones por colaborador, alertas y reportes",
+        "Ver: detalle del colaborador y sus consultas anidadas"
+      ],
+      "scroll": "Panel expandido: 2886 px; pie comprobado en 2218 px.",
+      "limits": "Se abrió una muestra de detalle; no se verificaron permisos de cuentas no administrativas."
+    },
+    {
+      "legacy": "Estadisticas",
+      "system": "Estadísticas",
+      "description": "General, Por Sede y Por Colaborador; tendencias, comparación y ranking. «Parámetros» son distribuciones; no se comprobó adjudicación automática del premio.",
+      "opened": [
+        "General",
+        "Por sede",
+        "Por colaborador",
+        "Más análisis y parámetros",
+        "Los cinco desplegables Parámetros"
+      ],
+      "scroll": "Panel expandido: 7137 px; pie comprobado en 6469 px.",
+      "limits": "Parámetros no son formularios de configuración. No se confirmó integración Pancake ni adjudicación/pago del Colaborador del Mes."
+    },
+    {
+      "legacy": "Asistencia",
+      "system": "Asistencia",
+      "description": "Resumen, historial, señales para revisión, filtros y correcciones. La pantalla declara Zlink y refresco cada 15 s; las señales no equivalen a infracción.",
+      "opened": [
+        "Resumen",
+        "Historial",
+        "Revisión de cambios y sus seis detalles por persona",
+        "Más filtros",
+        "Información del periodo",
+        "Editar asistencia, cancelado"
+      ],
+      "scroll": "Resumen: 39095 px, pie 38427 px. Historial: 10035 px, pie 9367 px.",
+      "limits": "El editor muestra entrada, salida, justificaciones y falta sin pago. No se guardaron marcajes ni se decidieron solicitudes. La sincronización no se probó."
+    },
+    {
+      "legacy": "Sueldos",
+      "system": "Sueldos",
+      "description": "Pagos separados, desgloses, asistencia, ajustes manuales y gratificación estimada. CTS solo figura en el título; su cálculo específico no se comprobó.",
+      "opened": [
+        "Más filtros y acciones",
+        "Ajustes de bonos",
+        "Gratificación, CTS y herramientas de pago",
+        "Desglose y Asistencia",
+        "Detalle completo: descuentos y comisiones",
+        "Editar bonos para ATC, Jefatura y Facturación, sin guardar",
+        "Paginación salarial"
+      ],
+      "scroll": "Gratificación abierta: 4167 px; pie comprobado en 3499 px.",
+      "limits": "ATC: innovación S/50 por unidad, máximo 8. Jefatura: innovación S/50 (máximo 8) y liderazgo manual S/30 (máximo 50). Facturación: aviso sin bonos manuales configurables. Se identificaron pagos masivos, quitar/restaurar bono y borrar mes, sin ejecutarlos. Se observó gratificación estimada MYPE50%, no un cálculo específico de CTS; no se verificó su corrección legal ni contable."
+    },
+    {
+      "legacy": "Colaboradores",
+      "system": "Colaboradores",
+      "description": "Ficha, usuario vinculado, historial salarial y cuentas; usuarios sin ficha. El alta abre «Crear usuario»; no se avanzó ni se modificaron accesos.",
+      "opened": [
+        "Ver más detalles",
+        "Cuenta bancaria",
+        "Usuarios pendientes de conectar con una ficha",
+        "Nuevo trabajador: primer paso Crear usuario, cancelado",
+        "Ver / Editar",
+        "Configuración de acceso",
+        "Historial de sueldos",
+        "Historial y bonos adicionales"
+      ],
+      "scroll": "Panel ampliado: 1762 px; pie comprobado en 1094 px.",
+      "limits": "Solo se leyó la configuración de acceso. El alta no se recorrió más allá del primer paso porque requería introducir datos. Cargos visibles: Jefe de Pagos, Subjefe de Pagos, Encargado de Pagos, Jefe de Sede, Personal Registro, Facturación, Marketing y Sin definir; sin cargo específico Asistente Virtual."
+    },
+    {
+      "legacy": "Calificaciones",
+      "system": "Calificaciones",
+      "description": "Cinco vistas de estado, ranking y estrellas; editor de asesor, DNI y comentario. Las acciones Aprobar/Rechazar se observaron sin ejecutarlas.",
+      "opened": [
+        "Todas, Pendientes, Aprobadas, No válidas y Rechazadas",
+        "Resumen: ranking y estrellas",
+        "Más acciones de calificación",
+        "Editar calificación, cancelado"
+      ],
+      "scroll": "Resumen abierto: 1739 px; pie comprobado en 1071 px.",
+      "limits": "Fecha, estrellas y sede aparecen deshabilitadas al editar. No se aprobó, rechazó, eliminó ni modificó una respuesta; no se probaron permisos de otros roles."
+    },
+    {
+      "legacy": "Safetypay",
+      "system": "SafetyPay",
+      "description": "Captura, metas, reparto, auditoría Excel, duplicados y distribuciones. «Registrado» es el estado visible del código; no demuestra pago bancario.",
+      "opened": [
+        "Registrar código, sin guardar",
+        "Códigos registrados y Metas por sede",
+        "Reparto de la bolsa de sede",
+        "Metas y administración",
+        "Auditoría mensual",
+        "Resumen y controles de duplicados",
+        "Distribuciones",
+        "Detalles del código y editor, cancelado",
+        "Duplicados de riesgo",
+        "Ajustes de metas: abre Administración"
+      ],
+      "scroll": "Secciones abiertas: 2754 px; pie comprobado en 2086 px. También se abrió la captura inline.",
+      "limits": "Captura DNI, tarjeta (4 dígitos), código cliente (6), CMR/IBK/IO, código ATK1, monto y operación. Administración muestra umbral compartido 80%, bolsa S/300 y bono jefe S/200; reparto observado entre ATC y Jefe. Auditoría sin archivo ReporteTransaccionesMP; riesgo=0. No se cargó Excel ni se probó el cotejo ni qué estado bancario alimenta la meta. Candado de calidad no acreditado."
+    },
+    {
+      "legacy": "Referidos",
+      "system": "Referidos",
+      "description": "Captura, banco, monto, estados y efectivizaciones adicionales. El menú observado ofrece «Agregar efect.» y Eliminar; no se ejecutaron.",
+      "opened": [
+        "Nuevo referido, sin guardar",
+        "Todos, Pendientes, Aprobados y Rechazados",
+        "Más acciones del referido"
+      ],
+      "scroll": "Captura abierta: 1947 px; pie comprobado en 1279 px.",
+      "limits": "Campos: nombre, DNI, monto efectivizado, banco y notas. El menú de una fila ofrece Agregar efect. y Eliminar, no Editar. No se validó, rechazó ni restableció el mes. No se comprobó enlace automático a una operación bancaria pagada."
+    },
+    {
+      "legacy": "Llamadas",
+      "system": "Llamadas",
+      "description": "Captura DNI/nombre y filtro por estado; las aprobadas están bloqueadas. No había pendientes ni rechazadas en el periodo consultado.",
+      "opened": [
+        "Captura inline sin guardar",
+        "Filtros Pendientes, Rechazadas, Aprobadas y Todo estado"
+      ],
+      "scroll": "1489 px; pie comprobado en 822 px.",
+      "limits": "Las aprobadas muestran S/0.20 y Bloqueado. No había casos pendientes/rechazados; no se pudo comprobar su menú ni aprobar una llamada."
+    },
+    {
+      "legacy": "Tarjetas erroneas",
+      "system": "Tarjetas Erróneas",
+      "description": "Captura DNI, nombre, fecha y notas; revisión pendiente y bono. Las aprobadas consultadas están bloqueadas; no se modificó su estado.",
+      "opened": [
+        "Captura inline sin guardar",
+        "Tabla, controles de pendientes y aprobadas",
+        "Pie de pantalla"
+      ],
+      "scroll": "1541 px; pie comprobado en 873 px.",
+      "limits": "La pendiente ofrece Aprobar/Rechazar; las aprobadas muestran Bloqueado. No se decidió ninguna. No se observó selector de operación bancaria; una nota libre no acredita trazabilidad automática."
+    },
+    {
+      "legacy": "Todos los Registros",
+      "system": "Todos los Registros",
+      "description": "Registro/Operación, validación y edición de modalidad, plataforma y notas. El canal TikTok y el enlace a operación pagada no quedaron comprobados.",
+      "opened": [
+        "Filtros Registro y Operacion",
+        "Editar registro, cancelado",
+        "Pie y paginación"
+      ],
+      "scroll": "1591 px; pie comprobado en 923 px.",
+      "limits": "Cliente, DNI y registro deshabilitados al editar; permite tipo, fecha de operación, Virtual/Presencial, Web/Drive y notas. Eliminar/Rechazar/Validar/Guardar no se ejecutaron. Reportes describe siete días; no se vio canal TikTok, evidencia específica ni comprobación del paso final de Pago Deuda."
+    },
+    {
+      "legacy": "Reportes de penalidad",
+      "system": "Reportes de Penalidad",
+      "description": "Recibidos, Enviados, Nuevo Reporte e Historial; seis tipos ATC. No figura indisciplina recurrente en el catálogo visible.",
+      "opened": [
+        "Recibidos",
+        "Enviados",
+        "Historial",
+        "Nuevo reporte, sin enviar"
+      ],
+      "scroll": "Formulario: 793 px; pie comprobado en 126 px. Listas consultadas vacías.",
+      "limits": "Tipos: Error de datos; Abandono chat; Mal flujo CMR/Safety; Dejar conversación/proceso al aire; Error registro manual/código; Falta de uniforme. Texto: propia sede aprueba directo, otra sede requiere decisión del jefe. Sin casos consultables; no se probó esa regla ni tarifas para todos los cargos."
+    },
+    {
+      "legacy": "Auditoría de pagos",
+      "system": "Auditoría de Pagos",
+      "description": "Solicitudes Pagos→jefatura; el texto muestra S/1 al reportante y S/2 de descuento. Sin solicitudes para comprobar sus tipos o decisiones.",
+      "opened": [
+        "Resumen de reglas",
+        "Filtros y tabla de solicitudes"
+      ],
+      "scroll": "Sin desbordamiento: panel completo de 668 px.",
+      "limits": "El error reportado por Pagos requiere aprobación de la jefa del asesor según la pantalla. Había cero solicitudes; no se pudo abrir una real ni verificar tipos, formulario o aplicar los distintos errores de Facturación/Pagos del PDF."
+    },
+    {
+      "legacy": "Cierre mensual",
+      "system": "Cierre Mensual",
+      "description": "Pendientes, detalle congelable e historial. Se consultó mes abierto y cerrado; se observó Reabrir Mes, sin cerrar, reabrir ni pagar.",
+      "opened": [
+        "Octubre abierto",
+        "Detalle congelable e historial",
+        "Setiembre cerrado, periodo restaurado a octubre"
+      ],
+      "scroll": "Abierto: 2885 px, pie 2217 px. Cerrado: 2806 px, pie 2138 px.",
+      "limits": "Cerrar mes aparece bloqueado hasta marcar sueldos y comisiones pagados; el cerrado ofrece Reabrir mes. No se ejecutó ninguno. No es cierre bancario diario. No se observó aquí Archivar y limpiar mes, referido por Archivo Mensual."
+    },
+    {
+      "legacy": "Archivo mensual",
+      "system": "Archivo Mensual",
+      "description": "Visor que exige JSON archivado; sin archivo no se comprobó su contenido ni la generación del archivo. Se mantiene como opción propia.",
+      "opened": [
+        "Pantalla completa y control de archivo, sin seleccionar ni subir"
+      ],
+      "scroll": "Sin desbordamiento: panel completo de 668 px.",
+      "limits": "El texto espera JSON generado desde Archivar y limpiar mes. Sin cargar un archivo no se pudo revisar el visor interior. Generación y limpieza no acreditadas."
+    },
+    {
+      "legacy": "Alertas",
+      "system": "Alertas",
+      "description": "Día 6, Expirados, Duplicados y accesos a pendientes. Se recorrieron los expirados; las otras categorías estaban vacías.",
+      "opened": [
+        "Día 6",
+        "Expirados",
+        "Duplicados",
+        "Accesos visibles a registros, referidos y tarjetas pendientes"
+      ],
+      "scroll": "Expirados: 3902 px; pie comprobado en 3234 px.",
+      "limits": "Consultas de vencimiento y duplicidad; no se generó ni resolvió una alerta. No se probaron reglas automáticas de creación, bloqueo o resolución."
+    },
+    {
+      "legacy": "Administracion",
+      "system": "Administración",
+      "description": "Pagos/Parámetros y Calendario Laboral; reglas, metas, tarifas y excepciones. Se leyeron ambos paneles sin cambiar configuración ni credenciales.",
+      "opened": [
+        "Pagos y parámetros",
+        "Metas SafetyPay, valores por cargo y seis penalidades ATC",
+        "Calendario laboral y excepciones registradas"
+      ],
+      "scroll": "Parámetros: 2679 px, pie 2011 px. Calendario: 1161 px, pie 493 px.",
+      "limits": "La ficha individual puede sobreescribir sueldo del cargo. Calendario declara prioridad individual > sede > empresa, tratamientos de descanso/jornada y reapertura de meses cerrados. No se cambiaron feriados, montos, permisos ni contraseñas. Diferencias PDF/legacy no se resolvieron por inferencia."
+    },
+    {
+      "legacy": "Grupos por DNI",
+      "system": "Grupos por DNI",
+      "description": "Grupo, DNI del jefe e integrantes; el texto dice que no cambia roles, sueldo ni historial. Su relación exacta con bonos requiere validación.",
+      "opened": [
+        "Campos y ayudas de grupos existentes",
+        "Pie con acciones disponibles, sin Agregar/Quitar/Guardar"
+      ],
+      "scroll": "1115 px; pie comprobado en 447 px.",
+      "limits": "Un DNI solo puede pertenecer a un grupo y las calificaciones continúan por nombre según la ayuda. No se modificaron miembros. La pantalla sola no prueba el cálculo completo del liderazgo."
+    },
+    {
+      "legacy": "Historial de cambios",
+      "system": "Historial de Cambios",
+      "description": "Ocho categorías y comparación Antes/Después; incluye eventos automáticos. La pantalla declara excluir acciones de Admin General.",
+      "opened": [
+        "General, Asistencias, Aprobados, Rechazados, Creados, Modificados, Eliminados y Sistema",
+        "Una muestra Ver cambio por categoría, esperando su carga"
+      ],
+      "scroll": "Sistema con detalle abierto: 3114 px; pie comprobado en 2446 px.",
+      "limits": "Filtros incluyen registros, pagos, sueldos, calendario, configuración y cierres. Muestras con Antes/Después. La exclusión declarada de Admin General impide asumir auditoría íntegra. No se reejecutó ni revirtió ningún evento."
+    },
+    {
+      "legacy": "Reportes",
+      "system": "Reportes",
+      "description": "Finanzas, productividad y detalle por colaborador; PDF. Se recorrieron ambas vistas y un filtro individual; no sustituye Sueldos.",
+      "opened": [
+        "General financiero",
+        "Productividad por sede y colaborador, puntaje y avance",
+        "Por colaborador",
+        "Filtro individual y retorno a General financiero"
+      ],
+      "scroll": "General: 4669 px, pie 4001 px. Individual sin filtro: 45794 px, pie 45126 px; también filtro individual.",
+      "limits": "La ayuda define Registro como cliente nuevo sin efectivizar en siete días y Operación si efectivizó. El individual lista registros y comisiones. Puntaje no prueba adjudicación automática del Colaborador del Mes ni integración Pancake. No se exportó ni modificó información."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-04T23:37:40.801Z",
+  "scope": "Lectura de rutas asignadas a cuentas de Jefatura en desarrollo. No otorga permisos ni cambia sesión.",
+  "routes": [
+    {
+      "ruta": "/compensaciones/asistencia",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/atenciones",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/auditoria-activa",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/calificaciones",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/colaboradores",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/evidencias",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/incidencias",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/llamadas",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/mis-bonos-descuentos",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/otros-bonos/bono_puntualidad",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/otros-bonos/liderazgo_subordinado",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/otros-bonos/meta_sede_safetypay",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/otros-bonos/propuesta_innovacion",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/otros-bonos/tiktok_live",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/referidos",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/resumen",
+      "cuentas_jefatura": 2
+    },
+    {
+      "ruta": "/compensaciones/tarjetas-erroneas",
+      "cuentas_jefatura": 2
+    }
+  ]
+}
