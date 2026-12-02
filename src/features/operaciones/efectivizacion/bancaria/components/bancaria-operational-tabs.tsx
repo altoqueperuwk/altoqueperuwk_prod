@@ -149,6 +149,9 @@ const formatOperationDate = (value?: string | null) => value
     ? new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "numeric", year: "numeric" }).format(new Date(value))
     : "-";
 
+/** Día en Lima como dd/mm/aaaa, igual que en la tabla. */
+const diaDeFila = (value?: string | null) => (value ? new Intl.DateTimeFormat("en-GB", { timeZone: "America/Lima" }).format(new Date(value)) : "");
+
 const isDeletableMovement = (row: MovimientoMerged) => {
     if (row.id_operacion_proceso != null) return false;
     const origen = (row.tipo_origen ?? "").trim().toUpperCase().replaceAll("_", " ");
@@ -494,6 +497,7 @@ export const BancariaOperationalTabs = ({
     const [matchRefreshKey, setMatchRefreshKey] = useState(0);
     const [code, setCode] = useState("");
     const [dni, setDni] = useState("");
+    const [fechaFiltro, setFechaFiltro] = useState("");
     const [searchQuery, setSearchQuery] = useState({ code: "", dni: "" });
     const [dateFrom, setDateFrom] = useState("");
     const [dateTo, setDateTo] = useState("");
@@ -766,7 +770,7 @@ export const BancariaOperationalTabs = ({
         ruta: secondaryRuta ?? ruta,
         tab: currentTab,
     });
-    const operaciones = useMemo(() => {
+    const operacionesBase = useMemo(() => {
         const byId = new Map<number, OperacionProceso>();
         [...primaryBandeja.operaciones, ...secondaryBandeja.operaciones].forEach((row) => byId.set(row.id, row));
         const rows = Array.from(byId.values());
@@ -774,11 +778,42 @@ export const BancariaOperationalTabs = ({
             ? sortPagoDeudaChronologically(rows)
             : sortOperacionesChronologically(rows);
     }, [currentTab, primaryBandeja.operaciones, secondaryBandeja.operaciones]);
-    const movimientos = useMemo(() => {
+    const movimientosBase = useMemo(() => {
         const byId = new Map<number, MovimientoMerged>();
         [...primaryBandeja.movimientos, ...secondaryBandeja.movimientos].forEach((row) => byId.set(row.id, row));
         return sortMovimientosChronologically(Array.from(byId.values()));
     }, [primaryBandeja.movimientos, secondaryBandeja.movimientos]);
+    // Las fechas salen de la tabla activa; filtrar es solo en pantalla.
+    // Misma fecha que muestra la tabla: el depósito en efectivización y la de registro en POS y demás bandejas.
+    const fechaDeFila = useCallback(
+        (row: OperacionProceso | MovimientoMerged) => {
+            const operacion = row as OperacionProceso;
+            const usaDeposito =
+                ["Efectivizacion", "Unificado", "Derivados", "Eliminados"].includes(currentTab) &&
+                String(operacion.ruta_origen ?? "").toLowerCase() !== "pos" &&
+                String(operacion.tipo_servicio ?? "").toUpperCase() !== "POS";
+            return (usaDeposito ? operacion.fecha_deposito_cliente : null) ?? row.fecha_registro;
+        },
+        [currentTab],
+    );
+    const fechasDisponibles = useMemo(() => {
+        const dias = new Map<string, string>();
+        (currentTab === "Movimientos" ? movimientosBase : operacionesBase).forEach((row) => {
+            const valor = fechaDeFila(row);
+            const dia = diaDeFila(valor);
+            if (dia) dias.set(dia, valor);
+        });
+        return [...dias.entries()].sort((a, b) => (a[1] < b[1] ? 1 : -1)).map(([dia]) => dia);
+    }, [currentTab, fechaDeFila, movimientosBase, operacionesBase]);
+    const fechaActiva = fechasDisponibles.includes(fechaFiltro) ? fechaFiltro : "";
+    const operaciones = useMemo(
+        () => (fechaActiva ? operacionesBase.filter((row) => diaDeFila(fechaDeFila(row)) === fechaActiva) : operacionesBase),
+        [fechaActiva, fechaDeFila, operacionesBase],
+    );
+    const movimientos = useMemo(
+        () => (fechaActiva ? movimientosBase.filter((row) => diaDeFila(fechaDeFila(row)) === fechaActiva) : movimientosBase),
+        [fechaActiva, fechaDeFila, movimientosBase],
+    );
     const error = primaryBandeja.error ?? secondaryBandeja.error;
     const isInitialLoading = primaryBandeja.isInitialLoading || secondaryBandeja.isInitialLoading;
     const isRefreshing = primaryBandeja.isRefreshing || secondaryBandeja.isRefreshing;
@@ -2129,6 +2164,9 @@ export const BancariaOperationalTabs = ({
                 dateTo={dateTo}
                 dateRangeLabel={currentTab === "Retenidos" ? "Fecha Deposito" : undefined}
                 dni={dni}
+                fechas={fechasDisponibles}
+                fecha={fechaActiva}
+                onFechaChange={setFechaFiltro}
                 filters={currentFilters}
                 showDateRange={currentTab === "Retenidos"}
                 onDateFromChange={setDateFrom}

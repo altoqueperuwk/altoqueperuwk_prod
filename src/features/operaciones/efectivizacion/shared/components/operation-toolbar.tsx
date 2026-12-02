@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Copy01 } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
+import { Select } from "@/components/base/select/select";
 
 interface OperationToolbarProps {
     activeFilter: string;
@@ -12,6 +13,9 @@ interface OperationToolbarProps {
     dateTo?: string;
     dateRangeLabel?: string;
     dni: string;
+    /** Fechas (dd/mm/aaaa) de la tabla activa; sin ellas no se muestra el desplegable. */
+    fechas?: string[];
+    fecha?: string;
     extraFilters?: ReactNode;
     filters: string[];
     isActionDisabled?: (action: string) => boolean;
@@ -20,6 +24,7 @@ interface OperationToolbarProps {
     onDateFromChange?: (value: string) => void;
     onDateToChange?: (value: string) => void;
     onDniChange: (value: string) => void;
+    onFechaChange?: (value: string) => void;
     onFilterChange: (value: string) => void;
     onCopyTable?: () => void;
     showDateRange?: boolean;
@@ -34,6 +39,8 @@ export const OperationToolbar = ({
     dateTo = "",
     dateRangeLabel,
     dni,
+    fechas,
+    fecha = "",
     extraFilters,
     filters,
     isActionDisabled,
@@ -42,6 +49,7 @@ export const OperationToolbar = ({
     onDateFromChange,
     onDateToChange,
     onDniChange,
+    onFechaChange,
     onFilterChange,
     onCopyTable,
     showDateRange = false,
@@ -75,6 +83,19 @@ export const OperationToolbar = ({
                     onChange={onDniChange}
                     className="w-44"
                 />
+                {fechas && onFechaChange && !showDateRange && (
+                    <Select
+                        aria-label="Fecha"
+                        size="sm"
+                        className="w-40"
+                        placeholder="Fecha"
+                        items={[{ id: "", label: "Todas las fechas" }, ...fechas.map((item) => ({ id: item, label: item }))]}
+                        selectedKey={fecha}
+                        onSelectionChange={(key) => onFechaChange(String(key ?? ""))}
+                    >
+                        {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
+                    </Select>
+                )}
                 {extraFilters}
                 {showDateRange && (
                     <>
