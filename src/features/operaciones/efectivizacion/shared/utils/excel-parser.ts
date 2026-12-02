@@ -35,6 +35,15 @@ export type HeaderMatch = {
     idxEstado: number;
 };
 
+/** Aviso opcional de lo que el lector toma o descarta. La carga de operaciones no lo usa. */
+export type ExcelRowObserver = {
+    fila: (evento: { archivo: string; numero: number; original: string; fila: ExcelRow | null; motivo: string | null; fechaLegible: boolean }) => void;
+    cabecera?: (evento: { archivo: string; linea: string }) => void;
+};
+
+// Fila de la hoja en la que empieza cada matriz, para informar el numero que ve el usuario.
+const matrixStartRow = new WeakMap<unknown[][], number>();
+
 export class PartialExcelArchiveError extends Error {
     constructor(
         message: string,
@@ -277,6 +286,7 @@ export const readMatrix = (buffer: ArrayBuffer, config: HeaderAliasConfig, fileN
                     }
                 }
             }
+            matrixStartRow.set(matrix, XLSX.utils.decode_range(sheet["!ref"] ?? "A1").s.r);
             if (matrix.length > 1) return matrix;
         } catch {
             continue;
@@ -303,8 +313,10 @@ const excelSerialToIso = (value: number) => {
     return `${String(date.y).padStart(4, "0")}-${String(date.m ?? 1).padStart(2, "0")}-${String(date.d ?? 1).padStart(2, "0")} ${String(date.H ?? 0).padStart(2, "0")}:${String(date.M ?? 0).padStart(2, "0")}:${String(date.S ?? 0).padStart(2, "0")}`;
 };
 
-const normalizeDateToIso = (value: unknown): string => {
-    if (value == null || String(value).trim() === "") return formatDateTime(new Date());
+const ahora = () => formatDateTime(new Date());
+
+const normalizeDateToIso = (value: unknown, respaldo: () => string = ahora): string => {
+    if (value == null || String(value).trim() === "") return respaldo();
 
     if (typeof value === "number" && Number.isFinite(value)) {
         const serialDate = excelSerialToIso(value);
@@ -336,11 +348,11 @@ const normalizeDateToIso = (value: unknown): string => {
     const parsed = new Date(str);
     if (!Number.isNaN(parsed.getTime())) return formatDateTime(parsed);
 
-    return formatDateTime(new Date());
+    return respaldo();
 };
 
-const normalizeDateToIsoSafetyPay = (value: unknown, isPaidColumn = false): string => {
-    if (value == null || String(value).trim() === "") return formatDateTime(new Date());
+const normalizeDateToIsoSafetyPay = (value: unknown, isPaidColumn = false, respaldo: () => string = ahora): string => {
+    if (value == null || String(value).trim() === "") return respaldo();
 
     if (typeof value === "number" && Number.isFinite(value)) {
         const serialDate = excelSerialToIso(value);
@@ -375,7 +387,7 @@ const normalizeDateToIsoSafetyPay = (value: unknown, isPaidColumn = false): stri
         }
     }
 
-    return normalizeDateToIso(value);
+    return normalizeDateToIso(value, respaldo);
 };
 
 const formatBcpTxtDateTime = (fechaRaw: string, horaRaw: string) => {
@@ -403,12 +415,18 @@ const BCP_TXT_POSITIONS = {
     referenceLength: 16,
 } as const;
 
-export const parseBcpTxtRows = (content: string): ExcelRow[] => {
+export const parseBcpTxtRows = (content: string, observer?: ExcelRowObserver, archivo = ""): ExcelRow[] => {
     const rows: ExcelRow[] = [];
+    const descartar = (numero: number, original: string, motivo: string) =>
+        observer?.fila({ archivo, numero, original, fila: null, motivo, fechaLegible: false });
 
-    for (const line of content.split(/\r?\n/)) {
+    for (const [index, line] of content.split(/\r?\n/).entries()) {
         const trimmed = line.trimEnd();
-        if (!trimmed.startsWith("DD")) continue;
+        if (!trimmed.startsWith("DD")) {
+            if (trimmed.startsWith("CC")) observer?.cabecera?.({ archivo, linea: trimmed });
+            else if (trimmed.trim()) descartar(index + 1, trimmed, "La línea no es de detalle");
+            continue;
+        }
 
         const fechaRaw = trimmed.slice(BCP_TXT_POSITIONS.dateStart, BCP_TXT_POSITIONS.dateStart + 8);
         const montoRaw = trimmed.slice(BCP_TXT_POSITIONS.amountStart, BCP_TXT_POSITIONS.amountStart + 15);
@@ -445,7 +463,10 @@ export const parseBcpTxtRows = (content: string): ExcelRow[] => {
             monto <= 0 ||
             !/^\d{8}$/.test(dni) ||
             !/^\d{8}$/.test(codigoOperacion)
-        ) continue;
+        ) {
+            descartar(index + 1, trimmed, "Línea de detalle con un formato no reconocido");
+            continue;
+        }
 
         rows.push({
             dni: `EFECTIVO000000${dni}`,
@@ -456,12 +477,19 @@ export const parseBcpTxtRows = (content: string): ExcelRow[] => {
             nombre_cliente_banco_ingreso: "BCP",
             estado: "",
         });
+        observer?.fila({ archivo, numero: index + 1, original: trimmed, fila: rows[rows.length - 1], motivo: null, fechaLegible: true });
     }
 
     return rows;
 };
 
-export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch | null, route: ExcelParserRoute): ExcelRow[] => {
+export const buildExcelRowsFromMatrix = (
+    matrix: unknown[][],
+    match: HeaderMatch | null,
+    route: ExcelParserRoute,
+    observer?: ExcelRowObserver,
+    archivo = "",
+): ExcelRow[] => {
     if (!match) return [];
 
     const rows: ExcelRow[] = [];
@@ -487,17 +515,35 @@ export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch
             }))
             .sort((a, b) => b.score - a.score || Math.abs(a.candidate) - Math.abs(b.candidate))[0]?.candidate ?? 0;
 
+        const informar = (fila: ExcelRow | null, motivo: string | null, fechaLegible: boolean) =>
+            observer?.fila({
+                archivo,
+                numero: (matrixStartRow.get(matrix) ?? 0) + index + 1,
+                original: row.map((cell) => String(cell ?? "").trim()).join(" | "),
+                fila,
+                motivo,
+                fechaLegible,
+            });
+
         const dni = getValue(match.idxDni, offset);
-        if (isBcpDescription && !dni.toUpperCase().includes("EFECTIVO")) continue;
+        if (isBcpDescription && !dni.toUpperCase().includes("EFECTIVO")) {
+            informar(null, "No es un depósito en efectivo", false);
+            continue;
+        }
 
         const estado = isBcpHistorical ? null : getValue(match.idxEstado, offset);
         const searchableText = row.map((cell) => String(cell ?? "").toLowerCase()).join(" ");
-        if (searchableText.includes("total de registros") || searchableText.includes("total registros")) continue;
+        if (searchableText.includes("total de registros") || searchableText.includes("total registros")) {
+            informar(null, "Fila de totales", false);
+            continue;
+        }
 
         const fechaPagoRaw = getValue(match.idxFechaPago, offset);
-        const fechaPago = path === "/operaciones/safetypay"
-            ? normalizeDateToIsoSafetyPay(fechaPagoRaw, normalizeExcelHeader(headers[match.idxFechaPago]) === "pagado")
-            : normalizeDateToIso(fechaPagoRaw);
+        const leerFecha = (respaldo?: () => string) =>
+            path === "/operaciones/safetypay"
+                ? normalizeDateToIsoSafetyPay(fechaPagoRaw, normalizeExcelHeader(headers[match.idxFechaPago]) === "pagado", respaldo)
+                : normalizeDateToIso(fechaPagoRaw, respaldo);
+        const fechaPago = leerFecha();
 
         rows.push({
             dni,
@@ -508,6 +554,7 @@ export const buildExcelRowsFromMatrix = (matrix: unknown[][], match: HeaderMatch
             nombre_cliente_banco_ingreso: isBcpHistorical ? null : path === "/operaciones/safetypay" ? "CMR Falabella" : getValue(match.idxBancoIngreso, offset),
             estado,
         });
+        informar(rows[rows.length - 1], null, leerFecha(() => "") !== "");
     }
 
     return rows;
@@ -523,7 +570,12 @@ const describeHeaderAliases = (config: HeaderAliasConfig) =>
         .filter(Boolean)
         .join("\n");
 
-export const mapExcelRows = (rows: unknown[][], route: ExcelParserRoute = "default"): ExcelRow[] => {
+export const mapExcelRows = (
+    rows: unknown[][],
+    route: ExcelParserRoute = "default",
+    observer?: ExcelRowObserver,
+    archivo = "",
+): ExcelRow[] => {
     const config = getExcelConfig(route);
     if (!config) throw new Error("No hay configuracion de columnas para esta ruta.");
 
@@ -532,7 +584,7 @@ export const mapExcelRows = (rows: unknown[][], route: ExcelParserRoute = "defau
         throw new Error(`No se encontraron encabezados de columna en el archivo.\n${describeHeaderAliases(config)}`);
     }
 
-    const mappedRows = buildExcelRowsFromMatrix(rows, match, route);
+    const mappedRows = buildExcelRowsFromMatrix(rows, match, route, observer, archivo);
     if (!mappedRows.length) throw new Error("No se encontraron filas para procesar.");
 
     return mappedRows;
@@ -542,7 +594,12 @@ const supportedArchiveExtensions = new Set(["xlsx", "xls", "html", "htm", "txt"]
 
 const getFileExtension = (fileName: string) => fileName.split(".").pop()?.toLowerCase() ?? "";
 
-const readExcelRowsFromBuffer = async (buffer: ArrayBuffer, fileName: string, route: ExcelParserRoute): Promise<ExcelRow[]> => {
+const readExcelRowsFromBuffer = async (
+    buffer: ArrayBuffer,
+    fileName: string,
+    route: ExcelParserRoute,
+    observer?: ExcelRowObserver,
+): Promise<ExcelRow[]> => {
     const config = getExcelConfig(route);
     if (!config) throw new Error("No hay configuracion de columnas para esta ruta.");
 
@@ -552,7 +609,7 @@ const readExcelRowsFromBuffer = async (buffer: ArrayBuffer, fileName: string, ro
         if (!isBcpRoute(route)) throw new Error("El formato .txt solo esta soportado para BCP.");
 
         const text = new TextDecoder("latin1", { fatal: false }).decode(buffer);
-        const txtRows = parseBcpTxtRows(text);
+        const txtRows = parseBcpTxtRows(text, observer, fileName);
         if (!txtRows.length) throw new Error("No se encontraron movimientos BCP en el TXT.");
 
         return txtRows;
@@ -561,14 +618,14 @@ const readExcelRowsFromBuffer = async (buffer: ArrayBuffer, fileName: string, ro
     const matrix = readMatrix(buffer, config, fileName);
     if (!matrix || matrix.length < 2) throw new Error("No se pudo leer el archivo o esta vacio.");
 
-    return mapExcelRows(matrix, route);
+    return mapExcelRows(matrix, route, observer, fileName);
 };
 
-export const readExcelRowsFromFile = async (file: File, route: ExcelParserRoute): Promise<ExcelRow[]> => {
+export const readExcelRowsFromFile = async (file: File, route: ExcelParserRoute, observer?: ExcelRowObserver): Promise<ExcelRow[]> => {
     const extension = getFileExtension(file.name);
 
     if (extension !== "zip") {
-        return readExcelRowsFromBuffer(await file.arrayBuffer(), file.name, route);
+        return readExcelRowsFromBuffer(await file.arrayBuffer(), file.name, route, observer);
     }
 
     let archive: JSZip;
@@ -599,7 +656,7 @@ export const readExcelRowsFromFile = async (file: File, route: ExcelParserRoute)
     for (const { name, entry } of entries) {
         try {
             const buffer = await entry.async("arraybuffer");
-            const parsedRows = await readExcelRowsFromBuffer(buffer, name, route);
+            const parsedRows = await readExcelRowsFromBuffer(buffer, name, route, observer);
             rows.push(...parsedRows);
         } catch (error) {
             const message = error instanceof Error ? error.message : "No se pudo leer el archivo.";

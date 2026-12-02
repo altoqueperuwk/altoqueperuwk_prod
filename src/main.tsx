@@ -47,6 +47,7 @@ const CompensacionesResumenRoute = lazy(() =>
 );
 const AsistidaPage = lazy(() => import("@/features/operaciones/efectivizacion/asistida/pages/asistida-page").then((m) => ({ default: m.AsistidaPage })));
 const BancariaPage = lazy(() => import("@/features/operaciones/efectivizacion/bancaria/pages/bancaria-page").then((m) => ({ default: m.BancariaPage })));
+const ConciliacionPage = lazy(() => import("@/features/operaciones/conciliacion/pages/conciliacion-page").then((m) => ({ default: m.ConciliacionPage })));
 const PagoDeudaPage = lazy(() => import("@/features/operaciones/pago-deuda/pages/pago-deuda-page").then((m) => ({ default: m.PagoDeudaPage })));
 const BandejaPage = lazy(() => import("@/features/recordatorios-operativos/bandeja-page").then((m) => ({ default: m.BandejaPage })));
 const MetricasBancariasPage = lazy(() =>
@@ -224,6 +225,7 @@ function AppRoutes() {
                 <Route path="/reportes/metricas-bancarias/link-pago" element={<MetricasServicioPage servicio="linkpago" />} />
                 <Route path="/bandeja" element={<BandejaPage />} />
 
+                <Route path="/operaciones/conciliacion" element={<ConciliacionPage />} />
                 <Route path="/operaciones/bcp" element={<BancariaPage ruta="bcp" />} />
                 <Route path="/operaciones/bbva" element={<BancariaPage ruta="bbva" />} />
                 <Route path="/operaciones/scotiabank" element={<BancariaPage ruta="scotiabank" />} />

@@ -1,4 +1,4 @@
-import { ChevronDown, Download01, File06, File07, RefreshCcw02, XClose } from "@untitledui/icons";
+import { ChevronDown, Download01, File06, File07, FileCheck02, RefreshCcw02, XClose } from "@untitledui/icons";
 import { Pressable } from "react-aria-components";
 import { Button } from "@/components/base/buttons/button";
 import { Dropdown } from "@/components/base/dropdown/dropdown";
@@ -11,6 +11,7 @@ interface BancariaTopActionsProps {
     activeCompany: RutaOperacionCaja | null;
     canCloseRoute?: boolean;
     canReopenTodayClose?: boolean;
+    conciliacionHref?: string;
     isClosing?: boolean;
     isReopening?: boolean;
     selectedClosureId?: number | null;
@@ -30,6 +31,7 @@ export const BancariaTopActions = ({
     activeCompany,
     canCloseRoute = false,
     canReopenTodayClose = false,
+    conciliacionHref,
     isClosing,
     isReopening,
     selectedClosureId,
@@ -68,6 +70,11 @@ export const BancariaTopActions = ({
                 onDateChange={onHistoryDateChange}
                 onSelectedDateAvailabilityChange={onHistoryDateAvailabilityChange}
             />
+            {conciliacionHref && (
+                <Button size="sm" color="secondary" iconLeading={FileCheck02} href={conciliacionHref}>
+                    Conciliación
+                </Button>
+            )}
             <Dropdown.Root>
                 <Button size="sm" color="secondary" iconLeading={Download01} iconTrailing={ChevronDown} isLoading={isDownloading}>
                     Descargar

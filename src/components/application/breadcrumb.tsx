@@ -46,6 +46,7 @@ const routeLabels: Record<string, string> = {
     "/compensaciones/reportes": "Reportes",
     "/operaciones": "Operaciones",
     "/operaciones/bcp": "BCP",
+    "/operaciones/conciliacion": "Conciliación",
     "/operaciones/bbva": "BBVA",
     "/operaciones/scotiabank": "Scotiabank",
     "/operaciones/banbif": "BanBif",
