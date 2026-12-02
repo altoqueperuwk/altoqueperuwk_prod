@@ -870,6 +870,7 @@ export const BancariaPage = ({ ruta }: BancariaPageProps) => {
                         activeCajaIds={activeCajaIds}
                         activeCompany={activeCompanyCaja ?? activeCompany}
                         canCloseRoute={canCloseRoute}
+                        conciliacionHref={`/operaciones/conciliacion?ruta=${activeOperationRoute}&empresa=${activeCompanyId ?? ""}&cuenta=${activeCompanyCaja?.id_empresa_cuenta_bancaria ?? ""}`}
                         canReopenTodayClose={Boolean(activeCompanyCaja?.id_caja && selectedHistoryDate && selectedHistoryDate === todayCloseDateKey)}
                         isClosing={isClosing}
                         isReopening={isReopeningClose}
