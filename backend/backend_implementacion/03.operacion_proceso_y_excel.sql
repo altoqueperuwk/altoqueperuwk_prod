@@ -193,6 +193,23 @@ ALTER TABLE public.tb_operacion_proceso
 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_tb_operacion_proceso_match ON public.tb_operacion_proceso USING btree (id_operacion_match);
 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_tb_operacion_proceso_padre ON public.tb_operacion_proceso USING btree (id_operacion_padre);
 
+-- Un CONCURRENTLY interrumpido deja el indice invalido: existe, no se usa, e
+-- IF NOT EXISTS lo deja asi.
+DO $$
+DECLARE
+  v_invalidos text;
+BEGIN
+  SELECT string_agg(c.relname, ', ') INTO v_invalidos
+  FROM pg_index i
+  JOIN pg_class c ON c.oid = i.indexrelid
+  WHERE i.indrelid = 'public.tb_operacion_proceso'::regclass AND NOT i.indisvalid;
+
+  IF v_invalidos IS NOT NULL THEN
+    RAISE EXCEPTION 'Indices invalidos en tb_operacion_proceso: %. Reconstruir con REINDEX INDEX CONCURRENTLY.', v_invalidos;
+  END IF;
+END;
+$$;
+
 CREATE INDEX IF NOT EXISTS idx_tb_operacion_proceso_pos
   ON public.tb_operacion_proceso (id_pos, id_empresa_pos);
 

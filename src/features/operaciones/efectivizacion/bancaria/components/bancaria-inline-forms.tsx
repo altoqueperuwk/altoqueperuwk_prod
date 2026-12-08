@@ -28,7 +28,8 @@ import type {
 } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
 import { formatMoney } from "@/features/operaciones/efectivizacion/shared/utils/money";
 import { sanitizeAmountInput } from "@/features/operaciones/efectivizacion/shared/utils/amount-input";
-import { getPeruDateValue, getPeruTimestamp } from "@/features/operaciones/efectivizacion/shared/utils/date";
+import { getPeruDateValue } from "@/features/operaciones/efectivizacion/shared/utils/date";
+import { buildOperacionManualPayload } from "@/features/operaciones/efectivizacion/shared/utils/operacion-manual";
 import { findCodigoServicioForRuta } from "@/features/operaciones/efectivizacion/shared/utils/route-config";
 import { formatMovimientoOrigen, formatMovimientoTipo } from "@/features/operaciones/efectivizacion/shared/utils/movement-labels";
 import { useClienteLookup } from "@/features/operaciones/efectivizacion/asistida/hooks/use-cliente-lookup";
@@ -72,21 +73,6 @@ const manualDateRoutes = new Set<OperacionRutaBancaria>([
     "interbank",
     "safetypay",
 ]);
-
-const getLimaTime = (date = new Date()) => {
-    const parts = new Intl.DateTimeFormat("en-US", {
-        hour: "2-digit",
-        hourCycle: "h23",
-        minute: "2-digit",
-        second: "2-digit",
-        timeZone: "America/Lima",
-    }).formatToParts(date);
-    const getPart = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "00";
-
-    return `${getPart("hour")}:${getPart("minute")}:${getPart("second")}`;
-};
-
-const getManualDepositTimestamp = (dateValue: string) => `${dateValue}T${getLimaTime()}-05:00`;
 
 const Field = ({ children, className, label, required = false }: { children: ReactNode; className?: string; label: string; required?: boolean }) => (
     <label className={cx("flex min-w-0 flex-col gap-1", className)}>
@@ -760,30 +746,22 @@ export const BancariaInlineForms = ({
         setIsSavingManual(true);
 
         try {
-            const now = getPeruTimestamp();
-            const fechaDeposito = allowsManualDepositDate ? getManualDepositTimestamp(manualDepositDate) : now;
-            const result = await operacionesRpcService.postOperacionProceso({
-                p_id_codigo_servicio: codigoEfectivizacion.id,
-                p_nombre_codigo_servicio: codigoEfectivizacion.nombre,
-                p_tipo_servicio: "EFECTIVIZACION",
-                p_id_comunidad: selectedCommunity.id,
-                p_nombre_comunidad: selectedCommunity.nombre,
-                p_tipo_documento_cliente: manualTipoDocumento,
-                p_dni_cliente: cleanManualDni,
-                p_monto_deposito_cliente: amount,
-                p_codigo_operacion_deposito_cliente: manualCode.trim(),
-                p_fecha_deposito_cliente: fechaDeposito,
-                p_id_empresa_ingreso: activeCompany.id_empresa,
-                p_nombre_empresa_ingreso: activeCompany.nombre_empresa,
-                p_id_estado: estadoPendiente.id,
-                p_nombre_estado: estadoPendiente.nombre,
-                p_id_usuario: userId,
-                p_nombre_usuario: userName,
-                p_id_usuario_gestor: userId,
-                p_nombre_usuario_gestor: userName,
-                p_ruta_actual: ruta,
-                p_fecha_pendiente: now,
-            });
+            const result = await operacionesRpcService.postOperacionProceso(
+                buildOperacionManualPayload({
+                    codigoServicio: codigoEfectivizacion,
+                    comunidad: selectedCommunity,
+                    tipoDocumento: manualTipoDocumento,
+                    documento: cleanManualDni,
+                    monto: amount,
+                    codigoOperacion: manualCode,
+                    fechaDeposito: allowsManualDepositDate ? manualDepositDate : null,
+                    empresa: activeCompany,
+                    estado: estadoPendiente,
+                    userId,
+                    userName,
+                    ruta,
+                }),
+            );
 
             if (result && "error" in result) {
                 throw new Error(String((result as Record<string, unknown>).error));

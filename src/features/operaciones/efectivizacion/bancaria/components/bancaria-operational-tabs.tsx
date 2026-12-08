@@ -3,11 +3,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Tabs } from "@/components/application/tabs/tabs";
 import { PagoDeudaDevolucion } from "@/features/operaciones/pago-deuda/components/pago-deuda-devolucion";
+import { PagoDeudaReinicio, puedeReiniciarDevolucion } from "@/features/operaciones/pago-deuda/components/pago-deuda-reinicio";
 import { useAuth } from "@/providers/auth-provider";
 import { useToast } from "@/providers/toast-provider";
 import { estadoService } from "@/services/estado.service";
 import { clienteService } from "@/services/cliente.service";
 import { Button } from "@/components/base/buttons/button";
+import { ButtonUtility } from "@/components/base/buttons/button-utility";
 import { Input } from "@/components/base/input/input";
 import { Dialog, Modal, ModalOverlay } from "@/components/application/modals/modal";
 import { Edit03, RefreshCcw02, Send01, Trash01 } from "@untitledui/icons";
@@ -63,7 +65,9 @@ import { PagoDeudaActionModal } from "@/features/operaciones/pago-deuda/componen
 import {
     getPagoDeudaEstadoVisual,
     hasDevolucionConfirmada,
+    isCerradaEnCaja,
     PagoDeudaEstadoButton,
+    tieneDevolucionOComision,
     PagoDeudaSteps,
 } from "@/features/operaciones/pago-deuda/components/pago-deuda-board";
 import { pagoDeudaService } from "@/features/operaciones/pago-deuda/services/pago-deuda.service";
@@ -507,6 +511,7 @@ export const BancariaOperationalTabs = ({
     const [selectedIds, setSelectedIds] = useState<number[]>([]);
     const [selectedOperationsById, setSelectedOperationsById] = useState<Record<number, { row: OperacionProceso; tab: BancariaTab }>>({});
     const [individualActionIds, setIndividualActionIds] = useState<number[]>([]);
+    const [transferenciaPorReiniciar, setTransferenciaPorReiniciar] = useState<OperacionProceso | null>(null);
     const [estadoPagado, setEstadoPagado] = useState<{ id: number; nombre: string } | null>(null);
     const [estadoPendiente, setEstadoPendiente] = useState<{ id: number; nombre: string } | null>(null);
     const [isApplyingAction, setIsApplyingAction] = useState(false);
@@ -1111,7 +1116,7 @@ export const BancariaOperationalTabs = ({
             { key: "dni_cliente", label: "DNI", render: (row: OperacionProceso) => presentation === "plain" ? <span className="text-sm text-secondary">{row.dni_cliente || "-"}</span> : (
                 <div className="flex items-center gap-1">
                     <CopyableDni value={row.dni_cliente} />
-                    <Button size="xs" color="tertiary" iconLeading={Edit03} aria-label="Editar DNI" isDisabled={readOnly || hasDevolucionConfirmada(row)} onClick={() => setDniEdit({ row, value: row.dni_cliente ?? "" })} />
+                    <ButtonUtility size="xs" color="tertiary" icon={Edit03} tooltip="Editar DNI" isDisabled={readOnly || hasDevolucionConfirmada(row)} onClick={() => setDniEdit({ row, value: row.dni_cliente ?? "" })} />
                 </div>
             ) },
             {
@@ -1781,6 +1786,29 @@ export const BancariaOperationalTabs = ({
         }
     };
 
+    const handleReiniciarTransferencia = async () => {
+        const row = transferenciaPorReiniciar;
+        if (!row) return;
+        setIsApplyingAction(true);
+        try {
+            const saved = await pagoDeudaService.patchReiniciarTransferencia({
+                p_id_operacion: row.id,
+                p_id_usuario_gestor: userId,
+                p_nombre_usuario_gestor: userName,
+            });
+            removeSelectedIds([row.id]);
+            applyUpdatedRows([saved]);
+            // La fila devuelta no trae los datos de la bandeja (atencion al cliente): recargar.
+            refreshBandeja();
+            addToast("success", "Transferencia reiniciada.");
+        } catch (err) {
+            addToast("error", err instanceof Error ? err.message : "No se pudo reiniciar la transferencia.");
+        } finally {
+            setTransferenciaPorReiniciar(null);
+            setIsApplyingAction(false);
+        }
+    };
+
     const handleRollbackExcel = async (idCargaExcel: number) => {
         setIsRollbackProcessing(true);
 
@@ -2251,18 +2279,49 @@ export const BancariaOperationalTabs = ({
                             ? (row) => {
                                   const canDerive = !isHistoryMode && (isPagoDeudaDerivable(row) || isPendingOperation(row));
                                   return (
-                                      <Button
-                                          aria-label="Derivar operacion"
-                                          color="tertiary"
-                                          iconLeading={Send01}
-                                          isDisabled={!canDerive || isApplyingAction}
-                                          size="xs"
-                                          title="Derivar operacion"
-                                          onClick={() => {
-                                              setIndividualActionIds([row.id]);
-                                              setPendingAction("Derivar");
-                                          }}
-                                      />
+                                      <div className="flex items-center justify-center gap-1">
+                                          {/* El title del span cubre el icono deshabilitado, que no muestra tooltip. */}
+                                          <span title={!canDerive ? "Solo se deriva en el paso 1" : undefined}>
+                                              <ButtonUtility
+                                                  size="xs"
+                                                  color="tertiary"
+                                                  tooltip="Derivar operacion"
+                                                  icon={Send01}
+                                                  className="atk-row-action rounded-lg text-fg-quaternary"
+                                                  isDisabled={!canDerive || isApplyingAction}
+                                                  onClick={() => {
+                                                      setIndividualActionIds([row.id]);
+                                                      setPendingAction("Derivar");
+                                                  }}
+                                              />
+                                          </span>
+                                          {/* Paso 2: deshace la transferencia (igual que el boton Reiniciar). */}
+                                          {isPagoDeudaTransferido(row) && !tieneDevolucionOComision(row) && (
+                                              <span title={isCerradaEnCaja(row) ? "Ya pertenece a un cierre de caja" : undefined}>
+                                                  <ButtonUtility
+                                                      size="xs"
+                                                      color="tertiary"
+                                                      tooltip="Reiniciar transferencia"
+                                                      icon={RefreshCcw02}
+                                                      className="atk-row-action rounded-lg text-fg-quaternary"
+                                                      isDisabled={isHistoryMode || isCerradaEnCaja(row) || isApplyingAction}
+                                                      onClick={() => setTransferenciaPorReiniciar(row)}
+                                                  />
+                                              </span>
+                                          )}
+                                          {puedeReiniciarDevolucion(businessUser) && tieneDevolucionOComision(row) && (
+                                              <PagoDeudaReinicio
+                                                  idSolicitud={row.id}
+                                                  estaCerrada={isCerradaEnCaja(row)}
+                                                  onReiniciado={() => {
+                                                      removeSelectedIds([row.id]);
+                                                      setActionRefreshKey((value) => value + 1);
+                                                      refreshMetrics();
+                                                      onChanged?.();
+                                                  }}
+                                              />
+                                          )}
+                                      </div>
                                   );
                               }
                             : undefined
@@ -2270,6 +2329,16 @@ export const BancariaOperationalTabs = ({
                 />
             )}
 
+            <OperacionConfirmModal
+                confirmLabel="Reiniciar"
+                description="La solicitud vuelve al paso 1 (Solicitado) y se revierte la salida de caja."
+                intent="destructive"
+                isLoading={isApplyingAction}
+                isOpen={transferenciaPorReiniciar !== null}
+                onClose={() => setTransferenciaPorReiniciar(null)}
+                onConfirm={() => void handleReiniciarTransferencia()}
+                title="Reiniciar transferencia"
+            />
             <BancariaExcelRollbackModal
                 activeAccountId={activeAccountId}
                 activeCompanyId={activeCompanyId}

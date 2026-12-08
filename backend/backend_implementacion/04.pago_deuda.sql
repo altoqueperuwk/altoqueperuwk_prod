@@ -391,12 +391,14 @@ BEGIN
         r.id = op.id_operacion_match
         OR r.id_operacion_match = op.id
         OR r.id_operacion_padre = op.id
-        OR r.id_operacion_match IN (
+        -- "= ANY (ARRAY(...))" y no "IN (...)": dentro de un OR, el IN impide usar
+        -- indices y recorre toda la tabla una vez por cada solicitud.
+        OR r.id_operacion_match = ANY (ARRAY(
           SELECT h.id
           FROM public.tb_operacion_proceso h
           WHERE h.id_operacion_padre = op.id
             AND UPPER(COALESCE(h.tipo_flujo_pago_deuda, '')) = 'BANCO'
-        )
+        ))
       )
   ) op_retorno ON TRUE
   WHERE op.id_codigo_servicio = v_id_codigo_servicio_pago_deuda

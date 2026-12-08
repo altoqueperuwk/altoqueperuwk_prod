@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight } from "@untitledui/icons";
 import { Dialog, Modal, ModalOverlay } from "@/components/application/modals/modal";
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
@@ -14,6 +15,8 @@ interface BancariaExcelRollbackModalProps {
     onClose: () => void;
     onProcess: (idCargaExcel: number) => Promise<void>;
 }
+
+const FILAS_POR_PAGINA = 20;
 
 const formatDateTime = (value: string | null | undefined) => {
     if (!value) return "-";
@@ -40,6 +43,9 @@ export const BancariaExcelRollbackModal = ({
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [pagina, setPagina] = useState(1);
+    const totalPaginas = Math.max(1, Math.ceil(rows.length / FILAS_POR_PAGINA));
+    const paginaActual = Math.min(pagina, totalPaginas);
     const selectedRow = useMemo(() => rows.find((row) => row.id === selectedId) ?? null, [rows, selectedId]);
 
     useEffect(() => {
@@ -50,6 +56,7 @@ export const BancariaExcelRollbackModal = ({
         }
 
         let ignore = false;
+        setPagina(1);
         setIsLoading(true);
         setError(null);
 
@@ -83,11 +90,17 @@ export const BancariaExcelRollbackModal = ({
         await onProcess(selectedRow.id);
     };
 
+    // La carga elegida no puede quedar oculta en otra página: es lo que se va a eliminar.
+    const irAPagina = (destino: number) => {
+        setPagina(destino);
+        setSelectedId(null);
+    };
+
     return (
         <ModalOverlay isOpen={isOpen} onOpenChange={(open) => !open && onClose()}>
             <Modal className="max-w-5xl">
                 <Dialog>
-                    <div className="w-full rounded-xl bg-primary p-5 shadow-xl ring-1 ring-secondary">
+                    <div className="flex max-h-[85vh] w-full flex-col rounded-xl bg-primary p-5 shadow-xl ring-1 ring-secondary">
                         <div className="atk-modal-head">
                             <h2 className="text-lg font-semibold text-primary">Eliminar carga Excel</h2>
                             <p className="mt-1 text-sm text-tertiary">
@@ -95,8 +108,8 @@ export const BancariaExcelRollbackModal = ({
                             </p>
                         </div>
 
-                        <div className="mt-5 overflow-hidden rounded-lg border border-secondary">
-                            <div className="overflow-x-auto">
+                        <div className="mt-5 flex min-h-0 flex-col overflow-hidden rounded-lg border border-secondary">
+                            <div className="min-h-0 overflow-auto">
                                 <table className="w-full min-w-[880px] divide-y divide-secondary">
                                     <thead className="bg-secondary">
                                         <tr>
@@ -123,7 +136,7 @@ export const BancariaExcelRollbackModal = ({
                                                 </td>
                                             </tr>
                                         ) : rows.length ? (
-                                            rows.map((row) => (
+                                            rows.slice((paginaActual - 1) * FILAS_POR_PAGINA, paginaActual * FILAS_POR_PAGINA).map((row) => (
                                                 <tr key={row.id} className={selectedId === row.id ? "bg-secondary" : undefined}>
                                                     <td className="px-3 py-3 align-middle">
                                                         <Checkbox
@@ -154,6 +167,27 @@ export const BancariaExcelRollbackModal = ({
                                         )}
                                     </tbody>
                                 </table>
+                            </div>
+                            <div className="flex shrink-0 items-center justify-center gap-3 border-t border-secondary px-4 py-2">
+                                <Button
+                                    aria-label="Página anterior"
+                                    size="sm"
+                                    color="secondary"
+                                    iconLeading={ChevronLeft}
+                                    isDisabled={isLoading || isProcessing || paginaActual <= 1}
+                                    onClick={() => irAPagina(paginaActual - 1)}
+                                />
+                                <span className="text-sm text-tertiary tabular-nums">
+                                    Página {paginaActual} de {totalPaginas}
+                                </span>
+                                <Button
+                                    aria-label="Página siguiente"
+                                    size="sm"
+                                    color="secondary"
+                                    iconLeading={ChevronRight}
+                                    isDisabled={isLoading || isProcessing || paginaActual >= totalPaginas}
+                                    onClick={() => irAPagina(paginaActual + 1)}
+                                />
                             </div>
                         </div>
 

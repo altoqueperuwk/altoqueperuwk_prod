@@ -1,17 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, File07, Trash01, UploadCloud02, XClose } from "@untitledui/icons";
+import { AlertTriangle, Check, File07, Trash01, UploadCloud02, XClose } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
+import { BancariaFilasObservadasModal } from "@/features/operaciones/efectivizacion/bancaria/components/bancaria-filas-observadas-modal";
+import { useFilasObservadas } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-filas-observadas";
 import { useAuth } from "@/providers/auth-provider";
 import { useToast } from "@/providers/toast-provider";
 import { codigoServicioService } from "@/services/codigo-servicio.service";
 import { comunidadService } from "@/services/comunidad.service";
 import { operacionesRpcService } from "@/features/operaciones/efectivizacion/shared/services/operaciones-rpc.service";
 import type { RutaOperacionCaja } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
+import type { ExcelRow } from "@/features/operaciones/efectivizacion/shared/utils/excel-parser";
 import {
-    PartialExcelArchiveError,
-    readExcelRowsFromFile,
-    type ExcelRow,
-} from "@/features/operaciones/efectivizacion/shared/utils/excel-parser";
+    advertenciasDeCarga,
+    leerParaCargar,
+    observadasDeCarga,
+    type OrigenFila,
+} from "@/features/operaciones/efectivizacion/shared/utils/filas-observadas";
 import { buildExcelPayload } from "@/features/operaciones/efectivizacion/shared/utils/rpc-payloads";
 import { findCodigoServicioForRuta } from "@/features/operaciones/efectivizacion/shared/utils/route-config";
 import type { OperacionRutaBancaria } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
@@ -55,6 +59,11 @@ export const BancariaExcelUpload = ({
     const [serviceItems, setServiceItems] = useState<CatalogItem[]>([]);
     const [result, setResult] = useState<Record<string, unknown> | null>(null);
     const [isProcessing, setIsProcessing] = useState(false);
+    const [origins, setOrigins] = useState<OrigenFila[]>([]);
+    const [errorCount, setErrorCount] = useState(0);
+    const [isIssuesOpen, setIsIssuesOpen] = useState(false);
+    /** El archivo no dejó filas para procesar: sus observadas se muestran sin Procesar. */
+    const [isUnusable, setIsUnusable] = useState(false);
 
     const selectedCommunity = useMemo(
         () => communities.find((item) => String(item.id) === communityId) ?? null,
@@ -66,13 +75,19 @@ export const BancariaExcelUpload = ({
     const hasFile = Boolean(fileName && rows.length);
     const processedCount = getCounterValue(result, "filas_procesadas");
     const omittedCount = getCounterValue(result, "filas_omitidas");
-    const errorCount = getCounterValue(result, "filas_error");
+    const issues = useFilasObservadas(ruta, activeCompany?.id_empresa_cuenta_bancaria ?? null);
+    const { reiniciarArchivo } = issues;
 
     const resetUpload = () => {
         setFileName("");
         setFileSize(0);
         setRows([]);
         setResult(null);
+        setOrigins([]);
+        setErrorCount(0);
+        setIsIssuesOpen(false);
+        setIsUnusable(false);
+        reiniciarArchivo();
     };
 
     useEffect(() => {
@@ -114,6 +129,9 @@ export const BancariaExcelUpload = ({
         setFileName(file.name);
         setFileSize(file.size);
         setResult(null);
+        setErrorCount(0);
+        setIsUnusable(false);
+        reiniciarArchivo();
 
         try {
             const extension = file.name.split(".").pop()?.toLowerCase();
@@ -126,21 +144,26 @@ export const BancariaExcelUpload = ({
                 throw new Error("Formato no soportado. Usa .zip, .xlsx, .xls, .html, .htm o .txt.");
             }
 
-            const mappedRows = await readExcelRowsFromFile(file, ruta);
+            const lectura = await leerParaCargar(file, ruta);
+            const unread = await issues.alCargar(lectura.observadas);
 
-            if (!mappedRows.length) throw new Error("No se encontraron filas para procesar.");
-
-            setRows(mappedRows);
-            addToast("success", `Archivo cargado: ${mappedRows.length} filas.`);
-        } catch (err) {
-            if (err instanceof PartialExcelArchiveError) {
-                setRows(err.rows);
-                addToast("info", `${err.message} Se conservaron ${err.rows.length} filas validas.`);
-                return;
+            // Sin ninguna fila útil no habrá Procesar: las observadas se muestran de una vez.
+            if (lectura.error && unread.length) {
+                setIsUnusable(true);
+                setIsIssuesOpen(true);
             }
+            if (lectura.error) throw lectura.error;
+            if (!lectura.rows.length) throw new Error("No se encontraron filas para procesar.");
 
+            setRows(lectura.rows);
+            setOrigins(lectura.origenes);
+
+            if (lectura.aviso) addToast("info", `${lectura.aviso} Se conservaron ${lectura.rows.length} filas validas.`);
+            else addToast("success", `Archivo cargado: ${lectura.rows.length} filas.`);
+        } catch (err) {
             setFileName("");
             setRows([]);
+            setOrigins([]);
             setFileSize(0);
             const message = err instanceof Error ? err.message : "Error al leer el archivo.";
             addToast("error", message);
@@ -182,12 +205,20 @@ export const BancariaExcelUpload = ({
             });
             const response = await operacionesRpcService.postOperacionExcel(payload);
 
+            const rejected = observadasDeCarga(response, rows, origins, fileName);
+            const warnings = advertenciasDeCarga(response, rows, origins, fileName, service.id);
+            const { errores, advertencias } = await issues.alProcesar([...rejected, ...warnings]);
+            const issueCount = errores + advertencias;
             setResult(response);
+            setErrorCount(errores);
+            setIsIssuesOpen(issueCount > 0);
             onProcessed();
             const filasOmitidas = Number(response.filas_omitidas ?? 0);
             const filasProcesadas = Number(response.filas_procesadas ?? 0);
 
-            if (filasOmitidas > 0) {
+            if (issueCount > 0) {
+                addToast("info", `Excel procesado: ${errores} error(es) y ${advertencias} advertencia(s) por revisar.`);
+            } else if (filasOmitidas > 0) {
                 addToast(
                     "info",
                     filasProcesadas > 0
@@ -284,6 +315,18 @@ export const BancariaExcelUpload = ({
                         ))}
                     </div>
 
+                    {result && issues.yaResueltas > 0 && (
+                        <p className="text-center text-[11px] font-medium text-success-primary">
+                            {issues.yaResueltas} fila(s) ya resueltas: no se muestran como error.
+                        </p>
+                    )}
+
+                    {(result || isUnusable) && (issues.pendientes.length > 0 || issues.resueltas.length > 0) && (
+                        <Button size="sm" color="secondary" iconLeading={AlertTriangle} onClick={() => setIsIssuesOpen(true)}>
+                            Filas observadas ({issues.pendientes.length})
+                        </Button>
+                    )}
+
                     <div className="grid gap-2.5 sm:grid-cols-2">
                         <Button
                             size="md"
@@ -301,6 +344,13 @@ export const BancariaExcelUpload = ({
                     </div>
                 </div>
             </div>
+            <BancariaFilasObservadasModal
+                pendientes={issues.pendientes}
+                resueltas={issues.resueltas}
+                isOpen={isIssuesOpen}
+                onClose={() => setIsIssuesOpen(false)}
+                onMarcar={issues.marcar}
+            />
         </section>
     );
 };

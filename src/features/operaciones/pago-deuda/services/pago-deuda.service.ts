@@ -12,6 +12,25 @@ export type PagoDeudaMatchFlagBatchItem = {
     tiene_match: boolean;
 };
 
+/** Vista previa de lo que deshace el reinicio de la devolución. */
+export type PagoDeudaReversion = {
+    puede_reiniciar: boolean;
+    motivo_bloqueo: string | null;
+    avisos: string[];
+    comisiones: { monto: number; empresa: string | null; banco: string | null }[];
+    depositos: {
+        id: number;
+        codigo_operacion: string | null;
+        monto: number;
+        empresa: string | null;
+        banco: string | null;
+        retenido: boolean;
+        comision_servicio: number;
+        monto_transferencia: number;
+    }[];
+    deudas: { id: number; dni_cliente: string | null; nombre_cliente: string | null; monto_solicitado: number }[];
+};
+
 const rpc = async <T>(fn: string, params: Record<string, unknown>): Promise<T> => {
     const { data, error } = await rpcWithLockRetry(fn, () => supabase.rpc(fn, params));
 
@@ -102,6 +121,18 @@ export const pagoDeudaService = {
 
     patchPagado(params: Record<string, unknown>) {
         return rpc<OperacionProceso>("f_patch_tb_pago_deuda_pagado", params);
+    },
+
+    getReversion(idSolicitud: number) {
+        return rpc<PagoDeudaReversion>("f_get_tb_pago_deuda_reversion", { p_id: idSolicitud });
+    },
+
+    patchReiniciarDevolucion(idSolicitud: number) {
+        return rpc<{ reiniciadas: number; depositos: number }>("f_patch_tb_pago_deuda_reiniciar_devolucion", { p_id: idSolicitud });
+    },
+
+    patchEliminarComision(idSolicitud: number) {
+        return rpc<{ id: number }>("f_patch_tb_pago_deuda_eliminar_comision", { p_id: idSolicitud });
     },
 
     patchReiniciarTransferencia(params: Record<string, unknown>) {

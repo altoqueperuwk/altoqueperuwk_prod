@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Check, ChevronDown, Coins01, Edit03, Percent01, Trash01 } from "@untitledui/icons";
+import { Check, ChevronDown, Coins01, Edit03, Percent01, RefreshCcw02, Trash01 } from "@untitledui/icons";
 import { SubmenuTrigger } from "react-aria-components";
 import { LoadingIndicator } from "@/components/application/loading-indicator/loading-indicator";
 import { Button } from "@/components/base/buttons/button";
@@ -91,7 +91,7 @@ interface ManualCommissionState {
 }
 
 const filters = ["Todos", "Pendiente Transferencia", "Pendiente Devolución", "Pendiente Comisión"];
-const actions = ["Confirmar Comision", "Eliminar Solicitud"];
+const actions = ["Confirmar Comision", "Eliminar Comision", "Eliminar Solicitud"];
 const allowedBankNames = new Set(["BCP", "BBVA", "INTERBANK", "BANBIF", "SCOTIABANK"]);
 
 const sanitizeWhatsapp = (value: string) => value.replace(/\D/g, "").slice(0, 9);
@@ -124,6 +124,23 @@ export const hasDevolucionConfirmada = (row: OperacionProceso) => {
 
     return !tieneDetalleRetorno && Boolean(row.id_operacion_match);
 };
+
+export const isCerradaEnCaja = (row: OperacionProceso) => Boolean(
+    row.flag_cerrada_caja
+    || row.id_caja_cierre != null
+    || row.id_caja_cierre_ingreso != null
+    || row.id_caja_cierre_salida != null,
+);
+
+// Paso 4: comision confirmada o solicitud finalizada.
+const tieneComision = (row: OperacionProceso) =>
+    Boolean(row.flag_comision_registrada) || String(row.nombre_estado ?? "").trim().toUpperCase() === "PAGADO";
+
+// Paso 3 o 4: hay algo que reiniciar.
+export const tieneDevolucionOComision = (row: OperacionProceso) =>
+    Boolean(row.flag_comision_registrada)
+    || hasDevolucionConfirmada(row)
+    || Number(row.monto_devuelto ?? 0) > 0;
 
 const formatDate = (value?: string | null) => {
     if (!value) return "";
@@ -302,6 +319,8 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
     const [cuentasActivas, setCuentasActivas] = useState<EmpresaCuentaActiva[]>([]);
     const [selectedCuentaComisionIds, setSelectedCuentaComisionIds] = useState<Record<number, number>>({});
     const [selectedIds, setSelectedIds] = useState<number[]>([]);
+    const [eliminandoComision, setEliminandoComision] = useState<OperacionProceso[]>([]);
+    const [isEliminandoComision, setIsEliminandoComision] = useState(false);
     const [savingCuentaIds, setSavingCuentaIds] = useState<number[]>([]);
     const [deletingSolicitudes, setDeletingSolicitudes] = useState<OperacionProceso[]>([]);
     const [isDeletingSolicitud, setIsDeletingSolicitud] = useState(false);
@@ -631,6 +650,34 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
         }
     };
 
+    const canEliminarComision = (row: OperacionProceso) =>
+        !isCerradaEnCaja(row) && tieneComision(row);
+
+    const handleEliminarComision = async () => {
+        setIsEliminandoComision(true);
+        let eliminadas = 0;
+        try {
+            for (const row of eliminandoComision) {
+                await pagoDeudaService.patchEliminarComision(row.id);
+                eliminadas += 1;
+            }
+            addToast("success", `Comisiones eliminadas: ${eliminadas}`);
+        } catch (err) {
+            addToast("error", err instanceof Error ? err.message : "No se pudo eliminar la comision.");
+        } finally {
+            // La cuenta se vuelve a elegir desde cero.
+            setSelectedCuentaComisionIds((current) => {
+                const next = { ...current };
+                for (const row of eliminandoComision) delete next[row.id];
+                return next;
+            });
+            setSelectedIds([]);
+            setEliminandoComision([]);
+            setIsEliminandoComision(false);
+            onChanged?.();
+        }
+    };
+
     const handleConfirmarComision = async () => {
         if (!selectedIds.length) {
             addToast("error", "Selecciona al menos una solicitud.");
@@ -646,7 +693,8 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
         }
 
         const missingCuenta = eligible.find((row) => {
-            const cuentaId = selectedCuentaComisionIds[row.id] ?? row.id_empresa_cuenta_ingreso;
+            // Solo la cuenta elegida en pantalla: no reutilizar una guardada que no se ve.
+            const cuentaId = selectedCuentaComisionIds[row.id];
             return !cuentaId || !cuentasComisionHabilitadas.some((cuenta) => cuenta.id === Number(cuentaId));
         });
         if (missingCuenta) {
@@ -659,7 +707,7 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
         try {
             const updatedRows: OperacionProceso[] = [];
             for (const row of eligible) {
-                const cuentaId = Number(selectedCuentaComisionIds[row.id] ?? row.id_empresa_cuenta_ingreso);
+                const cuentaId = Number(selectedCuentaComisionIds[row.id]);
                 const cuenta = cuentasComisionHabilitadas.find((item) => item.id === cuentaId);
                 if (!cuenta) continue;
 
@@ -689,6 +737,14 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
 
     const handleAction = (action: string) => {
         if (action === "Confirmar Comision") void handleConfirmarComision();
+        if (action === "Eliminar Comision") {
+            const selectedRows = solicitudes.filter((row) => selectedIds.includes(row.id));
+            if (!selectedRows.length || !selectedRows.every(canEliminarComision)) {
+                addToast("error", "Solo se puede eliminar la comision de solicitudes en el paso 4 sin cierre de caja.");
+                return;
+            }
+            setEliminandoComision(selectedRows);
+        }
         if (action === "Eliminar Solicitud") {
             const selectedRows = solicitudes.filter((row) => selectedIds.includes(row.id));
             const eligibleRows = selectedRows.filter(canEditSolicitud);
@@ -706,13 +762,6 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
             setDeletingSolicitudes(eligibleRows);
         }
     };
-
-    const isCerradaEnCaja = (row: OperacionProceso) => Boolean(
-        row.flag_cerrada_caja
-        || row.id_caja_cierre != null
-        || row.id_caja_cierre_ingreso != null
-        || row.id_caja_cierre_salida != null,
-    );
 
     const canEditSolicitud = (row: OperacionProceso) =>
         !isCerradaEnCaja(row) && getPagoDeudaEstadoVisual(row).action === "transferencia";
@@ -942,6 +991,10 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
                 (row) => selectedIds.includes(row.id) && hasDevolucionConfirmada(row) && !Boolean(row.flag_comision_registrada),
             );
         }
+        if (action === "Eliminar Comision") {
+            const selectedRows = solicitudes.filter((row) => selectedIds.includes(row.id));
+            return !selectedRows.length || !selectedRows.every(canEliminarComision);
+        }
         if (action === "Eliminar Solicitud") {
             const selectedRows = solicitudes.filter((row) => selectedIds.includes(row.id));
             return selectedRows.length !== selectedIds.length
@@ -1096,6 +1149,19 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
                             isDisabled={!canEdit}
                             onClick={() => setDeletingSolicitudes([row])}
                         />
+                        {tieneComision(row) && (
+                            <span title={isCerradaEnCaja(row) ? "Ya pertenece a un cierre de caja" : undefined}>
+                                <ButtonUtility
+                                    size="xs"
+                                    color="tertiary"
+                                    tooltip={isCerradaEnCaja(row) ? "Ya pertenece a un cierre de caja" : "Eliminar Comision"}
+                                    icon={RefreshCcw02}
+                                    className="atk-row-action rounded-lg text-fg-quaternary"
+                                    isDisabled={isCerradaEnCaja(row)}
+                                    onClick={() => setEliminandoComision([row])}
+                                />
+                            </span>
+                        )}
                         {canEditExtra && (
                             <Dropdown.Root>
                                 <Dropdown.DotsButton aria-label="Más acciones de Pago Deuda" />
@@ -1321,6 +1387,20 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
                 onClose={() => setDeletingSolicitudes([])}
                 onConfirm={() => void handleDeleteSolicitudes()}
                 title="Eliminar Solicitud"
+            />
+            <OperacionConfirmModal
+                confirmLabel="Eliminar"
+                description={
+                    eliminandoComision.length === 1
+                        ? "Se elimina la comision y la solicitud vuelve al paso 3 para elegir otra cuenta."
+                        : `Se eliminan ${eliminandoComision.length} comisiones y las solicitudes vuelven al paso 3.`
+                }
+                intent="destructive"
+                isLoading={isEliminandoComision}
+                isOpen={eliminandoComision.length > 0}
+                onClose={() => setEliminandoComision([])}
+                onConfirm={() => void handleEliminarComision()}
+                title="Eliminar Comision"
             />
         </motion.section>
     );

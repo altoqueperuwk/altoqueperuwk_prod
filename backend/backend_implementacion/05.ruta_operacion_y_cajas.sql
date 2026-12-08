@@ -5363,6 +5363,27 @@ CREATE INDEX IF NOT EXISTS idx_tb_operacion_caja_caja_cierre
 ON public.tb_operacion_caja (id_caja, id_caja_cierre)
 WHERE id_caja_cierre IS NOT NULL;
 
+-- f_get_tb_caja_operativa_cierre filtra solo por id_caja_cierre: el indice anterior
+-- empieza por id_caja y no le sirve.
+CREATE INDEX IF NOT EXISTS idx_tb_operacion_caja_cierre
+ON public.tb_operacion_caja (id_caja_cierre);
+
+-- Un indice invalido existe pero no se usa, e IF NOT EXISTS lo deja asi.
+DO $$
+DECLARE
+  v_invalidos text;
+BEGIN
+  SELECT string_agg(c.relname, ', ') INTO v_invalidos
+  FROM pg_index i
+  JOIN pg_class c ON c.oid = i.indexrelid
+  WHERE i.indrelid = 'public.tb_operacion_caja'::regclass AND NOT i.indisvalid;
+
+  IF v_invalidos IS NOT NULL THEN
+    RAISE EXCEPTION 'Indices invalidos en tb_operacion_caja: %. Reconstruir con REINDEX INDEX CONCURRENTLY.', v_invalidos;
+  END IF;
+END;
+$$;
+
 /*
 Funcion: f_get_tb_operacion_caja
 Objetivo:

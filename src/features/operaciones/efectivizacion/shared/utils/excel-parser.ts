@@ -48,6 +48,7 @@ export class PartialExcelArchiveError extends Error {
     constructor(
         message: string,
         public readonly rows: ExcelRow[],
+        public readonly fallidos: { archivo: string; motivo: string }[] = [],
     ) {
         super(message);
         this.name = "PartialExcelArchiveError";
@@ -652,6 +653,7 @@ export const readExcelRowsFromFile = async (file: File, route: ExcelParserRoute,
 
     const rows: ExcelRow[] = [];
     const errors: string[] = [];
+    const fallidos: { archivo: string; motivo: string }[] = [];
 
     for (const { name, entry } of entries) {
         try {
@@ -661,6 +663,7 @@ export const readExcelRowsFromFile = async (file: File, route: ExcelParserRoute,
         } catch (error) {
             const message = error instanceof Error ? error.message : "No se pudo leer el archivo.";
             errors.push(`${name}: ${message}`);
+            fallidos.push({ archivo: name, motivo: message });
         }
     }
 
@@ -672,6 +675,7 @@ export const readExcelRowsFromFile = async (file: File, route: ExcelParserRoute,
         throw new PartialExcelArchiveError(
             `Se procesaron archivos validos, pero algunos no pudieron leerse: ${errors.join(" | ")}`,
             rows,
+            fallidos,
         );
     }
 
