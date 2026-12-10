@@ -105,6 +105,6 @@ describe("Mi enlace y QR", () => {
         await waitFor(() => expect(screen.getByRole("button", { name: "Copiar enlace" })).toBeEnabled());
         fireEvent.click(screen.getByRole("button", { name: "Copiar enlace" }));
         expect(await screen.findByText("Enlace copiado")).toBeInTheDocument();
-        expect(screen.queryByText("Listo")).toBeNull();
+        expect(screen.getByRole("status")).toHaveTextContent("Enlace copiado");
     });
 });

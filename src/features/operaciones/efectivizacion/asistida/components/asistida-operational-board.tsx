@@ -46,6 +46,10 @@ const estadoByFilter: Record<string, string> = {
     Pagados: "Pagado",
 };
 
+// POS carga todos los estados y filtra en pantalla para poder mostrar la cantidad de cada filtro.
+const filterByEstado = (rows: OperacionProceso[], estado?: string) =>
+    estado ? rows.filter((row) => String(row.nombre_estado ?? "").trim().toUpperCase() === estado.toUpperCase()) : rows;
+
 const formatDate = (value: string | null | undefined) => {
     if (!value) return "";
     return new Date(value).toLocaleDateString("es-PE", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -486,8 +490,10 @@ export const AsistidaOperationalBoard = ({ onChanged, refreshKey = 0, ruta, date
 
         if (codigo.trim()) values.p_codigo_operacion = codigo.trim();
         if (dni.trim()) values.p_dni_cliente = dni.trim();
-        if (activeFilter === "Solicitado" && estadoSolicitado) values.p_nombre_estado = estadoSolicitado.nombre;
-        if (activeFilter !== "Todos" && estadoByFilter[activeFilter]) values.p_nombre_estado = estadoByFilter[activeFilter];
+        if (ruta !== "pos") {
+            if (activeFilter === "Solicitado" && estadoSolicitado) values.p_nombre_estado = estadoSolicitado.nombre;
+            if (activeFilter !== "Todos" && estadoByFilter[activeFilter]) values.p_nombre_estado = estadoByFilter[activeFilter];
+        }
         if (entidadTarjetaFiltro) values.p_id_banco_cliente = Number(entidadTarjetaFiltro);
         if (ruta === "pos" && tarjeta.trim()) values.p_numero_tarjeta = tarjeta.trim();
         if (montoDeposito.trim()) {
@@ -560,6 +566,13 @@ export const AsistidaOperationalBoard = ({ onChanged, refreshKey = 0, ruta, date
             ignore = true;
         };
     }, [focusRefreshKey, params, refreshKey, userId]);
+
+    const getEstadoDeFiltro = (filter: string) =>
+        filter === "Solicitado" ? estadoSolicitado?.nombre : estadoByFilter[filter];
+    const operacionesVisibles = ruta === "pos" ? filterByEstado(operaciones, getEstadoDeFiltro(activeFilter)) : operaciones;
+    const filterCounts = ruta === "pos" && !isInitialLoading && estadoSolicitado
+        ? Object.fromEntries(filters.map((filter) => [filter, filterByEstado(operaciones, getEstadoDeFiltro(filter)).length]))
+        : undefined;
 
     const handleToggleRow = (id: number) => {
         setSelectedIds((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
@@ -726,6 +739,7 @@ export const AsistidaOperationalBoard = ({ onChanged, refreshKey = 0, ruta, date
                         </>
                     ) : undefined}
                     filters={filters}
+                    filterCounts={filterCounts}
                     isActionDisabled={() => isApplyingAction || !selectedIds.length}
                     onAction={handleAction}
                     onCodeChange={(value) => setCodigo(value.slice(0, 15))}
@@ -738,7 +752,7 @@ export const AsistidaOperationalBoard = ({ onChanged, refreshKey = 0, ruta, date
 
             <OperationTable
                 columns={columns}
-                data={operaciones}
+                data={operacionesVisibles}
                 emptyText="Sin solicitudes para esta bandeja."
                 isLoading={isInitialLoading}
                 isRefreshing={isRefreshing}

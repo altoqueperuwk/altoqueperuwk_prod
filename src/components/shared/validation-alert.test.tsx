@@ -1,17 +1,21 @@
-import { render, screen } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
 import { ValidationAlert } from "./validation-alert";
 
-it("une el encabezado con el mensaje, abajo al centro y sin título aparte", () => {
-    render(<ValidationAlert tone="success" items={["Tarjeta guardada."]} onClose={() => {}} />);
+it("muestra título y mensaje por separado, arriba a la derecha", () => {
+    const onClose = vi.fn();
+    render(<ValidationAlert tone="success" items={["Tarjeta guardada."]} onClose={onClose} />);
     const alert = screen.getByRole("status");
-    expect(alert).toHaveTextContent("Listo, Tarjeta guardada.");
-    expect(alert.parentElement?.className).toContain("bottom-4");
-    expect(screen.getByText("Tarjeta guardada.").className).toContain("first-letter:lowercase");
+    expect(screen.getByText("Listo")).toBeInTheDocument();
+    expect(screen.getByText("Tarjeta guardada.")).toBeInTheDocument();
+    expect(alert.parentElement?.className).toContain("top-4");
+    expect(alert.parentElement?.className).toContain("right-4");
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar aviso" }));
+    expect(onClose).toHaveBeenCalledOnce();
 });
 
-it("no baja la inicial de siglas y respeta el encabezado de validación", () => {
-    render(<ValidationAlert items={["DNI de 8 dígitos"]} onClose={() => {}} />);
-    expect(screen.getByRole("alert")).toHaveTextContent("Revisa los datos, DNI de 8 dígitos");
-    expect(screen.getByText("DNI de 8 dígitos").className).not.toContain("first-letter:lowercase");
+it("usa el encabezado de validación y une varios problemas", () => {
+    render(<ValidationAlert items={["DNI de 8 dígitos", "Monto mayor a 0."]} onClose={() => {}} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("Revisa los datos");
+    expect(screen.getByText("DNI de 8 dígitos, Monto mayor a 0.")).toBeInTheDocument();
 });

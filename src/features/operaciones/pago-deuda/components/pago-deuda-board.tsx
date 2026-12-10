@@ -517,8 +517,8 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
             const hasComision = Boolean(row.flag_comision_registrada);
 
             if (filterToken.includes("TRANSFERENCIA")) return !isProcesado;
-            if (activeFilter === "Pendiente Devolución") return isProcesado && !hasMatch;
-            if (activeFilter === "Pendiente Comisión") return hasMatch && !hasComision;
+            if (filter === "Pendiente Devolución") return isProcesado && !hasMatch;
+            if (filter === "Pendiente Comisión") return hasMatch && !hasComision;
             return true;
         });
     };
@@ -526,6 +526,11 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
     const solicitudesFiltradas = useMemo(
         () => filterSolicitudes(solicitudes, activeFilter),
         [activeFilter, solicitudes],
+    );
+
+    const filterCounts = useMemo(
+        () => Object.fromEntries(filters.map((filter) => [filter, filterSolicitudes(solicitudes, filter).length])),
+        [solicitudes],
     );
 
     useEffect(() => {
@@ -1216,6 +1221,7 @@ export const PagoDeudaBoard = ({ onChanged, refreshKey = 0, dateFrom, dateTo }: 
                     />
                 ) : undefined}
                 filters={filters}
+                filterCounts={isInitialLoading ? undefined : filterCounts}
                 isActionDisabled={isActionDisabled}
                 onAction={handleAction}
                 onDniChange={setDni}

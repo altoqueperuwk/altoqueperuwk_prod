@@ -26,7 +26,9 @@ describe("bandeja unificada: POS solicitado visualmente pendiente", () => {
     it("conserva el POS solicitado al filtrar Pendientes y después de actualizarlo", async () => {
         const { result } = renderHook(() => useBancariaBandeja(args));
         await waitFor(() => expect(result.current.operaciones.map(x => x.id)).toEqual([23305]));
-        expect(request).toHaveBeenCalledWith(expect.objectContaining({ p_ruta: "bbva", p_tab: "UNIFICADO", p_filtro_estado: "Pendiente" }));
+        expect(request).toHaveBeenCalledWith(expect.objectContaining({ p_ruta: "bbva", p_tab: "UNIFICADO", p_filtro_estado: "Todos" }));
+        // Se cargan todos los estados para poder contar cada filtro.
+        expect(result.current.operacionesTodas).toHaveLength(2);
         act(() => result.current.replaceOperacion({ ...requested, monto_deposito_cliente: 700 }));
         expect(result.current.operaciones.map(x => x.id)).toEqual([23305]);
         act(() => result.current.replaceOperacion({ ...requested, id_estado: 4, nombre_estado: "Pagado" }));

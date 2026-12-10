@@ -83,6 +83,12 @@ const filterPagoDeudaByVisualState = (rows: OperacionProceso[], activeFilter: st
     return rows.filter((row) => getPagoDeudaEstadoVisual(row).label === activeFilter);
 };
 
+export const filterBandejaByEstado = (rows: OperacionProceso[], tab: BancariaTab, filter: string) => {
+    if (tab === "Pago Deuda") return filterPagoDeudaByVisualState(rows, filter);
+    const estado = estadoByFilter[filter];
+    return filter === "Todos" || !estado ? rows : rows.filter((row) => matchesBancariaEstadoFilter(row, estado));
+};
+
 const uniqueById = <T extends { id: number }>(rows: T[]) => {
     const seen = new Set<number>();
     return rows.filter((row) => {
@@ -158,13 +164,17 @@ export const useBancariaBandeja = ({
     const [localRefreshKey, setLocalRefreshKey] = useState(0);
     const hasLoadedRows = useRef(false);
     const lastQuerySignature = useRef<string | null>(null);
+    // Efectivización TC y Pago Deuda TC cargan todos los estados y filtran en pantalla para
+    // poder mostrar la cantidad de cada filtro. El reporte (unifiedFlowFilter) no cambia.
+    const filtraEnPantalla = !unifiedFlowFilter && (tab === "Unificado" || tab === "Pago Deuda");
+    const queryFilter = filtraEnPantalla ? "Todos" : activeFilter;
 
     const params = useMemo(() => {
         const base: Record<string, unknown> = {};
 
         if (dni.trim()) base.p_dni_cliente = dni.trim();
         if (code.trim()) base.p_codigo_operacion_deposito_cliente = code.trim();
-        if (activeFilter !== "Todos" && estadoByFilter[activeFilter]) base.p_nombre_estado = estadoByFilter[activeFilter];
+        if (queryFilter !== "Todos" && estadoByFilter[queryFilter]) base.p_nombre_estado = estadoByFilter[queryFilter];
         if (historyDate) {
             base.p_fecha_caja_cierre_desde = toLimaDayStart(historyDate);
             base.p_fecha_caja_cierre_hasta = toLimaDayEnd(historyDate);
@@ -217,7 +227,7 @@ export const useBancariaBandeja = ({
         }
 
         return base;
-    }, [activeAccountId, activeCompanyId, activeFilter, code, dateFrom, dateTo, dni, historyDate, ruta, tab]);
+    }, [activeAccountId, activeCompanyId, code, dateFrom, dateTo, dni, historyDate, queryFilter, ruta, tab]);
 
     const retentionParams = useMemo(() => {
         const useUnifiedFlowFilter = unifiedFlowFilter && tab === "Unificado";
@@ -226,7 +236,7 @@ export const useBancariaBandeja = ({
             p_ruta: ruta,
             p_id_empresa_cuenta_bancaria: activeAccountId,
             p_id_empresa: activeCompanyId,
-            p_filtro_estado: useUnifiedFlowFilter || activeFilter === "Todos" ? "Todos" : estadoByFilter[activeFilter] ?? activeFilter,
+            p_filtro_estado: useUnifiedFlowFilter || queryFilter === "Todos" ? "Todos" : estadoByFilter[queryFilter] ?? queryFilter,
         };
 
         if (dni.trim()) payload.p_dni_cliente = dni.trim();
@@ -239,12 +249,12 @@ export const useBancariaBandeja = ({
         }
 
         return payload;
-    }, [activeAccountId, activeCompanyId, activeFilter, code, dateFrom, dateTo, dni, historyDate, ruta, tab, unifiedFlowFilter]);
+    }, [activeAccountId, activeCompanyId, code, dateFrom, dateTo, dni, historyDate, queryFilter, ruta, tab, unifiedFlowFilter]);
 
     const matchesCurrentOperacionView = useCallback(
         (row: OperacionProceso) => {
-            if (tab !== "Pago Deuda" && activeFilter !== "Todos" && estadoByFilter[activeFilter]) {
-                if (!matchesBancariaEstadoFilter(row, estadoByFilter[activeFilter])) return false;
+            if (tab !== "Pago Deuda" && queryFilter !== "Todos" && estadoByFilter[queryFilter]) {
+                if (!matchesBancariaEstadoFilter(row, estadoByFilter[queryFilter])) return false;
             }
 
             if (tab === "Unificado") {
@@ -298,7 +308,7 @@ export const useBancariaBandeja = ({
                     rowRoute === currentRoute &&
                     row.flag_retenido !== true &&
                     (row.tipo_flujo_pago_deuda ?? "").toUpperCase() !== "RETORNO" &&
-                    (activeFilter === "Todos" || getPagoDeudaEstadoVisual(row).label === activeFilter)
+                    (queryFilter === "Todos" || getPagoDeudaEstadoVisual(row).label === queryFilter)
                 );
             }
 
@@ -337,7 +347,7 @@ export const useBancariaBandeja = ({
 
             return true;
         },
-        [activeAccountId, activeCompanyId, activeFilter, ruta, tab],
+        [activeAccountId, activeCompanyId, queryFilter, ruta, tab],
     );
 
     const replaceOperaciones = useCallback(
@@ -468,7 +478,7 @@ export const useBancariaBandeja = ({
                         const infoById = new Map(infoRows.map((item) => [Number(item.id_operacion), item]));
                         setOperaciones((current) => reconcileRows(current, rows.map((row) => ({ ...row, ...(infoById.get(row.id) ?? {}) }))));
                     } else {
-                        const nextRows = tab === "Pago Deuda" ? filterPagoDeudaByVisualState(rows, activeFilter) : rows;
+                        const nextRows = tab === "Pago Deuda" ? filterPagoDeudaByVisualState(rows, queryFilter) : rows;
                         setOperaciones((current) => reconcileRows(current, nextRows));
                     }
                     setMovimientos([]);
@@ -490,13 +500,20 @@ export const useBancariaBandeja = ({
         };
     }, [activeAccountId, activeCajaId, activeCompanyId, activeFilter, code, dateFrom, dateTo, dni, enabled, historyDate, localRefreshKey, params, refreshKey, retentionParams, ruta, tab]);
 
+    const operacionesVisibles = useMemo(
+        () => (filtraEnPantalla ? filterBandejaByEstado(operaciones, tab, activeFilter) : operaciones),
+        [activeFilter, filtraEnPantalla, operaciones, tab],
+    );
+
     return {
         error,
+        filtraEnPantalla,
         isInitialLoading,
         isLoading: isInitialLoading,
         isRefreshing,
         movimientos,
-        operaciones,
+        operaciones: operacionesVisibles,
+        operacionesTodas: operaciones,
         refreshBandeja,
         removeOperaciones,
         replaceOperacion,

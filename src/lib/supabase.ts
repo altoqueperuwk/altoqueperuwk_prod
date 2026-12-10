@@ -7,4 +7,8 @@ if (!supabaseUrl || !supabasePublishableKey) {
   throw new Error("Missing Supabase environment variables");
 }
 
-export const supabase = createClient(supabaseUrl, supabasePublishableKey);
+export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
+  // El latido de la conexión en tiempo real va en un worker: así el aviso de bancos sigue llegando con la pestaña en
+  // segundo plano, donde el navegador frena los temporizadores de la página.
+  realtime: { worker: typeof Worker !== "undefined" },
+});

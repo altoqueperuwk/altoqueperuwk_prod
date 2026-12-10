@@ -31,6 +31,7 @@ import { BancariaKpiGrid } from "@/features/operaciones/efectivizacion/bancaria/
 import { BancariaOperationalTabs } from "@/features/operaciones/efectivizacion/bancaria/components/bancaria-operational-tabs";
 import { BancariaReporteCierrePdfOficial } from "@/features/operaciones/efectivizacion/bancaria/components/bancaria-reporte-cierre-pdf-oficial";
 import { BancariaTopActions } from "@/features/operaciones/efectivizacion/bancaria/components/bancaria-top-actions";
+import { AvisoSolicitudes } from "@/features/operaciones/efectivizacion/bancaria/components/aviso-solicitudes";
 import { useBancariaKpis } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-kpis";
 import { useBancariaSafetyPayKpi } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-safetypay-kpi";
 import { calcularSaldoBanco } from "@/features/operaciones/efectivizacion/bancaria/utils/saldo-banco";
@@ -955,6 +956,13 @@ export const BancariaPage = ({ ruta }: BancariaPageProps) => {
                         />
                     )}
                 </div>
+
+                <AvisoSolicitudes
+                    rutas={Array.from(new Set([activeOperationRoute, ...workspaceRoutes]))}
+                    idEmpresa={activeCompanyId}
+                    idCuenta={workspaceRoutes.some((item) => item !== activeOperationRoute) ? null : activeAccountId}
+                    enabled={!isActiveDigitalWallet && !selectedHistoryDate}
+                />
 
                 {!isActiveDigitalWallet && (
                     <BancariaOperationalTabs

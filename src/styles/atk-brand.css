@@ -456,6 +456,24 @@ html [data-selected] .atk-count {
     color: #ffffff;
     --tw-ring-color: #041b46;
 }
+/* Contador dentro de un botón de filtro seleccionado */
+html .atk-selected .atk-count {
+    background: #041b46;
+    color: #ffffff;
+    --tw-ring-color: #041b46;
+}
+
+/* Avisos (toast): degradado marino. Borde azul en modo claro y dorado en modo oscuro. */
+html .atk-toast {
+    background: linear-gradient(135deg, #0b3a8c 0%, #06255e 45%, #041840 100%);
+    border: 1px solid #1d4ea8;
+    box-shadow: 0 14px 28px -8px rgb(4 27 70 / 0.35);
+}
+html.dark-mode .atk-toast {
+    background: linear-gradient(135deg, #24406f 0%, #182c50 50%, #111f3a 100%);
+    border-color: #e2b32b;
+    box-shadow: 0 14px 30px -8px rgb(0 0 0 / 0.6);
+}
 
 /* Iconos de acción de fila */
 html .atk-row-action:hover:not(:disabled) {
@@ -518,7 +536,7 @@ html:not(.dark-mode) :is(.atk-btn-primary.atk-selected, [role="tab"][aria-select
 }
 
 /* Contador de pestañas: amarillo sobre la pestaña azul */
-html:not(.dark-mode) :is([data-selected], .atk-tab:hover) .atk-count {
+html:not(.dark-mode) :is([data-selected], .atk-selected, .atk-tab:hover) .atk-count {
     background: #ffe9a3;
     color: #041b46;
     --tw-ring-color: #dfb02a;

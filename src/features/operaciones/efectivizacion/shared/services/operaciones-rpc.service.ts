@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { conSenalSolicitud } from "@/features/operaciones/efectivizacion/shared/utils/senal-solicitud";
 import { rpcWithLockRetry } from "@/lib/rpc-lock-retry";
 import type {
     CajaOperativa,
@@ -97,6 +98,14 @@ const rpc = async <T>(fn: string, params: Record<string, unknown>): Promise<T> =
     return data as T;
 };
 
+export interface AvisoSolicitud {
+    id: number;
+    tipo: "POS" | "Pago Deuda";
+    dni_cliente: string | null;
+    monto: number | null;
+    pendiente: boolean;
+}
+
 export const operacionesRpcService = {
     getRutaCajas(ruta: string) {
         return rpc<RutaOperacionCaja[]>("f_get_tb_ruta_operacion_caja", {
@@ -158,6 +167,10 @@ export const operacionesRpcService = {
         return rpc<OperacionProceso[]>("f_get_tb_operacion_proceso", params);
     },
 
+    getAvisoSolicitudes(params: Record<string, unknown>) {
+        return rpc<AvisoSolicitud[]>("f_get_tb_operacion_aviso_solicitudes", params);
+    },
+
     getOperacionesBandejaUnificada(params: Record<string, unknown>) {
         return rpc<OperacionProceso[]>("f_get_tb_operacion_bandeja_unificada", params);
     },
@@ -211,7 +224,7 @@ export const operacionesRpcService = {
     },
 
     postOperacionAsistida(params: Record<string, unknown>) {
-        return rpc<OperacionProceso>("f_post_tb_operacion_asistida", params);
+        return rpc<OperacionProceso>("f_post_tb_operacion_asistida", params).then(conSenalSolicitud);
     },
 
     postOperacionAsistidaPosSinEnvio(params: Record<string, unknown>) {

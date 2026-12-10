@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Copy01 } from "@untitledui/icons";
+import { Badge } from "@/components/base/badges/badges";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
 import { Select } from "@/components/base/select/select";
@@ -18,6 +19,8 @@ interface OperationToolbarProps {
     fecha?: string;
     extraFilters?: ReactNode;
     filters: string[];
+    /** Cantidad por filtro; sin ella los botones se muestran sin contador. */
+    filterCounts?: Record<string, number>;
     isActionDisabled?: (action: string) => boolean;
     onAction?: (action: string) => void;
     onCodeChange?: (value: string) => void;
@@ -43,6 +46,7 @@ export const OperationToolbar = ({
     fecha = "",
     extraFilters,
     filters,
+    filterCounts,
     isActionDisabled,
     onAction,
     onCodeChange,
@@ -131,7 +135,16 @@ export const OperationToolbar = ({
                             className={filter === activeFilter ? "atk-selected" : undefined}
                             onClick={() => onFilterChange(filter)}
                         >
-                            {filter}
+                            {filterCounts?.[filter] === undefined ? (
+                                filter
+                            ) : (
+                                <span className="flex items-center gap-1.5">
+                                    {filter}
+                                    <Badge size="sm" type="modern" className="atk-count -my-px">
+                                        {filterCounts[filter]}
+                                    </Badge>
+                                </span>
+                            )}
                         </Button>
                     ))}
             </div>

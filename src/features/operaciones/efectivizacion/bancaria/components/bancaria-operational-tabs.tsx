@@ -56,6 +56,7 @@ import {
     tabContracts,
     type UnifiedFlowFilter,
     useBancariaBandeja,
+    filterBandejaByEstado,
 } from "@/features/operaciones/efectivizacion/bancaria/hooks/use-bancaria-bandeja";
 import {
     useBancariaEmpresaBadges,
@@ -783,6 +784,12 @@ export const BancariaOperationalTabs = ({
             ? sortPagoDeudaChronologically(rows)
             : sortOperacionesChronologically(rows);
     }, [currentTab, primaryBandeja.operaciones, secondaryBandeja.operaciones]);
+    // Todos los estados de la bandeja: de aquí salen las fechas y los contadores de cada filtro.
+    const operacionesTodas = useMemo(() => {
+        const byId = new Map<number, OperacionProceso>();
+        [...primaryBandeja.operacionesTodas, ...secondaryBandeja.operacionesTodas].forEach((row) => byId.set(row.id, row));
+        return Array.from(byId.values());
+    }, [primaryBandeja.operacionesTodas, secondaryBandeja.operacionesTodas]);
     const movimientosBase = useMemo(() => {
         const byId = new Map<number, MovimientoMerged>();
         [...primaryBandeja.movimientos, ...secondaryBandeja.movimientos].forEach((row) => byId.set(row.id, row));
@@ -803,13 +810,13 @@ export const BancariaOperationalTabs = ({
     );
     const fechasDisponibles = useMemo(() => {
         const dias = new Map<string, string>();
-        (currentTab === "Movimientos" ? movimientosBase : operacionesBase).forEach((row) => {
+        (currentTab === "Movimientos" ? movimientosBase : operacionesTodas).forEach((row) => {
             const valor = fechaDeFila(row);
             const dia = diaDeFila(valor);
             if (dia) dias.set(dia, valor);
         });
         return [...dias.entries()].sort((a, b) => (a[1] < b[1] ? 1 : -1)).map(([dia]) => dia);
-    }, [currentTab, fechaDeFila, movimientosBase, operacionesBase]);
+    }, [currentTab, fechaDeFila, movimientosBase, operacionesTodas]);
     const fechaActiva = fechasDisponibles.includes(fechaFiltro) ? fechaFiltro : "";
     const operaciones = useMemo(
         () => (fechaActiva ? operacionesBase.filter((row) => diaDeFila(fechaDeFila(row)) === fechaActiva) : operacionesBase),
@@ -822,6 +829,11 @@ export const BancariaOperationalTabs = ({
     const error = primaryBandeja.error ?? secondaryBandeja.error;
     const isInitialLoading = primaryBandeja.isInitialLoading || secondaryBandeja.isInitialLoading;
     const isRefreshing = primaryBandeja.isRefreshing || secondaryBandeja.isRefreshing;
+    const filterCounts = useMemo(() => {
+        if (!primaryBandeja.filtraEnPantalla || isInitialLoading || error) return undefined;
+        const rows = fechaActiva ? operacionesTodas.filter((row) => diaDeFila(fechaDeFila(row)) === fechaActiva) : operacionesTodas;
+        return Object.fromEntries(currentFilters.map((filter) => [filter, filterBandejaByEstado(rows, currentTab, filter).length]));
+    }, [currentFilters, currentTab, error, fechaActiva, fechaDeFila, isInitialLoading, operacionesTodas, primaryBandeja.filtraEnPantalla]);
     const refreshBandeja = useCallback(() => {
         primaryBandeja.refreshBandeja();
         secondaryBandeja.refreshBandeja();
@@ -2201,6 +2213,7 @@ export const BancariaOperationalTabs = ({
                 fecha={fechaActiva}
                 onFechaChange={setFechaFiltro}
                 filters={currentFilters}
+                filterCounts={filterCounts}
                 showDateRange={currentTab === "Retenidos"}
                 onDateFromChange={setDateFrom}
                 onDateToChange={setDateTo}

@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { conSenalSolicitud } from "@/features/operaciones/efectivizacion/shared/utils/senal-solicitud";
 import { rpcWithLockRetry } from "@/lib/rpc-lock-retry";
 import type { OperacionProceso } from "@/features/operaciones/efectivizacion/shared/types/operaciones.types";
 
@@ -64,7 +65,7 @@ export const pagoDeudaService = {
     },
 
     postSolicitud(params: Record<string, unknown>) {
-        return rpc<OperacionProceso>("f_post_tb_pago_deuda_solicitud", params);
+        return rpc<OperacionProceso>("f_post_tb_pago_deuda_solicitud", params).then(conSenalSolicitud);
     },
 
     patchSalida(params: Record<string, unknown>) {
